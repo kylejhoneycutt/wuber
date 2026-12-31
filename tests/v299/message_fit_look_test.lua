@@ -184,7 +184,7 @@ for _, rel in ipairs(RELEASES) do
 		local all = beacons(w, ANA)
 		local last, says = lastField(all[#all])
 		eq(last, top, "setup: the last field in use")
-		eq(says, d.W.VERSION, "setup: the version it says")
+		eq(says, d.W.WireVersion and d.W.WireVersion() or d.W.VERSION, "setup: the version it says")
 		listed(r, ANA, ver .. ", open")
 		eq(placeSays(r), HERE, ver .. ": the place")
 		for _, state in ipairs({ "busy", "paused" }) do
@@ -317,7 +317,7 @@ local function misfit(w, name, says)
 	local d = driver(w, name, "now")
 	dressFull(d)
 	d.real = d.W.VERSION
-	d.W.VERSION = says or "2.9.5"
+	d.W.VERSION, d.W.VERSION_MARK = says or "2.9.5", "" -- (an original Wuber's: without the mark)
 	return d
 end
 

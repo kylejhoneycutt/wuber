@@ -9097,8 +9097,8 @@ function World:addClient(name, opts)
 	client.RR = client.ns.RitualRides
 	if H.LOG_WORDS then H.noteLogWords(client.W) end
 	-- Rideshard ships with no founders and without the feedback row (tests/core/no_author_status_test.lua holds that). The code that
-	-- would serve some is still there, so the older tests play it with these names; opts.shipped: as in the game.
-	if client.W and not opts.shipped and type(client.W.CREATOR) == "table" and next(client.W.CREATOR) == nil and client.W.SEED_FOUNDERS then
+	-- would serve some is still there, so the older tests play it with these names; opts.shipped, or RIDESHARD_SHIPPED=1 for a whole run: as in the game.
+	if client.W and not opts.shipped and not os.getenv("RIDESHARD_SHIPPED") and type(client.W.CREATOR) == "table" and next(client.W.CREATOR) == nil and client.W.SEED_FOUNDERS then
 		local list = client.W.SEEDS and client.W.SEEDS[client.W.FOUNDER_RULESET]
 		for i, name in ipairs({ "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks" }) do
 			client.W.CREATOR[name:lower()] = true

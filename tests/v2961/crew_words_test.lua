@@ -169,7 +169,7 @@ test("2961 crew: a member with the original Wuber (a plain number) is not told t
 end)
 
 test("2961 crew: a member with another version is still named with it", function()
-	for text, number in pairs({ ["2.9.5-rs"] = "2.9.5", ["2.9.5-dev"] = "2.9.5", ["2.10.0-rc1"] = "2.10.0" }) do
+	for text, number in pairs({ ["2.9.5-r"] = "2.9.5", ["2.9.5-dev"] = "2.9.5", ["2.10.0-rc1"] = "2.10.0" }) do
 		local said, peer = hello(text)
 		eq(#said, 1, "said once: " .. text)
 		ok(said[1]:find("runs Rideshard " .. number .. ",", 1, true), said[1])

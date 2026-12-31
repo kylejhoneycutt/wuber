@@ -537,7 +537,7 @@ test("own word 296 version: 3.0.0 is announced to a 2.9.x copy, by two drivers' 
 	for i, who in ipairs({ { "Ann Own", "Bob Own" }, { T.ANITA } }) do
 		local w, r = versionRider(nil, 31 + i)
 		local told = r:toldOfNewer()
-		for _, n in ipairs(who) do say(w, r, n, { ver = "3.0.0-rs" }) end
+		for _, n in ipairs(who) do say(w, r, n, { ver = "3.0.0-r" }) end
 		w:advance(30)
 		eq(r.W.NewerVersion(), "3.0.0", "heard from " .. #who)
 		eq(told[1] and told[1].text, "Rideshard 3.0.0 is out. Get it on CurseForge.", "the line")

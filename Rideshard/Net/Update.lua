@@ -278,7 +278,7 @@ local function forgetAbove(n)
 	end
 end
 
--- What a message says as its sender's version: only another Rideshard's counts ("a.b.c-rs", Core.Base W.WireVersion). The original
+-- What a message says as its sender's version: only another Rideshard's counts ("a.b.c-r", Core.Base W.WireVersion). The original
 -- Wuber's plain numbers are another addon's.
 function W.HeardWireVersion(key, ver)
 	local own = W.RideshardVersion(ver)

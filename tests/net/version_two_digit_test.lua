@@ -10,7 +10,7 @@ local ANITA, TESTCHAR, BOB, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.BEA, T.CAL
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function beacon(w, from, ver)
-	w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. (ver:gsub("^(%d+%.%d+%.%d+)$", "%1-rs")), "CHANNEL")
+	w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. (ver:gsub("^(%d+%.%d+%.%d+)$", "%1-r")), "CHANNEL")
 	w:advance(0.5)
 end
 
@@ -332,14 +332,14 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		DR.versionHint = nil
 		DR.char().crew = { { name = BOB, role = "lock" } }
 		local mark = #d.chatLines
-		DR.OnTeamAddon(DR.TPREFIX, "HI~1~2.9.10-rs~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
+		DR.OnTeamAddon(DR.TPREFIX, "HI~1~2.9.10-r~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
 		local hits = 0
 		for i = mark + 1, #d.chatLines do
 			if tostring(d.chatLines[i]):find("update the older one", 1, true) then hits = hits + 1 end
 		end
 		eq(hits, 0, "Team HI: 2.9.10 vs 2.9.10-dev prints no mismatch warning")
 		DR.peers[key(BOB)] = nil
-		DR.OnTeamAddon(DR.TPREFIX, "HI~1~2.9.9-rs~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
+		DR.OnTeamAddon(DR.TPREFIX, "HI~1~2.9.9-r~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
 		for i = mark + 1, #d.chatLines do
 			if tostring(d.chatLines[i]):find("update the older one", 1, true) then hits = hits + 1 end
 		end

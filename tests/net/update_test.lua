@@ -11,7 +11,7 @@ local NOTE = "Rideshard 2.3.1 is out. Get it on CurseForge."
 
 -- a driver's beacon over the channel saying version ver (field 11; as a Rideshard writes it: a plain number is an original Wuber's); more = text after it
 local function beacon(w, from, ver, service, more)
-	w:inject(from, "D~1~Ratchet~1413~500~500~5000~" .. (service or "") .. "~open~1~0~~" .. (tostring(ver):gsub("^(%d+%.%d+%.%d+)$", "%1-rs")) .. (more or ""), "CHANNEL")
+	w:inject(from, "D~1~Ratchet~1413~500~500~5000~" .. (service or "") .. "~open~1~0~~" .. (tostring(ver):gsub("^(%d+%.%d+%.%d+)$", "%1-r")) .. (more or ""), "CHANNEL")
 	w:advance(0.5)
 end
 
@@ -153,7 +153,7 @@ test("net.update: a forged founder name in a payload never counts as the founder
 	eq(r.W.NewerVersion(), nil, "Bob is one player, whatever his beacon says")
 	eq(Mod.count(), 1, "counted once, as Bob")
 	-- a request from Bob whose destination is the founder's name
-	w:inject(BOB, "R~1~AbCdEf~Anita Lift~5000~0~1~2.3.1-rs", "WHISPER", r)
+	w:inject(BOB, "R~1~AbCdEf~Anita Lift~5000~0~1~2.3.1-r", "WHISPER", r)
 	w:advance(0.5)
 	eq(r.W.NewerVersion(), nil, "still Bob alone")
 	eq(Mod.count(), 1, "still one player")
@@ -166,11 +166,11 @@ test("net.update: ride requests (R field 6) and crew hellos (HI field 3) count t
 	d.W.VERSION = "2.3.0" -- a released build (a "-dev" build hears nothing)
 	T.settle(w)
 	T.goOnline(d)
-	w:inject(CAL, "R~1~AbCdEf~Ratchet~5000~0~1~2.3.1-rs", "WHISPER", d)
+	w:inject(CAL, "R~1~AbCdEf~Ratchet~5000~0~1~2.3.1-r", "WHISPER", d)
 	w:advance(0.5)
 	eq(d.W.Mod("Net.Update").count(), 1, "R field 6: one player")
 	eq(d.W.NewerVersion(), nil, "one is not enough")
-	w:inject(BEA, "R~1~XyZxyZ~Ratchet~5000~0~1~2.3.1-rs", "WHISPER", d)
+	w:inject(BEA, "R~1~XyZxyZ~Ratchet~5000~0~1~2.3.1-r", "WHISPER", d)
 	w:advance(0.5)
 	eq(d.W.NewerVersion(), "2.3.1", "two riders said it")
 	T.clean(w)

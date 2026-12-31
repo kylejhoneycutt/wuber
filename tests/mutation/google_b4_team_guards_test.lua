@@ -291,8 +291,8 @@ test("mutation b4 team: version mismatch hint is printed only once per session",
 	DR.versionHint = nil
 	DR.char().crew = { { name = BOB, role = "lock" }, { name = DAN, role = "lock" } }
 	local mark = #d.chatLines
-	DR.OnTeamAddon(DR.TPREFIX, "HI~0~0.0.1~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
-	DR.OnTeamAddon(DR.TPREFIX, "HI~0~0.0.1~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", DAN)
+	DR.OnTeamAddon(DR.TPREFIX, "HI~0~0.0.1-r~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", BOB)
+	DR.OnTeamAddon(DR.TPREFIX, "HI~0~0.0.1-r~5~0~0~0~L~WARLOCK~Orgrimmar~1454", "PARTY", DAN)
 	local hits = 0
 	for i = mark + 1, #d.chatLines do
 		if tostring(d.chatLines[i]):find("update the older one", 1, true) then hits = hits + 1 end

@@ -854,7 +854,7 @@ local function heardHello(key, name, p)
 	elseif not known and olderCopyHere(NAMES_VER) and W.PlaceBefore(olderCopyHere()) ~= (W.DestHere()) then
 		W.After(2, DR.Hello) -- (2.9.9: my HI crossed an older window's and named the new place)
 	end
-	-- (the "-rs" or a test install's "-dev" after the number is not part of it)
+	-- (the "-r" or a test install's "-dev" after the number is not part of it)
 	local theirs = p[3] and (tostring(p[3]):gsub("%-%a[%w%.]*$", ""))
 	local mine = tostring(W.VERSION or ""):gsub("%-%a[%w%.]*$", "")
 	-- (an original Wuber in the crew has other numbers: neither is the older one)

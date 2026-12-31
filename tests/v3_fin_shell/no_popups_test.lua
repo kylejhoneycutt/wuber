@@ -27,8 +27,8 @@ end
 local function people(w)
 	w:addBot("Mia Runner")
 	w:addBot("Kim Lee")
-	w:inject("Mia Runner", "D~1~Tarren Mill~1424~620~190~5000~~open~3~0~~2.9.9", "CHANNEL")
-	w:inject("Kim Lee", "D~1~Ratchet~1413~500~500~5000~~open~3~0~~2.9.9", "CHANNEL")
+	w:inject("Mia Runner", "D~1~Tarren Mill~1424~620~190~5000~~open~3~0~~2.9.9-r", "CHANNEL")
+	w:inject("Kim Lee", "D~1~Ratchet~1413~500~500~5000~~open~3~0~~2.9.9-r", "CHANNEL")
 end
 
 local function earned(c)

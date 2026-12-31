@@ -51,7 +51,7 @@ test("net.portal: G end to end: R field 6 from a 2.3.0 rider, phases believed, R
 	local w, d, r, ride = rideUp("2.3.0")
 	local R = T.msgs(w, "R", TESTCHAR)[1]
 	local f = T.fields(R)
-	eq(f[8], "2.3.0", "R field 6 = the rider's version")
+	eq(f[8], "2.3.0-r", "R field 6 = the rider's version")
 	eq(f[9], nil, "no raincheck: field 7 absent")
 	eq(d.W.incoming[1].riderVer, "2.3.0", "the driver keeps the rider's version")
 	local heard = {}

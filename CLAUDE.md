@@ -17,7 +17,7 @@ Where documents disagree about what to run before a pull request, `AGENTS.md` is
 Rideshard is based on Wuber 4.2.0, whose author ended development there; `NOTICE` holds the credit. "The maintainer" in the documents means this repository's owner. "Wuber" still in the code is often deliberate, so don't rename leftovers without asking:
 
 - Clients still use Wuber's network: `W.PREFIX = "WUBER"` and `W.CHANNEL = "WuberNet"` (`Rideshard/Core/Base.lua`). Changing either cuts Rideshard off from Wuber players.
-- Every message says its version as `a.b.c-rs` (`W.WireVersion`, `Rideshard/Core/Base.lua`), so Wuber's update notice ignores Rideshard and Rideshard's (`Rideshard/Net/Update.lua`) ignores Wuber.
+- Every message says its version as `a.b.c-r` (`W.WireVersion`, `Rideshard/Core/Base.lua`), so Wuber's update notice ignores Rideshard and Rideshard's (`Rideshard/Net/Update.lua`) ignores Wuber.
 - `W.CREATOR`, `W.SEED_FOUNDERS` (`Rideshard/Core/Base.lua`) and `Mod.PUBLIC` (`Rideshard/Core/Proof.lua`) are empty on purpose: the original author's characters and VIG key have no standing here. The fake game fills in old names for the older tests; `opts.shipped` leaves them out.
 - The shell tools still read `WUBER_*` variables, and the in-game test addon is still in `lab/WuberLab/`.
 - `Rideshard/Rideshard.toc` has no `X-Curse-Project-ID` yet. CurseForge uploads are skipped until it, or the `CURSE_PROJECT_ID` repository variable, names the new project. `.github/CODEOWNERS` still names `WuberAddon`.

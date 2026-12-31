@@ -31,16 +31,16 @@ test("no author status: no VIG mark can be made, taken or asked for", function()
 	T.clean(w)
 end)
 
-test("versions apart: a Rideshard says a.b.c-rs, an original Wuber's plain number is no news, a newer Rideshard is", function()
+test("versions apart: a Rideshard says a.b.c-r, an original Wuber's plain number is no news, a newer Rideshard is", function()
 	local w, _, W = client()
-	eq(W.WireVersion(), W.VERSION .. "-rs") ok(W.VerAtLeast(W.WireVersion(), W.VERSION), "read as its number")
+	eq(W.WireVersion(), W.VERSION .. "-r") ok(W.VerAtLeast(W.WireVersion(), W.VERSION), "read as its number")
 	eq(W.ParseVersion(W.WireVersion()), nil, "the original Wuber's strict parse ignores it")
 	W.VERSION = "4.2.0"
 	for _, k in ipairs({ T.ANITA, T.BOB, T.BEA, T.CAL }) do eq(W.HeardWireVersion(W.Key(k), "4.3.0"), false, k .. " with Wuber") end
 	eq(W.HeardWireVersion(W.Key(T.BOB), "4.3.0-dev"), false, "a test build")
 	eq(W.NewerVersion(), nil, "nothing said")
-	eq(W.HeardWireVersion(W.Key(T.ANITA), "4.3.0-rs"), true) eq(W.NewerVersion(), nil, "one player alone, whoever it is")
-	eq(W.HeardWireVersion(W.Key(T.BOB), "4.3.0-rs"), true) eq(W.NewerVersion(), "4.3.0", "two players")
+	eq(W.HeardWireVersion(W.Key(T.ANITA), "4.3.0-r"), true) eq(W.NewerVersion(), nil, "one player alone, whoever it is")
+	eq(W.HeardWireVersion(W.Key(T.BOB), "4.3.0-r"), true) eq(W.NewerVersion(), "4.3.0", "two players")
 	T.clean(w)
 end)
 

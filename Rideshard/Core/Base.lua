@@ -81,22 +81,22 @@ function W.LabStranger(name)
 	local k = W.Key(W.Str(name))
 	return k == nil or (k ~= W.Key(W.LabCrewPartner) and k ~= W.Key(W.UnitName("player")))
 end
--- the version this window puts on the wire (beacon, ride request, crew hello, bell): W.VERSION, with "-rs" after it ("-dev" in a test install)
+-- the version this window puts on the wire (beacon, ride request, crew hello, bell): W.VERSION, with "-r" after it ("-dev" in a test install)
 function W.WireVersion()
 	local v = W.VERSION
 	if type(v) == "string" and not v:find("-", 1, true) then return v .. (W.IsTestBuild() and "-dev" or W.VERSION_MARK) end
 	return v
 end
--- Rideshard shares its network with the original Wuber, whose versions are other numbers. A Rideshard says "a.b.c-rs": an original
+-- Rideshard shares its network with the original Wuber, whose versions are other numbers. A Rideshard says "a.b.c-r": an original
 -- Wuber's strict parse (its Net.Update) ignores that, so it never tells its player to fetch a newer Wuber because of us, while its
--- version gates (W.VerAtLeast) read the number. A plain "a.b.c" is an original Wuber's and no news here.
-W.VERSION_MARK = "-rs"
+-- version gates (W.VerAtLeast) read the number. A plain "a.b.c" is an original Wuber's and no news here. (One letter: a full driver's message has few bytes to spare.)
+W.VERSION_MARK = "-r"
 -- where to get Rideshard, and where its comments are: a search finds the page whatever its address (put the page's own here once it is up)
 W.HOME_URL = "curseforge.com/wow/search?search=Rideshard"
 -- the plain number in another player's version when it is a Rideshard's, else nil
 function W.RideshardVersion(v)
 	v = W.Str(v)
-	return type(v) == "string" and v:match("^(%d+%.%d+%.%d+)%-rs$") or nil
+	return type(v) == "string" and v:match("^(%d+%.%d+%.%d+)%-r$") or nil
 end
 W.PREFIX = "WUBER"      -- addon message prefix (registered at login)
 W.CHANNEL = "WuberNet"  -- the hidden chat channel the network runs on

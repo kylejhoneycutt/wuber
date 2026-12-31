@@ -410,6 +410,15 @@ return function(T)
 		end
 	end
 
+	-- Rideshard says its version with a mark ("4.2.0-r", W.WireVersion), which main's Wuber may not have yet. The mark is read as if it
+	-- were not there, on both sides; that it is sent, and what a Wuber makes of it, is tests/core/no_author_status_test.lua.
+	function X.unmarked(rec)
+		local marked = X.OWN:gsub("%p", "%%%0") .. "%-r%f[^%w-]"
+		for _, rows in pairs(rec.rows) do
+			for _, r in ipairs(rows) do r.words = r.words:gsub(marked, X.OWN) end
+		end
+	end
+
 	-- the changes to messages made on purpose (tests/oldnew/allowed.lua) for this script, put into the records. A line of the
 	-- list that finds nothing to change is a failure: it is over once main has the change too.
 	function X.allow(name, rec, list)
@@ -483,6 +492,8 @@ return function(T)
 				end
 				X.allow(name, rec)
 				X.oldName(rec.new)
+				X.unmarked(rec.old)
+				X.unmarked(rec.new)
 				local d = X.differ(rec.old, rec.new)
 				if d then error("this tree does not send what main (" .. Base.sha:sub(1, 7) .. ") sends: " .. d, 0) end
 			end)
