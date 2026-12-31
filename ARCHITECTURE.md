@@ -69,25 +69,25 @@ not the folder.
 
 | Folder | Modules | Lines |
 |---|---|---|
-| `Rideshard/Core/` | 16 | 9406 |
-| `Rideshard/Locales/` | 9 | 48911 |
-| `Rideshard/Net/` | 42 | 35264 |
+| `Rideshard/Core/` | 16 | 9424 |
+| `Rideshard/Locales/` | 9 | 48875 |
+| `Rideshard/Net/` | 42 | 35276 |
 | `Rideshard/Theme/` | 7 | 13236 |
 | `Rideshard/Theme/Skins/` | 10 | 1145 |
 | `Rideshard/FX/` | 4 | 7437 |
 | `Rideshard/FX/Living/` | 2 | 5600 |
-| `Rideshard/UI/` | 25 | 20451 |
+| `Rideshard/UI/` | 25 | 20442 |
 | `Rideshard/UI/Rider/` | 17 | 16391 |
 | `Rideshard/UI/Settings/` | 5 | 6912 |
 | `Rideshard/UI/Map/` | 4 | 3122 |
-| `Rideshard/Drive/` | 30 | 33153 |
+| `Rideshard/Drive/` | 30 | 33155 |
 | `Rideshard/UI/Driver/` | 19 | 22002 |
 | `Rideshard/Eats/` | 11 | 4957 |
 | `Rideshard/UI/Eats/` | 6 | 3408 |
 | `Rideshard/Stow/` | 6 | 1005 |
 | `Rideshard/UI/Stow/` | 3 | 1827 |
 | `Rideshard/Features/BagMarks/` | 2 | 78 |
-| total | 218 | 234305 |
+| total | 218 | 234292 |
 
 ### Features
 
@@ -108,7 +108,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/core/registry_test.lua`; standalone: no
 
 #### 2. Locales.deDE
-`Rideshard/Locales/deDE.lua`, 5421 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/deDE.lua`, 5417 lines. the German (deDE) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.deDE
 - Uses: (none); Later: (none)
@@ -116,7 +116,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 3. Locales.esES
-`Rideshard/Locales/esES.lua`, 5420 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/esES.lua`, 5416 lines. the Spanish (Spain) (esES) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esES
 - Uses: (none); Later: (none)
@@ -124,7 +124,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 4. Locales.esMX
-`Rideshard/Locales/esMX.lua`, 5422 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/esMX.lua`, 5418 lines. the Spanish (Latin America) (esMX) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.esMX
 - Uses: (none); Later: (none)
@@ -132,7 +132,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 5. Locales.frFR
-`Rideshard/Locales/frFR.lua`, 5420 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/frFR.lua`, 5416 lines. the French (frFR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.frFR
 - Uses: (none); Later: (none)
@@ -140,7 +140,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 6. Locales.koKR
-`Rideshard/Locales/koKR.lua`, 5420 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/koKR.lua`, 5416 lines. the Korean (koKR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.koKR
 - Uses: (none); Later: (none)
@@ -148,7 +148,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 7. Locales.ptBR
-`Rideshard/Locales/ptBR.lua`, 5428 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/ptBR.lua`, 5424 lines. the Portuguese (Brazil) (ptBR) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ptBR
 - Uses: (none); Later: (none)
@@ -156,7 +156,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 8. Locales.ruRU
-`Rideshard/Locales/ruRU.lua`, 5540 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/ruRU.lua`, 5536 lines. the Russian (ruRU) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.ruRU
 - Uses: (none); Later: (none)
@@ -164,7 +164,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 9. Locales.zhCN
-`Rideshard/Locales/zhCN.lua`, 5420 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/zhCN.lua`, 5416 lines. the Simplified Chinese (zhCN) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhCN
 - Uses: (none); Later: (none)
@@ -172,7 +172,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: (none); standalone: yes
 
 #### 10. Locales.zhTW
-`Rideshard/Locales/zhTW.lua`, 5420 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
+`Rideshard/Locales/zhTW.lua`, 5416 lines. the Traditional Chinese (zhTW) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on that client.
 
 - API: W.LocalePacks.zhTW
 - Uses: (none); Later: (none)
@@ -188,7 +188,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/locale/gate_test.lua`; standalone: yes
 
 #### 12. Core.Base
-`Rideshard/Core/Base.lua`, 1364 lines. identity and constants (W.VERSION, PREFIX, CHANNEL, CREATOR), rulesets and seed drivers (the W.SEEDS block tools/build-seeds.js rewrites), secret-value guards (W.Plain/Str/Num), saved-settings defaults and W.InitDB / W.Char.
+`Rideshard/Core/Base.lua`, 1377 lines. identity and constants (W.VERSION, PREFIX, CHANNEL, CREATOR), rulesets and seed drivers (the W.SEEDS block tools/build-seeds.js rewrites), secret-value guards (W.Plain/Str/Num), saved-settings defaults and W.InitDB / W.Char.
 
 - API: W.ADDON, Wuber, W.VERSION, W.PREFIX, W.CHANNEL, W.PROTO, W.CREATOR, W.IsCreator, W.IsFounder, W.IsVig, W.VigGold, W.CheckVigCode, W.VigSpelling, W.VigProof, W.UnlockVig, W.VigFlag, W.VIG_REVOKED, W.MIN_PRICE, W.MIN_PRICE_HEARD, W.SCROLL_HOP_ON, W.MANY_DRIVERS_ON, W.FOUNDER_RULESET, W.SERVER_TYPES, W.RulesetOf, W.Ruleset, W.NamedRuleset, W.ServerId, W.SetRuleset, W.RulesetChosen, W.RulesetSource, W.RulesetKnown, W.RulesetDoubt, W.RulesetSure, W.OnFounderRuleset, W.SaveCharFacts, W.SEEDS, W.SEED_FOUNDERS, W.SeedList, W.IsSeed, W.PIONEERS, W.PIONEER_NO, W.PIONEER_PLACES, W.PIONEER_LEFT, W.PioneerKind, W.PioneerNo, W.IsPioneer, W.AnyPioneers, W.PioneerNames, W.Plain, W.Str, W.Num, W.DEFAULTS, W.CHAR_DEFAULTS, W.InitDB, W.Char, W.Advanced, W.SetAdvanced, W.XMAS_HAT_TEX, W.IsXmasDay, W.XmasPreview, W.SetXmasPreview, W.XmasHatOn, W.BALLER_HOUR_TIP, W.WUBER_HOUR_PRICE, W.BallerTipFor, W.RealmClock, W.RealmDay, W.WuberHourWindow, W.WuberHourHeard, W.CheckWuberHour
 - Uses: (none); Later: (none)
@@ -228,9 +228,9 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v3_shell/log_test.lua`; standalone: yes (Core.Runtime has a W.Log that does nothing, for a /reload with the old file list)
 
 #### 17. Core.Proof
-`Rideshard/Core/Proof.lua`, 231 lines. checks a VIG proof: the maintainer's signature over a serial number, a world (its ruleset) and one character's name.
+`Rideshard/Core/Proof.lua`, 236 lines. checks a VIG proof: the maintainer's signature over a serial number, a world (its ruleset) and one character's name.
 
-- API: W.ProofCheck
+- API: W.ProofCheck, W.VigOn
 - Uses: Core.Base, Core.Runtime; Later: (none)
 - Events: listens (none); fires (none)
 - Test: `tests/core/proof_test.lua`; standalone: no
@@ -324,9 +324,9 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/find_log_test.lua`; standalone: no
 
 #### 29. Net.Update
-`Rideshard/Net/Update.lua`, 369 lines. "A newer Wuber is out" (round 11). Learns other players' Wuber versions from messages that already arrive (driver beacons D field 11, ride requests R field 6, crew HI field 3: no new traffic), trusts a newer one when the founder says it (W.IsFounder on the message's real sender key, never a name in a payload) or when a third of the players who said a newer one in the last 24 h (2 at least) said it or higher (2.9.6: that may lower a saved one too; never one more than U.AHEAD above ours in its first number; the founder's word goes before others'), keeps it in RideshardDB.newer = { ver, at, sure, told }, and says so in one line in the player's own chat window once the player is idle (2.9.19: no toast): once per session, and at most once a day per account (told = { ver, at }, the last line; a still newer version may be told the same day). /rideshard updates off (RideshardDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten. And the one line in the player's own chat window at Christmas (RideshardDB.xmasSaid: when it was last said).
+`Rideshard/Net/Update.lua`, 376 lines. "A newer Wuber is out" (round 11). Learns other players' Wuber versions from messages that already arrive (driver beacons D field 11, ride requests R field 6, crew HI field 3: no new traffic), trusts a newer one when the founder says it (W.IsFounder on the message's real sender key, never a name in a payload) or when a third of the players who said a newer one in the last 24 h (2 at least) said it or higher (2.9.6: that may lower a saved one too; never one more than U.AHEAD above ours in its first number; the founder's word goes before others'), keeps it in RideshardDB.newer = { ver, at, sure, told }, and says so in one line in the player's own chat window once the player is idle (2.9.19: no toast): once per session, and at most once a day per account (told = { ver, at }, the last line; a still newer version may be told the same day). /rideshard updates off (RideshardDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten. And the one line in the player's own chat window at Christmas (RideshardDB.xmasSaid: when it was last said).
 
-- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas Why(): nil, or the line /rideshard why prints while a known newer version's notice is held back; read-only.
+- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.HeardWireVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas Why(): nil, or the line /rideshard why prints while a known newer version's notice is held back; read-only.
 - Uses: (none); Later: UI.Toasts (UI.ToastShowing), Net.Rides (W.RideActive), Drive.Queue (DR.Busy)
 - Events: listens Listen SETTINGS (updateNotes), login; fires NEWER_VERSION
 - Test: `tests/net/update_test.lua`; standalone: no
@@ -428,7 +428,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/helper_channels_265_test.lua`; standalone: yes
 
 #### 42. Net.Outreach
-`Rideshard/Net/Outreach.lua`, 628 lines. Adverts in public chat ([Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community invites (forbidden in this client since round 12: CX.tickInvites is a no-op).
+`Rideshard/Net/Outreach.lua`, 629 lines. Adverts in public chat ([Wuber] lines, W.AdvertPlan, W.HeardChatLine, [Book] chat link); no community invites (forbidden in this client since round 12: CX.tickInvites is a no-op).
 
 - API: W.ADVERT_TAG, W.ADVERT_GAP, W.ADVERT_CHANNELS, W.net.advertsHeard, W.net.advertsPosted, W.AdvertText, W.ChannelBase, W.AdvertChannel, W.AdvertWait, W.AdvertWords, W.AdvertOwnText, W.AdvertPlan, W.AdvertPosted, W.HeardChatLine, W.BookChatFilter, W.BookLinkClick, W.NetStatus, W.NetStatusLines, CX.tickInvites, NETK.{ADVERT_MAX}
 - Uses: Net.Base, Net.Community, Net.Favourites, Net.Discovery; Later: (none)
@@ -540,15 +540,15 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/net/bounty_test.lua`; standalone: no
 
 #### 56. Net.Provider
-`Rideshard/Net/Provider.lua`, 99 lines. RideshardAPI, the public API for driver addons.
+`Rideshard/Net/Provider.lua`, 102 lines. RideshardAPI, the public API for driver addons.
 
-- API: RideshardAPI, W.API, RideshardAPI.version, RideshardAPI.Driving, RideshardAPI.SetDriver, RideshardAPI.Accept, RideshardAPI.Decline, RideshardAPI.Status, RideshardAPI.Beacon, RideshardAPI.Drivers, RideshardAPI.IsOnNetwork, RideshardAPI.Queue
+- API: RideshardAPI, W.API, RideshardAPI.version, RideshardAPI.Driving, RideshardAPI.SetDriver, RideshardAPI.Accept, RideshardAPI.Decline, RideshardAPI.Status, RideshardAPI.Beacon, RideshardAPI.Drivers, RideshardAPI.IsOnNetwork, RideshardAPI.Queue; WuberAPI (the same table, for driver addons written for Wuber)
 - Uses: Net.Base; Later: (none)
 - Events: listens (none); fires PROVIDER
 - Test: `tests/net/provider_test.lua` (not written yet); standalone: no
 
 #### 57. Net.GroupFinder
-`Rideshard/Net/GroupFinder.lua`, 306 lines. the game's Group Finder as a second way to find drivers (GF.ENABLED, off in the released files; setting groupFinder): the rider's search (one click, one answer) and the driver's own listing (shown, removed on his click). Never creates a listing.
+`Rideshard/Net/GroupFinder.lua`, 307 lines. the game's Group Finder as a second way to find drivers (GF.ENABLED, off in the released files; setting groupFinder): the rider's search (one click, one answer) and the driver's own listing (shown, removed on his click). Never creates a listing.
 
 - API: W.GroupFinder (alias GF), GF.On, GF.Search, GF.Pending, GF.ListedZone, GF.ExtraCount, GF.MyListing, GF.Delist, GF.StillListed, GF.SearchCategory, GF.DRAFT_WORDS, GF.CATEGORY, GF.ENABLED
 - Uses: Net.Base; Later: (none)
@@ -988,7 +988,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/r25_c_tiptexts.lua`; standalone: no
 
 #### 112. UI.Phone
-`Rideshard/UI/Phone.lua`, 1748 lines. The splash and the handset round the window (bezel, island, status bar: UI.SignalBars, UI.UpdateStatusBar; the 3-slice screen background and the fold button UI.Fold paints). (3.0.0) The window's glass, frame, line of light, island and status line in the look and the theme of the moment (Glass), once its pictures are there (T.HasArt); until the restart after the update the 2.9 handset is drawn.
+`Rideshard/UI/Phone.lua`, 1739 lines. The splash and the handset round the window (bezel, island, status bar: UI.SignalBars, UI.UpdateStatusBar; the 3-slice screen background and the fold button UI.Fold paints). (3.0.0) The window's glass, frame, line of light, island and status line in the look and the theme of the moment (Glass), once its pictures are there (T.HasArt); until the restart after the update the 2.9 handset is drawn.
 
 - API: UI.EndSplash, UI.SignalBars, UI.UpdateStatusBar (the island grows into the live pill while a ride runs: Mod.pillWords gives its two parts, Mod.openRide is its click), UI.Halo (where the portal's light lies on the glass, and where the page has no words)
 - Uses: UI.Kit, UI.Secure, UI.Window; Later: UI.Fold (the fold button's click: UI.Fold.Toggle)
@@ -1116,7 +1116,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v24/flightpins_test.lua`; standalone: no
 
 #### 128. UI.InFlight
-`Rideshard/UI/InFlight.lua`, 374 lines. two small things the player opens: Wuber Helper's web address to copy (a card, from a click), and "Which server type are you on?", a row on Ride home for the servers whose type nobody has told Wuber yet. (3.0.0) The cards that once came by themselves from this file are gone: the offer while you fly, "Find drivers faster", "Get Wuber Helper", the Mage tip and the card with the realm question. The realm question's names stay on UI.Bird's module table.
+`Rideshard/UI/InFlight.lua`, 373 lines. two small things the player opens: Rideshard's web address to copy (a card, from a click), and "Which server type are you on?", a row on Ride home for the servers whose type nobody has told Wuber yet. (3.0.0) The cards that once came by themselves from this file are gone: the offer while you fly, "Find drivers faster", "Get Wuber Helper", the Mage tip and the card with the realm question. The realm question's names stay on UI.Bird's module table.
 
 - API: Mod.Data, Mod.Acts, Mod.Kept, UI.HelperCopyBox, UI.HideHelperCopy, UI.ShowHelperCopy; the block home/realm (UI.Block)
 - Uses: UI.Kit, UI.Bird; Later: Theme.Stack (T.Column, T.Changed), UI.Rider.Home (where the row stands)
@@ -1204,7 +1204,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v24/autoreply_test.lua`; standalone: no
 
 #### 139. Drive.Team
-`Rideshard/Drive/Team.lua`, 2155 lines. Crew windows on the WUBERT prefix (was Drive_Team.lua).
+`Rideshard/Drive/Team.lua`, 2157 lines. Crew windows on the WUBERT prefix (was Drive_Team.lua).
 
 - API: W.Drive, DR.TPREFIX, DR.TPROTO, DR.comm, DR.offers, DR.pendingOffers, DR.FlushComm, DR.WantedBy (3.0.0: the driver in my group whose clicker I am, though I have not said Yes yet), DR.CommBacklog, DR.Send, DR.Whisper, DR.Do, DR.Hello, DR.SyncStates, DR.StationsWire, DR.SendConfig, DR.SendService, DR.SendBlocklist, DR.SendCrew, DR.CrewList, DR.SyncAnswerer, DR.SyncOut, DR.SyncNow, DR.OfferCrew, DR.AnswerOffer, DR.RemoveCrew, DR.LeaveCrew, DR.OnTeamAddon, DR.GroupChannel, DR.OfferTick, DR.OFFERS, DR.KnownOffline, DR.KnownFriend (3.0.0), DR.Bounced (3.0.0), DR.CrewWhisper, DR.StartTeam, DR.SendState, DR.SendBulk, DR.CaptainToo, DR.KeepOwnConfig, DR.RestoreOwnConfig (a crew member's own price, typed place, largest group, kick and whisper mode: kept aside in W.Char().crewOwn while the captain's CFG rules, put back once on every way out of the crew)
 - Uses: (none); Later: Drive.AutoReply (DR.ReplyHeard for RPL: an asker a crew window whispered), Drive.Leads (DR.Heard for HRD: a chat line a clicker on my own window heard), Drive.Danger (DR.DangerWire for HI field 11, DR.DangerHeard), Drive.Raid (DR.RaidSync: the raid rows to a window that joins or reloads, and back to an order keeper that reloads)
@@ -1604,7 +1604,7 @@ event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook sl
 - Test: `tests/v3_shell/bugtext_test.lua`; standalone: yes (a part that is not there is left out)
 
 #### 189. UI.Bug
-`Rideshard/UI/Bug.lua`, 608 lines. "Bug report", the one way to a report (3.0.0): the first row of Settings, and the typed commands that made one before. One sheet over the window (T.Sheet; the window opens first when it is closed): press Ctrl+C, paste it at Bug.PAGE; the text stands ready and selected (an addon cannot fill the clipboard by itself). Nothing is ever sent from here. And "Send feedback" (Help): a few words the Wuber Helper takes along. And the claim of a Pioneer Driver place (the Drive page): the same sheet with the claim's text (DR.ClaimText) and "Done".
+`Rideshard/UI/Bug.lua`, 609 lines. "Bug report", the one way to a report (3.0.0): the first row of Settings, and the typed commands that made one before. One sheet over the window (T.Sheet; the window opens first when it is closed): press Ctrl+C, paste it at Bug.PAGE; the text stands ready and selected (an addon cannot fill the clipboard by itself). Nothing is ever sent from here. And "Send feedback" (Help): a few words the Wuber Helper takes along. And the claim of a Pioneer Driver place (the Drive page): the same sheet with the claim's text (DR.ClaimText) and "Done".
 
 - API: UI.Bug, UI.Bug.Open, UI.Bug.Close, UI.Bug.Shown, UI.Bug.Report, UI.Bug.OpenClaim, UI.Bug.CloseClaim, UI.Bug.ClaimShown, UI.Bug.PAGE, UI.Bug.CLAIM_PAGE, UI.Bug.NetReport, UI.Bug.MakeNameScrubber, UI.Bug.ScrubNames, UI.Bug.OpenImprove, UI.Bug.CloseImprove, UI.Bug.ImproveShown, UI.Bug.OpenNetReport, UI.Bug.CloseNetReport, UI.Bug.NetReportShown, UI.Bug.OpenFeedback, UI.Bug.CloseFeedback, UI.Bug.FeedbackShown
 - Uses: UI.Kit; Later: UI.BugText (Mod.text, Mod.netReport: the text), Core.Words (W.NameScrubber, W.ScrubNames), Drive.Button (DR.Button.Docked), Net.Counts (W.NetSample), Drive.Rank (DR.ClaimText, DR.ClaimMade)

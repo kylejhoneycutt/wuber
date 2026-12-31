@@ -336,8 +336,8 @@ def main():
     elif curse.group(1) == "1813140":
         fail("X-Curse-Project-ID is the original Wuber's project, not Rideshard's")
     # the one-line marker of a test install (tools/test-build.py) must never be published
-    if re.search(r"^## *X-Wuber-Test-Build:", toc, re.M):
-        fail("Rideshard/Rideshard.toc carries the test-build marker (X-Wuber-Test-Build): a published zip never has it")
+    if re.search(r"^## *X-Rideshard-Test-Build:", toc, re.M):
+        fail("Rideshard/Rideshard.toc carries the test-build marker (X-Rideshard-Test-Build): a published zip never has it")
     # the licence (GPL-3.0-only): the zip carries its text as Rideshard/LICENSE and the TOC names it
     if "Rideshard/LICENSE" not in names:
         fail("Rideshard/LICENSE is missing from the zip (the GPL-3.0 text must ship)")

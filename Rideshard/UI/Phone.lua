@@ -231,7 +231,7 @@ local SIGNAL_TIP = W.LWords(function() return {
 	[4] = W.L["On Rideshard's network with drivers online. Full bars."],
 } end)
 
-local HELPER_COLOUR = { none = "helperRed", stale = "helperAmber", elsewhere = "helperAmber", nolist = "helperAmber", ok = "helperGreen" }
+local HELPER_COLOUR = { stale = "helperAmber", elsewhere = "helperAmber", nolist = "helperAmber", ok = "helperGreen" }
 local function helperStatus()
 	return type(W.HelperStatus) == "function" and W.HelperStatus() or "mac"
 end
@@ -260,12 +260,8 @@ end
 local function signalTip()
 	local helperTip = (W.ChannelNote and W.ChannelNote()) or SIGNAL_TIP[UI.SignalBars()] or SIGNAL_TIP[0] -- (2.8: off Wuber's channel)
 	local hs = helperStatus()
-	if hs == "none" then
-		helperTip = helperTip .. "\n" .. W.L["Wuber Helper: not installed."]
-		helperTip = helperTip .. "\n" .. W.L["It finds open drivers on every layer in seconds. Free for Windows."]
-		helperTip = helperTip .. "\n" .. W.L["Get it at wuber.io/helper"]
-		return helperTip
-	elseif hs == "elsewhere" then
+	-- (none: the Helper is the original Wuber's own program, so nobody is sent to fetch it; who has it still reads how it is)
+	if hs == "elsewhere" then
 		local why = elsewhereTip()
 		if why then return helperTip .. "\n" .. why end
 	elseif hs == "nolist" then
@@ -1401,11 +1397,6 @@ local function buildPhone(win)
 	ph.signal.lit:SetVertexColor(T.RGB(HELPER_COLOUR[hs0] or "white"))
 	T.Tip(ph.signal, W.L["Network"], signalTip, "ANCHOR_BOTTOM")
 	safeScript(ph.signal, "OnMouseUp", function()
-		local hs = helperStatus()
-		if (hs == "none" or hs == "stale") and type(UI.ShowHelperCopy) == "function" then
-			UI.ShowHelperCopy()
-			return
-		end
 		if type(UI.OpenHelp) == "function" then UI.OpenHelp("status") end
 	end)
 	T.Press(ph.signal)

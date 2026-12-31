@@ -1,5 +1,5 @@
 -- Tests of 2.6.3 step 16: the Wuber Helper on the signal bars (colour, tip) and the box with its web address.
--- (3.0.0) No card about the Helper comes by itself any more ("Find drivers faster", "Get Wuber Helper"): not at login, not after rides.
+-- (3.0.0) No card about the Helper comes by itself any more ("Find drivers faster", "Get Rideshard"): not at login, not after rides.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -59,16 +59,12 @@ test("helper nudge: HelperStatus and signal bar colour + tip for none, stale, ok
 		eq(W.HelperStatus(), "none", "none when WuberHelperData missing")
 		W.UI.UpdateStatusBar()
 		local ph = W.UI.state.phone
-		rgbEq({ ph.signal.lit:GetVertexColor() }, { W.Theme.RGB("helperRed") }, "none -> helperRed")
+		rgbEq({ ph.signal.lit:GetVertexColor() }, { W.Theme.RGB("white") }, "none -> no colour of its own: nobody needs the Helper")
 		local tip = signalTipText(r)
-		ok(tip:find("Wuber Helper: not installed.", 1, true), "none tip has not installed")
-		ok(tip:find("It finds open drivers on every layer in seconds. Free for Windows.", 1, true), "none tip has free for Windows")
-		ok(tip:find("Get it at wuber.io/helper", 1, true), "none tip has URL")
-		-- click opens copy box with wuber.io/helper
+		ok(not tip:find("Wuber Helper", 1, true), "nobody is sent to fetch the original Wuber's program: " .. tip)
 		ph.signal:GetScript("OnMouseUp")(ph.signal)
 		local box = W.UI.HelperCopyBox and W.UI.HelperCopyBox()
-		ok(box and H.visible(box), "clicking signal bars on none opens copy box")
-		eq(box.edit:GetText(), "wuber.io/helper", "copy box has exact URL")
+		ok(not (box and H.visible(box)), "a click opens Help, no address")
 		T.clean(w)
 	end
 
@@ -90,8 +86,7 @@ test("helper nudge: HelperStatus and signal bar colour + tip for none, stale, ok
 		ok(tip:find("Make sure it is running (look for its icon by your clock), then type /reload.", 1, true), "stale tip has reload instruction")
 		ph.signal:GetScript("OnMouseUp")(ph.signal)
 		local box = W.UI.HelperCopyBox and W.UI.HelperCopyBox()
-		ok(box and H.visible(box), "clicking signal bars on stale opens copy box")
-		eq(box.edit:GetText(), "wuber.io/helper", "copy box has exact URL on stale")
+		ok(not (box and H.visible(box)), "a click opens Help, no address")
 		T.clean(w)
 	end
 
@@ -174,7 +169,7 @@ test("helper nudge: the copy box closes on hide/page/MAYOPEN_CLOSED/Escape, and 
 		W.UI.Toggle(true)
 		local box = W.UI.ShowHelperCopy()
 		ok(box and H.visible(box), "copy box shown")
-		for _, part in ipairs({ { box.x, "Close" }, { box.edit, "Get Wuber Helper", "Press Ctrl+C to copy, then paste in your browser." } }) do
+		for _, part in ipairs({ { box.x, "Close" }, { box.edit, "Get Rideshard", "Press Ctrl+C to copy, then paste in your browser." } }) do
 			part[1]:GetScript("OnEnter")(part[1])
 			eq(W.Theme.TipOwner(), part[1], "its tip shows")
 			local tip = part[1].wuberTip

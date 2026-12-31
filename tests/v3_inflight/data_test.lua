@@ -22,11 +22,11 @@ local function offers(Mod, d)
 end
 
 test("v3 inflight data: the copy box: one line, one sentence, the address, and no button", function()
-	local w, _, _, Mod = rider()
+	local w, _, W, Mod = rider()
 	local out = {}
 	local d = Mod.Data({ view = "copy" }, out)
 	eq(d, out, "the same table is filled again")
-	eq(d.title, "Get Wuber Helper") eq(d.line, "Press Ctrl+C to copy, then paste in your browser.") eq(d.address, "wuber.io/helper")
+	eq(d.title, "Get Rideshard") eq(d.line, "Press Ctrl+C to copy, then paste in your browser.") eq(d.address, W.HOME_URL)
 	eq(offers(Mod, d), 0)
 	T.clean(w)
 end)

@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "駕駛：乘客與備註"
 L["Two words you and the rider both see."] = "你和乘客都看得到的兩個字。"
 L["Typed commands: /rideshard drive help"] = "輸入指令：/rideshard drive help"
-L["Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app."] = "Rideshard %s · 隨需召喚 · wuber.io\n輸入 /rideshard 開啟此應用程式。"
+L["Rideshard %s · summons on demand\n/rideshard opens this app."] = "Rideshard %s · 隨需召喚\n輸入 /rideshard 開啟此應用程式。"
 L["Look of the Rideshard window."] = "Rideshard 視窗的外觀。"
 L["Changes the colours of the Rideshard window at once."] = "立即變更 Rideshard 視窗的色彩。"
 
@@ -3601,13 +3601,9 @@ L["up to %s"] = "最高 %s"
 L["Rideshard picks the best open driver."] = "Rideshard 會為你挑選最佳開放司機。"
 L["See all drivers"] = "查看所有司機"
 L["Rideshard: %s summons to %s · %s"] = "Rideshard：%s 召喚至 %s · %s"
-L["Wuber Helper: not installed."] = "Wuber Helper：未安裝。"
-L["It finds open drivers on every layer in seconds. Free for Windows."] = "幾秒內找到所有位面的開放司機。支援 Windows。"
-L["Get it at wuber.io/helper"] = "前往 wuber.io/helper 取得"
 L["Wuber Helper: installed, but not updating."] = "Wuber Helper：已安裝，但未更新。"
 L["Make sure it is running (look for its icon by your clock), then type /reload."] = "請確認它正在執行（查看時鐘旁的圖示），然後輸入 /reload。"
 L["Wuber Helper: working. Drivers on every layer are found in seconds."] = "Wuber Helper：運作正常。所有位面的司機都能在幾秒內找到。"
-L["Get Wuber Helper"] = "取得 Wuber Helper"
 L["Press Ctrl+C to copy, then paste in your browser."] = "按 Ctrl+C 複製，然後貼到瀏覽器中。"
 
 -- 2.6.3 03d plain driver page (TODO: 12t)
@@ -3787,7 +3783,7 @@ L["Complete paid summons at 5 different places."] = "在 5 個不同地點完成
 L["Rush Hour"] = "尖峰時段"
 L["Complete 3 paid summons within 20 minutes."] = "在 20 分鐘內完成 3 次付費召喚。"
 
-L["Your Wuber Helper is out of date: wuber.io/helper"] = "你的 Wuber Helper 已過時：wuber.io/helper"
+L["Your Wuber Helper is out of date."] = "你的 Wuber Helper 已過時。"
 -- UI/Driver/Build.lua (2.6.5 step 02: Tonight's goal)
 L["Goal reached"] = "目標已達成"
 L["Set goal"] = "設定目標"

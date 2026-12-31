@@ -14,6 +14,6 @@ return {
 	end,
 	frame = function(g) return g.UI.HelperCopyBox() end,
 	states = {
-		{ id = "copy", title = "the web address to copy", shows = { "Get Wuber Helper" } },
+		{ id = "copy", title = "the web address to copy", shows = { "Get Rideshard" } },
 	},
 }

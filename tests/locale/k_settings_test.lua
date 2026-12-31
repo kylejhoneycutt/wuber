@@ -12,7 +12,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local KEYS = {
 	"on", "off", "auto", "none", "full",
 	-- Rows
-	"Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app.",
+	"Rideshard %s · summons on demand\n/rideshard opens this app.",
 	"All %d checks passed. Your game runs Rideshard fully.", "%d passed, %d not working (Rideshard works around them)",
 	"%d setting reset.", "%d settings reset.",
 	"Show sellers heard in chat", "Settings", "Riding",
@@ -70,7 +70,7 @@ test("locale k settings: the home's lines and the footer read the client's langu
 	eq(Find.summary("map"), "[de] Map pins [de] on · minimap [de] on", "Map pins and minimap, with the on/off words")
 	local pct = Find.summary("window"):match("^%[de%] Size (%d+)%%")
 	ok(pct ~= nil, "the window line reads [de] Size N% (" .. Find.summary("window") .. ")")
-	eq(Rows.aboutText(), "[de] Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/rideshard opens this app.",
+	eq(Rows.aboutText(), "[de] Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/rideshard opens this app.",
 		"the footer is one sentence with the version filled in")
 	T.clean(w)
 end)
@@ -125,7 +125,7 @@ test("locale k settings: an English client reads the same English words on the s
 	ok(shows(r, "Settings") and shows(r, "Riding"), "title and section")
 	eq(Find.summary("map"), "Map pins on · minimap on", "Map pins and minimap")
 	ok(Find.summary("window"):find("^Size %d+%%$") or Find.summary("window"):find("^Size %d+%% · wide pages "), "the window line")
-	eq(Rows.aboutText(), "Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/rideshard opens this app.", "the footer")
+	eq(Rows.aboutText(), "Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/rideshard opens this app.", "the footer")
 	Rows.resetDone(2, function() end, "same")
 	Rows.resetDone(1, function() end, "same")
 	w:advance(1)

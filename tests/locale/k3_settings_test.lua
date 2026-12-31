@@ -148,7 +148,7 @@ test("locale k3 settings: sentences, plurals and the keys with two meanings are 
 	Rows.resetDone(2, function() end, "same")
 	w:advance(1)
 	ok(#r:findText("[de] 2 settings reset.", false, true) > 0, "Rows: the reset toast (plural)")
-	eq(Rows.aboutText(), "[de] Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/rideshard opens this app.", "Rows: the footer")
+	eq(Rows.aboutText(), "[de] Rideshard " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/rideshard opens this app.", "Rows: the footer")
 	-- Pages
 	r.W.PioneerNames = function() return { drivers = { "Ann", "Bob" }, riders = { "Cy" } } end
 	local credits = Pages.creditsText()

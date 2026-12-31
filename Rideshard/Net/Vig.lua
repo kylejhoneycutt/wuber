@@ -367,7 +367,7 @@ local function revoked(text)
 end
 
 function Mod.heard(addr, _, key, f, _, viaComm)
-	if type(W.ProofCheck) ~= "function" or W.Key(key) ~= key then return end
+	if type(W.ProofCheck) ~= "function" or not W.VigOn() or W.Key(key) ~= key then return end
 	local m = markOf(key, not viaComm)
 	if not m then return end
 	local theirs = viaComm or speaks(m, addr)
@@ -459,7 +459,7 @@ end
 
 local function mayAsk()
 	local UI = W.UI
-	return type(W.ProofCheck) == "function" and not W.net.cantSend and not W.RideActive() and not W.InInstance() and not W.InCombat()
+	return type(W.ProofCheck) == "function" and W.VigOn() and not W.net.cantSend and not W.RideActive() and not W.InInstance() and not W.InCombat()
 		and type(UI) == "table" and type(UI.IsShown) == "function" and UI.IsShown() == true
 end
 
@@ -709,7 +709,7 @@ end
 -- Once, to somebody whose mark came from an old code.
 local function news(t)
 	local db = W.db
-	if type(db) ~= "table" or db.vig ~= true or db.vigAsked or t - loginAt < 20 or W.InCombat() then return end
+	if type(db) ~= "table" or db.vig ~= true or db.vigAsked or not W.VigOn() or t - loginAt < 20 or W.InCombat() then return end
 	db.vigAsked = true
 	if W.VigProof() then return end
 	W.Print(W.L["Your VIG mark needs a new code, made for this character. Ask for it where you got the first one."])

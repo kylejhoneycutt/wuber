@@ -29,8 +29,9 @@ local Bug = {}
 UI.Bug = Bug
 
 -- Where a report goes, each in one place: another address needs no new translation.
-Bug.PAGE = "wuber.io/bug"
-Bug.CLAIM_PAGE = "wuber.io/pioneer"
+-- (Rideshard has no website of its own yet: the comments on its CurseForge page take them)
+Bug.PAGE = "curseforge.com" -- (short: it stands in a large line)
+Bug.CLAIM_PAGE = Bug.PAGE
 
 -- Names leave a text by the engine's rule (W.NameScrubber, Core.Words); these two names of it stay for whoever uses them.
 function Bug.MakeNameScrubber(extra, extraSet) return W.NameScrubber(extra, extraSet) end

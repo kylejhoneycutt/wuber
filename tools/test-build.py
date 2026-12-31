@@ -4,7 +4,7 @@
 A test build (the one the maintainer looks at in the game before it is published) keeps its plain version
 number, because Leylines and every version gate read it. It is marked by ONE line in the installed Rideshard.toc:
 
-    ## X-Wuber-Test-Build: 1
+    ## X-Rideshard-Test-Build: 1
 
 The addon reads that field at run time (W.IsTestBuild). While it is there, the build says "a.b.c-dev" on the wire
 (W.WireVersion), so players on an older Wuber do not think a newer one is out, and it does not take the founder's
@@ -21,7 +21,7 @@ word alone. The published zip never has the line: tools/make_release_zip.py refu
 """
 import argparse, datetime, hashlib, os, re, shutil, subprocess, sys, zipfile
 
-KEY = "X-Wuber-Test-Build"
+KEY = "X-Rideshard-Test-Build"
 LINE = "## %s: 1" % KEY
 DEFAULT_ADDONS = r"C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns"
 LINE_RE = re.compile(r"^## *%s:.*\r?\n?" % re.escape(KEY), re.M)

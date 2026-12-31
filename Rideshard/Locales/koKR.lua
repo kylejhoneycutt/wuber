@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "운행: 승객과 메모"
 L["Two words you and the rider both see."] = "나와 승객 모두에게 보이는 두 단어."
 L["Typed commands: /rideshard drive help"] = "입력 명령: /rideshard drive help"
-L["Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app."] = "Rideshard %s · 필요할 때 소환 · wuber.io\n/rideshard로 이 앱을 엽니다."
+L["Rideshard %s · summons on demand\n/rideshard opens this app."] = "Rideshard %s · 필요할 때 소환\n/rideshard로 이 앱을 엽니다."
 L["Look of the Rideshard window."] = "Rideshard 창의 모양."
 L["Changes the colours of the Rideshard window at once."] = "Rideshard 창의 색을 바로 바꿉니다."
 
@@ -3601,13 +3601,9 @@ L["up to %s"] = "최대 %s"
 L["Rideshard picks the best open driver."] = "Rideshard가 가장 적합한 기사를 선택합니다."
 L["See all drivers"] = "모든 기사 보기"
 L["Rideshard: %s summons to %s · %s"] = "Rideshard: %s님이 %s 소환 · %s"
-L["Wuber Helper: not installed."] = "Wuber Helper: 설치되지 않음."
-L["It finds open drivers on every layer in seconds. Free for Windows."] = "모든 위상의 예약 가능한 기사를 몇 초 만에 찾습니다. Windows용."
-L["Get it at wuber.io/helper"] = "wuber.io/helper에서 받기"
 L["Wuber Helper: installed, but not updating."] = "Wuber Helper: 설치되었으나 갱신되지 않음."
 L["Make sure it is running (look for its icon by your clock), then type /reload."] = "실행 중인지 확인하고(시계 옆 아이콘), /reload를 입력하세요."
 L["Wuber Helper: working. Drivers on every layer are found in seconds."] = "Wuber Helper: 작동 중. 모든 위상의 기사를 몇 초 만에 찾습니다."
-L["Get Wuber Helper"] = "Wuber Helper 받기"
 L["Press Ctrl+C to copy, then paste in your browser."] = "Ctrl+C로 복사한 뒤 브라우저에 붙여넣으세요."
 
 -- 2.6.3 03d plain driver page (TODO: 12t)
@@ -3787,7 +3783,7 @@ L["Complete paid summons at 5 different places."] = "서로 다른 5곳에서 �
 L["Rush Hour"] = "혼잡 시간"
 L["Complete 3 paid summons within 20 minutes."] = "20분 안에 유료 소환 3회를 완료하세요."
 
-L["Your Wuber Helper is out of date: wuber.io/helper"] = "Wuber Helper가 구버전입니다: wuber.io/helper"
+L["Your Wuber Helper is out of date."] = "Wuber Helper가 구버전입니다."
 -- UI/Driver/Build.lua (2.6.5 step 02: Tonight's goal)
 L["Goal reached"] = "목표 달성"
 L["Set goal"] = "목표 설정"

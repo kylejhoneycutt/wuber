@@ -523,7 +523,6 @@ drawn	Frost
 drawn	Full
 drawn	GLOW UP
 drawn	GLOWING
-drawn	Get Wuber Helper
 drawn	Get summoned to %s
 drawn	Gift
 drawn	Gift ride
@@ -1350,7 +1349,7 @@ drawn	Window height
 drawn	World
 drawn	World Walker
 drawn	World map: best with the free OpenMap addon.
-drawn	Rideshard %s · summons on demand · wuber.io /rideshard opens this app.
+drawn	Rideshard %s · summons on demand /rideshard opens this app.
 drawn	Rideshard Eats: on/off
 drawn	Wuber Helper is a free Windows app that keeps the driver list fresh on every layer.
 drawn	Wuber Helper is installed, but no character is ticked in it.
@@ -1370,7 +1369,7 @@ drawn	Rideshard network
 drawn	Rideshard only says yes when it has heard proof.
 drawn	Rideshard picks the best open driver.
 drawn	Rideshard stays quiet until you open it.
-drawn	Rideshard summons to %s
+drawn	Wuber summons to %s
 drawn	Rideshard users only
 drawn	Rideshard whispers it to your rider without your click, 25 seconds after they land, once per ride.
 drawn	Rideshard whispers it to your rider without your click, when you start their summon.
@@ -1438,7 +1437,7 @@ drawn	Your %s in Azeroth
 drawn	Your %s in short
 drawn	Your Mage comes to you. Your spot is shared with them until the order ends.
 drawn	Your Mage is on a flight and can come to you by scroll when they land. Wait at an Inn to be ready.
-drawn	Your Wuber Helper is out of date: wuber.io/helper
+drawn	Your Wuber Helper is out of date.
 drawn	Your Wuber Helper isn't updating. Is it running?
 drawn	Your badge
 drawn	Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast.

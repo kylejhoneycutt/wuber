@@ -56,7 +56,7 @@ Rideshard = W -- the one global (also read by tests and by /dump)
 -- says the plain number.
 W.VERSION = "4.2.0"
 -- A TEST install (the build the maintainer looks at in the game before it is published) is marked by one toc line,
--- "## X-Wuber-Test-Build: 1", that tools/test-build.py writes into the installed Rideshard.toc only; the published zip
+-- "## X-Rideshard-Test-Build: 1", that tools/test-build.py writes into the installed Rideshard.toc only; the published zip
 -- never has it (tools/make_release_zip.py refuses one that does). W.VERSION stays the plain number, because Leylines
 -- and every version gate read it. What a marked build SENDS says "a.b.c-dev" (W.WireVersion): an older Wuber's strict
 -- parse (Net.Update) ignores that, so the founder's test build never makes other players think a newer Wuber is out,
@@ -81,11 +81,22 @@ function W.LabStranger(name)
 	local k = W.Key(W.Str(name))
 	return k == nil or (k ~= W.Key(W.LabCrewPartner) and k ~= W.Key(W.UnitName("player")))
 end
--- the version this window puts on the wire (beacon, ride request, crew hello, bell): W.VERSION, with "-dev" after it in a test install
+-- the version this window puts on the wire (beacon, ride request, crew hello, bell): W.VERSION, with "-rs" after it ("-dev" in a test install)
 function W.WireVersion()
 	local v = W.VERSION
-	if type(v) == "string" and not v:find("-", 1, true) and W.IsTestBuild() then return v .. "-dev" end
+	if type(v) == "string" and not v:find("-", 1, true) then return v .. (W.IsTestBuild() and "-dev" or W.VERSION_MARK) end
 	return v
+end
+-- Rideshard shares its network with the original Wuber, whose versions are other numbers. A Rideshard says "a.b.c-rs": an original
+-- Wuber's strict parse (its Net.Update) ignores that, so it never tells its player to fetch a newer Wuber because of us, while its
+-- version gates (W.VerAtLeast) read the number. A plain "a.b.c" is an original Wuber's and no news here.
+W.VERSION_MARK = "-rs"
+-- where to get Rideshard, and where its comments are: a search finds the page whatever its address (put the page's own here once it is up)
+W.HOME_URL = "curseforge.com/wow/search?search=Rideshard"
+-- the plain number in another player's version when it is a Rideshard's, else nil
+function W.RideshardVersion(v)
+	v = W.Str(v)
+	return type(v) == "string" and v:match("^(%d+%.%d+%.%d+)%-rs$") or nil
 end
 W.PREFIX = "WUBER"      -- addon message prefix (registered at login)
 W.CHANNEL = "WuberNet"  -- the hidden chat channel the network runs on
@@ -96,7 +107,9 @@ W.PROTO = 1             -- protocol version carried in every message
 -- the names the game reports, so nobody can claim it over the network. Another player's name
 -- only counts on the founders' ruleset (review 2.2 #12: anywhere else those names may be
 -- anyone's); the player's own character always does.
-W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true }
+-- Rideshard has none: the original author's characters are players like any other. (To name some: the keys here, the same names in
+-- W.SEED_FOUNDERS, and check W.FOUNDER_RULESET.)
+W.CREATOR = {}
 function W.IsFounder(nameOrKey)
 	local k = W.Key and W.Key(nameOrKey)
 	if k == nil or W.CREATOR[k] ~= true then return false end
@@ -210,8 +223,8 @@ W.RINGS_LISTS_ON = true  -- 2.6.4: the list message M and the new Q fields (Net.
 W.FOUNDER_RULESET = "EU-PvE"
 -- Server ids of the EU-PvE characters, as the middle part of a player GUID "Player-<id>-<hex>". Build 71037 names
 -- no realm at all (GetRealmName "", UnitFullName no realm: the in-game realm census, recorded fact realm.name.empty71037), so W.Ruleset
--- falls back on this, only then. Evidence: the founders' own characters' GUIDs in the author's saved data show 6939
--- (Farra Way, Hayley Cab), 6941 (Wuber Rocks), 6947 (Anita Lift); chat on the same ruleset (channels never cross
+-- falls back on this, only then. Evidence: characters' GUIDs in the original author's saved data show 6939,
+-- 6941 and 6947; chat on the same ruleset (channels never cross
 -- rulesets) also shows 6841, 6855, 6937, 6945, 6949.
 W.FOUNDER_SERVERS = { [6841] = true, [6855] = true, [6937] = true, [6939] = true, [6941] = true, [6945] = true,
 	[6947] = true, [6949] = true }
@@ -592,7 +605,7 @@ W.SEEDS = {
 	["US-HC"] = {},
 }
 -- END SEEDS
-W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks" } -- = W.CREATOR, as names
+W.SEED_FOUNDERS = {} -- = W.CREATOR, as names
 do
 	local list = W.SEEDS[W.FOUNDER_RULESET] or {}
 	W.SEEDS[W.FOUNDER_RULESET] = list

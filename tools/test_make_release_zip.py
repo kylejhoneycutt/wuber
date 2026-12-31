@@ -271,7 +271,7 @@ class Licence(unittest.TestCase):
         self.assertIn("not the GNU GPL version 3", r.stderr)
 
     def test_toc_with_the_test_build_marker_refuses(self):
-        r, _ = self.build(dict(ADDON, **{"Rideshard.toc": TOC.replace("## Version: 1.2.3-dev\n", "## Version: 1.2.3-dev\n## X-Wuber-Test-Build: 1\n")}))
+        r, _ = self.build(dict(ADDON, **{"Rideshard.toc": TOC.replace("## Version: 1.2.3-dev\n", "## Version: 1.2.3-dev\n## X-Rideshard-Test-Build: 1\n")}))
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("test-build marker", r.stderr)
 

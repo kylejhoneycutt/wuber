@@ -9096,6 +9096,17 @@ function World:addClient(name, opts)
 	client.W = client.ns.Rideshard
 	client.RR = client.ns.RitualRides
 	if H.LOG_WORDS then H.noteLogWords(client.W) end
+	-- Rideshard ships with no founders and without the feedback row (tests/core/no_author_status_test.lua holds that). The code that
+	-- would serve some is still there, so the older tests play it with these names; opts.shipped: as in the game.
+	if client.W and not opts.shipped and type(client.W.CREATOR) == "table" and next(client.W.CREATOR) == nil and client.W.SEED_FOUNDERS then
+		local list = client.W.SEEDS and client.W.SEEDS[client.W.FOUNDER_RULESET]
+		for i, name in ipairs({ "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks" }) do
+			client.W.CREATOR[name:lower()] = true
+			client.W.SEED_FOUNDERS[i] = name
+			if type(list) == "table" then table.insert(list, i, name) end
+		end
+		if client.W.UI then client.W.UI.FEEDBACK_ON = true end
+	end
 	-- Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
 	-- founders on W.FOUNDER_RULESET remain so founder-discovery tests still have them.
 	if client.W and type(client.W.SEEDS) == "table" and (not opts.seeds or type(opts.seeds) == "table") then

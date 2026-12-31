@@ -60,7 +60,7 @@ test("v3 pioneer claim: the sheet has two steps, the whole text and Done; nothin
 	W.db.drive.stats.rides = 3
 	local before = sent(w)
 	local f = press(w, d)
-	eq(f.title:GetText(), "Pioneer Driver") eq(f.step1:GetText(), "1. Press Ctrl+C") eq(f.step2:GetText(), "2. Paste it at wuber.io/pioneer")
+	eq(f.title:GetText(), "Pioneer Driver") eq(f.step1:GetText(), "1. Press Ctrl+C") eq(f.step2:GetText(), "2. Paste it at curseforge.com")
 	ok(#d:findText("iscord", true, true) == 0, "no other way to read about")
 	eq(f.main.label:GetText(), "Done")
 	eq(f.copy:Text(), table.concat({ "Rideshard Pioneer claim 1", "Name: " .. T.ANITA, "Realm type: EU-PvE", "Server: " .. tostring(W.ServerId() or "?"), "Confirmed summons: 431",
@@ -114,7 +114,7 @@ test("v3 pioneer claim: the three sheets never stand over each other, and on a M
 	UI.Bug.Open()
 	w:advance(1)
 	ok(UI.Bug.Shown() and not UI.Bug.ClaimShown(), "the bug report")
-	eq(UI.Bug.frame.step2:GetText(), "2. Paste it at wuber.io/bug")
+	eq(UI.Bug.frame.step2:GetText(), "2. Paste it at curseforge.com")
 	UI.Bug.OpenClaim()
 	w:advance(1)
 	ok(UI.Bug.ClaimShown() and not UI.Bug.Shown(), "the claim")

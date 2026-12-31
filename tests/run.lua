@@ -307,7 +307,7 @@ local function rider(w, name, opts)
 		money = opts.money or 100000, secrets = opts.secrets, openMap = opts.openMap, screenW = opts.screenW, screenH = opts.screenH,
 		physH = opts.physH, allowMissing = not HAVE_UI or opts.addonDirs ~= nil, addonDirs = opts.addonDirs, roundOne = opts.roundOne,
 		mooLoaded = opts.mooLoaded, saved = opts.saved, faction = opts.faction, prepare = opts.prepare, version = opts.version, simple = opts.simple,
-		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, noPopups = opts.noPopups })
+		locale = opts.locale, languageOn = opts.languageOn, realm = opts.realm, noPopups = opts.noPopups, shipped = opts.shipped })
 	if c.W and c.W.Char and opts.frontDoor ~= false then c.W.Char().frontDoor = true end
 	return c
 end
@@ -895,14 +895,14 @@ test("no stray globals: only Rideshard, RideshardDB, RideshardAPI, SLASH_RIDESHA
 	w:advance(2)
 	for _, c in ipairs({ d, r }) do
 		for k in pairs(c.env) do
-			local allowed = k == "_G" or k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI"
+			local allowed = k == "_G" or k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "WuberAPI"
 				or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Rideshard/Bindings.xml
 				or (type(k) == "string" and (k:match("^SLASH_RIDESHARD%d+$") or (k:match("^Rideshard") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 				or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 			ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 		end
 		for k, at in pairs(c.globalWrites) do
-			ok(k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "_G" or tostring(k):match("^SLASH_RIDESHARD%d+$") or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" or at == "harness",
+			ok(k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_RIDESHARD%d+$") or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" or at == "harness",
 				"global write " .. tostring(k) .. " at " .. tostring(at))
 		end
 		-- slash commands: /rideshard and /ride only (never /w)
@@ -2334,7 +2334,7 @@ end
 -- (tests/lib/contract.lua: registered, deps = header Uses, public names and their types).
 local contract = dofile(dir .. "/lib/contract.lua")({ newWorld = newWorld, rider = rider, eq = eq, ok = ok, list = list,
 	readFile = readFile, dir = dir })
-for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig_codes_test", "core/proof_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
+for _, part in ipairs(H.live({ "core/registry_test", "core/base_test", "core/vig_codes_test", "core/proof_test", "core/no_author_status_test", "core/runtime_cache_test", "core/places_dest_test", "core/place_words_test",
 	"net/many_clients_test",
 	"core/flightpaths_test", "core/flighttimes_test", "core/flightknown_test", "net/explore_test", "ui/rider/flightmap_test", "ui/rider/explore_join_test", "ui/rider/timegold_test", "core/wrapped_test", "core/flight_places_test",
 	"net/portal_test", "net/test_build_quiet_test", "net/raincheck_test", "net/offers_missing_test", "net/bounty_test", "net/vig_test", "net/marks_reach_test", "net/update_test", "net/counts_296_test", "net/own_word_first_296_test", "net/close_prices_test", "net/place_eyes_299_test", "net/version_two_digit_test", "net/grouproute_test", "net/scroll_hop_wire_test", "net/find_without_channel_test", "net/find_log_test", "net/booking_test", "net/for_you_test", "net/heading_layer_test", "net/heading_polestar_test", "net/heading_spf_test", "net/heading_rxp_test", "net/heading_tomtom_test", "net/heading_pin_test", "net/usual_hours_test", "net/hotfix_flight_spread_test", "net/hotfix_beacon_first_test", "net/hotfix_tell_askers_test", "net/hotfix_ask_when_looking_test", "net/hotfix_keep_seat_test", "net/channel_join_265_test", "net/channels_keep_general_trade_test", "net/faction_channel_reload_273_test", "net/helper_channels_265_test", "net/reload_rides_test", "net/paid_reload_scene_test", "net/baller_mode_test", "net/review_fixes_281_test",

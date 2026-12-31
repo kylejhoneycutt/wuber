@@ -392,7 +392,7 @@ test("a 15-field D with 32-byte dest and service stays under 255 bytes with ever
 	eq(f[18], "1", "starter list flag kept")
 	eq(f[17], "CAMWOW EU5 Realm 5 PvE", "internal realm kept")
 	eq(f[14], ids[#ids], "badge kept")
-	eq(f[13], d.W.VERSION, "version kept")
+	eq(f[13], d.W.WireVersion(), "version kept")
 	clean(w)
 end)
 
@@ -2322,14 +2322,14 @@ end)
 
 local function checkGlobals(c)
 	for k in pairs(c.env) do
-		local allowed = k == "_G" or k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI"
+		local allowed = k == "_G" or k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "WuberAPI"
 			or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Rideshard/Bindings.xml
 			or (type(k) == "string" and (k:match("^SLASH_RIDESHARD%d+$") or (k:match("^Rideshard") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 			or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 		ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 	end
 	for k, at in pairs(c.globalWrites) do
-		ok(k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "_G" or tostring(k):match("^SLASH_RIDESHARD%d+$") or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton"
+		ok(k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_RIDESHARD%d+$") or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton"
 			or (tostring(k):match("^Rideshard") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]])) or at == "harness", "global write " .. tostring(k) .. " at " .. tostring(at))
 	end
 end

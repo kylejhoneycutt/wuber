@@ -9,7 +9,7 @@
 --   per account (told = { ver, at }, the last line; a still newer version may be told the same day). /rideshard updates off
 --   (RideshardDB.updateNotes, nil = on) turns the line off. A saved version not heard again for 14 days is forgotten.
 --   And the one line in the player's own chat window at Christmas (RideshardDB.xmasSaid: when it was last said).
--- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas
+-- API: W.ParseVersion, W.CompareVersions, W.HeardVersion, W.HeardWireVersion, W.NewerVersion, W.UPDATE_URL, Mod.Why, Mod.Christmas
 --   Why(): nil, or the line /rideshard why prints while a known newer version's notice is held back; read-only.
 -- Internals: U, parse, parseCompare, splitChunks, comparePre, mine, news, saved, trust, agreed, prune, forgetAbove, busy, noticeOn, toldToday, tryNotice, schedule; for
 --   tests: Mod.count, Mod.shown, Mod.tryNotice, Mod.U
@@ -28,7 +28,7 @@
 -- seconds. Nothing is sent, nothing plays a sound, and the saved part is one small table.
 -- Crew windows are usually one person's own characters: two of them count as two players (the brief
 -- allows it; the founder's word or two senders is the rule).
--- Release rule: the founder's characters announce their own W.VERSION to every EU-PvE player, so bump
+-- Release rule: every copy announces its own W.VERSION to the players it meets, so bump
 -- W.VERSION to a plain number only in the build that goes up on CurseForge; a test build says
 -- "a.b.c-dev", which parse() rejects: nothing here runs for it, and a peer's "-dev" is never heard.
 -- Test installs: the build the maintainer looks at in the game keeps the plain number (Leylines reads it), so it is
@@ -49,7 +49,7 @@ local U = {
 	DAY = 86400,   -- the line comes at most once in this long, on all of the account's characters
 	RETRY = 15,    -- while in combat, on a ride or summoning: look again this often
 	AHEAD = 1,     -- a version is believed up to this many above ours in its first number
-	URL = "curseforge.com/wow/addons/wuber",
+	URL = W.HOME_URL,
 }
 Mod.U = U
 W.UPDATE_URL = U.URL
@@ -276,6 +276,13 @@ local function forgetAbove(n)
 			count = count - 1
 		end
 	end
+end
+
+-- What a message says as its sender's version: only another Rideshard's counts ("a.b.c-rs", Core.Base W.WireVersion). The original
+-- Wuber's plain numbers are another addon's.
+function W.HeardWireVersion(key, ver)
+	local own = W.RideshardVersion(ver)
+	return own ~= nil and W.HeardVersion(key, own)
 end
 
 -- W.HeardVersion(key, ver): a message from the player with this key (the game's sender) said this

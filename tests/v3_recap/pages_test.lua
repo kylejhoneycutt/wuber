@@ -50,7 +50,7 @@ test("v3 recap page: every slide has one large number and Rideshard's name; the 
 		for _, fs in ipairs(st.slide.number.sizes) do if fs:IsVisible() then shown = shown + 1 end end
 		eq(shown, 1, "one of its two sizes")
 		ok(st.brand.crest:IsVisible() and st.brand.word:IsVisible(), "Rideshard's crest and name")
-		eq(words(st.brand.site), "wuber.io")
+		eq(words(st.brand.site), "CurseForge")
 		if not e.summary then
 			eq(st.slide.emblem:GetTop(), top or st.slide.emblem:GetTop(), "slide " .. i .. ": the portal's place")
 			eq(st.slide.emblem:GetWidth(), ring or st.slide.emblem:GetWidth(), "slide " .. i .. ": its size")
@@ -169,7 +169,7 @@ test("v3 recap week: a rider's and a driver's full week fits on the card without
 	eq(words(c.heading), "Your week on Rideshard")
 	eq(words(c.top.value), "23")
 	eq(words(c.top.label), "Summons done")
-	eq(words(c.brand.site), "wuber.io")
+	eq(words(c.brand.site), "CurseForge")
 	local shown = 0
 	for _, m in ipairs(c.medals) do if m:IsVisible() then shown = shown + 1 end end
 	eq(shown, 3, "three medals")

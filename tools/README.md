@@ -35,7 +35,7 @@ The gate every pull request needs is `pr-checks.sh` (AGENTS.md, "Testing gate").
   `python tools/v3/join.py join <branch>` is the joiner's. See `tools/v3/README.md`.
 
 ## Test installs
-- `python tools/test-build.py install --worktree <checkout>`: the one way to put a test build into the game for an in-game look. It copies `Rideshard/` with ONE extra toc line, `## X-Wuber-Test-Build: 1` (`mark`/`unmark`/`check` do the line alone), which makes the build say "a.b.c-dev" on the wire so players on an older Wuber are not told a newer one is out (W.VERSION stays the plain number). The published zip never has the line: `make_release_zip.py` refuses it. Refuses while Wow.exe runs; the old folder is moved to `_to_delete`, never deleted.
+- `python tools/test-build.py install --worktree <checkout>`: the one way to put a test build into the game for an in-game look. It copies `Rideshard/` with ONE extra toc line, `## X-Rideshard-Test-Build: 1` (`mark`/`unmark`/`check` do the line alone), which makes the build say "a.b.c-dev" on the wire so players on an older Wuber are not told a newer one is out (W.VERSION stays the plain number). The published zip never has the line: `make_release_zip.py` refuses it. Refuses while Wow.exe runs; the old folder is moved to `_to_delete`, never deleted.
 
 ## Checks
 One-line index of the helper scripts here (the full list with their flags is in each file's header).

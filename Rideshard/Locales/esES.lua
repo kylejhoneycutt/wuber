@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "Conducir: pasajeros y notas"
 L["Two words you and the rider both see."] = "Dos palabras que veis tú y el pasajero."
 L["Typed commands: /rideshard drive help"] = "Comandos escritos: /rideshard drive help"
-L["Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app."] = "Rideshard %s · invocaciones a demanda · wuber.io\n/rideshard abre esta aplicación."
+L["Rideshard %s · summons on demand\n/rideshard opens this app."] = "Rideshard %s · invocaciones a demanda\n/rideshard abre esta aplicación."
 L["Look of the Rideshard window."] = "Aspecto de la ventana de Rideshard."
 L["Changes the colours of the Rideshard window at once."] = "Cambia los colores de la ventana de Rideshard al instante."
 
@@ -3601,13 +3601,9 @@ L["up to %s"] = "hasta %s"
 L["Rideshard picks the best open driver."] = "Rideshard elige al mejor conductor abierto."
 L["See all drivers"] = "Ver todos los conductores"
 L["Rideshard: %s summons to %s · %s"] = "Rideshard: %s invoca a %s · %s"
-L["Wuber Helper: not installed."] = "Wuber Helper: no instalado."
-L["It finds open drivers on every layer in seconds. Free for Windows."] = "Encuentra conductores abiertos en cada capa en segundos. Para Windows (sin coste)."
-L["Get it at wuber.io/helper"] = "Descárgalo en wuber.io/helper"
 L["Wuber Helper: installed, but not updating."] = "Wuber Helper: instalado, pero no se actualiza."
 L["Make sure it is running (look for its icon by your clock), then type /reload."] = "Asegúrate de que esté abierto (busca su icono junto al reloj) y escribe /reload."
 L["Wuber Helper: working. Drivers on every layer are found in seconds."] = "Wuber Helper: funcionando. Los conductores de cada capa se encuentran en segundos."
-L["Get Wuber Helper"] = "Conseguir Wuber Helper"
 L["Press Ctrl+C to copy, then paste in your browser."] = "Pulsa Ctrl+C para copiar y pégalo en tu navegador."
 
 -- 2.6.3 03d plain driver page (TODO: 12t)
@@ -3787,7 +3783,7 @@ L["Complete paid summons at 5 different places."] = "Completa invocaciones pagad
 L["Rush Hour"] = "Hora punta"
 L["Complete 3 paid summons within 20 minutes."] = "Completa 3 invocaciones pagadas en menos de 20 minutos."
 
-L["Your Wuber Helper is out of date: wuber.io/helper"] = "Tu Wuber Helper está desactualizado: wuber.io/helper"
+L["Your Wuber Helper is out of date."] = "Tu Wuber Helper está desactualizado."
 -- UI/Driver/Build.lua (2.6.5 step 02: Tonight's goal)
 L["Goal reached"] = "Objetivo alcanzado"
 L["Set goal"] = "Fijar objetivo"

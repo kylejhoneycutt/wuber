@@ -1444,7 +1444,7 @@ L["Each page remembers whether you opened or closed it with the button at the to
 L["Driving: riders and notes"] = "驾驶：乘客和备注"
 L["Two words you and the rider both see."] = "你和乘客都能看到的两个词。"
 L["Typed commands: /rideshard drive help"] = "输入命令：/rideshard drive help"
-L["Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app."] = "Rideshard %s · 按需召唤 · wuber.io\n/rideshard 可打开此应用。"
+L["Rideshard %s · summons on demand\n/rideshard opens this app."] = "Rideshard %s · 按需召唤\n/rideshard 可打开此应用。"
 L["Look of the Rideshard window."] = "Rideshard窗口的外观。"
 L["Changes the colours of the Rideshard window at once."] = "立即更改Rideshard窗口的颜色。"
 
@@ -3601,13 +3601,9 @@ L["up to %s"] = "最高 %s"
 L["Rideshard picks the best open driver."] = "Rideshard 会为你挑选最佳开放司机。"
 L["See all drivers"] = "查看所有司机"
 L["Rideshard: %s summons to %s · %s"] = "Rideshard：%s 召唤至 %s · %s"
-L["Wuber Helper: not installed."] = "Wuber Helper：未安装。"
-L["It finds open drivers on every layer in seconds. Free for Windows."] = "几秒内找到所有位面的开放司机。支持 Windows。"
-L["Get it at wuber.io/helper"] = "前往 wuber.io/helper 获取"
 L["Wuber Helper: installed, but not updating."] = "Wuber Helper：已安装，但未更新。"
 L["Make sure it is running (look for its icon by your clock), then type /reload."] = "请确认它正在运行（查看时钟旁的图标），然后输入 /reload。"
 L["Wuber Helper: working. Drivers on every layer are found in seconds."] = "Wuber Helper：运行正常。所有位面的司机都能在几秒内找到。"
-L["Get Wuber Helper"] = "获取 Wuber Helper"
 L["Press Ctrl+C to copy, then paste in your browser."] = "按 Ctrl+C 复制，然后粘贴到浏览器中。"
 
 -- 2.6.3 03d plain driver page (TODO: 12t)
@@ -3787,7 +3783,7 @@ L["Complete paid summons at 5 different places."] = "在 5 个不同地点完成
 L["Rush Hour"] = "高峰时段"
 L["Complete 3 paid summons within 20 minutes."] = "在 20 分钟内完成 3 次付费召唤。"
 
-L["Your Wuber Helper is out of date: wuber.io/helper"] = "你的 Wuber Helper 已过时：wuber.io/helper"
+L["Your Wuber Helper is out of date."] = "你的 Wuber Helper 已过时。"
 -- UI/Driver/Build.lua (2.6.5 step 02: Tonight's goal)
 L["Goal reached"] = "目标已达成"
 L["Set goal"] = "设置目标"

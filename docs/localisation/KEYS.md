@@ -13,7 +13,7 @@ use this key once converted); **places**: the format places to keep; **max**: th
 where known (else keep a label within about 1.3 times the English); **notes**: context, and where a game
 word comes from the client instead.
 
-4779 keys (ruRU has 77 more: the plural few forms).
+4775 keys (ruRU has 77 more: the plural few forms).
 
 | key | where | kind | places | max | notes |
 |---|---|---|---|---|---|
@@ -41,38 +41,38 @@ word comes from the client instead.
 | Language test on: Rideshard shows %s (%s). /rideshard language off goes back to English. | Core/Locale.lua:488 | format | s s |  |  |
 | Language test on: Rideshard shows %s (%s) after a /reload. | Core/Locale.lua:490 | format | s s |  |  |
 | Rideshard shows English: %s (%s) is not switched on yet. /rideshard language on tries it. | Core/Locale.lua:492 | format | s s |  |  |
-| Thank you, {driver}! o/ | Core/Base.lua:1231 (+2) | label |  |  | glossary: driver |
-| Neutral | Core/Base.lua:561 | pending, label |  |  |  |
-| Apotheker Deadhawk | Core/Base.lua:583 | pending, label |  |  |  |
-| Assi Osborn | Core/Base.lua:583 | pending, label |  |  |  |
-| Barrie Cinque | Core/Base.lua:583 | pending, label |  |  |  |
-| Bungus Enjoyer | Core/Base.lua:583 | pending, label |  |  |  |
-| Craito Go | Core/Base.lua:583 | pending, label |  |  |  |
-| Doc Porter | Core/Base.lua:583 | pending, label |  |  |  |
-| Drazhul Iceskull | Core/Base.lua:583 | pending, label |  |  |  |
-| Enzo Pirelli | Core/Base.lua:583 | pending, label |  |  |  |
-| Granz Bert | Core/Base.lua:583 | pending, label |  |  |  |
-| Kage Oniyama | Core/Base.lua:583 | pending, label |  |  |  |
-| Kane Blackdeath | Core/Base.lua:583 | pending, label |  |  |  |
-| Kyscha Velkrath | Core/Base.lua:583 | pending, label |  |  |  |
-| Lootwig Mcgreed | Core/Base.lua:583 | pending, label |  |  |  |
-| Luna Soulshatter | Core/Base.lua:583 | pending, label |  |  |  |
-| Lunter Hugin | Core/Base.lua:583 | pending, label |  |  |  |
-| Lynara Pinias | Core/Base.lua:583 | pending, label |  |  |  |
-| Mikesch Schwarzmaler | Core/Base.lua:583 | pending, label |  |  |  |
-| Morpheus Thul | Core/Base.lua:583 | pending, label |  |  |  |
-| Nakitu Mijasi | Core/Base.lua:583 | pending, label |  |  |  |
-| Nekrissa Morthera | Core/Base.lua:583 | pending, label |  |  |  |
-| Nestum Noir | Core/Base.lua:583 | pending, label |  |  |  |
-| Rippsaw Lock | Core/Base.lua:583 | pending, label |  |  |  |
-| Slovved Warlock | Core/Base.lua:583 | pending, label |  |  | glossary: warlock |
-| Summgolf Four | Core/Base.lua:583 | pending, label |  |  |  |
-| Twinkdeath Moansoul | Core/Base.lua:583 | pending, label |  |  |  |
-| Tyrine Arlesia | Core/Base.lua:583 | pending, label |  |  |  |
-| Vexia Forg | Core/Base.lua:583 | pending, label |  |  |  |
-| Winston Gravecourt | Core/Base.lua:583 | pending, label |  |  |  |
-| Zeus Keinplan | Core/Base.lua:583 | pending, label |  |  |  |
-| Zulmarx Manifesto | Core/Base.lua:583 | pending, label |  |  |  |
+| Thank you, {driver}! o/ | Core/Base.lua:1244 (+2) | label |  |  | glossary: driver |
+| Neutral | Core/Base.lua:574 | pending, label |  |  |  |
+| Apotheker Deadhawk | Core/Base.lua:596 | pending, label |  |  |  |
+| Assi Osborn | Core/Base.lua:596 | pending, label |  |  |  |
+| Barrie Cinque | Core/Base.lua:596 | pending, label |  |  |  |
+| Bungus Enjoyer | Core/Base.lua:596 | pending, label |  |  |  |
+| Craito Go | Core/Base.lua:596 | pending, label |  |  |  |
+| Doc Porter | Core/Base.lua:596 | pending, label |  |  |  |
+| Drazhul Iceskull | Core/Base.lua:596 | pending, label |  |  |  |
+| Enzo Pirelli | Core/Base.lua:596 | pending, label |  |  |  |
+| Granz Bert | Core/Base.lua:596 | pending, label |  |  |  |
+| Kage Oniyama | Core/Base.lua:596 | pending, label |  |  |  |
+| Kane Blackdeath | Core/Base.lua:596 | pending, label |  |  |  |
+| Kyscha Velkrath | Core/Base.lua:596 | pending, label |  |  |  |
+| Lootwig Mcgreed | Core/Base.lua:596 | pending, label |  |  |  |
+| Luna Soulshatter | Core/Base.lua:596 | pending, label |  |  |  |
+| Lunter Hugin | Core/Base.lua:596 | pending, label |  |  |  |
+| Lynara Pinias | Core/Base.lua:596 | pending, label |  |  |  |
+| Mikesch Schwarzmaler | Core/Base.lua:596 | pending, label |  |  |  |
+| Morpheus Thul | Core/Base.lua:596 | pending, label |  |  |  |
+| Nakitu Mijasi | Core/Base.lua:596 | pending, label |  |  |  |
+| Nekrissa Morthera | Core/Base.lua:596 | pending, label |  |  |  |
+| Nestum Noir | Core/Base.lua:596 | pending, label |  |  |  |
+| Rippsaw Lock | Core/Base.lua:596 | pending, label |  |  |  |
+| Slovved Warlock | Core/Base.lua:596 | pending, label |  |  | glossary: warlock |
+| Summgolf Four | Core/Base.lua:596 | pending, label |  |  |  |
+| Twinkdeath Moansoul | Core/Base.lua:596 | pending, label |  |  |  |
+| Tyrine Arlesia | Core/Base.lua:596 | pending, label |  |  |  |
+| Vexia Forg | Core/Base.lua:596 | pending, label |  |  |  |
+| Winston Gravecourt | Core/Base.lua:596 | pending, label |  |  |  |
+| Zeus Keinplan | Core/Base.lua:596 | pending, label |  |  |  |
+| Zulmarx Manifesto | Core/Base.lua:596 | pending, label |  |  |  |
 | Bronze | Core/Stats.lua:261 (+1) | label |  |  |  |
 | Gold | Core/Stats.lua:261 (+1) | label |  |  |  |
 | Silver | Core/Stats.lua:261 (+1) | label |  |  |  |
@@ -190,8 +190,8 @@ word comes from the client instead.
 | Master | Core/Runtime.lua:608 (+2) | pending, label |  |  |  |
 | Combat | Core/Runtime.lua:720 | pending, label |  |  |  |
 | Encounter | Core/Runtime.lua:720 | pending, label |  |  |  |
-| 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19 | Core/Proof.lua:30 | pending, sentence |  |  |  |
-| 428a2f98 71374491 b5c0fbcf e9b5dba5 3956c25b 59f111f1 923f82a4 ab1c5ed5 d807aa98 12835b01 243185be 550c7dc3 72be5d74 80deb1fe 9bdc06a7 c19bf174\ne49b69c1 efbe4786 0fc19dc6 240ca1cc 2de92c6f 4a7484aa 5cb0a9dc 76f988da 983e5152 a831c66d b00327c8 bf597fc7 c6e00bf3 d5a79147 06ca6351 14292967\n27b70a85 2e1b2138 4d2c6dfc 53380d13 650a7354 766a0abb 81c2c92e 92722c85 a2bfe8a1 a81a664b c24b8b70 c76c51a3 d192e819 d6990624 f40e3585 106aa070\n19a4c116 1e376c08 2748774c 34b0bcb5 391c0cb3 4ed8aa4a 5b9cca4f 682e6ff3 748f82ee 78a5636f 84c87814 8cc70208 90befffa a4506ceb bef9a3f7 c67178f2 | Core/Proof.lua:31 | pending, sentence |  |  |  |
+| 6a09e667 bb67ae85 3c6ef372 a54ff53a 510e527f 9b05688c 1f83d9ab 5be0cd19 | Core/Proof.lua:32 | pending, sentence |  |  |  |
+| 428a2f98 71374491 b5c0fbcf e9b5dba5 3956c25b 59f111f1 923f82a4 ab1c5ed5 d807aa98 12835b01 243185be 550c7dc3 72be5d74 80deb1fe 9bdc06a7 c19bf174\ne49b69c1 efbe4786 0fc19dc6 240ca1cc 2de92c6f 4a7484aa 5cb0a9dc 76f988da 983e5152 a831c66d b00327c8 bf597fc7 c6e00bf3 d5a79147 06ca6351 14292967\n27b70a85 2e1b2138 4d2c6dfc 53380d13 650a7354 766a0abb 81c2c92e 92722c85 a2bfe8a1 a81a664b c24b8b70 c76c51a3 d192e819 d6990624 f40e3585 106aa070\n19a4c116 1e376c08 2748774c 34b0bcb5 391c0cb3 4ed8aa4a 5b9cca4f 682e6ff3 748f82ee 78a5636f 84c87814 8cc70208 90befffa a4506ceb bef9a3f7 c67178f2 | Core/Proof.lua:33 | pending, sentence |  |  |  |
 | Sl | Core/Perf.lua:80 | pending, label |  |  |  |
 | Perf (%.1fs, %s, %d calls): | Core/Perf.lua:134 | pending, format | f s d |  |  |
 | Top total: | Core/Perf.lua:151 | pending, sentence |  |  |  |
@@ -248,14 +248,14 @@ word comes from the client instead.
 | kick=%d ban=%d owner=%d password=%d refused=%d | Net/FindLog.lua:251 | pending, format | d d d d d |  |  |
 | name %d silence: %s | Net/FindLog.lua:261 | pending, format | d s |  |  |
 | Rideshard %s is out. Get it on CurseForge. | Net/Update.lua:212 | format | s |  |  |
-| Happy Christmas from Rideshard! Thank you for every ride. | Net/Update.lua:338 | sentence |  |  | glossary: ride |
-| Update notice: already shown this session (Rideshard %s is out). | Net/Update.lua:355 | format | s |  |  |
-| Update notice: off (type /rideshard updates on). | Net/Update.lua:356 | sentence |  |  |  |
-| Update notice: already shown today (Rideshard %s is out). | Net/Update.lua:357 | format | s |  |  |
-| Update notice: not in combat. | Net/Update.lua:359 | sentence |  |  |  |
-| Update notice: waits for another message to close. | Net/Update.lua:360 | sentence |  |  |  |
-| Update notice: not during a ride. | Net/Update.lua:361 | sentence |  |  | glossary: ride |
-| Update notice: not while you are summoning. | Net/Update.lua:362 | sentence |  |  |  |
+| Happy Christmas from Rideshard! Thank you for every ride. | Net/Update.lua:345 | sentence |  |  | glossary: ride |
+| Update notice: already shown this session (Rideshard %s is out). | Net/Update.lua:362 | format | s |  |  |
+| Update notice: off (type /rideshard updates on). | Net/Update.lua:363 | sentence |  |  |  |
+| Update notice: already shown today (Rideshard %s is out). | Net/Update.lua:364 | format | s |  |  |
+| Update notice: not in combat. | Net/Update.lua:366 | sentence |  |  |  |
+| Update notice: waits for another message to close. | Net/Update.lua:367 | sentence |  |  |  |
+| Update notice: not during a ride. | Net/Update.lua:368 | sentence |  |  | glossary: ride |
+| Update notice: not while you are summoning. | Net/Update.lua:369 | sentence |  |  |  |
 | not available (no C_Club) | Net/Community.lua:257 | pending, sentence |  |  |  |
 | not a member | Net/Community.lua:259 | pending, label |  |  |  |
 | , switched off | Net/Community.lua:267 | pending, label |  |  |  |
@@ -292,22 +292,22 @@ word comes from the client instead.
 | UI.RiderPlaces: a tile without the name of its place, or a gap between the tiles | Net/Discovery.lua:1504 | pending, sentence |  |  |  |
 | UI.RiderPlaces is missing | Net/Discovery.lua:1519 | pending, sentence |  |  |  |
 | Your VIG mark needs a new code, made for this character. Ask for it where you got the first one. | Net/Vig.lua:715 | sentence |  |  |  |
-| Book | Net/Outreach.lua:527 (+1) | label |  |  |  |
-| Leave combat first | Net/Outreach.lua:541 (+6) | label |  |  |  |
-| Network: channel joined, %d driver by whisper. | Net/Outreach.lua:590 | plural | d |  | glossary: driver, whisper |
-| Network: channel joined, %d drivers by whisper. | Net/Outreach.lua:590 | plural | d |  | glossary: driver, whisper |
-| Network: joined (channel %s). | Net/Outreach.lua:591 (+1) | format | s |  |  |
-| Network: channel not joined, %d driver by whisper. | Net/Outreach.lua:593 | plural | d |  | glossary: driver, whisper |
-| Network: channel not joined, %d drivers by whisper. | Net/Outreach.lua:593 | plural | d |  | glossary: driver, whisper |
-| Network: not joined. Requests still work by whisper. | Net/Outreach.lua:594 (+1) | sentence |  |  | glossary: whisper |
-| This account can't send addon messages: listening only. | Net/Outreach.lua:602 (+1) | sentence |  |  |  |
-| realm unknown | Net/Outreach.lua:609 | label |  |  |  |
-| by whisper | Net/Outreach.lua:610 | label |  |  | glossary: whisper |
-| on the channel | Net/Outreach.lua:610 | label |  |  |  |
-| Drivers online: %s (%s). | Net/Outreach.lua:613 | format | s s |  | glossary: driver |
-| Drivers online: %s. | Net/Outreach.lua:614 (+1) | format | s |  | glossary: driver |
-| Ruleset: %s. | Net/Outreach.lua:618 | format | s |  |  |
-| unknown | Net/Outreach.lua:618 (+1) | label |  |  |  |
+| Book | Net/Outreach.lua:528 (+1) | label |  |  |  |
+| Leave combat first | Net/Outreach.lua:542 (+6) | label |  |  |  |
+| Network: channel joined, %d driver by whisper. | Net/Outreach.lua:591 | plural | d |  | glossary: driver, whisper |
+| Network: channel joined, %d drivers by whisper. | Net/Outreach.lua:591 | plural | d |  | glossary: driver, whisper |
+| Network: joined (channel %s). | Net/Outreach.lua:592 (+1) | format | s |  |  |
+| Network: channel not joined, %d driver by whisper. | Net/Outreach.lua:594 | plural | d |  | glossary: driver, whisper |
+| Network: channel not joined, %d drivers by whisper. | Net/Outreach.lua:594 | plural | d |  | glossary: driver, whisper |
+| Network: not joined. Requests still work by whisper. | Net/Outreach.lua:595 (+1) | sentence |  |  | glossary: whisper |
+| This account can't send addon messages: listening only. | Net/Outreach.lua:603 (+1) | sentence |  |  |  |
+| realm unknown | Net/Outreach.lua:610 | label |  |  |  |
+| by whisper | Net/Outreach.lua:611 | label |  |  | glossary: whisper |
+| on the channel | Net/Outreach.lua:611 | label |  |  |  |
+| Drivers online: %s (%s). | Net/Outreach.lua:614 | format | s s |  | glossary: driver |
+| Drivers online: %s. | Net/Outreach.lua:615 (+1) | format | s |  | glossary: driver |
+| Ruleset: %s. | Net/Outreach.lua:619 | format | s |  |  |
+| unknown | Net/Outreach.lua:619 (+1) | label |  |  |  |
 | Allgemein | Net/Outreach.lua:95 | pending, label |  |  |  |
 | Generale | Net/Outreach.lua:95 | pending, label |  |  |  |
 | Geral | Net/Outreach.lua:95 | pending, label |  |  |  |
@@ -1361,32 +1361,29 @@ word comes from the client instead.
 | Change it in the Helper, then type /reload. | UI/Phone.lua:254 | sentence |  |  |  |
 | Wuber Helper is running, but its list is for %s, and Rideshard doesn't know this character's server type yet. | UI/Phone.lua:256 | format | s |  |  |
 | Pick your server type in Settings, or change it in the Helper. | UI/Phone.lua:257 | sentence |  |  |  |
-| Wuber Helper: not installed. | UI/Phone.lua:264 | sentence |  |  |  |
-| It finds open drivers on every layer in seconds. Free for Windows. | UI/Phone.lua:265 | sentence |  |  | glossary: driver |
-| Get it at wuber.io/helper | UI/Phone.lua:266 | sentence |  |  |  |
-| Wuber Helper is installed, but no character is ticked in it. | UI/Phone.lua:273 | sentence |  |  |  |
-| Open the Helper from its icon by your clock, tick this character, then type /reload. | UI/Phone.lua:274 | sentence |  |  |  |
-| Wuber Helper: installed, but not updating. | UI/Phone.lua:277 | sentence |  |  |  |
-| Make sure it is running (look for its icon by your clock), then type /reload. | UI/Phone.lua:278 | sentence |  |  |  |
-| Wuber Helper: working. Drivers on every layer are found in seconds. | UI/Phone.lua:281 | sentence |  |  | glossary: driver |
-| Few drivers? Click to see how Rideshard finds them | UI/Phone.lua:282 (+1) | sentence |  |  | glossary: driver |
-| Drag here to move the app. | UI/Phone.lua:299 | sentence |  |  |  |
-| Not enough room to unfold. Make the game window wider or Rideshard smaller (Settings > Look and size). | UI/Phone.lua:326 | sentence |  |  |  |
-| After combat | UI/Phone.lua:327 (+4) | label |  |  |  |
-| Kept narrow so it doesn't cover your chat box. | UI/Phone.lua:329 | sentence |  |  |  |
-| Fold | UI/Phone.lua:379 | label |  |  |  |
-| Unfold | UI/Phone.lua:379 | label |  |  |  |
-| Back to the phone size: one page, 360 wide. | UI/Phone.lua:381 | sentence |  |  |  |
-| Show this page wide, with the map or details beside it. | UI/Phone.lua:381 | sentence |  |  |  |
-| Click to open your ride. | UI/Phone.lua:1371 | sentence |  |  | glossary: ride |
-| Network | UI/Phone.lua:1402 | label |  |  |  |
-| Close Rideshard | UI/Phone.lua:1465 | label |  |  |  |
-| Swipe home: hides the app. Your ride carries on; the minimap button or /rideshard opens it again. | UI/Phone.lua:1465 | sentence |  |  | glossary: minimap, ride |
-| Invited | UI/Phone.lua:1518 (+3) | label |  |  |  |
-| Summoning | UI/Phone.lua:1518 (+3) | label |  |  |  |
+| Wuber Helper is installed, but no character is ticked in it. | UI/Phone.lua:269 | sentence |  |  |  |
+| Open the Helper from its icon by your clock, tick this character, then type /reload. | UI/Phone.lua:270 | sentence |  |  |  |
+| Wuber Helper: installed, but not updating. | UI/Phone.lua:273 | sentence |  |  |  |
+| Make sure it is running (look for its icon by your clock), then type /reload. | UI/Phone.lua:274 | sentence |  |  |  |
+| Wuber Helper: working. Drivers on every layer are found in seconds. | UI/Phone.lua:277 | sentence |  |  | glossary: driver |
+| Few drivers? Click to see how Rideshard finds them | UI/Phone.lua:278 (+1) | sentence |  |  | glossary: driver |
+| Drag here to move the app. | UI/Phone.lua:295 | sentence |  |  |  |
+| Not enough room to unfold. Make the game window wider or Rideshard smaller (Settings > Look and size). | UI/Phone.lua:322 | sentence |  |  |  |
+| After combat | UI/Phone.lua:323 (+4) | label |  |  |  |
+| Kept narrow so it doesn't cover your chat box. | UI/Phone.lua:325 | sentence |  |  |  |
+| Fold | UI/Phone.lua:375 | label |  |  |  |
+| Unfold | UI/Phone.lua:375 | label |  |  |  |
+| Back to the phone size: one page, 360 wide. | UI/Phone.lua:377 | sentence |  |  |  |
+| Show this page wide, with the map or details beside it. | UI/Phone.lua:377 | sentence |  |  |  |
+| Click to open your ride. | UI/Phone.lua:1367 | sentence |  |  | glossary: ride |
+| Network | UI/Phone.lua:1398 | label |  |  |  |
+| Close Rideshard | UI/Phone.lua:1456 | label |  |  |  |
+| Swipe home: hides the app. Your ride carries on; the minimap button or /rideshard opens it again. | UI/Phone.lua:1456 | sentence |  |  | glossary: minimap, ride |
+| Invited | UI/Phone.lua:1509 (+3) | label |  |  |  |
+| Summoning | UI/Phone.lua:1509 (+3) | label |  |  |  |
 | Alliance | UI/Phone.lua:241 (+1) | pending, label |  |  |  |
 | Horde | UI/Phone.lua:241 (+1) | pending, label |  |  |  |
-| the dim over the status line, cut on purpose | UI/Phone.lua:1145 | pending, sentence |  |  |  |
+| the dim over the status line, cut on purpose | UI/Phone.lua:1141 | pending, sentence |  |  |  |
 | Narrow | UI/Fold.lua:288 | label |  |  |  |
 | Wide | UI/Fold.lua:288 | label |  |  |  |
 | Shared with your guild | UI/Share.lua:201 | label |  |  |  |
@@ -1771,7 +1768,7 @@ word comes from the client instead.
 | All %2$d game checks passed. %1$d line below needs a look. | UI/Settings/Rows.lua:560 | plural | 2$d 1$d |  |  |
 | All %2$d game checks passed. %1$d lines below need a look. | UI/Settings/Rows.lua:560 | plural | 2$d 1$d |  |  |
 | Rideshard %s · Rideshard %s is out. Get it on CurseForge.\n/rideshard opens this app. | UI/Settings/Rows.lua:568 | format | s s |  |  |
-| Rideshard %s · summons on demand · wuber.io\n/rideshard opens this app. | UI/Settings/Rows.lua:569 | format | s |  | glossary: summon |
+| Rideshard %s · summons on demand\n/rideshard opens this app. | UI/Settings/Rows.lua:569 | format | s |  | glossary: summon |
 | Friendly nameplates are on | UI/Settings/Rows.lua:584 | sentence |  |  |  |
 | Couldn't turn them on. Try the game's Interface options. | UI/Settings/Rows.lua:586 | sentence |  |  |  |
 | Turn on friendly nameplates in the game's Interface options | UI/Settings/Rows.lua:590 | sentence |  |  |  |
@@ -2161,7 +2158,7 @@ word comes from the client instead.
 | Look, size and Check my game. | UI/Settings/Panel.lua:486 | sentence |  |  |  |
 | Rideshard list: %d names from the Wuber Helper, checked %s. Type /reload to load a newer one. | UI/Settings/Panel.lua:570 | format | d s |  |  |
 | Rideshard list: %d names from the Wuber Helper, loaded %s. Type /reload to load a newer one. | UI/Settings/Panel.lua:571 | format | d s |  |  |
-| Your Wuber Helper is out of date: wuber.io/helper | UI/Settings/Panel.lua:573 | sentence |  |  |  |
+| Your Wuber Helper is out of date. | UI/Settings/Panel.lua:573 | sentence |  |  |  |
 | Where to get Rideshard | UI/Settings/Panel.lua:592 | label |  |  |  |
 | Click the box, then press Ctrl+C to copy the address. | UI/Settings/Panel.lua:593 | sentence |  |  |  |
 | To stop the note that says a newer Rideshard is out, type /rideshard updates off. | UI/Settings/Panel.lua:594 | sentence |  |  |  |
@@ -2209,14 +2206,14 @@ word comes from the client instead.
 | Flight map prices: off in Settings (Riding, Flight offers). | UI/FlightPins.lua:653 | sentence |  |  |  |
 | Flight map prices: this flight map is not one Rideshard knows. | UI/FlightPins.lua:658 | sentence |  |  |  |
 | Flight map prices: no open driver summons to a place on this flight map. | UI/FlightPins.lua:659 | sentence |  |  | glossary: driver, summon |
-| Get Wuber Helper | UI/InFlight.lua:56 (+1) | label |  |  |  |
-| Press Ctrl+C to copy, then paste in your browser. | UI/InFlight.lua:56 (+1) | sentence |  |  |  |
-| The game doesn't say on this server. Click yours and Rideshard remembers it here. | UI/InFlight.lua:60 | sentence |  |  |  |
-| Which server type are you on? | UI/InFlight.lua:61 | sentence |  |  |  |
-| Not now | UI/InFlight.lua:70 (+1) | label |  |  |  |
-| no db | UI/InFlight.lua:352 (+1) | pending, label |  |  |  |
-| asked here | UI/InFlight.lua:353 | pending, label |  |  |  |
-| drivers listed | UI/InFlight.lua:355 | pending, label |  |  | glossary: driver |
+| Get Rideshard | UI/InFlight.lua:55 (+4) | label |  |  |  |
+| Press Ctrl+C to copy, then paste in your browser. | UI/InFlight.lua:55 (+1) | sentence |  |  |  |
+| The game doesn't say on this server. Click yours and Rideshard remembers it here. | UI/InFlight.lua:59 | sentence |  |  |  |
+| Which server type are you on? | UI/InFlight.lua:60 | sentence |  |  |  |
+| Not now | UI/InFlight.lua:69 (+1) | label |  |  |  |
+| no db | UI/InFlight.lua:351 (+1) | pending, label |  |  |  |
+| asked here | UI/InFlight.lua:352 | pending, label |  |  |  |
+| drivers listed | UI/InFlight.lua:354 | pending, label |  |  | glossary: driver |
 | That was the last tip. Type /rideshard tips to see them again. | UI/Tips.lua:160 | sentence |  |  | glossary: tip |
 | Open the screen this tip is about. | UI/Tips.lua:165 | sentence |  |  | glossary: tip |
 | Show the next tip now. | UI/Tips.lua:165 | sentence |  |  | glossary: tip |
@@ -2405,12 +2402,12 @@ word comes from the client instead.
 | water walking | Drive/AutoReply.lua:1188 | pending, label |  |  |  |
 | water shield | Drive/AutoReply.lua:1189 | pending, label |  |  |  |
 | water totem | Drive/AutoReply.lua:1189 | pending, label |  |  |  |
-| %s runs Rideshard %s, this window %s - update the older one. | Drive/Team.lua:862 | format | s s s |  |  |
-| Nobody called %s is online, so that crew offer is gone. | Drive/Team.lua:1057 (+1) | format | s |  | glossary: crew |
-| %d of your crew got the offer; %d are not online | Drive/Team.lua:1059 | format | d d |  | glossary: crew |
-| Couldn't send the offer to %s | Drive/Team.lua:1189 (+2) | format | s |  |  |
-| Crew is full (%d players) | Drive/Team.lua:1632 (+3) | format | d |  | glossary: crew |
-| you are no longer in %s's crew. | Drive/Team.lua:1874 | format | s |  | glossary: crew |
+| %s runs Rideshard %s, this window %s - update the older one. | Drive/Team.lua:864 | format | s s s |  |  |
+| Nobody called %s is online, so that crew offer is gone. | Drive/Team.lua:1059 (+1) | format | s |  | glossary: crew |
+| %d of your crew got the offer; %d are not online | Drive/Team.lua:1061 | format | d d |  | glossary: crew |
+| Couldn't send the offer to %s | Drive/Team.lua:1191 (+2) | format | s |  |  |
+| Crew is full (%d players) | Drive/Team.lua:1634 (+3) | format | d |  | glossary: crew |
+| you are no longer in %s's crew. | Drive/Team.lua:1876 | format | s |  | glossary: crew |
 | left the group before the summon | Drive/Queue.lua:402 | sentence |  |  | glossary: group, summon |
 | paid | Drive/Queue.lua:402 (+3) | label |  |  |  |
 | %s offers %s | Drive/Queue.lua:937 (+2) | format | s s |  |  |
@@ -3636,7 +3633,6 @@ word comes from the client instead.
 | whisper to the raider | UI/Driver/Messages.lua:42 | label |  |  | glossary: whisper |
 | Raid: click the portal | UI/Driver/Messages.lua:43 | label |  |  | glossary: portal, raid |
 | a raid chat line | UI/Driver/Messages.lua:43 | label |  |  | glossary: raid |
-| Get Rideshard | UI/Driver/Messages.lua:45 (+2) | label |  |  |  |
 | on your next big-button click after you pick it in a rider's Options | UI/Driver/Messages.lua:45 | sentence |  |  | glossary: rider |
 | to the first rider waiting in your line | UI/Driver/Messages.lua:47 | sentence |  |  | glossary: rider |
 | Rideshard whispers it to your rider without your click, when you start their summon. | UI/Driver/Messages.lua:54 | sentence |  |  | glossary: rider, summon, whisper |
@@ -4403,14 +4399,14 @@ word comes from the client instead.
 | Log (UTC, newest first: what, why, who, value, xTimes): | UI/BugText.lua:1687 | pending, sentence |  |  |  |
 | this character | UI/BugText.lua:1697 | pending, label |  |  |  |
 | nor can the reason be shown | UI/BugText.lua:1715 | pending, sentence |  |  |  |
-| 1. Press Cmd+C | UI/Bug.lua:144 (+1) | label |  |  |  |
-| 1. Press Ctrl+C | UI/Bug.lua:144 (+1) | label |  |  |  |
-| 2. Paste it at %s | UI/Bug.lua:145 (+1) | format | s |  |  |
-| Press this once you have pasted it there. The Claim button goes away. | UI/Bug.lua:156 | sentence |  |  |  |
-| What would make Rideshard better? | UI/Bug.lua:161 | sentence |  |  |  |
-| The Wuber Helper sends it after you log out or /reload. Only your words and your Rideshard version are sent. | UI/Bug.lua:163 | sentence |  |  |  |
-| Sent next time the Wuber Helper runs. | UI/Bug.lua:164 | sentence |  |  |  |
-| Send | UI/Bug.lua:166 (+1) | label |  |  |  |
+| 1. Press Cmd+C | UI/Bug.lua:145 (+1) | label |  |  |  |
+| 1. Press Ctrl+C | UI/Bug.lua:145 (+1) | label |  |  |  |
+| 2. Paste it at %s | UI/Bug.lua:146 (+1) | format | s |  |  |
+| Press this once you have pasted it there. The Claim button goes away. | UI/Bug.lua:157 | sentence |  |  |  |
+| What would make Rideshard better? | UI/Bug.lua:162 | sentence |  |  |  |
+| The Wuber Helper sends it after you log out or /reload. Only your words and your Rideshard version are sent. | UI/Bug.lua:164 | sentence |  |  |  |
+| Sent next time the Wuber Helper runs. | UI/Bug.lua:165 | sentence |  |  |  |
+| Send | UI/Bug.lua:167 (+1) | label |  |  |  |
 | The Rideshard window isn't loaded. | UI/Commands.lua:64 | sentence |  |  |  |
 | The bug report isn't loaded. Restart the game to finish updating Rideshard. | UI/Commands.lua:86 | sentence |  |  |  |
 | Cleared the unsure-requests list. | UI/Commands.lua:98 | sentence |  |  |  |

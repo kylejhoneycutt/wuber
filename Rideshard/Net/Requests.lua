@@ -207,7 +207,7 @@ local function heardRequest(addr, name, key, f, byChat)
 	if W.BusyZones then W.Safe("busy zones", W.BusyZones.Heard, key, f[2]) end
 	if not byChat and lastR then lastR[key] = now() end
 	W.Fire("RIDER_ASKED", key) -- (3.0.0 Drive.Service: never taken for a helper)
-	if not byChat and W.HeardVersion then W.Safe("version", W.HeardVersion, key, f[6]) end -- round 11 (Net.Update)
+	if not byChat and W.HeardWireVersion then W.Safe("version", W.HeardWireVersion, key, f[6]) end -- round 11 (Net.Update)
 	-- the same request again (the rider resends after 8 s): answer A again if accepted
 	for _, r in ipairs(W.incoming) do
 		if r.buyerKey == key and r.id == id then

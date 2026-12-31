@@ -1175,7 +1175,7 @@ function heardBeacon(addr, name, key, f, proto, via, viaComm)
 	d.team = netInt(f[8], 1, 3, 1)
 	d.seats = netInt(f[9], 0, 40, nil) -- (empty or garbled: unknown, never 0 = "Group full"; only her own 0 is full)
 	d.faction = (faction == "H" or faction == "A") and faction or nil
-	if W.HeardVersion then W.Safe("version", W.HeardVersion, key, f[11]) end -- round 11: "a newer Wuber is out" (Net.Update)
+	if W.HeardWireVersion then W.Safe("version", W.HeardWireVersion, key, f[11]) end -- round 11: "a newer Wuber is out" (Net.Update)
 	d.badge = W.ValidBadge(f[12])
 	d.creator = W.IsCreator(key)
 	d.proto = proto

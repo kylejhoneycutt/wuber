@@ -570,7 +570,7 @@ local function starterNotes()
 			and W.Lf("Rideshard list: %d names from the Wuber Helper, checked %s. Type /reload to load a newer one.", hl.count, hhmm)
 			or W.Lf("Rideshard list: %d names from the Wuber Helper, loaded %s. Type /reload to load a newer one.", hl.count, hhmm)
 	end
-	out.outdated = type(W.HelperOutdated) == "function" and call(W.HelperOutdated) == true and W.L["Your Wuber Helper is out of date: wuber.io/helper"] or nil
+	out.outdated = type(W.HelperOutdated) == "function" and call(W.HelperOutdated) == true and W.L["Your Wuber Helper is out of date."] or nil
 	out.onStarter = Mod.isAdvanced() and Mod.SectionShows("driving")
 	local both = out.onStarter and out.outdated
 	out.starter = out.list and both and (out.list .. "\n" .. both) or out.list or both or nil
@@ -597,8 +597,8 @@ function Mod.Data(arg)
 		{ id = "coach", act = "replay", title = W.L["How Rideshard works"], sub = W.L["Five short tips: find a driver, pay, sell summons."], label = W.L["Replay"],
 			buttonTip = W.L["Shows the tips beside the window, one after the other."] },
 	}
-	-- (3.0.0) only where the Wuber Helper runs: nothing else ever sends the words
-	if type(rawget(_G, "WuberHelperData")) == "table" then
+	-- (the Wuber Helper took the words to the original Wuber's author, out of its saved file: nothing sends Rideshard's)
+	if UI.FEEDBACK_ON == true and type(rawget(_G, "WuberHelperData")) == "table" then
 		out.rows[2] = { id = "feedback", act = "feedback", title = W.L["Got an idea?"], sub = W.L["Tell us what would make Rideshard better."], label = W.L["Send feedback"],
 			buttonTip = W.L["Send an idea or feedback from inside the game. The Wuber Helper delivers it."] }
 	end

@@ -1,5 +1,5 @@
 -- Module: UI.InFlight
--- Purpose: two small things the player opens: Wuber Helper's web address to copy (a card, from a click), and "Which server type are you
+-- Purpose: two small things the player opens: Rideshard's web address to copy (a card, from a click), and "Which server type are you
 --   on?", a row on Ride home for the servers whose type nobody has told Wuber yet.
 --   (3.0.0) The cards that once came by themselves from this file are gone: the offer while you fly, "Find drivers faster", "Get Wuber
 --   Helper", the Mage tip and the card with the realm question. The realm question's names stay on UI.Bird's module table.
@@ -22,7 +22,6 @@ local INNER = KitMod.INNER
 local T = W.Theme
 local UI = W.UI
 
-local HELPER_URL = "wuber.io/helper"
 local REALM_TYPES = { { id = "PvE", label = "PvE" }, { id = "PvP", label = "PvP" }, { id = "RP", label = "RP" },
 	{ id = "RPPvP", label = "RP-PvP" }, { id = "HC", label = "Hardcore" } }
 
@@ -53,7 +52,7 @@ function Mod.Data(arg, out)
 end
 
 function view.copy(_, out)
-	out.title, out.line, out.address = W.L["Get Wuber Helper"], W.L["Press Ctrl+C to copy, then paste in your browser."], HELPER_URL
+	out.title, out.line, out.address = W.L["Get Rideshard"], W.L["Press Ctrl+C to copy, then paste in your browser."], W.HOME_URL
 end
 
 function view.realm(arg, out)
@@ -179,7 +178,7 @@ local function address(c)
 	f = T.Field(c.column.body, WIDE_W, 34, { max = 64, size = "body", get = function() return c.wuberShown and c.wuberShown.address end,
 		onChange = whole, onEscape = function() c:Hide() end })
 	pcall(f.edit.HookScript, f.edit, "OnMouseUp", whole)
-	T.Tip(f.edit, W.L["Get Wuber Helper"], W.L["Press Ctrl+C to copy, then paste in your browser."])
+	T.Tip(f.edit, W.L["Get Rideshard"], W.L["Press Ctrl+C to copy, then paste in your browser."])
 	c.box, c.edit = f, f.edit
 	function c.Select()
 		whole()
@@ -242,7 +241,7 @@ end
 -- [end]
 
 ---------------------------------------------------------------------------
--- The Wuber Helper's web address, from a click
+-- Rideshard's web address, from a click
 ---------------------------------------------------------------------------
 
 local copyWinHooked

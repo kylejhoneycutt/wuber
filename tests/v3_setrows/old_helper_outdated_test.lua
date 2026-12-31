@@ -4,7 +4,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, clean = T.newWorld, T.clean
 
-local OUTDATED_LINE = "Your Wuber Helper is out of date: wuber.io/helper"
+local OUTDATED_LINE = "Your Wuber Helper is out of date."
 
 local function helperClient(w, name, opts)
 	opts = opts or {}

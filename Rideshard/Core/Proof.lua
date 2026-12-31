@@ -1,6 +1,6 @@
 -- Module: Core.Proof
 -- Purpose: checks a VIG proof: the maintainer's signature over a serial number, a world (its ruleset) and one character's name.
--- API: W.ProofCheck
+-- API: W.ProofCheck, W.VigOn
 -- Internals: Mod.PUBLIC (a hook slot: tests put the test key here), Mod.Sha256
 -- Uses: Core.Base, Core.Runtime
 -- Later: (none)
@@ -18,7 +18,9 @@ local _, W = ...
 local Mod = W.Module("Core.Proof", { "Core.Base", "Core.Runtime" })
 
 -- The public number, 256 hex digits. tools/release.sh refuses the test key (tests/fixtures/vig-proofs.txt).
-Mod.PUBLIC = "a1f6c95ed00f89280818d2dadd6031d26bcf775e6d72eba02d42206b81ff7615433e1b0f57d34f66a71e55041fb80198063534f0d67aafe548415c8c2efbe980cc0b0afa174e1017a9cccc124199389e4ea7c3441eb9e9e07c416e9ea7bfc979df48e6924646392ded061711ca984738df263ad663c0190fbdc490a0e3188f6f"
+-- Rideshard has none: the marks of the original Wuber were its author's to give, and only that author can make them. With no number
+-- here every proof is refused and nobody has the gold look. (Your own: tools/vig-issue.py makes a pair of keys.)
+Mod.PUBLIC = ""
 
 local floor, char = math.floor, string.char
 local LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
@@ -170,6 +172,9 @@ local function public()
 	end
 	return modulus, inverse
 end
+
+-- Whether anybody can have a VIG mark at all (a public number is set). Without one nobody is asked for a proof.
+function W.VigOn() return public() ~= nil end
 
 -- the 128 bytes of 171 letters; nil for any letter outside the 64 and for a spelling with its last two spare bits set
 local function bytesOf(letters)
