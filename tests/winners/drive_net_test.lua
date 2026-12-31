@@ -303,11 +303,11 @@ test("breakit Drive.Net: a rider declined for an old price can whisper a summon 
 	r.W.RequestRide("anita lift")
 	w:advance(2)
 	T.openDrive(d)
-	local before = #d:findText("Rideshard", nil, true)
+	local before = #d:findText("Wuber", nil, true)
 	clk = 1061
 	w:botWhisper(T.TESTCHAR, d, "WTB summon to Ratchet for 10")
 	w:advance(1)
-	ok(#d:findText("Rideshard", nil, true) > before, "a declined rider whispering a summon after the hold is taken again")
+	ok(#d:findText("Wuber", nil, true) > before, "a declined rider whispering a summon after the hold is taken again")
 	T.clean(w)
 end)
 
@@ -550,11 +550,11 @@ test("breakit Drive.Net: a rider just declined for an old price is not queued by
 	r.W.RequestRide("anita lift")
 	w:advance(2)
 	T.openDrive(d)
-	local before = #d:findText("Rideshard", nil, true)
+	local before = #d:findText("Wuber", nil, true)
 	clk = 1010
 	w:botWhisper(T.TESTCHAR, d, "WTB summon to Ratchet for 10")
 	w:advance(1)
-	eq(#d:findText("Rideshard", nil, true), before, "a rider declined for an old price is not taken from their whisper 10 seconds later")
+	eq(#d:findText("Wuber", nil, true), before, "a rider declined for an old price is not taken from their whisper 10 seconds later")
 	T.clean(w)
 end)
 

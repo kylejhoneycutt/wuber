@@ -5,11 +5,11 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local REQUIRED_PILLS = {
-	"https://wuber.io/",
-	"https://www.youtube.com/@WuberAddon/live",
-	"https://github.com/WuberAddon/wuber",
-	"https://ko-fi.com/wuber",
+	"https://www.curseforge.com/wow/addons/wuber", -- (the credit: what Rideshard is based on)
+	"https://github.com/kylejhoneycutt/wuber", -- (the source code, which the licence asks for)
 }
+-- the original author's own places: Rideshard sends nobody there for help, news or money
+local NOT_OURS = { "wuber.io", "ko-fi.com", "@wuberaddon", "github.com/wuberaddon" }
 
 local SAFE_TAGS = {
 	a = true, br = true, code = true, div = true, em = true,
@@ -138,6 +138,13 @@ test("curseforge page sync: headings and links match docs/curseforge-page.md", f
 	end
 	ok(#missingPills == 0, "all required link pills present: " .. table.concat(missingPills, ", "))
 
+	-- (the credit, and nothing that would pass for the original project's page)
+	for name, text in pairs({ ["docs/curseforge-page.md"] = desc, ["release/curseforge-page.html"] = html }) do
+		ok(text:find("Anita Lift", 1, true), name .. " credits Wuber's author")
+		ok(text:find("not made, endorsed or supported by Wuber's author", 1, true), name .. " says it is a separate project")
+		for _, place in ipairs(NOT_OURS) do ok(not text:lower():find(place, 1, true), name .. " does not send players to " .. place) end
+	end
+
 	-- 4. Neither page links to a Discord server.
 	for name, text in pairs({ ["docs/curseforge-page.md"] = md, ["release/curseforge-page.html"] = html }) do
 		ok(not text:lower():find("discord", 1, true), name .. " does not name or link a Discord server")
@@ -179,7 +186,7 @@ test("curseforge page sync: CurseForge-safe HTML and players-only text", functio
 	-- Players-only text: no repo file paths, PR numbers, or maintainer notes.
 	local forbidden = {
 		{ pat = "contributing%.md", label = "CONTRIBUTING.md" },
-		{ pat = "wuber/license", label = "Rideshard/LICENSE" },
+		{ pat = "rideshard/license", label = "Rideshard/LICENSE" },
 		{ pat = "docs/", label = "docs/ path" },
 		{ pat = "release/", label = "release/ path" },
 		{ pat = "tests/", label = "tests/ path" },

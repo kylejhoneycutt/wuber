@@ -13,6 +13,7 @@
 | [RELOAD-PROOF.md](RELOAD-PROOF.md) | What happens to a ride when a player updates and types `/reload`: what is proven, and what only the real game can show |
 | [RELEASING.md](RELEASING.md) | The release checklist: tag, zip, changelog, what is not shipped |
 | [curseforge-page.md](curseforge-page.md) | The CurseForge page text |
+| [IN-GAME-TRY.md](IN-GAME-TRY.md) | What to try in the real game before the first release |
 | [KNOWN-BUGS.md](KNOWN-BUGS.md) | Known bugs and where they are pinned by tests |
 | [POLITE-SENDING.md](POLITE-SENDING.md) | How Wuber paces what it sends |
 | [FIELD-NOTES-WOW-FOREVER.md](FIELD-NOTES-WOW-FOREVER.md) | What we learned about the WoW Forever client: layers, secure actions, addon messages, forbidden API |

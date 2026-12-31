@@ -131,6 +131,7 @@ end)
 
 test("find-without-channel (d): whisper-only driver stays listed across 300 s rounds; channel expires at 151 s, whisper at 661 s, X removes at once, channel does not cut whisper short", function()
 	local w = ringsOff(T.newWorld())
+	w:addBot(ANITA) -- (online: a question to a name nobody plays bounces, and takes the row away)
 	w:addBot(BOB)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w)

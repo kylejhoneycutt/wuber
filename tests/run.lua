@@ -24,6 +24,7 @@ local H = require("harness")
 local S = H.state
 local FOUNDER_LOOK = dofile(dir .. "/lib/founder_look.lua")
 local LOW_FARES = dofile(dir .. "/lib/low_fares.lua")
+local OLD_FOUNDERS = dofile(dir .. "/lib/old_founders.lua")
 local DANGER_ON = dofile(dir .. "/lib/danger_on.lua")
 
 local filter, flags, split = nil, {}, {}
@@ -210,6 +211,7 @@ function test(name, fn)
 	end
 	Safe.start(CUR_PART)
 	H.founderLook = FOUNDER_LOOK[name] == true -- (3.0.0: tests/lib/founder_look.lua)
+	H.oldFounders = OLD_FOUNDERS[name] == true -- (Rideshard: tests/lib/old_founders.lua)
 	H.lowFares = LOW_FARES[name] == true -- (3.0.1: tests/lib/low_fares.lua)
 	H.dangerOn = DANGER_ON[name] == true -- (3.0.2: tests/lib/danger_on.lua)
 	local ok, err = Safe.judge(runOne(fn))

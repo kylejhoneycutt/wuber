@@ -2106,7 +2106,7 @@ test("breakit Drive.Button: clicking the big button puts the customer's greeting
 	ok(b.plan and b.plan.box and b.plan.box.c, "the button offers the greeting")
 	d:click(b)
 	w:advance(0.1)
-	ok(type(d.chatBox) == "string" and d.chatBox:find("Rideshard", 1, true) ~= nil, "the greeting waits in the chat box: " .. tostring(d.chatBox))
+	ok(type(d.chatBox) == "string" and d.chatBox:find("Wuber", 1, true) ~= nil, "the greeting waits in the chat box: " .. tostring(d.chatBox))
 	T.clean(w)
 end)
 

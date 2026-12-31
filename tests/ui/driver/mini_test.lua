@@ -296,11 +296,11 @@ test("mini skip/gift 2.9.2: off keeping their place when empty, no-op when empty
 	-- Tooltips name the rider and the action
 	local skipTip = hoverTip(w, d, m.skip)
 	ok(skipTip:find("Skip this rider", 1, true) ~= nil, "Skip tip names action: " .. skipTip)
-	ok(skipTip:find("Rideshard", 1, true) ~= nil, "Skip tip names front-of-queue rider: " .. skipTip)
+	ok(skipTip:find("Wuber", 1, true) ~= nil, "Skip tip names front-of-queue rider: " .. skipTip)
 	ok(skipTip:find("Shift-click: skip and block them.", 1, true) ~= nil, "Skip tip includes Shift-click in sell mode")
 	local giftTip = hoverTip(w, d, m.gift)
 	ok(giftTip:find("Gift this ride", 1, true) ~= nil, "Gift tip names action: " .. giftTip)
-	ok(giftTip:find("Rideshard", 1, true) ~= nil, "Gift tip names front-of-queue rider: " .. giftTip)
+	ok(giftTip:find("Wuber", 1, true) ~= nil, "Gift tip names front-of-queue rider: " .. giftTip)
 
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
@@ -592,8 +592,8 @@ test("mini skip/gift 2.9.2: Main window and reserved icons fit cleanly in all 9 
 		ok(inside(rect(m.skip), rect(m)) and inside(rect(m.gift), rect(m)), loc .. ": icons inside bar")
 		local st = hoverTip(w, d, m.skip)
 		local gt = hoverTip(w, d, m.gift)
-		ok(st:find("Rideshard", 1, true) ~= nil, loc .. ": Skip tooltip names rider")
-		ok(gt:find("Rideshard", 1, true) ~= nil, loc .. ": Gift tooltip names rider")
+		ok(st:find("Wuber", 1, true) ~= nil, loc .. ": Skip tooltip names rider")
+		ok(gt:find("Wuber", 1, true) ~= nil, loc .. ": Gift tooltip names rider")
 		eq(#w.errors, 0, loc .. ": no Lua errors")
 		T.clean(w)
 	end

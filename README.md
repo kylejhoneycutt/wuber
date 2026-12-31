@@ -4,11 +4,11 @@
 
 Rideshard is based on [Wuber](https://www.curseforge.com/wow/addons/wuber) 4.2.0 by Anita Lift, who made the addon, its design and its network. It is a separate project, not made or supported by Wuber's author. Players of both can book rides with each other. Run only one of the two at a time.
 
-What Rideshard changed so far (2026-12-31): the name, its folder, player texts, commands (`/rideshard`), saved settings, and the logo pictures. Settings from Wuber do not carry over by themselves.
+What Rideshard changed so far (2026-12-31): the name, its folder, player texts, commands (`/rideshard`), saved settings, the logo pictures, the update notices (only about Rideshard), the original author's special status and gold VIG marks (gone), and the links to the original website (gone). Settings from Wuber do not carry over by themselves.
 
 Rideshard is a World of Warcraft addon that lets you call a summon the way you would call a ride. It shows which Warlocks are online, where they are and what they charge, and you book one with a click. Warlocks can drive too: the Drive tab runs a queue, invites riders, opens the trade for the fare and keeps a small ledger.
 
-Summons are paid for in game gold between players; Rideshard never takes or moves gold by itself and never sends a chat line without a click of yours, except the optional auto-reply a driver switches on.
+Summons are paid for in game gold between players; Rideshard never takes or moves gold by itself. By default it sends two kinds of whispers without a click: one back to somebody who asks for a summon in public chat while you are open as a driver, and one thank-you to your driver after a ride. Both can be switched off in Settings.
 
 ## For players
 Read the [player guide](docs/PLAYER-GUIDE.md).
