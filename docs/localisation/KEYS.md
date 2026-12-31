@@ -4479,7 +4479,7 @@ word comes from the client instead.
 | Advanced mode: on. | UI/Commands.lua:801 | sentence |  |  |  |
 | Pick your server type first | UI/Commands.lua:837 | sentence |  |  |  |
 | The addons Wuber and Rideshard are both on. They do the same job, so switch one of them off in the AddOns list. | UI/Commands.lua:1009 | sentence |  |  |  |
-| Open or close Rideshard | UI/Commands.lua:1025 | label |  |  |  |
+| Open/close Rideshard | UI/Commands.lua:1025 | label |  |  |  |
 | Why | UI/Commands.lua:348 (+2) | pending, label |  |  |  |
 | Rideshard summons Ratchet 50s | UI/Commands.lua:595 | pending, sentence |  |  | glossary: summon |
 | C_Map world positions | UI/Commands.lua:672 | pending, label |  |  |  |

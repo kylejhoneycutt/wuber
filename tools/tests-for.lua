@@ -86,7 +86,7 @@ parts.run = runText
 
 local function norm(f)
 	f = f:gsub("\\", "/")
-	local rel = f:match("[Ww]uber/(.*)$")
+	local rel = f:match("[Rr]ideshard/(.*)$")
 	if not f:match("Rideshard/Features/") and (f:match("^tests/") or f:match("/tests/")) then return f:match("tests/.*$") end
 	if f:match("^tools/") or f:match("/tools/") then return f:match("tools/.*$") end
 	return rel and ("Rideshard/" .. rel) or f

@@ -48,4 +48,7 @@ over(e,text('RIDESHARD',70),256,104); over(e,text('EATS',46,(226,196,255),(176,1
 for n,i in (('badge',b),('crest',c),('header',h),('wordmark',word),('eats_sign',e)):
     o=Image.open(R+n+'.tga'); assert o.size==i.size,(n,o.size,i.size); print(n,o.size,o.mode)
     if o.mode=='RGB': i=i.convert('RGB')
-    i.save(OUT+'/'+n+'.tga',compression='tga_rle')
+    i.save(OUT+'/'+n+'.tga', **({} if n in ('crest', 'eats_sign') else {'compression': 'tga_rle'})) # (these two are read uncompressed)
+    if n in ('crest', 'eats_sign'):
+        raw = open(OUT + '/' + n + '.tga', 'rb').read()
+        open(OUT + '/' + n + '.tga', 'wb').write(raw[:18 + i.width * i.height * 4]) # (no footer: header and pixels alone)

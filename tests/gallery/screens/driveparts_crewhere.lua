@@ -79,6 +79,6 @@ return {
 	},
 	allow = {
 		{ kind = "clipped", state = "sheet", locale = "frFR", words = { "on %s" }, reason = "the list scrolls here, and the line over the buttons says so" },
-		{ kind = "clipped", state = "sheet", locale = "koKR,zhCN,zhTW", words = { "Other Rideshard heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so" },
+		{ kind = "clipped", state = "sheet", words = { "Other Rideshard heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so (\"Rideshard\" is longer than \"Wuber\" was)" },
 	},
 }

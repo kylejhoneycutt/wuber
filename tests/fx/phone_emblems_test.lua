@@ -57,7 +57,7 @@ end
 -- "Interface\\AddOns\\Rideshard\\Media\\fx\\emblem" -> "fx/emblem"
 local function rel(path)
 	path = tostring(path):gsub("\\", "/")
-	return path:match("[Ww]uber/Media/(.+)$") or path
+	return path:match("[Rr]ideshard/Media/(.+)$") or path
 end
 
 local seen = {}
@@ -180,7 +180,7 @@ local function mediaName(tex, atlas)
 	local s = T.S[tex]
 	local p = s and s.texture
 	if type(p) ~= "string" then return nil end
-	local name = p:match("[Ww]uber[\\/]Media[\\/]([%w_]+)$")
+	local name = p:match("[Rr]ideshard[\\/]Media[\\/]([%w_]+)$")
 	if name == "icons" and atlas and tex.GetTexCoord then
 		local l, r, top, bot = tex:GetTexCoord()
 		for k, c in pairs(atlas) do

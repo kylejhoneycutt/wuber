@@ -1022,7 +1022,7 @@ end
 -- to the same button: the override wins when both use one key, so one press is one click, and neither clears the other.
 BINDING_HEADER_RIDESHARD = "Rideshard"
 W.LWords(function() -- (the game reads these two globals: set again when the language changes)
-	BINDING_NAME_RIDESHARD_TOGGLE = W.L["Open or close Rideshard"]
+	BINDING_NAME_RIDESHARD_TOGGLE = W.L["Open/close Rideshard"]
 	if type(_G) == "table" then
 		_G["BINDING_NAME_CLICK RideshardDriveButton:LeftButton"] = W.L["Key for the big button"]
 	end

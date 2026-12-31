@@ -3306,7 +3306,7 @@ L["Advanced mode: off."] = "고급 모드: 꺼짐."
 L["Advanced mode: on."] = "고급 모드: 켜짐."
 L["Restart the game to finish updating Rideshard."] = "게임을 다시 시작해 Rideshard 업데이트를 마무리하세요."
 L["The addons Wuber and Rideshard are both on. They do the same job, so switch one of them off in the AddOns list."] = "Wuber와 Rideshard 애드온이 모두 켜져 있습니다. 같은 일을 하므로 애드온 목록에서 하나를 끄세요."
-L["Open or close Rideshard"] = "Rideshard 열기/닫기"
+L["Open/close Rideshard"] = "Rideshard 열기/닫기"
 
 -- UI/Commands.lua (not converted yet)
 L["Why"] = "이유"

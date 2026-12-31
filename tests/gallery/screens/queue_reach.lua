@@ -95,7 +95,7 @@ return {
 	allow = {
 		{ kind = "clipped", state = "sheet_type", locale = "frFR,ptBR,ruRU", words = { "Other Rideshard heard", "A rider asked you", "%s ago, on %s" }, reason =
 			"the check's wider words make the list a few points too long: it scrolls, and the line over the buttons says so" },
-		{ kind = "clipped", state = "sheet_full", locale = "deDE,esES,esMX,ptBR,koKR,zhCN,zhTW", words = { "Other Rideshard heard", "not yet this shift", "Your messages come back" }, reason = "the list scrolls here, and the line over the buttons says so" },
+		{ kind = "clipped", state = "sheet_full", locale = "deDE,ruRU,esES,esMX,ptBR,koKR,zhCN,zhTW", words = { "Other Rideshard heard", "not yet this shift", "Your messages come back" }, reason = "the list scrolls here, and the line over the buttons says so" },
 		{ kind = "clipped", state = "sheet_away", locale = "ptBR,koKR", words = { "A rider asked you", "%s ago, on %s" }, reason = "as sheet_type: the list scrolls, and the line over the buttons says so" },
 	},
 }

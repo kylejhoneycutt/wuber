@@ -3306,7 +3306,7 @@ L["Advanced mode: off."] = "進階模式：關閉。"
 L["Advanced mode: on."] = "進階模式：開啟。"
 L["Restart the game to finish updating Rideshard."] = "請重新啟動遊戲以完成 Rideshard 的更新。"
 L["The addons Wuber and Rideshard are both on. They do the same job, so switch one of them off in the AddOns list."] = "Wuber 和 Rideshard 插件同時處於啟用狀態。它們的功能相同，請在插件列表中關閉其中一個。"
-L["Open or close Rideshard"] = "開啟或關閉 Rideshard"
+L["Open/close Rideshard"] = "開啟或關閉 Rideshard"
 
 -- UI/Commands.lua (not converted yet)
 L["Why"] = "為什麼"

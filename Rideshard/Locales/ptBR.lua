@@ -3313,7 +3313,7 @@ L["Advanced mode: off."] = "Modo avançado: desligado."
 L["Advanced mode: on."] = "Modo avançado: ligado."
 L["Restart the game to finish updating Rideshard."] = "Reinicie o jogo para terminar de atualizar o Rideshard."
 L["The addons Wuber and Rideshard are both on. They do the same job, so switch one of them off in the AddOns list."] = "Os addons Wuber e Rideshard estão ativados ao mesmo tempo. Eles fazem a mesma coisa, então desative um deles na lista de addons."
-L["Open or close Rideshard"] = "Abrir ou fechar o Rideshard"
+L["Open/close Rideshard"] = "Abrir ou fechar o Rideshard"
 
 -- UI/Commands.lua (not converted yet)
 L["Why"] = "Por quê"

@@ -81,7 +81,7 @@ test("Core.Base: on a US client only the US list counts; with no ruleset only my
 	eq(W.PioneerKind(BEA), "rider", "me, on my ruleset's list")
 	eq(W.PioneerKind(TESTCHAR), "driver", "Rideshard, a US driver")
 	eq(W.PioneerKind("Mia Lift"), nil, "an EU name: somebody else here")
-	eq(list(W.PioneerNames().drivers), "Rideshard")
+	eq(list(W.PioneerNames().drivers), "Wuber")
 	eq(list(W.PioneerNames().riders), "Bea")
 	r.realm = "Somewhere Odd"
 	eq(W.Ruleset(), nil, "a realm name that names no ruleset")

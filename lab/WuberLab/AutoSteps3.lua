@@ -342,7 +342,7 @@ screen({ id = "a_options_page", side = "rider", maxWait = 4,
 -- how long the key's action may take to show, at most (s)
 local KEY_SHOWS = 3
 screen({ id = "a_keybinding", side = "rider", maxWait = 8,
-	title = 'Key Bindings: "Open or close Rideshard" is in the game\'s list and what its key runs opens and closes Rideshard',
+	title = 'Key Bindings: "Open/close Rideshard" is in the game\'s list and what its key runs opens and closes Rideshard',
 	run = runOf("home"),
 	ready = function(W)
 		local d = data().keys
@@ -402,8 +402,8 @@ screen({ id = "a_keybinding", side = "rider", maxWait = 8,
 			end
 		end
 		local nm, hd = rawget(_G, "BINDING_NAME_RIDESHARD_TOGGLE"), rawget(_G, "BINDING_HEADER_RIDESHARD")
-		if nm == "Open or close Rideshard" and hd == "Rideshard" then
-			out[#out + 1] = result("binding words", "pass", 'the list says "Rideshard" > "Open or close Rideshard"', "GL-04")
+		if nm == "Open/close Rideshard" and hd == "Rideshard" then
+			out[#out + 1] = result("binding words", "pass", 'the list says "Rideshard" > "Open/close Rideshard"', "GL-04")
 		else
 			out[#out + 1] = result("binding words", "look", ("fail: the list says %q > %q"):format(tostring(hd), tostring(nm)), "GL-04")
 		end

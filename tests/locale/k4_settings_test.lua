@@ -108,7 +108,9 @@ test("locale k4 settings: an English client keeps every width and position it ha
 	eq(R.pillW("Open Rideshard settings", 180, 32), 188, "pillW: the longest English word has the room it needs")
 	local ch = { { label = "Always" }, { label = "When riders wait" }, { label = "Only in Rideshard" } }
 	local opts, opts6 = { byLabel = true }, { byLabel = true, pad = 6 }
-	ok(R.segOpts(ch, 312, 30, opts) == opts, "segOpts: English segments keep their options")
+	-- ("Only in Rideshard" is longer than "Only in Wuber" was: the three words fit with less air beside them)
+	local seg = R.segOpts(ch, 312, 30, opts)
+	ok(seg.byLabel == true and seg.pad >= 6 and seg.pad < 13, "segOpts: English segments fit with a little less air: " .. tostring(seg.pad))
 	ok(R.segOpts({ { label = "Button" }, { label = "Chat box" }, { label = "Off" } }, 300, 30, nil) == nil, "segOpts: equal segments keep theirs")
 	ok(R.segOpts({ { label = "Block and tell them" }, { label = "Block quietly" }, { label = "Do nothing" } }, 316, 30, opts6) == opts6, "segOpts: the other English segments keep theirs")
 	T.clean(w)

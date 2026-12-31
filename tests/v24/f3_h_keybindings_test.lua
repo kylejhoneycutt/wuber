@@ -36,7 +36,7 @@ test("v24 f3h: Bindings.xml lists Open Rideshard and the big button under a Ride
 	ok(c, "a click binding on the existing secure button")
 	eq(c and c.category, "BINDING_HEADER_RIDESHARD", "in the same section")
 	eq(a.env.BINDING_HEADER_RIDESHARD, "Rideshard", "the heading text")
-	eq(a.env.BINDING_NAME_RIDESHARD_TOGGLE, "Open or close Rideshard", "the toggle's name")
+	eq(a.env.BINDING_NAME_RIDESHARD_TOGGLE, "Open/close Rideshard", "the toggle's name")
 	eq(a.env["BINDING_NAME_" .. CLICK], "Key for the big button", "the big button's name is the Settings row's")
 	for _, f in ipairs(T.H.tocFiles("Rideshard")) do
 		ok(not f:lower():match("bindings"), "the TOC does not list " .. f)
