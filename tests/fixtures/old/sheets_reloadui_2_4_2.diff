@@ -1,7 +1,7 @@
-diff --git a/Wuber/UI/Driver/Sheets.lua b/Wuber/UI/Driver/Sheets.lua
+diff --git a/Rideshard/UI/Driver/Sheets.lua b/Rideshard/UI/Driver/Sheets.lua
 new file mode 100644
 --- /dev/null
-+++ b/Wuber/UI/Driver/Sheets.lua
++++ b/Rideshard/UI/Driver/Sheets.lua
 @@ -0,0 +655,18 @@
 +	card.title:SetWidth(INNER - 60)
 +	card.title:SetText("Your old summoning addon is still on")

@@ -2,7 +2,7 @@
 -- Purpose: RideshardAPI, the public API for driver addons.
 -- API: RideshardAPI, W.API, RideshardAPI.version, RideshardAPI.Driving, RideshardAPI.SetDriver,
 --   RideshardAPI.Accept, RideshardAPI.Decline, RideshardAPI.Status, RideshardAPI.Beacon, RideshardAPI.Drivers,
---   RideshardAPI.IsOnNetwork, RideshardAPI.Queue
+--   RideshardAPI.IsOnNetwork, RideshardAPI.Queue; WuberAPI (the same table, for driver addons written for Wuber)
 -- Internals: (none)
 -- Uses: Net.Base
 -- Later: (none)
@@ -97,3 +97,6 @@ end)
 RideshardAPI.Queue = guarded("Queue", function(id, buyer, position, eta)
 	return W.SendQueue(id, position, eta, buyer)
 end)
+
+-- A driver addon written for the original Wuber knows this table as WuberAPI. The original's own table is never replaced.
+if rawget(_G, "WuberAPI") == nil then WuberAPI = RideshardAPI end

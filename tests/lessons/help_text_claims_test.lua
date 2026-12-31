@@ -25,7 +25,7 @@ local FIX = {
 		{ [[or right-click a driver in the list.]] } },
 	{ "Rideshard/UI/Commands.lua",
 		{ [[Asked drivers to check in.]], [[You're not on the network yet, so riders can't see you.]] },
-		{ [[Drivers have been asked to check in.]], [[Wuber can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
+		{ [[Drivers have been asked to check in.]], [[Rideshard can't send messages right now, so riders may not see you. Your adverts in chat still work.]] } },
 	{ "Rideshard/UI/Settings/Pages.lua",
 		{ [[falls back to the chat box if the game refuses]], [[Fit window sizes it for small multibox windows.]], [[good for small multibox windows]], [[nobody is in your list]] },
 		{ [[falls back to the chat box if your whispers do not go through]], [[Fit window sizes it for small screens.]], [[good for small screens]], [[whether or not anyone is in your list]] } },

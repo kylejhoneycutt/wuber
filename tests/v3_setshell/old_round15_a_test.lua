@@ -37,7 +37,7 @@ test("r15 a: Settings > About credits - short sorted names under 'Thanks to our 
 	ok(h:find("Thanks to our first riders and drivers", 1, true), "the heading: " .. h)
 	local t = st.credits:GetText()
 	ok(t:find("Drivers: Bob, Cal", 1, true), "the drivers, short, sorted: " .. t)
-	ok(t:find("Riders: Mia, Rideshard", 1, true), "the riders: " .. t)
+	ok(t:find("Riders: Mia, Wuber", 1, true), "the riders: " .. t)
 	restore()
 	r.W.UI.LayoutSettings()
 	ok(not st.creditsHead:IsShown() and not st.credits:IsShown(), "lists empty: hidden entirely")

@@ -136,8 +136,8 @@ local FILES = {
 	{ "acct2", TESTS .. "/hunt/fixtures/saved/acct2.lua" },
 	{ "acct3", TESTS .. "/hunt/fixtures/saved/acct3.lua" },
 	{ "acct4", TESTS .. "/hunt/fixtures/saved/acct4.lua" },
-	{ "ACCOUNT1", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT1/SavedVariables/Rideshard.lua" },
-	{ "ACCOUNT2", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT2/SavedVariables/Rideshard.lua" },
+	{ "ACCOUNT1", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT1/SavedVariables/Wuber.lua" },
+	{ "ACCOUNT2", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT2/SavedVariables/Wuber.lua" },
 }
 local function loadSaved(path)
 	local text = assert(slurp(path), "no file " .. path)
@@ -145,7 +145,7 @@ local function loadSaved(path)
 	local env = {}
 	setfenv(fn, env)
 	local ret = fn()
-	return ret or env.RideshardDB or env.Rideshard, text
+	return ret or env.WuberDB or env.Wuber, text -- (saved by the old Wuber)
 end
 
 for _, f in ipairs(FILES) do

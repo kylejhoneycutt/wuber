@@ -180,3 +180,4 @@ write SLASH_RIDESHARD2
 write Rideshard
 write RideshardAPI
 write RideshardDB
+write WuberAPI
