@@ -66,7 +66,7 @@ return {
 		evidence = "guess",
 		source = "tests/harness.lua ChatFrameUtil stub; in apisurface.lua only via S.called.m",
 		build = nil,
-		game = "chat_hide_channel: join Wuber channel and verify it is hidden from ChatFrame1",
+		game = "chat_hide_channel: join Rideshard channel and verify it is hidden from ChatFrame1",
 	},
 	{
 		name = ":SetFlipBookFrameHeight",

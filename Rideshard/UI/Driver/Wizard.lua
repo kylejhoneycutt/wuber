@@ -515,7 +515,7 @@ local function dataWho(out, page, lock)
 				or W.Lf("summons %s", UI.Ordinal(n))
 		end
 		if not p.app then
-			bits[#bits + 1] = W.L["no Rideshard"]
+			table.insert(bits, 1, W.L["no Rideshard"]) -- (first: where the row is too narrow for both, the number still says the turn)
 		else
 			if N(p.shards) then bits[#bits + 1] = W.Plural(p.shards, "%d shard", "%d shards") end
 			if p.silent then bits[#bits + 1] = W.L["not heard lately"] end

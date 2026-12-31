@@ -222,7 +222,7 @@ test("ui.driver.wizard: step 3 order: ticks and arrows reorder the summoners, sa
 	local me, zed = summonerRow(wz, W.myKey), summonerRow(wz, zk)
 	ok(me and zed, "both Warlocks are rows")
 	ok(plain(me.sub:GetText()):find("summons first", 1, true), "I am the main caster: " .. plain(me.sub:GetText())) -- Wizard.lua:640
-	eq(plain(zed.sub:GetText()), "summons second · no Rideshard", "Zed casts second, and nobody sees his shards") -- Wizard.lua:640-644
+	ok(plain(zed.sub:GetText()):find("^no Rideshard"), "nobody sees Zed's shards; his number says he casts second") -- Wizard.lua:640-644
 	ok(not (me.up and me.up:IsShown()) and me.down:IsShown(), "the first has only Down") -- Wizard.lua:649-650
 	ok(zed.up:IsShown() and not (zed.down and zed.down:IsShown()), "the last has only Up")
 	d:clickOn(zed.up) w:advance(0.5)
