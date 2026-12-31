@@ -30,7 +30,7 @@ test('breakit Drive.Plan: a driver who accepted a full trade is told to wait for
 	w:advance(0.3)
 	w:tradeAccept(d)
 	w:advance(0.3)
-	ok(#d:findText('Waiting for Rideshard to accept') > 0, 'the big button waits for Rideshard to accept')
+	ok(#d:findText('Waiting for Wuber to accept') > 0, 'the big button waits for Rideshard to accept')
 	T.clean(w)
 end)
 
@@ -472,7 +472,7 @@ test("breakit Drive.Plan: the trade hint tells the driver to accept the rider's 
 	c.state, c.gone = "arrived", true
 	DR.trade = { key = key, name = T.TESTCHAR, giving = true, mine = 0, money = 0, due = 5000, ready = false }
 	DR.Button.Refresh()
-	ok(#d:findText("Rideshard is trading", nil, true) > 0, "the button names the rider who is trading")
+	ok(#d:findText("Wuber is trading", nil, true) > 0, "the button names the rider who is trading")
 	ok(#d:findText("you put something in - accept by hand", nil, true) > 0, "and says the driver must accept by hand")
 	T.clean(w)
 end)

@@ -56,7 +56,7 @@ function L.RunName(role) return L.RUN_ROLES[role or ""] or tostring(role or "?")
 -- First names, but "Wuber Rocks" in full (plain "Wuber" reads as the addon)
 function L.RunShort(role)
 	local first = L.RunName(role):match("^(%S+)")
-	return first == "Rideshard" and L.RunName(role) or first
+	return first == "Wuber" and L.RunName(role) or first
 end
 
 function L.RunRoleOf(name)

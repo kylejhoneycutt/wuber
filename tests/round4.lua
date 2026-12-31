@@ -204,8 +204,8 @@ test("drive: the engine adds only Rideshard's own names to the game's globals", 
 	ask(w, ana, "Dan Miller")
 	slash(ana, "status")
 	for name, at in pairs(ana.globalWrites) do
-		ok(name == "Rideshard" or name == "RideshardDB" or name == "RideshardAPI" or name == "_G" or tostring(name):match("^SLASH_RIDESHARD%d+$")
-			or tostring(name):match("^Rideshard") or tostring(name):match("^BINDING_[%u_]+WUBER") or name == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Rideshard/Bindings.xml
+		ok(name == "Rideshard" or name == "RideshardDB" or name == "RideshardAPI" or name == "WuberAPI" or name == "_G" or tostring(name):match("^SLASH_RIDESHARD%d+$")
+			or tostring(name):match("^Rideshard") or tostring(name):match("^BINDING_[%u_]+RIDESHARD") or name == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Rideshard/Bindings.xml
 			or at == "harness", "a stray global: " .. tostring(name) .. " (" .. tostring(at) .. ")")
 	end
 	clean(w)
@@ -3447,7 +3447,7 @@ test("files: the Ritual Rides 1.5.0 tombstone: retired, saved data only, no even
 	eq(table.concat(files, ","), "Core.lua")
 	local toc = T.readFile(H.RR_TOMBSTONE .. "/RitualRides.toc")
 	ok(toc:find("## SavedVariables: RitualRidesDB", 1, true))
-	ok(toc:find("## Title: Ritual Rides (retired - now in Rideshard)", 1, true))
+	ok(toc:find("## Title: Ritual Rides (retired - now in Wuber)", 1, true))
 	ok(toc:find("## Version: 1.5.0", 1, true))
 	local w = newWorld()
 	local c = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { RitualRides = { price = 70000 } } })
