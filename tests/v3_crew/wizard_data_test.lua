@@ -137,7 +137,7 @@ test("v3 wizard data: who summons, with a crew: the order in words, the arrows, 
 	local want = {
 		{ "Bea Jones", "summons first" .. DOT .. "1 shard", 1, false, true },
 		{ "You (Anita Lift)", "summons second" .. DOT .. "2 shards", 2, true, true },
-		{ "Cal Brown", "summons third" .. DOT .. "no Rideshard", 3, true, true },
+		{ "Cal Brown", "no Rideshard" .. DOT .. "summons third", 3, true, true },
 		{ "Dan Pike", "summons 4th" .. DOT .. "not heard lately", 4, true, false },
 		{ "Amy Lark", "not heard lately", nil, false, false },
 		{ "Zoe Hart", "Tick to summon", nil, false, false },
