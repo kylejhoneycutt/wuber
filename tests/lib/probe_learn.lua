@@ -240,7 +240,14 @@ end
 function L.apply(H, fx)
 	local pr = L.protectRule(fx)
 	if pr and pr.control == false then H.protectRule = pr end
-	if nonEmpty(fx.fileIds) then H.fileIds = fx.fileIds end
+	if nonEmpty(fx.fileIds) then
+		-- (read in the real game when the addon's folder was still Wuber: the same files are Rideshard's now)
+		H.fileIds = {}
+		for path, id in pairs(fx.fileIds) do
+			H.fileIds[path] = id
+			H.fileIds[(path:gsub("^interface\\addons\\wuber\\", "interface\\addons\\rideshard\\"))] = id
+		end
+	end
 	if fx.labels then H.measuredCut = L.cutFn(fx) end
 	if nonEmpty(fx.widths) then H.measuredWidths = L.widthFn(fx) end
 	local rules = L.keyRules(fx)

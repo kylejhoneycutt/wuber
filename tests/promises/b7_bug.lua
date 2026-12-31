@@ -194,7 +194,7 @@ return function(Hunt)
 			local text = f and f.copy and f.copy.edit and f.copy.edit:GetText() or ""
 			local ver = tostring(ctx.W.VERSION or "")
 			if ver == "" then ctx:cannot("no W.VERSION") end
-			if text:sub(1, #ver + 24) ~= "Rideshard bug report\nWuber " .. ver .. "\n" then
+			if text:sub(1, #ver + 32) ~= "Rideshard bug report\nRideshard " .. ver .. "\n" then
 				ctx:fail("The generated bug report does not show Rideshard " .. ver .. ".", text:sub(1, 200))
 			end
 		end,

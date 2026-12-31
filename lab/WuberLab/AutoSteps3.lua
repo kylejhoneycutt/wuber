@@ -8,7 +8,7 @@
 --                             with its words, the page under Settings was hidden meanwhile      (step: "does back go back")
 --   a_options_page     GL-01  the game's Options > AddOns page "Wuber": its button opens Wuber's Settings, and Wuber's
 --                             window then lies above the game's Options window (frame strata and level)
---   a_keybinding       GL-04  the game's Key Bindings list holds "Open or close Wuber"; its words; running what the key runs
+--   a_keybinding       GL-04  the game's Key Bindings list holds "Open/close Rideshard"; its words; running what the key runs
 --                             opens and closes Wuber                                   (step: "give it a key, press it")
 -- What none of them can do (they say so, and the step stays the tester's when a result is skipped or needs a look): press a real
 -- key, click with a real mouse, open the game's Options window from addon code (it would risk a blocked action), drag.
@@ -336,7 +336,7 @@ screen({ id = "a_options_page", side = "rider", maxWait = 4,
 	end })
 
 ---------------------------------------------------------------------------
--- GL-04: the key binding "Open or close Wuber"
+-- GL-04: the key binding "Open/close Rideshard"
 ---------------------------------------------------------------------------
 
 -- how long the key's action may take to show, at most (s)
@@ -353,7 +353,7 @@ screen({ id = "a_keybinding", side = "rider", maxWait = 8,
 		end
 		if d.phase == 3 then return true end
 		local win = ui and ui.win
-		local slash = type(rawget(_G, "SlashCmdList")) == "table" and rawget(_G, "SlashCmdList")["WUBER"] or nil
+		local slash = type(rawget(_G, "SlashCmdList")) == "table" and rawget(_G, "SlashCmdList")["RIDESHARD"] or nil
 		if d.phase == 0 then
 			if type(slash) ~= "function" or type(win) ~= "table" then d.noSlash, d.phase = true, 3 return true end
 			d.before = shown(win)
@@ -389,16 +389,16 @@ screen({ id = "a_keybinding", side = "rider", maxWait = 8,
 			local okN, n = pcall(gnb)
 			for i = 1, okN and num(n) or 0 do
 				local r = { pcall(gb, i) }
-				if r[1] and r[2] == "WUBER_TOGGLE" then
+				if r[1] and r[2] == "RIDESHARD_TOGGLE" then
 					found, keys = true, {}
 					for j = 4, #r do if type(r[j]) == "string" and r[j] ~= "" then keys[#keys + 1] = r[j] end end
 					break
 				end
 			end
 			if found then
-				out[#out + 1] = result("binding listed", "pass", "the game's list holds WUBER_TOGGLE" .. (#keys > 0 and (" (bound to " .. table.concat(keys, ", ") .. ")") or " (no key yet)"), "GL-04")
+				out[#out + 1] = result("binding listed", "pass", "the game's list holds RIDESHARD_TOGGLE" .. (#keys > 0 and (" (bound to " .. table.concat(keys, ", ") .. ")") or " (no key yet)"), "GL-04")
 			else
-				out[#out + 1] = result("binding listed", "look", "fail: the game's Key Bindings list has no WUBER_TOGGLE (Bindings.xml not loaded: a new file needs a full game restart)", "GL-04")
+				out[#out + 1] = result("binding listed", "look", "fail: the game's Key Bindings list has no RIDESHARD_TOGGLE (Bindings.xml not loaded: a new file needs a full game restart)", "GL-04")
 			end
 		end
 		local nm, hd = rawget(_G, "BINDING_NAME_RIDESHARD_TOGGLE"), rawget(_G, "BINDING_HEADER_RIDESHARD")

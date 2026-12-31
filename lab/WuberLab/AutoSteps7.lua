@@ -382,7 +382,7 @@ screen({ id = "a_settings_asks", side = "settings",
 		guarded(sa, "emblem", function()
 			local st = settingsOf(W)
 			local sw = st and type(st.controls) == "table" and st.controls.plates
-			local slash = type(rawget(_G, "SlashCmdList")) == "table" and rawget(_G, "SlashCmdList")["WUBER"]
+			local slash = type(rawget(_G, "SlashCmdList")) == "table" and rawget(_G, "SlashCmdList")["RIDESHARD"]
 			if type(sw) ~= "table" or type(slash) ~= "function" then sa.emblem = { none = true } return end
 			local e = { before = sw.on, dbBefore = type(W.db) == "table" and W.db.emblems }
 			if sw.on ~= true then sa.emblem = e e.notOn = true return end

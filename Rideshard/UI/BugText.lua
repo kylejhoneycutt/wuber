@@ -12,7 +12,7 @@
 -- From: Mod.netReport and the lists of settings and addons out of UI/Bug.lua (2.3.2, 2.6.5)
 --
 -- The order (the page that takes a report reads it by this, and a cut from the end leaves what matters):
---   "Wuber bug report", "Wuber <version>", "Verdict:", an empty line after it          tests/v3_shell/bugtext_test.lua holds this form
+--   "Rideshard bug report", "Rideshard <version>", "Verdict:", an empty line after it          tests/v3_shell/bugtext_test.lua holds this form
 --     "- the main cause", "Do this: one thing" (or none), "Also:" with "- a further one" (or none)
 --   what is so now, one fact a line; what says that all is well is left out
 --   the log, the newest first
@@ -1712,5 +1712,5 @@ function Mod.text()
 	if ok then return text end
 	W.Error("bug report", text)
 	local okS, why = pcall(function() return bare(W.ScrubNames(tostring(text))) end)
-	return "Rideshard bug report\nWuber " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
+	return "Rideshard bug report\nRideshard " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- the report itself could not be made (" .. (okS and why or "nor can the reason be shown") .. ")\n"
 end

@@ -1027,7 +1027,7 @@ W.LWords(function() -- (the game reads these two globals: set again when the lan
 		_G["BINDING_NAME_CLICK RideshardDriveButton:LeftButton"] = W.L["Key for the big button"]
 	end
 end)
--- the handler stays with the Gamepad UI too: Bindings.xml's "Open or close Wuber" key calls it (no SLASH_ name: no chat command)
+-- the handler stays with the Gamepad UI too: Bindings.xml's "Open/close Rideshard" key calls it (no SLASH_ name: no chat command)
 if type(SlashCmdList) == "table" then
 	SlashCmdList["RIDESHARD"] = function(msg) W.Safe("/rideshard", run, msg) end
 end

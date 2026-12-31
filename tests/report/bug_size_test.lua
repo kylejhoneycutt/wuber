@@ -93,7 +93,7 @@ test("bug report size: 40 errors, 80 addons, 30 settings and a full log fit the 
 	local text = W.UI.Bug.Report()
 	ok(chars(text) <= CAP and #text <= Mod.TEXT_MAX + 200, "within the cap: " .. chars(text))
 	local function stays(t, what)
-		for _, part in ipairs({ "Rideshard bug report\nWuber " .. W.VERSION .. "\nVerdict:\n- ", "\nGame: ", "UI scale ", "Rideshard closed and folded", "\nRole: ", "\nMe: ", "\nError ",
+		for _, part in ipairs({ "Rideshard bug report\nRideshard " .. W.VERSION .. "\nVerdict:\n- ", "\nGame: ", "UI scale ", "Rideshard closed and folded", "\nRole: ", "\nMe: ", "\nError ",
 			"error number 40", "error number 39", "error number 38", "\nSettings that differ: ", "\nOther addons: 80 loaded", "\nNetwork figures:\n", "SomeOtherAddonName80", "SIZE_EVENT_25" }) do
 			ok(has(t, part), what .. ": stays: " .. part .. "\n" .. t:sub(1, 4000))
 		end

@@ -1052,7 +1052,7 @@ function wordsOf(text)
 end
 W.PlaceWords = wordsOf
 
-local LEAD_INS = { hey = true, wuber = true, please = true, take = true, me = true, to = true, summon = true,
+local LEAD_INS = { hey = true, wuber = true, rideshard = true, please = true, take = true, me = true, to = true, summon = true,
 	port = true, go = true, i = true, want = true, need = true, a = true, ride = true }
 
 -- Every name of every place as { name, place }: the English names and nicknames, then the names the game itself gives

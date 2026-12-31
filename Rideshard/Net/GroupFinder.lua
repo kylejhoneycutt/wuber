@@ -206,7 +206,8 @@ local function handleResults()
 				local info = api.GetSearchResultInfo(ids[i])
 				if type(info) ~= "table" then return end
 				local note, leader = text(info.comment), text(info.leaderName)
-				if not note or not note:lower():find("wuber", 1, true) then return end
+				local low = note and note:lower()
+				if not low or not (low:find("wuber", 1, true) or low:find("rideshard", 1, true)) then return end
 				if not leader then return end -- a secret or missing leader name: nothing to name, nothing to count
 				local key = W.Key(leader)
 				if key == me then return end

@@ -447,14 +447,15 @@ local function heardChatLine(text, sender, chanName, chanBase)
 	if not text then return nil end
 	local low = text:lower()
 	-- a line about Wuber (an advert, an Eats line, a mention): its sender is on, whatever "No player named" said before
-	if low:find("wuber", 1, true) then
+	local named = low:find("wuber", 1, true) or low:find("rideshard", 1, true) -- (either addon: they share the network)
+	if named then
 		local who = goodName(W.CleanName(address(sender)))
 		if who then BaseMod.backOnline(W.Key(who)) end
 	end
 	-- (Wuber Eats, 2.6.0) a Mage's food line ("[Wuber Eats] ..."): never a driver advert and no hidden mention Q
 	if low:find("[wuber eats]", 1, true) then return nil end
 	if not low:find("[wuber]", 1, true) then
-		if low:find("wuber", 1, true) then mentionHeard(sender, chanName, chanBase) end
+		if named then mentionHeard(sender, chanName, chanBase) end
 		return nil
 	end
 	if isOurChannel(chanName) or isOurChannel(chanBase) then return nil end

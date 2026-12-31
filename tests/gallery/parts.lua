@@ -225,7 +225,7 @@ function Page.buttons()
 	for i, p in ipairs(signs) do p:SetParent(b) p:SetPoint("BOTTOMLEFT", (i - 1) * 168, i * 7 + 12) end
 end
 
-local REPORT = "Rideshard bug report\nWuber 3.0.0\nWindow: open, folded\nRole: rider\nRide: none\n\nWhat happened:\n(not filled in)"
+local REPORT = "Rideshard bug report\nRideshard 3.0.0\nWindow: open, folded\nRole: rider\nRide: none\n\nWhat happened:\n(not filled in)"
 function Page.boxes()
 	local b = pane(0, 360, 620, say("Boxes", "Textfelder"))
 	local y = 44

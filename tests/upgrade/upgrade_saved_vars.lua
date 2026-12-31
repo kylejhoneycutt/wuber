@@ -11,7 +11,7 @@ local function fixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.RideshardDB
+	return env.WuberDB -- (what those versions called it)
 end
 
 local function copy(v)

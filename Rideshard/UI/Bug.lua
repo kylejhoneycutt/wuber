@@ -40,7 +40,7 @@ function Bug.ScrubNames(text, extra, extraSet) return W.ScrubNames(text, extra, 
 local function textMod() return W.modules["UI.BugText"] and W.Mod("UI.BugText") or nil end
 function Bug.Report()
 	local M = textMod()
-	return M and M.text() or "Rideshard bug report\nWuber " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
+	return M and M.text() or "Rideshard bug report\nRideshard " .. tostring(W.VERSION or "?") .. "\nVerdict:\n- an update is only half there, the game must be restarted\nDo this: close the game fully and start it again; a /reload is not enough.\n"
 end
 function Bug.NetReport()
 	local M = textMod()

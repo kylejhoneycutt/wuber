@@ -216,7 +216,7 @@ screen({
 	title = "Proof words: /rideshard drive sharenotes off turns shareNotes off and says so",
 	need = function(W)
 		return type(W.Drive) == "table" and type(W.Drive.opts) == "function"
-			and type(rawget(_G, "SlashCmdList")) == "table" and type(rawget(_G, "SlashCmdList").WUBER) == "function"
+			and type(rawget(_G, "SlashCmdList")) == "table" and type(rawget(_G, "SlashCmdList").RIDESHARD) == "function"
 	end,
 	run = function(W)
 		if inCombat() then return "in combat" end
@@ -233,7 +233,7 @@ screen({
 		capturedLines = {}
 		capturing = true
 
-		local slash = rawget(_G, "SlashCmdList").WUBER
+		local slash = rawget(_G, "SlashCmdList").RIDESHARD
 		local okS, err = pcall(slash, "drive sharenotes off")
 		local afterVal = opts.shareNotes
 

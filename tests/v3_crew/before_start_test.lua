@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local C = assert(loadfile(T.dir .. "/v3_crew/setup.lua"))(T)
 local TWO = { "Eve Moss", "Finn Oakley" }
 local EVE, FINN = "eve moss", "finn oakley"
-local READY = "1g to Orgrimmar\nWuber invites and whispers riders for you."
+local READY = "1g to Orgrimmar\nRideshard invites and whispers riders for you."
 
 local function driver(o)
 	o = o or {}
