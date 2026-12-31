@@ -94,7 +94,7 @@ test("other worlds 2924: with my type not known, drivers who name one are checke
 	T.clean(w)
 end)
 
-test("other worlds 2924: Mages who name no type (every version before) are checked once while Wuber is open", function()
+test("other worlds 2924: Mages who name no type (every version before) are checked once while Rideshard is open", function()
 	local w, r = rider(7401, "EU-RP")
 	w:addBot("Near Mage", { faction = "Alliance" })
 	mage(w, r, "Far Mage")

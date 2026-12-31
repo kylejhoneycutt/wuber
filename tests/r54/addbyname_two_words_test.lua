@@ -47,7 +47,7 @@ end)
 
 -- guard: names that were refused before must stay refused, so it passes on the base too
 test("addbyname: digits, symbols, 3 words and stray spaces are still refused", function()
-	for _, bad in ipairs({ "Wuber Rock5", "Wuber R0cks", "Wuber! Rocks", "Wuber Van Rocks", "Wuber  Rocks", "A Rocks", "Wuber Abcdefghijklm", "Wuber Rocks-Fire maw" }) do
+	for _, bad in ipairs({ "Rideshard Rock5", "Rideshard R0cks", "Rideshard! Rocks", "Rideshard Van Rocks", "Rideshard  Rocks", "A Rocks", "Rideshard Abcdefghijklm", "Wuber Rocks-Fire maw" }) do
 		local w, d, s, DR = crewPage()
 		d:type(s.adder.field.edit, bad, false)
 		d:clickOn(s.adder.add) w:advance(0.5)

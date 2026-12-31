@@ -27,7 +27,7 @@ local function lastD(w, from)
 	return list[#list] and T.fields(unnumbered(list[#list])) or nil
 end
 
-test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give nothing, Wuber's beacon an empty realm (realm.name.empty71037)", function()
+test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give nothing, Rideshard's beacon an empty realm (realm.name.empty71037)", function()
 	local w = T.newWorld()
 	local d = make(w, T.ANITA, { driver = true, realm = false })
 	eq(d.env.GetRealmName(), nil, "GetRealmName")
@@ -54,7 +54,7 @@ test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give not
 end)
 
 -- What Wuber knows then: no ruleset at all; its own founder character still counts as a founder on its own screen.
-test("rec: real: realm unknown: Wuber knows no ruleset, its own founder character still counts (realm.name.empty71037)", function()
+test("rec: real: realm unknown: Rideshard knows no ruleset, its own founder character still counts (realm.name.empty71037)", function()
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = false })
 	local d = make(w, T.ANITA, { driver = true, realm = false })
@@ -86,7 +86,7 @@ test("rec: real: a founder's summon is gold when the realm is named (the referen
 end)
 
 pending("rec: real: realm unknown: a founder's summon still shows the gold portal and the crown (REC bug)",
-	"REC-02: Wuber/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
+	"REC-02: Rideshard/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
 	local w, _, r, ride = founderRide(false)
 	eq(r.W.IsFounder(T.ANITA), true, "the founder is crowned")
 	eq(r.W.FounderSummon(ride), true, "the founder's summon is gold")
@@ -96,7 +96,7 @@ end)
 -- REC bug: the founders stop being seed drivers. A rider with no contacts whispers W.SeedList() at login; with no
 -- ruleset the list is empty and the founders are never asked (nor announced to, nor is the community offered).
 pending("rec: real: realm unknown: a new rider still has the founders as seed drivers (REC bug)",
-	"REC-03: Wuber/Core/Base.lua:135 W.SeedList is {} when W.Ruleset is nil (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
+	"REC-03: Rideshard/Core/Base.lua:135 W.SeedList is {} when W.Ruleset is nil (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = false })
 	T.settle(w)

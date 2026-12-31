@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c119_reset_pos_in_combat--combat-after--phone-settings_win--pos-corner",
 	promise = "leads.c119_reset_pos_in_combat",
 	seed = 197853069,
-	seen = "You press Reset on Window position during a fight, Wuber says the window is back in its usual place, and it has not moved.",
+	seen = "You press Reset on Window position during a fight, Rideshard says the window is back in its usual place, and it has not moved.",
 	situation = { combat = "after", phone = "settings_window", pos = "corner" },
 	text = "If Settings says the window is back in its usual place, it is.",
 }))

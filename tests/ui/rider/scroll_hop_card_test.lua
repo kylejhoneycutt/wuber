@@ -2,19 +2,19 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("ui.rider.scroll_hop_card: DecideCard gates on Wuber, Mage, opt-in, resting, and scroll ready", function()
+test("ui.rider.scroll_hop_card: DecideCard gates on Rideshard, Mage, opt-in, resting, and scroll ready", function()
 	local w = T.newWorld()
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Rideshard/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Rideshard", m.W)
 	local sh = m.W.Mod("UI.Rider.ScrollHop")
 	ok(sh and type(sh.DecideCard) == "function", "UI.Rider.ScrollHop.DecideCard loaded")
 
 	eq(sh.DecideCard({ enabled = false, wuberOn = true, allowScrollHop = true, isMage = true }), nil, "hidden when disabled")
-	eq(sh.DecideCard({ enabled = true, wuberOn = false, allowScrollHop = true, isMage = true }), nil, "hidden without Wuber")
+	eq(sh.DecideCard({ enabled = true, wuberOn = false, allowScrollHop = true, isMage = true }), nil, "hidden without Rideshard")
 	eq(sh.DecideCard({ enabled = true, wuberOn = true, allowScrollHop = false, isMage = true }), nil, "hidden without driver opt-in")
 	eq(sh.DecideCard({ enabled = true, wuberOn = true, allowScrollHop = true, isMage = false }), nil, "hidden for non-Mages")
 
@@ -48,9 +48,9 @@ test("ui.rider.scroll_hop_card: HomeSlot renders card and Target arms item 21354
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Rideshard/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Rideshard", m.W)
 	m.W.scrollHop = { driver = "Bob", driverKey = "bob", fee = 5000, state = "accepted", rideId = "hopAAA" }
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end
@@ -75,9 +75,9 @@ test("ui.rider.scroll_hop_card: currentOffer discovers unbooked hop drivers and 
 	local m = T.rider(w, T.ALICE)
 	T.settle(w)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Rideshard/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Rideshard", m.W)
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end
 	m.env.GetItemCount = function(id) return id == 213548 and 1 or 0 end
@@ -131,13 +131,13 @@ test("ui.rider.scroll_hop_card: currentOffer discovers unbooked hop drivers and 
 	eq(secMod.requestMacro("bob", { name = "Bob", dest = "Orgrimmar", price = 5000 }), nil, "requestMacro rejects /use item:")
 end)
 
-test("ui.rider.scroll_hop_card: Home scroll re-syncs WuberScrollHopButton and hides when scrolled out of view", function()
+test("ui.rider.scroll_hop_card: Home scroll re-syncs RideshardScrollHopButton and hides when scrolled out of view", function()
 	local w = T.newWorld()
 	local m = T.rider(w, T.ALICE)
 	m.W.SCROLL_HOP_ON = true
-	local chunk = assert(loadfile("Wuber/UI/Rider/ScrollHop.lua"))
+	local chunk = assert(loadfile("Rideshard/UI/Rider/ScrollHop.lua"))
 	setfenv(chunk, m.env)
-	chunk("Wuber", m.W)
+	chunk("Rideshard", m.W)
 	T.settle(w)
 	m.env.UnitClass = function() return "Mage", "MAGE" end
 	m.env.IsResting = function() return true end
@@ -160,20 +160,20 @@ test("ui.rider.scroll_hop_card: Home scroll re-syncs WuberScrollHopButton and hi
 	local tpill = shMod.Target()
 	ok(tpill ~= nil, "ScrollHop.Target() returns pill")
 	local sec = m.W.UI.secure and m.W.UI.secure.scrollHop
-	ok(sec ~= nil, "WuberScrollHopButton exists")
-	ok(sec:IsShown(), "WuberScrollHopButton shown when accepted on Home")
+	ok(sec ~= nil, "RideshardScrollHopButton exists")
+	ok(sec:IsShown(), "RideshardScrollHopButton shown when accepted on Home")
 
-	-- Scroll Home past card height -> Home OnUpdate re-syncs and hides WuberScrollHopButton
+	-- Scroll Home past card height -> Home OnUpdate re-syncs and hides RideshardScrollHopButton
 	ok((m.W.UI.state.scrollMax or 0) > 200, "Home has scrollable height")
 	m.W.UI.state.scrollTarget = m.W.UI.state.scrollMax
 	w:advance(0.6)
 	ok(m.W.UI.state.scroll > 200, "Home scrolled (scroll=" .. tostring(m.W.UI.state.scroll) .. ")")
-	eq(sec:IsShown(), false, "WuberScrollHopButton hidden when scrolled out of clip view")
+	eq(sec:IsShown(), false, "RideshardScrollHopButton hidden when scrolled out of clip view")
 
-	-- Scroll back to top -> re-syncs and shows WuberScrollHopButton
+	-- Scroll back to top -> re-syncs and shows RideshardScrollHopButton
 	m.W.UI.state.scrollTarget = 0
 	w:advance(0.6)
-	ok(sec:IsShown(), "WuberScrollHopButton shown again when scrolled back into view")
+	ok(sec:IsShown(), "RideshardScrollHopButton shown again when scrolled back into view")
 
 	-- (3.0.0) the hop this player asked for stands over the drivers; one that was declined does not push them down
 	local function place(id)

@@ -28,7 +28,7 @@ end)
 
 test("v300 rider lists: the tooltip of a Whisper button says what it sends and what was written", function()
 	local w = T.newWorld()
-	local r = T.rider(w, nil, { spot = "Orgrimmar", saved = { Wuber = { heardSellers = true } } })
+	local r = T.rider(w, nil, { spot = "Orgrimmar", saved = { Rideshard = { heardSellers = true } } })
 	T.settle(w)
 	local W = r.W
 	W.db.heardSellers = true

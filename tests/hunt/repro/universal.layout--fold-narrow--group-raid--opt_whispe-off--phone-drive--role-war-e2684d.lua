@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "A layout problem (under): Raid.lua:142(Tokens.lua) text \"Raid summons are stopped\".",
 	situation = { fold = "narrow", group = "raid", opt_whisperMode = "off", phone = "drive", role = "warlock" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

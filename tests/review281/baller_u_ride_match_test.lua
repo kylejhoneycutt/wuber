@@ -1,6 +1,6 @@
--- Review of 2.8.1, note 3: a kind U (BALLER) message needs a matching ride. Driver side (Wuber/Drive/Queue.lua,
+-- Review of 2.8.1, note 3: a kind U (BALLER) message needs a matching ride. Driver side (Rideshard/Drive/Queue.lua,
 -- Mod.heardBaller): only a customer whose ride id equals the message's (both present) turns BALLER. Everyone
--- (Wuber/Net/Rides.lua, Mod.heardBaller): a U without a well-formed ride id (six letters, as W.NewRideId makes) is
+-- (Rideshard/Net/Rides.lua, Mod.heardBaller): a U without a well-formed ride id (six letters, as W.NewRideId makes) is
 -- ignored and marks nobody. Bystanders with no ride to match still show shades from the sender's own key.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

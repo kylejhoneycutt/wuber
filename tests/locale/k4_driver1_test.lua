@@ -14,7 +14,7 @@ local function client(w, german)
 	end
 	w:setLocale("deDE")
 	return w:addClient("Lockale", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE",
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { languageTest = true } },
+		allowMissing = not T.HAVE_UI, saved = { Rideshard = { languageTest = true } },
 		prepare = function(env) env.GetLocale = function() return "deDE" end end })
 end
 

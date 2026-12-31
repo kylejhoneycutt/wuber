@@ -165,7 +165,7 @@ test("r6 engine: reload (#25): after the driver's /reload a paid ride's rating a
 	-- an accepted one, in the group
 	w:inject(DAN, "R~1~danrid~Undercity~10000", "WHISPER", a)
 	w:advance(6)
-	ok(customer(a, DAN) and customer(a, DAN).wuberRide == "danrid", "Dan's Wuber ride")
+	ok(customer(a, DAN) and customer(a, DAN).wuberRide == "danrid", "Dan's Rideshard ride")
 	ok(a.W.Drive.Rank(customer(a, DAN).state) >= a.W.Drive.Rank("joined"), "Dan joined: " .. tostring(customer(a, DAN).state))
 	a = w:reload(a)
 	w:advance(3)
@@ -196,7 +196,7 @@ end)
 local function crewSaved(me, captain, crew, extra)
 	local ch = { crew = crew, captain = captain, wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { Wuber = { chars = { [key(me)] = ch } } }
+	return { Rideshard = { chars = { [key(me)] = ch } } }
 end
 
 -- Ana (captain, leads) and Bea, both Warlocks with Wuber, at Undercity
@@ -212,7 +212,7 @@ local function twoLocks(opts)
 	return w, a, b
 end
 
-test("r6 engine: farelock (#6): a Wuber rider at today's price keeps it when the driver raises the price before the join", function()
+test("r6 engine: farelock (#6): a Rideshard rider at today's price keeps it when the driver raises the price before the join", function()
 	local w = H.NewWorld({})
 	local a = driver(w, ANITA, { spot = SPOT })
 	w:addBot(DAN, { spot = "Orgrimmar", acceptsInvites = false }) -- (away a moment: the invite waits)
@@ -223,7 +223,7 @@ test("r6 engine: farelock (#6): a Wuber rider at today's price keeps it when the
 	w:inject(DAN, "R~1~danrid~Undercity~10000", "WHISPER", a)
 	w:advance(2)
 	local c = customer(a, DAN)
-	ok(c and c.wuberRide == "danrid", "Dan's Wuber ride")
+	ok(c and c.wuberRide == "danrid", "Dan's Rideshard ride")
 	eq(c.price, 10000, "the fare asked")
 	DRof(a).SetPrice(50000)
 	w:group({ ANITA, DAN })
@@ -290,10 +290,10 @@ test("r6 engine: rrsnapshot (#4): a Warlock alt that first logs in after the old
 	local a = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone",
 		saved = { RitualRides = oldDB({ service = "Giga Rides" }) } })
 	settle(w)
-	ok(DRof(a).db.imported and DRof(a).db.imported.charSeed, "the seed is kept in WuberDB")
+	ok(DRof(a).db.imported and DRof(a).db.imported.charSeed, "the seed is kept in RideshardDB")
 	local saved = w:logout(a)
 	-- the old addon is switched off now: Farra logs in for the first time
-	local f = w:addClient(FARRA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = saved.Wuber } })
+	local f = w:addClient(FARRA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = saved.Rideshard } })
 	settle(w)
 	eq(f.env.RitualRidesDB, nil, "the old addon's data isn't loaded")
 	eq(f.W.Char().price, 50000, "Farra's price")
@@ -305,7 +305,7 @@ end)
 -- the TOC has no load-order tie to the old addon; Wuber reads its data at
 -- PLAYER_LOGIN (DR.Lock is read live before that), so the load order doesn't matter
 test("r6 engine: rrmentions (#4): no OptionalDeps on the old addon; the lock and import still work (read at login)", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
+	local toc = T.readFile(T.dir .. "/../Rideshard/Rideshard.toc")
 	ok(not toc:lower():find("ritual"), "the TOC never names it")
 	local w = H.NewWorld({})
 	local c = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "1.4.1", saved = { RitualRides = oldDB() } })
@@ -315,11 +315,11 @@ test("r6 engine: rrmentions (#4): no OptionalDeps on the old addon; the lock and
 	clean(w)
 end)
 
-test("r6 engine: curse (#29): TOC metadata: Author Anita Lift, Category, X-Category, the live X-Curse-Project-ID (2.3.0)", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	ok(toc:find("\n## Author: Anita Lift\n", 1, true), "author")
+test("r6 engine: curse (#29): TOC metadata: the authors, Category, X-Category, not the original Wuber's X-Curse-Project-ID", function()
+	local toc = T.readFile(T.dir .. "/../Rideshard/Rideshard.toc")
+	ok(toc:find("\n## Author: Anita Lift (Wuber), the Rideshard contributors\n", 1, true), "author: Wuber's author stays credited")
 	ok(toc:find("\n## Category: ", 1, true) and toc:find("\n## X-Category: ", 1, true), "categories")
-	ok(toc:find("\n## X-Curse-Project-ID: 1813140\n", 1, true), "the CurseForge project id (18 Nov)")
+	ok(not toc:find("1813140", 1, true), "never the original Wuber's CurseForge project: a release would go to its page")
 	ok(not toc:find("\n# ## X-Curse-Project-ID", 1, true), "no commented placeholder left")
 end)
 
@@ -333,7 +333,7 @@ end)
 -- paths / pending (#30)
 ---------------------------------------------------------------------------
 
-test("r6 engine: pending (#30): a Wuber rider's level reaches the driver's queue row (c.wuberLabel)", function()
+test("r6 engine: pending (#30): a Rideshard rider's level reaches the driver's queue row (c.wuberLabel)", function()
 	local w = H.NewWorld({})
 	local a = driver(w, ANITA, { spot = SPOT })
 	w:addBot(DAN, { spot = "Orgrimmar" })
@@ -368,7 +368,7 @@ test("r6 engine: paths (#30): no /home/claude paths or Unix-only shell calls in 
 	end
 	eq(#bad, 0, list(bad))
 	ok(H.exists(H.RR_TOMBSTONE .. "/RitualRides.toc"), "the tombstone, repo-relative")
-	ok(#H.listFiles(H.ADDONS.Wuber .. "/Media", "tga") > 10, "H.listFiles lists Media")
+	ok(#H.listFiles(H.ADDONS.Rideshard .. "/Media", "tga") > 10, "H.listFiles lists Media")
 	local js = T.readFile(T.dir .. "/heatmap.test.js") or ""
 	ok(js:find("rmSync(dir", 1, true), "the heatmap tests remove their temp folders")
 end)
@@ -459,7 +459,7 @@ end)
 
 test("r6 engine: stagger (#9): a rider whose ride is under way sends no whispered Qs", function()
 	local w = H.NewWorld({})
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Rideshard = { favs = { ["bob stone"] = true } } } })
 	w:addBot(BOB, { spot = "Ratchet", class = "WARLOCK" })
 	settle(w, 20)
 	r.W.ride = { id = "abcdef", state = "accepted", driverKey = "anita lift", driver = ANITA, addr = ANITA, at = 0, changed = 0 }
@@ -470,10 +470,10 @@ test("r6 engine: stagger (#9): a rider whose ride is under way sends no whispere
 	r.W.ride = nil
 end)
 
-test("r6 engine: firstround (#13): with Wuber opened right after login the first whisper round goes at once", function()
+test("r6 engine: firstround (#13): with Rideshard opened right after login the first whisper round goes at once", function()
 	local w = H.NewWorld({})
 	w:addBot(BOB, { spot = "Ratchet", class = "WARLOCK" })
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Rideshard = { favs = { ["bob stone"] = true } } } })
 	w:advance(1)
 	ok(r.W.UI and r.W.UI.Toggle, "the UI")
 	r.W.UI.Toggle(true)
@@ -559,8 +559,8 @@ test("r6 engine: advert (#13): the default advert is W.AdvertText; a guild with 
 	local a = driver(w, ANITA, { spot = SPOT })
 	settle(w)
 	DRof(a).SetPrice(10000)
-	eq(DRof(a).AdvertText(), a.W.AdvertText(SPOT, 10000), "Wuber's own line, with where to get Wuber")
-	ok(DRof(a).AdvertText():find("Wuber addon", 1, true), "mentions the addon")
+	eq(DRof(a).AdvertText(), a.W.AdvertText(SPOT, 10000), "Rideshard's own line, with where to get Rideshard")
+	ok(DRof(a).AdvertText():find("Rideshard addon", 1, true), "mentions the addon")
 	w:player(ANITA).guild = "Gold Diggers"
 	local line, why = a.W.AdvertOwnText("<Gold Diggers> summons to Undercity for 1000g, whisper me")
 	ok(line, "a guild named Gold and a 4-digit fare pass: " .. tostring(why))
@@ -583,7 +583,7 @@ test("r6 engine: public (#18): a closed driver never parses buyers; [Wuber] adve
 	local real = DR.PublicWant
 	DR.PublicWant = function(...) calls = calls + 1 return real(...) end
 	w:chatFrom("Eve Long", "wtb summon uc", "CHANNEL", "Trade")
-	w:chatFrom("Rex Rival", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom("Rex Rival", "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(calls, 0, "closed: no buyer parsing")
 	ok(a.W.fallback.unconfirmed["rex rival"] or a.W.fallback.advertHeard["rex rival"], "the advert is a driver hint")
@@ -653,7 +653,7 @@ test("r6 engine: resume (#17): a crew mate's Resume clears the away marks, invit
 	clean(w)
 end)
 
-test("r6 engine: helperpause (#17): a helper's window can't pause (mini button, minimap, /wuber drive pause all end here)", function()
+test("r6 engine: helperpause (#17): a helper's window can't pause (mini button, minimap, /rideshard drive pause all end here)", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = crewSaved(ANA, "", { { name = PIA or "Pia Rose", role = "helper", app = true } }) })
 	local p = w:addClient("Pia Rose", { spot = SPOT, class = "PRIEST", saved = crewSaved("Pia Rose", ANA, { { name = ANA, role = "lock", app = true } }) })
@@ -806,7 +806,7 @@ test("r6 engine: flight costs: what a flight master showed, else the game's own 
 	eq(W.FlightSeen(nil, "Gadgetzan"), 2345, "what the flight master showed is kept")
 	eq(W.FlightSeen("Ratchet", "Orgrimmar"), 610)
 	eq(select(3, W.FlightCost("Ratchet", "Everlook")), "table", "a node this map can't reach: the game's list price")
-	ok(W.db.flights["H|ratchet|gadgetzan"], "account-wide in WuberDB, per faction (review 2.2 #11)")
+	ok(W.db.flights["H|ratchet|gadgetzan"], "account-wide in RideshardDB, per faction (review 2.2 #11)")
 	local info = W.FlightInfo("Gadgetzan")
 	ok(info and info.cost == 840 and info.exact == 1 and info.from == "Ratchet", "W.FlightInfo")
 	-- a trip the table can't route (e.g. after a patch): the seen price

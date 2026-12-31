@@ -30,7 +30,7 @@ local function whereTo(lost) return function(w)
 	P.answer(w, r)
 	r:clickText(r.W.PlaceLabel(PLACE)) -- the tile
 	w:advance(1)
-	P.clickWords(r, "Summon me", "WuberRequestButton")
+	P.clickWords(r, "Summon me", "RideshardRequestButton")
 	w:advance(0.3)
 	eq(r.W.Booking.State().place, PLACE, "booked")
 	P.finish(w, d2, r, 11000, 5)

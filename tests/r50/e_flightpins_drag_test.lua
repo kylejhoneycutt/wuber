@@ -58,11 +58,11 @@ local function dragVia(pick)
 	return bad
 end
 
-test("r50 E H24-04: a drag by the pill leaves no price tag under Wuber", function()
+test("r50 E H24-04: a drag by the pill leaves no price tag under Rideshard", function()
 	ok(not dragVia(function(s) return s.phone.island end), "tag under the window after the pill drag")
 end)
 
-test("r50 E H24-04: a drag by the status bar leaves no price tag under Wuber", function()
+test("r50 E H24-04: a drag by the status bar leaves no price tag under Rideshard", function()
 	ok(not dragVia(function(s) return s.phone.status end), "tag under the window after the status bar drag")
 end)
 

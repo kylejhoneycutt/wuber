@@ -7,7 +7,7 @@
 --   --no-channel S [0.7, share of players who cannot hear the channel]  --mode silent|refused [silent]
 --   --driver-share S [0.02]  --rider-share S [0.10]  --stay N [30, minutes a driver stays]  --look N [3]
 --   --founder [off: one more player, a creator character, open all run]  --famous S [0.9]  --warlocks S [0.25]
---   --addon-dir <folder that holds Wuber.toc>  the code under test [this checkout's Wuber folder]
+--   --addon-dir <folder that holds Rideshard.toc>  the code under test [this checkout's Wuber folder]
 --   --old-dir <folder> --old-share S [0]  that share of the players load the addon from the old folder (mixed versions)
 --   --old-as-built                        the old folder runs with its own switches (a release with Leylines on), floor lowered as for the new
 --   --rings on|off|lists [off]  load the others with W.RINGS_ON = true (lists: and W.RINGS_LISTS_ON = true; off: both false); harmless on code

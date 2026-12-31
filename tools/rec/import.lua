@@ -364,7 +364,7 @@ IMP.FACTS = {
 			add("channels", "reload", { n = at.d.n })
 		end
 	end },
-	-- whether the session has Wuber's settings ("settings" snapshot: WuberDB's scalars)
+	-- whether the session has Wuber's settings ("settings" snapshot: RideshardDB's scalars)
 	{ "settings", function(fx, add)
 		add("settings", "known", firstSnap(fx, "settings", function(d) return type(d.db) == "table" end) ~= nil)
 	end },

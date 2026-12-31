@@ -88,7 +88,7 @@ def main(argv=None):
     for bid, proof, status in bugs:
         repro = find_repro(proof, status, repo)
         if repro:
-            cmd = [a.lua, repro, "--addon", os.path.join(repo, "Wuber")]
+            cmd = [a.lua, repro, "--addon", os.path.join(repo, "Rideshard")]
             if a.dry:
                 ran += 1
                 print("%s: would run %s" % (bid, " ".join(cmd)))

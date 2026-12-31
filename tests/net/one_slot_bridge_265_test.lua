@@ -104,7 +104,7 @@ test("one-slot swap: every driver on 2.6.4: a one-slot rider keeps her slot for 
 	d.W.SetDriving(true)
 	w:advance(10)
 	ok(lists(r, ANITA), "a driver who opens is listed within 10 s" .. diag(r))
-	ok(o.most <= 1, "never two Wuber names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 1, "never two Rideshard names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldPlace, "WuberNet never a place")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)
@@ -154,7 +154,7 @@ test("one-slot swap: a one-slot rider who lists nobody and heard 2.6.4 lately: n
 	end
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
 	ok(out <= 15, "in her faction name all the time but for the moment of a walk (" .. out .. " s out)" .. diag(r))
-	ok(o.most <= 1, "never two Wuber names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 1, "never two Rideshard names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)

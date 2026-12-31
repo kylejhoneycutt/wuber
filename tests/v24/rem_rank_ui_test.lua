@@ -5,7 +5,7 @@ local H = T.H
 local S = H.state
 
 local KEY = "anita lift"
-local TIP_BODY = "73 verified summons. A summon is verified when a rider who asked through Wuber arrives by it."
+local TIP_BODY = "73 verified summons. A summon is verified when a rider who asked through Rideshard arrives by it."
 
 local function resolve(v, f)
 	if type(v) == "function" then return v(f) end
@@ -54,7 +54,7 @@ end
 -- 1. the chip in the rider's list
 ---------------------------------------------------------------------------
 
-test("v24 ranks ui: a driver with 73 summons has the Black Cab medal, and 73 in the tooltip; count 0 or an old Wuber has none", function()
+test("v24 ranks ui: a driver with 73 summons has the Black Cab medal, and 73 in the tooltip; count 0 or an old Rideshard has none", function()
 	local w, d, r = world(73)
 	local c = card(r)
 	ok(c and c.medal and H.visible(c.medal), "the row has the title's medal")
@@ -251,7 +251,7 @@ test("v24 ranks ui: the driver's own line on the wide Drive page, with its words
 				ok(Tr.l >= C.l - 0.5 and Tr.l + Tr.w <= C.l + C.w + 0.5 and Tr.b >= C.b - 0.5 and Tr.b + Tr.h <= C.b + C.h + 0.5, case[1] .. ": the line is inside its card")
 			end
 			local body = resolve(card.wuberTip.text, card)
-			ok(body:find("Verified summons count once a rider who asked through Wuber arrives by your summon", 1, true), case[1] .. ": the tip's words")
+			ok(body:find("Verified summons count once a rider who asked through Rideshard arrives by your summon", 1, true), case[1] .. ": the tip's words")
 			if case[1] == 99999 then
 				ok(not body:find("next title", 1, true), "no next title on the top rung")
 			else
@@ -413,7 +413,7 @@ test("v24 ranks ui: a real click where the pill is posts the brag line to the gu
 	local w, d = cardUp(10, 2, "Cabbie", "Night Watch")
 	local pill = pillOf(d)
 	ok(pill, "the pill shows")
-	local b = d.env.WuberShareButton
+	local b = d.env.RideshardShareButton
 	ok(b:IsVisible(), "the secure button is over the card's pill")
 	local hit = d:clickOn(pill)
 	eq(hit, b, "a click where the pill is lands on the secure share button")
@@ -460,7 +460,7 @@ test("v24 ranks ui: a rung already bragged about shows the card without the pill
 	openCard(w, d)
 	shownTexts(d, "New title", "Cabbie")
 	ok(not pillOf(d), "no pill")
-	ok(not d.env.WuberShareButton:IsVisible(), "no overlay")
+	ok(not d.env.RideshardShareButton:IsVisible(), "no overlay")
 	T.clean(w)
 end)
 
@@ -486,7 +486,7 @@ end)
 test("v24 ranks ui: in combat nothing is posted and the secure button is not shown, hidden or moved; a card due waits for the fight to end", function()
 	-- the card up, then the fight
 	local w, d = cardUp(10, 2, "Cabbie", "Night Watch")
-	local b = d.env.WuberShareButton
+	local b = d.env.RideshardShareButton
 	local pill = sharePill(d)
 	ok(pill and b:IsVisible(), "the card and its overlay are up")
 	local function snap()
@@ -521,7 +521,7 @@ test("v24 ranks ui: in combat nothing is posted and the secure button is not sho
 	T.clean(w)
 	-- the card due in a fight
 	local w2, d2 = driver(10, "Night Watch")
-	local b2 = d2.env.WuberShareButton
+	local b2 = d2.env.RideshardShareButton
 	-- (fga B) GetCenter gives no value on an unplaced frame, so it is parenthesised for tostring
 	local before2 = ("%s|%s"):format(tostring(b2:IsShown()), tostring((b2:GetCenter())))
 	w2:enterCombat(d2)
@@ -554,7 +554,7 @@ test("v24 ranks ui: a share pill registered without opts.guild still posts to th
 	local pill = W.Theme.Pill(tab, "Share", "dark", 140, 40)
 	pill:SetPoint("BOTTOM", tab, "BOTTOM", 0, 20)
 	pill:SetFrameLevel(tab:GetFrameLevel() + 50)
-	local LINE = "Summoned to Undercity by Anita with Wuber - 9 min saved."
+	local LINE = "Summoned to Undercity by Anita with Rideshard - 9 min saved."
 	W.UI.Share.Register(pill, function() return LINE end, { label = "Share" })
 	w:group({ T.TESTCHAR, "Sly Fox" })
 	w:advance(1.5)
@@ -562,7 +562,7 @@ test("v24 ranks ui: a share pill registered without opts.guild still posts to th
 	eq(W.UI.Share.Macro(pill), "/p " .. LINE, "the party macro, not /g")
 	r:hoverOn(pill) -- (3.0.0: the page has a share button of its own; the overlay goes to the one the player points at)
 	w:advance(0.1)
-	r:click(r.env.WuberShareButton)
+	r:click(r.env.RideshardShareButton)
 	eq(#(w.groupPosts or {}), 1, "one party post")
 	eq(w.groupPosts[1].text, LINE, "the line")
 	eq(#posts(w), 0, "nothing to the guild")

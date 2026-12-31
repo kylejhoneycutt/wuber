@@ -12,7 +12,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function lock(n) return { name = n, role = "lock", app = true } end
 local function build() return H.NewWorld({ latency = 0.1 }):addClient("Zed Low", { class = "MAGE" }).W.Build() end
 local function card(c)
-	local f = rawget(c.env, "WuberCrewOffer")
+	local f = rawget(c.env, "RideshardCrewOffer")
 	return f and f:IsVisible() and (f:GetAlpha() or 1) > 0.5 and f or nil
 end
 local function captain(c) return c.W.Drive.char().captain end
@@ -36,7 +36,7 @@ local function windows(o)
 		local s = { coach = true }
 		for k, v in pairs(o.db and o.db[n] or {}) do s[k] = v end
 		s.chars = { [key(n)] = o.chars and o.chars[n] or { wizard = true, price = 10000 } }
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = s } })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Rideshard = s } })
 		group[i] = n
 	end
 	for _, n in ipairs(PAT) do w:addBot(n, { spot = "Undercity", class = "ROGUE" }) group[#group + 1] = n end
@@ -104,12 +104,12 @@ end
 
 test("crew link 2915: the marks an older version saved are forgotten once, all but the one known to be right; a certain refusal stays saved", function()
 	local w = H.NewWorld({ latency = 0.1 })
-	local a = w:addClient(A, { class = "WARLOCK", saved = { Wuber = { blockedBuild = { [build()] = { invite = true, chat = true, trade = true } } } } })
+	local a = w:addClient(A, { class = "WARLOCK", saved = { Rideshard = { blockedBuild = { [build()] = { invite = true, chat = true, trade = true } } } } })
 	w:advance(3)
 	eq(a.W.IsBlocked("invite"), false) eq(a.W.IsBlocked("chat"), false)
 	eq(a.W.IsBlocked("trade"), true, "the game forbids it")
-	a:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
-	a.W.Try("chat", function() a:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "UNKNOWN()") end)
+	a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "InviteUnit()")
+	a.W.Try("chat", function() a:fire("ADDON_ACTION_FORBIDDEN", "Rideshard", "UNKNOWN()") end)
 	a = w:reload(a) w:advance(3)
 	for _, cap in ipairs({ "invite", "chat", "trade" }) do eq(a.W.IsBlocked(cap), true, cap .. " is still off after a /reload") end
 	T.clean(w)
@@ -122,9 +122,9 @@ for _, cap in ipairs({ "invite", "chat", "comm" }) do
 		local a = w:addClient(A, { class = "WARLOCK" })
 		w:advance(3)
 		local function refused()
-			a.W.Try(cap, function() if cap == "comm" then a:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end end)
+			a.W.Try(cap, function() if cap == "comm" then a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") end end)
 			w:advance(0.1)
-			if cap ~= "comm" then a:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end
+			if cap ~= "comm" then a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") end
 		end
 		refused()
 		eq(a.W.IsBlocked(cap), true, "it rests")
@@ -134,7 +134,7 @@ for _, cap in ipairs({ "invite", "chat", "comm" }) do
 		eq(a.W.IsBlocked(cap), true, "it rests again")
 		a = w:reload(a) w:advance(3)
 		eq(a.W.IsBlocked(cap), false, "and after a /reload")
-		eq(next(a.env.WuberDB.blockedBuild[a.W.Build()] or {}), nil, "nothing saved")
+		eq(next(a.env.RideshardDB.blockedBuild[a.W.Build()] or {}), nil, "nothing saved")
 		T.clean(w)
 	end)
 end
@@ -156,13 +156,13 @@ test("crew link 2915: a call the game really forbids is not tried over and over"
 	local tries = {}
 	for _ = 1, 3600 do -- (an hour, asked every second)
 		for _, cap in ipairs({ "chat", "comm" }) do
-			a.W.Try(cap, function() tries[cap] = (tries[cap] or 0) + 1 a:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end)
+			a.W.Try(cap, function() tries[cap] = (tries[cap] or 0) + 1 a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") end)
 		end
 		w:advance(0.6)
 		local late
 		a.W.Try("invite", function() tries.invite, late = (tries.invite or 0) + 1, true end)
 		w:advance(0.1)
-		if late then a:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end
+		if late then a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") end
 		w:advance(0.3)
 	end
 	eq(tries.chat, 1, "whispers in an hour")
@@ -176,7 +176,7 @@ test("crew link 2915: crew messages refused for a while (a battleground): what w
 	local api, refuse = a.env.C_ChatInfo, true
 	local send, calls = api.SendAddonMessage, 0
 	api.SendAddonMessage = function(prefix, ...)
-		if refuse and prefix == "WUBERT" then calls = calls + 1 a:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") return end
+		if refuse and prefix == "WUBERT" then calls = calls + 1 a:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") return end
 		return send(prefix, ...)
 	end
 	ask(w, a, B)
@@ -228,14 +228,14 @@ test("crew link 2915: an own Warlock who was summoned, paid nothing and left is 
 	local stranger = { key = key("Sam Stone"), name = "Sam Stone", state = "arrived", tries = 1, price = 10000, caster = key(B), at = b.env.GetTime() }
 	b.W.Drive.NonPayer(stranger)
 	ok(blocked(b, "Sam Stone"), "a stranger who does the same is blocked, as before")
-	for _, x in ipairs(cs) do x.env.SlashCmdList.WUBER("drive team leave") w:advance(1) end
+	for _, x in ipairs(cs) do x.env.SlashCmdList.RIDESHARD("drive team leave") w:advance(1) end
 	ask(w, a, B, C)
 	yes(w, b, c)
 	linked(a, b, c)
 	T.clean(w)
 end)
 
-test("crew link 2915: blocked by Wuber itself in an older version: the card comes, says so, and Yes takes them off the list", function()
+test("crew link 2915: blocked by Rideshard itself in an older version: the card comes, says so, and Yes takes them off the list", function()
 	local drive = function() return { drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } } end
 	local w, a, b, c = windows({ db = { [B] = drive(), [C] = drive() } })
 	ask(w, a, B, C)
@@ -261,7 +261,7 @@ test("crew link 2915: No on that card leaves the block, and a player blocked by 
 	ask(w, a, B, C)
 	eq(card(c), nil, "blocked by hand, never in a crew: no card")
 	ok(blocked(c, A), "and the block stands")
-	ok(card(b), "blocked by Wuber: a card")
+	ok(card(b), "blocked by Rideshard: a card")
 	b:clickOn(card(b).no)
 	w:advance(3)
 	ok(blocked(b, A), "No changes nothing")
@@ -316,7 +316,7 @@ test("crew link 2915: a /reload in the asked window, or in the asking one, loses
 	T.clean(w)
 end)
 
-for _, up in ipairs({ "WuberTipCard" }) do
+for _, up in ipairs({ "RideshardTipCard" }) do
 	test("crew link 2915: another card of ours that is left open does not hold the question back (" .. up .. ")", function()
 		local w, a, b = windows()
 		local f = b.env.CreateFrame("Frame", up, b.env.UIParent)
@@ -487,14 +487,14 @@ test("crew link 2915: two captains, only one lists the other: one window has the
 		eq(a.W.Drive.Plan().title, "Summon Fay", "the leader's button")
 		eq(b.W.Drive.Plan().title, "Summon Fay", "the other one's")
 		b.W.Drive.Button.Refresh()
-		b:clickOn(b.env.WuberDriveButton)
+		b:clickOn(b.env.RideshardDriveButton)
 		w:advance(2)
 		ok(a.W.Drive.Plan().title ~= "Summon Fay", "not the same rider twice: " .. tostring(a.W.Drive.Plan().title))
 		T.clean(w)
 	end
 end)
 
-test("crew link 2915: one I added without Wuber keeps the turn: asked in chat, whatever their own window says", function()
+test("crew link 2915: one I added without Rideshard keeps the turn: asked in chat, whatever their own window says", function()
 	local w, a = windows({ names = { A, B }, chars = {
 		[A] = { wizard = true, price = 10000, caster = B, summoners = { B, A }, crew = { { name = B, role = "lock", app = false } } } } })
 	a.W.Drive.SetOpt("chooseCaster", true) -- (3.0.0: an order counts only while the driver chooses who summons)
@@ -519,13 +519,13 @@ test("crew link 2915: a raid pick of another captain who lists me summons at onc
 	T.clean(w)
 end)
 
-test("crew link 2915: '/wuber drive team leave' takes everybody off the list, not every second one", function()
+test("crew link 2915: '/rideshard drive team leave' takes everybody off the list, not every second one", function()
 	local w, a, b, c = windows({ chars = {
 		[A] = { wizard = true, price = 10000, crew = { lock(B), lock(C), { name = PAT[1], role = "helper", app = false }, { name = PAT[2], role = "helper", app = false } } },
 		[B] = { wizard = true, price = 10000, captain = A, crew = { lock(A), lock(C) } },
 		[C] = { wizard = true, price = 10000, captain = A, crew = { lock(A), lock(B) } } } })
 	eq(#a.W.Drive.char().crew, 4)
-	a.env.SlashCmdList.WUBER("drive team leave")
+	a.env.SlashCmdList.RIDESHARD("drive team leave")
 	w:advance(4)
 	eq(crewOf(a), "")
 	eq(captain(b), "") eq(captain(c), "")

@@ -10,19 +10,19 @@ Players pay each other in game gold. Wuber never puts gold in a trade and never 
 
 1. Download the latest release zip from [Wuber's CurseForge page](https://www.curseforge.com/wow/addons/wuber).
 2. Unzip it so that the folder `Wuber` sits inside your game's `Interface\AddOns` folder.
-3. Start the game, tick Wuber on the AddOns list and type `/wuber`.
+3. Start the game, tick Wuber on the AddOns list and type `/rideshard`.
 
 Some features in this release depend on a new addon file. After installing or updating, exit the game completely and start it again; a `/reload` is not enough. Entries in this guide marked **(full restart)** need that. If you only reload, Wuber shows "Restart the game to finish updating Wuber." instead of an error. Everything else works after a `/reload`, but because the whole update ships together, one full restart covers everything.
 
 After an update:
 
 - Wuber opens nothing by itself, except for a ride, a payment, an invite, an alert you asked for or a warning, and the card beside the flight master's map.
-- The short guide comes when you ask for it: Settings, Help, "How Wuber works", "Replay". `/wuber tips` shows a tip.
+- The short guide comes when you ask for it: Settings, Help, "How Wuber works", "Replay". `/rideshard tips` shows a tip.
 - What you earned (a milestone, a level, a new title) is said in one small line in the Wuber window, the next time you open it.
 
 ## 3. Your first ride (riders)
 
-**How to open Wuber.** Type `/wuber` (or `/ride`), click the minimap button, or use the key set in the game's Key Bindings list, "Wuber" section, "Open or close Wuber" (**full restart**). The minimap button is on by default. Left-click it to open or close Wuber, and drag it to move it. `/wuber minimap` shows or hides it, and the "Ask or search" box in Settings finds it too.
+**How to open Wuber.** Type `/rideshard` (or `/ride`), click the minimap button, or use the key set in the game's Key Bindings list, "Wuber" section, "Open or close Wuber" (**full restart**). The minimap button is on by default. Left-click it to open or close Wuber, and drag it to move it. `/rideshard minimap` shows or hides it, and the "Ask or search" box in Settings finds it too.
 
 Ride, Trips, Drive and Eats are tabs at the bottom; Eats is where you order food and water from Mages. The Settings cog and the close button are at the top right. Gold is for prices and for the one main button on a screen, violet is for what you picked, and red is the only warning colour.
 
@@ -52,7 +52,7 @@ Trips counts paid rides only. Clicking the line of a new milestone opens Trips. 
 
 Warlocks run a shift from the Drive tab at the bottom of Wuber.
 
-1. **Get your clickers, then set your price and place.** The first time, the Drive tab says who is with you and who is missing. Invite your clickers to your group; when there are enough, the big button says "Start". "Find clickers" is on your crew page while you are missing clickers: Wuber asks players who can click, and you choose whom to invite. Players who want to click press "I can click" on the Drive tab. It makes everybody listed there your clicker and opens you for riders. A clicker who runs Wuber sees whose crew it is and presses "Yes" once. If something is in the way, such as a clicker who is too far away, the page says so before you press Start. The price and place sheet has "My price" (type an amount such as `1g` or `1g 50s`, then press Enter or click Save; the lowest is 1g) and "Summon to" with two choices: "Where I stand" (riders are summoned to wherever you are standing) or "Choose" (pick a place by name; it stays the same wherever you stand). `/wuber price 1g` sets the price from chat.
+1. **Get your clickers, then set your price and place.** The first time, the Drive tab says who is with you and who is missing. Invite your clickers to your group; when there are enough, the big button says "Start". "Find clickers" is on your crew page while you are missing clickers: Wuber asks players who can click, and you choose whom to invite. Players who want to click press "I can click" on the Drive tab. It makes everybody listed there your clicker and opens you for riders. A clicker who runs Wuber sees whose crew it is and presses "Yes" once. If something is in the way, such as a clicker who is too far away, the page says so before you press Start. The price and place sheet has "My price" (type an amount such as `1g` or `1g 50s`, then press Enter or click Save; the lowest is 1g) and "Summon to" with two choices: "Where I stand" (riders are summoned to wherever you are standing) or "Choose" (pick a place by name; it stays the same wherever you stand). `/rideshard price 1g` sets the price from chat.
 2. **Open your shift.** Once you have a crew, the button on the Drive tab reads "Open"; click it, and it reads "Stop driving" while you are open. (If you run raid summons, it reads "Start" and "Stop".) Opening works after a fight, not during one. In Simple mode, Drive shows the hero card, the big button and your queue. The hero card and the big button sit in the same place in Simple and Advanced mode. "Post to party" no longer sits below the window while the shift card moves. "Your badge" in Settings shows what is really drawn.
 3. **Fill the queue.** Riders join by booking in Wuber or by whispering you.
    - Auto mode is careful. It invites by itself only when a whisper clearly asks for a ride. Anything it is not sure about waits in your list as a lead you can click. **(full restart)**
@@ -75,7 +75,7 @@ Drive, Earnings and Trips have cleaner charts, a clearer "Best hours" grid and a
 
 Wuber now starts in Simple mode. Riders see the drivers and one main button. Drivers see the big button and their queue.
 
-Everything else is one switch away: Settings, "Advanced mode" (its description reads "Every setting, and Wuber's extra tools."), or type `/wuber advanced`. The command switches between the two modes each time you type it, and says "Advanced mode: on." or "Advanced mode: off." Settings are shorter and grouped in Simple mode. Related switches share one row, and the search box still finds the Advanced ones and tells you where they are.
+Everything else is one switch away: Settings, "Advanced mode" (its description reads "Every setting, and Wuber's extra tools."), or type `/rideshard advanced`. The command switches between the two modes each time you type it, and says "Advanced mode: on." or "Advanced mode: off." Settings are shorter and grouped in Simple mode. Related switches share one row, and the search box still finds the Advanced ones and tells you where they are.
 
 Switching changes none of your settings, ends no ride and closes no driver. On Drive, the hero card and the big button sit in the same place in both modes, so switching modes in a fight moves nothing.
 
@@ -126,20 +126,20 @@ Settings are shorter and grouped. Resetting a window position, the big button's 
 - **"Note for riders"** (Settings, Driving; empty, so nothing is added, until you type one; 32 letters at most): a short line riders read after your place while you are open, for example a line about free rides for guildies. The line under the box says "Every Wuber user on your realm and faction sees this while you are open." A note with a link, a colour code or gold selling is refused with the reason shown, and the note you had stays. A new note sends no message of its own: the next regular beacon carries it. If your beacon is full the row says "Not sent right now: your beacon is full".
 - **"What riders see about you"** (Settings, Driving, above "List me in Wuber's starter list"): says in full what other Wuber players can see about you while you are open as a driver, and that while you are closed your Wuber sends nothing about you (riders' Wuber still passes your name on for a while: 30 minutes after it last heard you, 24 hours unless you turn off the starter list, 30 days for a founder's). "List me in Wuber's starter list" off also keeps your place out of riders' "Seen in the last 48 hours" counts.
 - **"Show my GLOW UP"** and **"Show GLOW UP on other players"** (Settings, Riding; both on until you turn them off) **(full restart; not yet proven in the real game)**: GLOW UP lights up a driver whose riders tip. A ride with a tip of 10% of the fare or more adds one bar (a BALLER MODE tip adds three). The bars make four tiers, LIT, GLOWING, BLAZING and SUPERNOVA. From the first tipped ride the driver has five gold stars over their head, and each tier adds more on top: a soft glow, then a gold beam and pulsing stars, then an amber aura, rising sparks and stars circling the head, then searchlights, a starburst, spark rings and fast white-gold stars. As a driver you see a chip on your console with your tier (at SUPERNOVA, the minutes it still lasts on the road); hover it to see your ten bars and how many tipped rides lead to the next tier. Bars never fade below SUPERNOVA, open or closed. SUPERNOVA lasts 60 minutes on the road, each tipped ride adds 10 more (2 hours at most), then you are BLAZING again. A ride with no tip changes nothing and is never mentioned. "Show my GLOW UP" off: no glow on you for anyone (Wuber keeps counting, so switching it back on shows what you earned). "Show GLOW UP on other players" off: no stars over other drivers' heads; the small badges in lists stay. Reduce motion: five still stars. Needs friendly nameplates on; hidden in combat and inside instances.
-- **"Badges over heads"** and **"Your badge"** (Settings): show the true state of overhead badges and of your own badge, including after `/wuber emblem off`.
+- **"Badges over heads"** and **"Your badge"** (Settings): show the true state of overhead badges and of your own badge, including after `/rideshard emblem off`.
 - **"Open Wuber settings"**: a button under the game's Options, AddOns. **(full restart)**
 
 ## 9. Commands
 
-- `/wuber` (also `/ride`): opens or closes the Wuber window. `/wuber help`, or any word Wuber does not know, opens Settings. With the game's Gamepad UI turned on, Wuber leaves out these commands (see section 10).
-- `/wuber advanced`: switches Advanced mode on or off, without changing your settings, rides or shifts.
-- `/wuber tips`: shows a tip. **(full restart)**
-- `/wuber why`: says what Wuber is hiding right now and why, or "Nothing is hidden right now."
-- `/wuber updates on` or `/wuber updates off`: turns the "a newer Wuber is out" line in your chat (at most once a day) on or off. `/wuber updates` alone says which it is now. Wuber learns of newer versions from messages other Wuber players already send; it sends nothing extra for this.
-- `/wuber emblem on` and `/wuber emblem off`: show or hide the overhead badges ("Badges over heads" in Settings follows). `/wuber emblem` alone lists the other choices.
-- `/wuber minimap`: shows or hides the minimap button.
-- `/wuber price 1g`: shows or sets your price as a driver.
-- `/wuber bug`: opens "Bug report".
+- `/rideshard` (also `/ride`): opens or closes the Wuber window. `/rideshard help`, or any word Wuber does not know, opens Settings. With the game's Gamepad UI turned on, Wuber leaves out these commands (see section 10).
+- `/rideshard advanced`: switches Advanced mode on or off, without changing your settings, rides or shifts.
+- `/rideshard tips`: shows a tip. **(full restart)**
+- `/rideshard why`: says what Wuber is hiding right now and why, or "Nothing is hidden right now."
+- `/rideshard updates on` or `/rideshard updates off`: turns the "a newer Wuber is out" line in your chat (at most once a day) on or off. `/rideshard updates` alone says which it is now. Wuber learns of newer versions from messages other Wuber players already send; it sends nothing extra for this.
+- `/rideshard emblem on` and `/rideshard emblem off`: show or hide the overhead badges ("Badges over heads" in Settings follows). `/rideshard emblem` alone lists the other choices.
+- `/rideshard minimap`: shows or hides the minimap button.
+- `/rideshard price 1g`: shows or sets your price as a driver.
+- `/rideshard bug`: opens "Bug report".
 
 ## 10. Troubleshooting
 
@@ -147,13 +147,13 @@ Settings are shorter and grouped. Resetting a window position, the big button's 
 
 **Escape does not close the window at once.** Escape closes the top sheet first (for example the rider menu or Bug report), and the next Escape closes the window.
 
-**A tip or the card beside the flight map did not open.** Tips come only when you ask for one. The card never shows in combat or in a cinematic, and not with "No pop-ups" on (Settings, Riding). Type `/wuber why` to see what is hidden and why.
+**A tip or the card beside the flight map did not open.** Tips come only when you ask for one. The card never shows in combat or in a cinematic, and not with "No pop-ups" on (Settings, Riding). Type `/rideshard why` to see what is hidden and why.
 
-**"AddOn blocked" or "This account can't send addon messages".** With the game's Gamepad UI turned on, Wuber no longer causes "AddOn blocked" messages on the world map. In that mode Wuber also leaves out its `/wuber` command, its Escape-closes-the-window entry and its map opening, so the game does not blame it. If you play with the mouse you see no change. In a raid or boss fight, Wuber holds its hidden addon messages and sends them afterwards, so the game's "This account can't send addon messages" no longer appears.
+**"AddOn blocked" or "This account can't send addon messages".** With the game's Gamepad UI turned on, Wuber no longer causes "AddOn blocked" messages on the world map. In that mode Wuber also leaves out its `/rideshard` command, its Escape-closes-the-window entry and its map opening, so the game does not blame it. If you play with the mouse you see no change. In a raid or boss fight, Wuber holds its hidden addon messages and sends them afterwards, so the game's "This account can't send addon messages" no longer appears.
 
 **A text or a control looks cut off.** Long names and notes wrap instead of being cut off. A long toast message widens to fit a long word and stays on the screen. A cut-off label shows its whole text first in its tooltip. "Tell me when one opens" and "Raid summons" are no longer cut off.
 
-**Bug report.** The first row of Settings opens it, or `/wuber bug`. The whole report is ready and selected: press Ctrl+C (Cmd+C on a Mac) and paste it at wuber.io/bug. It holds no names of other players and no chat, and nothing is sent by itself. Escape closes it.
+**Bug report.** The first row of Settings opens it, or `/rideshard bug`. The whole report is ready and selected: press Ctrl+C (Cmd+C on a Mac) and paste it at wuber.io/bug. It holds no names of other players and no chat, and nothing is sent by itself. Escape closes it.
 
 ## 11. Not yet proven in the real game
 

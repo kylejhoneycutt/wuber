@@ -17,7 +17,7 @@ local function onScreen(r, what)
 end
 
 local function check(saved, label)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Rideshard = H.ADDONS.Rideshard })
 	local okRun, err = pcall(function()
 		local w = T.newWorld()
 		local r = T.rider(w, T.TESTCHAR, { screenW = SW, screenH = SH, saved = saved })
@@ -39,7 +39,7 @@ local function check(saved, label)
 		for _, p in ipairs(E.check(r, label)) do
 			if p.kind == "offscreen" then off[#off + 1] = p.what .. " " .. p.detail end
 		end
-		eq(#off, 0, label .. ": nothing of Wuber's off the screen (" .. table.concat(off, "; ") .. ")")
+		eq(#off, 0, label .. ": nothing of Rideshard's off the screen (" .. table.concat(off, "; ") .. ")")
 		T.clean(w)
 		return n
 	end)
@@ -56,5 +56,5 @@ end)
 -- right edge 60 px from the screen's edge in shot 112126_000951, as that place says)
 test("rec: real: a 1350 x 1060 screen: the real saved place (BOTTOMRIGHT -48, 44) keeps the phone on it", function()
 	if not T.HAVE_UI then return end
-	check({ Wuber = { pos = { "BOTTOMRIGHT", "BOTTOMRIGHT", -48, 44 } } }, "saved place")
+	check({ Rideshard = { pos = { "BOTTOMRIGHT", "BOTTOMRIGHT", -48, 44 } } }, "saved place")
 end)

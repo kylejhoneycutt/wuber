@@ -65,7 +65,7 @@ test("helper nolist 290: a file with only the feedbackSent line is 'nolist'", fu
 	T.clean(w)
 end)
 
-test("helper nolist 290: no file, or a file Wuber cannot read, is still 'none'", function()
+test("helper nolist 290: no file, or a file Rideshard cannot read, is still 'none'", function()
 	local w = T.newWorld({ realm = PVP })
 	local c = client(w, nil)
 	eq(c.W.HelperStatus(), "none", "no WuberHelperData at all")

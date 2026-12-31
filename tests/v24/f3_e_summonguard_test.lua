@@ -31,7 +31,7 @@ local function setup(opts)
 	w:advance(3)
 	local c = DR.Find("Dan Moss")
 	ok(c and c.state == "joined", "Dan is in the group, ready to summon: " .. tostring(c and c.state))
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	eq(DR.Plan().title, "Summon Dan", "control: the button offers Dan's summon")
 	return w, lock, DR, c, b
@@ -93,13 +93,13 @@ test("v24 f3 e summon guard: the next rider is summoned instead", function()
 	T.clean(w)
 end)
 
-test("v24 f3 e summon guard: a rider with Wuber is guarded too, and so is the call to a Warlock without Wuber", function()
+test("v24 f3 e summon guard: a rider with Rideshard is guarded too, and so is the call to a Warlock without Rideshard", function()
 	local w, lock, DR, c, b = setup()
 	c.source, c.wuberRide = "wuber", "abcdef"
 	w:summon(w:player("Wes Other"), "Dan Moss")
 	w:advance(2)
 	eq(DR.Plan().title, TITLE, "the game's answer holds the cast for any rider")
-	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Wuber's own, as before)")
+	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Rideshard's own, as before)")
 	eq(DR.SummonPending(c), true, "DR.SummonPending: what the plan's call step asks before it asks a Warlock in chat")
 	T.clean(w)
 end)
@@ -139,9 +139,9 @@ end)
 test("v24 f3 e summon guard: raid summons hold the cast too, and keep the raider with their summoner", function()
 	local DRU, ANA = "Dru Oak", "Ana Smith"
 	local w = T.newWorld({ incomingSummon = true })
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Rideshard = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot("Cid Click", { spot = SPOT })
@@ -167,7 +167,7 @@ test("v24 f3 e summon guard: raid summons hold the cast too, and keep the raider
 	eq(plan.sub, SUB, "and what it saves")
 	local assign = A.RaidAssign()
 	eq(assign[1] and assign[1].row and assign[1].row.name, "Ra Raider", "Ra stays Ana's (every window keeps the same assignment)")
-	local b = ana.env.WuberDriveButton
+	local b = ana.env.RideshardDriveButton
 	ana:click(b)
 	w:advance(3)
 	eq(w.casts, 0, "her click cast nothing")

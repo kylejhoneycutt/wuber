@@ -25,7 +25,7 @@ local function world()
 	local W = ctx.W
 	W.Drive.SetOpen(true)
 	ctx.w:advance(0.5)
-	local mini = ctx.c.env.WuberDriveMini
+	local mini = ctx.c.env.RideshardDriveMini
 	ok(mini ~= nil and mini:IsShown(), "the console is up")
 	return ctx, mini
 end

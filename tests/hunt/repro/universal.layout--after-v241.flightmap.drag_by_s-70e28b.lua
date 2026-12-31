@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1070215883,
 	seen = "A layout problem (windows): WuberNewsCard.",
 	situation = {},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

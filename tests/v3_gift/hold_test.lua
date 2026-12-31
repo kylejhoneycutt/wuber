@@ -142,7 +142,7 @@ test("v3 gift: they leave after the summon within the seconds: still a gift, tol
 	s.w:advance(1)
 	s.w:leave(DAN)
 	s.w:advance(20)
-	ok(told(s) >= 1, "their Wuber heard it")
+	ok(told(s) >= 1, "their Rideshard heard it")
 	G.clean(s, "left within the seconds")
 	ok(s.DR.BookEntry(DAN).gift, "in the book")
 	T.clean(s.w)
@@ -176,7 +176,7 @@ test("v3 gift: skipped before any summon within the seconds: there was no gift",
 end)
 
 for _, when in ipairs({ "within the seconds", "after them" }) do
-	test("v3 gift: the driver's /reload " .. when .. ": the gift stands and the rider's Wuber hears it", function()
+	test("v3 gift: the driver's /reload " .. when .. ": the gift stands and the rider's Rideshard hears it", function()
 		local s = scene()
 		local c = G.join(s)
 		s.DR.GiftRide(c, true)
@@ -200,7 +200,7 @@ for _, when in ipairs({ "within the seconds", "after them" }) do
 	end)
 end
 
-test("v3 gift: a rider without Wuber: a gift all the same, and no whisper asks for gold", function()
+test("v3 gift: a rider without Rideshard: a gift all the same, and no whisper asks for gold", function()
 	for _, at in ipairs({ "before", "after" }) do
 		local s = scene({ wuber = false })
 		local c = at == "before" and G.join(s) or G.ride(s)
@@ -215,7 +215,7 @@ test("v3 gift: a rider without Wuber: a gift all the same, and no whisper asks f
 		s.w:advance(30)
 		G.leave(s)
 		G.clean(s, at .. " the ride")
-		eq(told(s), 0, "no message to a Wuber that isn't there")
+		eq(told(s), 0, "no message to a Rideshard that isn't there")
 		T.clean(s.w)
 	end
 end)
@@ -291,7 +291,7 @@ local function crew(o)
 	local LOCK, BEA = G.LOCK, G.BEA
 	local w = H.NewWorld({})
 	local function saved(me, other, role)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = role, app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
+		return { Rideshard = { chars = { [G.key(me)] = { crew = { { name = other, role = role, app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA, o.mage and "helper" or "lock"), version = G.VER })
 	local b = w:addClient(BEA, { spot = HOME, class = o.mage and "MAGE" or "WARLOCK", shards = 10, saved = saved(BEA, LOCK, "lock"), version = G.VER })

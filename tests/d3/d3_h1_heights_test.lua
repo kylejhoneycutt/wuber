@@ -5,7 +5,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local TEXTS = {
 	"Hi.",
-	"Hello Dan, I am a Wuber driver and I can summon you to the Undercity portal right now, whenever you are ready for it.",
+	"Hello Dan, I am a Rideshard driver and I can summon you to the Undercity portal right now, whenever you are ready for it.",
 	string.rep("Hello Dan, I can summon you to the portal when you are ready, just say so and I will start. ", 3),
 }
 

@@ -121,7 +121,7 @@ test("v3 guild rides: with another driver there the place's page says what that 
 	end
 end)
 
-test("v3 guild rides: the whole ride in Wuber: the whisper, every page, the trade that never opens and the trip", function()
+test("v3 guild rides: the whole ride in Rideshard: the whisper, every page, the trade that never opens and the trip", function()
 	local s = G.scene({ wuber = true })
 	local W, w = s.r.W, s.w
 	page(s, "confirm", G.key(LOCK))
@@ -261,7 +261,7 @@ test("v3 guild rides: a test install of 3.0.0, which says \"3.0.0-dev\" to the o
 	for ver, free in pairs({ ["3.0.0"] = true, ["2.9.15"] = false }) do
 		local s = G.scene({ wuber = true, version = ver, testBuild = true })
 		local sent = T.msgs(s.w, "D", LOCK, "CHANNEL")
-		eq(#sent > 0 and T.fields(sent[#sent])[13], ver .. "-dev", "control: what Ana's Wuber says")
+		eq(#sent > 0 and T.fields(sent[#sent])[13], ver .. "-dev", "control: what Ana's Rideshard says")
 		if free then
 			eq(s.r.W.GuildRideWith(s.r.W.drivers[G.key(LOCK)]), true, ver)
 			ok(page(s, "place", HOME):find(s.r.W.L["On the house"], 1, true), "the place's page")
@@ -592,7 +592,7 @@ for _, tag in ipairs({ "v2.9.14", "v2.9.15" }) do for _, old in ipairs({ "rider"
 	test("v3 guild rides: with " .. tag:sub(2) .. " as the " .. old .. " the ride is free from the driver's yes to the end", function()
 		local dir, why = release(tag)
 		if not dir then return ok(false, why) end
-		local s = G.scene({ wuber = true, dirs = old == "rider" and { Wuber = dir } or nil, driver = old == "driver" and { Wuber = dir } or nil })
+		local s = G.scene({ wuber = true, dirs = old == "rider" and { Rideshard = dir } or nil, driver = old == "driver" and { Rideshard = dir } or nil })
 		local W, w = s.r.W, s.w
 		eq((old == "rider" and s.r or s.d).W.VERSION:match("^[%d%.]+"), tag:sub(2), "control: the old one")
 		if old == "driver" then ordinary(s, tag) else eq(W.GuildRideWith(W.drivers[G.key(LOCK)]), true, "the rider's list says so") end
@@ -624,7 +624,7 @@ end end
 test("v3 guild rides: 2.9.15 drives and its game has not loaded the guild list: the rider was told the fare they are asked for", function()
 	local dir, why = release("v2.9.15")
 	if not dir then return ok(false, why) end
-	local s = G.scene({ wuber = true, driver = { Wuber = dir }, roster = "late" })
+	local s = G.scene({ wuber = true, driver = { Rideshard = dir }, roster = "late" })
 	ordinary(s, "2.9.15")
 	local c = G.join(s)
 	eq(s.DR.Due(c), G.FARE, "control: it does not know them")

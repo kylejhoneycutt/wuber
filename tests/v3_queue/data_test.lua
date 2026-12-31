@@ -69,7 +69,7 @@ test("v3 queue data: every state has its words, its right end, its tone and its 
 	T.clean(w)
 end)
 
-test("v3 queue data: a guild member who did not book through Wuber: the note says how the ride would be free, the row still what it costs", function()
+test("v3 queue data: a guild member who did not book through Rideshard: the note says how the ride would be free, the row still what it costs", function()
 	local w, W, DR, _, row = driver()
 	DR.SetOpt("guildHouse", true)
 	for _, s in ipairs({
@@ -83,7 +83,7 @@ test("v3 queue data: a guild member who did not book through Wuber: the note say
 		local ids = " " .. noteIds(it) .. " "
 		eq(ids:find(" guildie ", 1, true) ~= nil, s[2] == "guildie", "the note")
 		if s[2] == "guildie" then
-			eq(it.notes[1].text, "Guildie: free with Wuber")
+			eq(it.notes[1].text, "Guildie: free with Rideshard")
 			eq(it.notes[1].tone, "coupon")
 			if c.state == "arrived" then ok(it.right:find("owes", 1, true), "the fare stands: " .. it.right) end
 		end

@@ -26,7 +26,7 @@ local function setup(opts)
 	local w, a = T.newWorld(), nil
 	if not opts.alone then
 		local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
-		local o = { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } }
+		local o = { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } }
 		if opts.old then o = Old.opts("2.9.6", o) end
 		a = w:addClient(ANA, o)
 		a.crewRule = true

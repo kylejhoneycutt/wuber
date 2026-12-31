@@ -2,7 +2,7 @@
 -- Owner: FIXTURES. The fixtures are tests/hunt/fixtures/saved/*.lua, made by tools/hunt/anonymise.lua from the
 -- real files of the author's four accounts (other players' names are Tester01.., free text blanked).
 -- Each value loads a fresh copy of its fixture into ctx.saved as the harness client option "saved" takes it:
--- { Wuber = <WuberDB> }. The data holds no class, so the value also sets the class the character really is
+-- { Wuber = <RideshardDB> }. The data holds no class, so the value also sets the class the character really is
 -- (ctx.clientOpts.class, ctx.name and ctx.facts.savedClass / savedName) and excludes the role values that
 -- cannot go with it (the role dial: rider, warlock, friend, crew).
 return function(Hunt)
@@ -21,7 +21,7 @@ return function(Hunt)
 			id = id, about = about, excludes = excludes,
 			pre = function(ctx)
 				ctx.saved = ctx.saved or {}
-				ctx.saved.Wuber = fixture(file)
+				ctx.saved.Rideshard = fixture(file)
 				ctx.name = name
 				ctx.clientOpts = ctx.clientOpts or {}
 				ctx.clientOpts.class = class
@@ -36,14 +36,14 @@ return function(Hunt)
 
 	Hunt.dial{
 		name = "saved",
-		about = "the saved data Wuber starts with: nothing (a new install) or one of the author's real characters (anonymised)",
+		about = "the saved data Rideshard starts with: nothing (a new install) or one of the author's real characters (anonymised)",
 		phase = 10,
 		default = "fresh",
 		values = {
 			{ id = "fresh", about = "no saved data: what a new install has",
 				pre = function(ctx) ctx.saved = {} end },
 			value("acct1_warlock", "acct1", "Farra Way", "WARLOCK",
-				"a Warlock alt on a young account: coach on, no tips seen (holdTip set), no trips, a Wuber driver setup with a crew and 4 paid queue rows", LOCK_CREW),
+				"a Warlock alt on a young account: coach on, no tips seen (holdTip set), no trips, a Rideshard driver setup with a crew and 4 paid queue rows", LOCK_CREW),
 			value("acct2_nocoach", "acct2", "Hayley Cab", "WARLOCK",
 				"a Warlock alt with coach = false (the coach marks switched off), no tips seen, no holdTip, a crew and 4 paid queue rows", LOCK_CREW),
 			value("acct3_rider", "acct3", "Wuber Rocks", "MAGE",
@@ -51,7 +51,7 @@ return function(Hunt)
 			value("acct4_main", "acct4", "Anita Lift", "WARLOCK",
 				"the Warlock main: 10 of 14 tips seen, coach on, ads switched off, holdTip, community and message-seen state, 16 drive log rows and 25 logged asks, 7 flights learned, a crew and a badge", LOCK),
 			value("old", "old1", "Wuber Rocks", "MAGE",
-				"saved data from an older Wuber (no totals, milestones, tips, fold, learned map or drive log; no progressReady or scaleV): the addon must upgrade it silently", NOT_LOCK),
+				"saved data from an older Rideshard (no totals, milestones, tips, fold, learned map or drive log; no progressReady or scaleV): the addon must upgrade it silently", NOT_LOCK),
 		},
 	}
 end

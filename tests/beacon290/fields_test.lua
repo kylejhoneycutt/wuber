@@ -53,7 +53,7 @@ local NOTE = "Quick and friendly"
 -- A Warlock driven by the network code alone (a light client: Core and Net), whose beacon is FULL plus extra. dir: the
 -- Wuber folder of a release (nil: this checkout). The driver knows her realm type (her own pick), so field 29 is sent.
 local function driver(Swarm, w, name, dir, extra)
-	local c = Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wuber = dir } or nil })
+	local c = Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Rideshard = dir } or nil })
 	onServer(c, SERVER)
 	local W = c.W
 	W.SetLocalDriver(function()
@@ -67,7 +67,7 @@ local function driver(Swarm, w, name, dir, extra)
 end
 
 local function rider(Swarm, w, name, dir)
-	local c = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wuber = dir } or nil })
+	local c = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Rideshard = dir } or nil })
 	onServer(c, SERVER)
 	return c
 end

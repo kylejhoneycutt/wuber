@@ -24,7 +24,7 @@ X.same("Summon me on Ride home: a no, then the second driver drives", function(w
 	P.answer(w, r)
 	r:clickText("^" .. P.SPOT .. "$", { pattern = true }) -- the tile
 	w:advance(1)
-	P.clickWords(r, "Summon me", "WuberRequestButton")
+	P.clickWords(r, "Summon me", "RideshardRequestButton")
 	w:advance(0.3)
 	local b = r.W.Booking.State()
 	eq(b.active and b.place, P.SPOT, "a booking for the place")

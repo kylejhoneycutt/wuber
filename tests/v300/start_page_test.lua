@@ -17,7 +17,7 @@ local function setup(opts)
 	w.helperEvents = false
 	-- (crewRule, youDecide: the real rules, which most tests of this suite switch off)
 	local a = w:addClient(ANA, { spot = SPOT, class = opts.class or "WARLOCK", shards = 10, simple = true, youDecide = true, crewRule = true,
-		saved = opts.class and { Wuber = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
+		saved = opts.class and { Rideshard = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
 	local friends = {}
 	for i, n in ipairs({ BOB, CAM }) do
 		if opts.wuber then friends[i] = w:addClient(n, { spot = SPOT, class = i == 1 and opts.bobClass or "MAGE", simple = true, shards = 5 })
@@ -51,13 +51,13 @@ local function row(a, name)
 end
 local function crew(DR)
 	local out = {}
-	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (Wuber)" or "") end
+	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (Rideshard)" or "") end
 	table.sort(out)
 	return table.concat(out, ", ")
 end
 
 for _, wuber in ipairs({ false, true }) do
-	test("start page: two friends " .. (wuber and "with" or "without") .. " Wuber in the group: the Drive tab and Start, and Ana is open", function()
+	test("start page: two friends " .. (wuber and "with" or "without") .. " Rideshard in the group: the Drive tab and Start, and Ana is open", function()
 		local w, a, DR, friends = setup({ wuber = wuber })
 		local W = a.W
 		W.UI.Toggle(true)
@@ -70,7 +70,7 @@ for _, wuber in ipairs({ false, true }) do
 		eq(gold(a), "Start", "one button")
 		ok(page(a).second == nil or not page(a).second:IsShown(), "and no second one beside it")
 		ok(not page(a).back:IsShown(), "nor a way back to nowhere")
-		eq(#a:findText("Wuber invites and whispers riders for you.", false, true), 1, "it says what opening does")
+		eq(#a:findText("Rideshard invites and whispers riders for you.", false, true), 1, "it says what opening does")
 		click(page(a).main)
 		eq(clicks, 2, "two clicks from the window to open")
 		eq(DR.IsOpen(), true, "open")
@@ -81,11 +81,11 @@ for _, wuber in ipairs({ false, true }) do
 		if wuber then
 			w:advance(5)
 			for _, f in ipairs(friends) do
-				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with Wuber has the one card")
+				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with Rideshard has the one card")
 				f.W.Drive.AnswerOffer(ANA, true)
 			end
 			w:advance(3)
-			eq(crew(DR), "Bob Helper (Wuber), Cam Helper (Wuber)", "one Yes each, and they are crew with their Wuber")
+			eq(crew(DR), "Bob Helper (Rideshard), Cam Helper (Rideshard)", "one Yes each, and they are crew with their Rideshard")
 			eq(DR.IsOpen(), true, "still open")
 		else
 			eq(crew(DR), "Bob Helper, Cam Helper", "both are helpers, at once")
@@ -220,7 +220,7 @@ test("start page: the whisper is remembered over a /reload, and for an hour", fu
 	T.clean(w)
 end)
 
-test("start page: Cam asked in public, in Wuber, or rides with another driver: a rider, not a helper", function()
+test("start page: Cam asked in public, in Rideshard, or rides with another driver: a rider, not a helper", function()
 	for what, ask in pairs({
 		public = function(w) w:chatFrom(CAM, "LF summon to org, paying 1g", "SAY") end,
 		wuber = function(_, a) a.W.Mod("Net.Requests").heardRequest(CAM, CAM, key(CAM), { "abcdef", "Orgrimmar", "10000", "0", "3", "2.9.12" }) end,
@@ -312,7 +312,7 @@ test("start page: a list full of old helpers does not stop Start: whoever has be
 	eq(DR.IsOpen(), true, "one click, and open")
 	ok(DR.CrewEntry(key(BOB)) and DR.CrewEntry(key(CAM)), "both count")
 	eq(#DR.char().crew, DR.CREW_MAX)
-	eq(DR.CrewEntry("old gxy"), nil, "the two without Wuber went") eq(DR.CrewEntry("old hxy"), nil)
+	eq(DR.CrewEntry("old gxy"), nil, "the two without Rideshard went") eq(DR.CrewEntry("old hxy"), nil)
 	ok(DR.CrewEntry("old axy"), "friends who said Yes stay as long as there is somebody else")
 	T.clean(w)
 end)
@@ -472,7 +472,7 @@ test("start page: a Warlock too low for the summoning spell is no Warlock to dri
 	T.clean(w)
 end)
 
-test("start page: any other class who types /wuber open without a crew lands on the page, not on a line that goes away", function()
+test("start page: any other class who types /rideshard open without a crew lands on the page, not on a line that goes away", function()
 	local w, a, DR = setup({ class = "WARRIOR", group = {} })
 	a.W.UI.Toggle(true)
 	w:advance(3)

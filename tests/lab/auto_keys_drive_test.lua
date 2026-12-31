@@ -21,11 +21,11 @@ local SECRET = setmetatable({}, { __tostring = function() return "<secret>" end 
 local function world(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber", "WuberLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Rideshard", "WuberLab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.env.GetCurrentKeyBoardFocus = function()
@@ -68,7 +68,7 @@ end
 local function keyCapBroken()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
 		-- (after every line that sets the cover up, so a fixed Pages.lua is broken the same way: keys on, propagate off, no OnShow reset)
 		local find = 'T.Tip(setB, W.L["Set a key"]'
 		local s, e = text:find(find, 1, true)
@@ -101,7 +101,7 @@ test("lab keys drive: a frame that hides whether it listens (secret answer) give
 	clean(w)
 end)
 
-test("lab keys drive: a visible Wuber frame taking keys on the Drive cog's page is a look, with the frame named", function()
+test("lab keys drive: a visible Rideshard frame taking keys on the Drive cog's page is a look, with the frame named", function()
 	local rewrite, hit = keyCapBroken()
 	local last, c, w = autoRun({ "a_keys_settings" }, rewrite)
 	ok(hit(), "the broken copy was made")
@@ -118,7 +118,7 @@ test("lab keys drive: a visible Wuber frame taking keys on the Drive cog's page 
 end)
 
 -- guard: the base's fake game has no client keyboard rule, so the Drive page shows no key-taking frame there; it is the Lab check's pass case
-test("lab keys drive: the current Wuber's Drive cog page holds no keys (pass from Ride and from Drive)", function()
+test("lab keys drive: the current Rideshard's Drive cog page holds no keys (pass from Ride and from Drive)", function()
 	local last, c, w = autoRun({ "a_keys_settings" })
 	local r = rows(last, "KEYS-SETTINGS")
 	eq(#r, 2, "one row per origin: " .. table.concat(r, " | "))

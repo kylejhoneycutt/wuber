@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1623679891,
 	seen = "An error names another player as Name-Realm and the report you copy still has it (Quinn-Argent), though the window says other players' names are left out.",
 	situation = {},
-	text = "The bug report leaves out other players' names, also one Wuber does not know.",
+	text = "The bug report leaves out other players' names, also one Rideshard does not know.",
 }))

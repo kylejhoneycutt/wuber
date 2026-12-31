@@ -53,7 +53,7 @@ local function driver(W, id, over)
 			{ id = "vig", text = L["VIG"], tone = "vig" },
 			{ id = "danger", text = L["Danger"], icon = "shield", tone = "danger2", tip = L["Danger at the landing spot"] },
 			{ id = "founder", text = L["Founder"], tone = "founder" },
-			{ id = "hour", text = L["WUBER HOUR"], icon = "ms_clock", tone = "fare" },
+			{ id = "hour", text = L["RIDESHARD HOUR"], icon = "ms_clock", tone = "fare" },
 		} }
 	for k, v in pairs(over or {}) do d[k] = v end
 	return d

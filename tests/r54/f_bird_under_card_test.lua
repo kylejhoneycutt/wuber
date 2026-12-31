@@ -11,11 +11,11 @@ local NODES = { { name = "Thunder Bluff, Mulgore", type = "CURRENT" }, { name = 
 test("issue 82 bird: the weekly recap card is up, you click the Skip the bird card and the booking screen opens", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true } } })
+		saved = { Rideshard = { coach = true } } })
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Rideshard", heard = r.env.GetTime() }
 	local Weekly, Bird = W.Mod("UI.Weekly"), W.Mod("UI.Bird")
 	w:advance(5)
 	ok(Weekly.Show("last", WEEK, false), "the weekly recap card opens")
@@ -49,11 +49,11 @@ end)
 test("issue 82 bird: no spot is clear of the weekly recap card, the Skip the bird card rises above it and a click opens the booking screen", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true } } })
+		saved = { Rideshard = { coach = true } } })
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Rideshard", heard = r.env.GetTime() }
 	local Weekly, Bird = W.Mod("UI.Weekly"), W.Mod("UI.Bird")
 	w:advance(5)
 	ok(Weekly.Show("last", WEEK, false), "the weekly recap card opens")

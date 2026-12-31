@@ -88,7 +88,7 @@ function SG.new(H, dir)
 		for n, d in pairs(client.addonDirs or {}) do t[#t + 1] = { n, norm(d) .. "/" } end
 		return t
 	end
-	local function judgedName(n) return n:find("^Wuber") and n ~= "Wuber1" end
+	local function judgedName(n) return n:find("^Rideshard") and n ~= "Wuber1" end
 	local NOTADDON = { "harness[%w_]*%.lua$", "tests/lib/", "surface%-guard%.lua$", "fakes8%.lua$" }
 	-- the file:line of the Wuber addon code that is running: the first frame that is neither C nor the harness. nil: a test (or another addon)
 	local function addonCaller(client)

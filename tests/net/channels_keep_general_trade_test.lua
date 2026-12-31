@@ -86,7 +86,7 @@ test("keep general trade: names of ours found at /1 and /2 are given back, and j
 	T.clean(w)
 end)
 
-test("keep general trade: an ordinary login is untouched: General /1, Trade /2, Wuber after the game's channels", function()
+test("keep general trade: an ordinary login is untouched: General /1, Trade /2, Rideshard after the game's channels", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(30)
@@ -94,7 +94,7 @@ test("keep general trade: an ordinary login is untouched: General /1, Trade /2, 
 	for _, ch in ipairs(r.player.channels) do s[ch.name:lower()] = ch.index end
 	eq(s.general, 1, "General /1")
 	eq(s.trade, 2, "Trade /2")
-	ok(r.W.ChannelIndex() and r.W.ChannelIndex() > 4, "Wuber after the game's channels (" .. describe(r) .. ")")
+	ok(r.W.ChannelIndex() and r.W.ChannelIndex() > 4, "Rideshard after the game's channels (" .. describe(r) .. ")")
 	eq(r.leftChannels, nil, "nothing left")
 	T.clean(w)
 end)
@@ -133,7 +133,7 @@ end
 
 local function onlyOurs(names, what)
 	for _, n in ipairs(names) do
-		ok(n:lower():find("^wuber") ~= nil, what .. ": Wuber left " .. n)
+		ok(n:lower():find("^wuber") ~= nil, what .. ": Rideshard left " .. n)
 	end
 end
 
@@ -157,7 +157,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 			for i, g in ipairs(FIVE) do eq(s[g], i, g .. " keeps /" .. i) end
 		end
 		ok(c.W.OnNetwork(), who .. " is on the network (" .. describe(c) .. ")")
-		ok((c.W.ChannelIndex() or 0) > 5, "Wuber after the five (" .. describe(c) .. ")")
+		ok((c.W.ChannelIndex() or 0) > 5, "Rideshard after the five (" .. describe(c) .. ")")
 		onlyOurs(left, who)
 		local c2 = w:reload(c)
 		local left2 = spyLeaves(c2)
@@ -171,7 +171,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 	end)
 end
 
-test("keep general trade: Services, LocalDefense and LookingForGroup arriving above Wuber are moved before it, none is lost", function()
+test("keep general trade: Services, LocalDefense and LookingForGroup arriving above Rideshard are moved before it, none is lost", function()
 	local w = T.newWorld({ seed = 3 })
 	local r = T.rider(w, TESTCHAR, { channels = 2 }) -- (General /1, Trade /2 only at first)
 	local left = spyLeaves(r)
@@ -184,15 +184,15 @@ test("keep general trade: Services, LocalDefense and LookingForGroup arriving ab
 	local s = allFive(r, "after the late three")
 	local top = 0
 	for _, i in pairs(s) do if i > top then top = i end end
-	ok((r.W.ChannelIndex() or 0) > top, "Wuber after every game channel (" .. describe(r) .. ")")
+	ok((r.W.ChannelIndex() or 0) > top, "Rideshard after every game channel (" .. describe(r) .. ")")
 	eq(s.General, 1, "General /1")
 	eq(s.Trade, 2, "Trade /2")
-	ok((r.chanSwaps or 0) > 0, "Wuber moved its channel by swapping numbers")
+	ok((r.chanSwaps or 0) > 0, "Rideshard moved its channel by swapping numbers")
 	onlyOurs(left, "late game channels")
 	T.clean(w)
 end)
 
-test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or the player's, sends Wuber's own", function()
+test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or the player's, sends Rideshard's own", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(30)
@@ -200,7 +200,7 @@ test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or
 	local left = spyLeaves(r)
 	for _, n in ipairs({ "General", "General - Thunder Bluff", "Trade", "Trade - City", "Trade (Services) - City", "Services",
 		"Services - City", "LocalDefense - Thunder Bluff", "LookingForGroup", "WorldDefense", "1. General", "2. Trade - City",
-		"world", "MyGuildChat", "zzSlot1", "Wuber", "WuberSlotA", "WuberProbe8", "", "   " }) do
+		"world", "MyGuildChat", "zzSlot1", "Rideshard", "WuberSlotA", "WuberProbe8", "", "   " }) do
 		eq(B.leaveOurs(n), false, "refused: '" .. n .. "'")
 	end
 	eq(B.leaveOurs(nil), false, "refused: nil")
@@ -213,13 +213,13 @@ test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or
 	T.clean(w)
 end)
 
-test("keep general trade: Net.Base.leaveOurs is the only LeaveChannelByName call in Wuber", function()
-	local toc = assert(io.open("Wuber/Wuber.toc", "r"))
+test("keep general trade: Net.Base.leaveOurs is the only LeaveChannelByName call in Rideshard", function()
+	local toc = assert(io.open("Rideshard/Rideshard.toc", "r"))
 	local calls = {}
 	for line in toc:lines() do
 		local f = line:match("^%s*([%w_/\\%.]+%.lua)%s*$")
 		if f then
-			local h = io.open("Wuber/" .. f:gsub("\\", "/"), "r")
+			local h = io.open("Rideshard/" .. f:gsub("\\", "/"), "r")
 			if h then
 				local src = h:read("*a")
 				h:close()
@@ -307,7 +307,7 @@ test("keep general trade: a /reload of a player who left General and Trade gives
 	T.clean(w)
 end)
 
-test("keep general trade: General and Trade arriving inside the wait still get /1 and /2, Wuber lands after them", function()
+test("keep general trade: General and Trade arriving inside the wait still get /1 and /2, Rideshard lands after them", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	leftovers(r)
@@ -325,6 +325,6 @@ test("keep general trade: General and Trade arriving inside the wait still get /
 	for _, ch in ipairs(r.player.channels) do s[ch.name:lower()] = ch.index end
 	eq(s.general, 1, "General /1")
 	eq(s.trade, 2, "Trade /2")
-	ok((r.W.ChannelIndex() or 0) > 2, "Wuber after them (" .. describe(r) .. ")")
+	ok((r.W.ChannelIndex() or 0) > 2, "Rideshard after them (" .. describe(r) .. ")")
 	T.clean(w)
 end)

@@ -211,7 +211,7 @@ function U.family(name)
 end
 
 local function wuberFiles()
-	local p = io.popen("git ls-files Wuber")
+	local p = io.popen("git ls-files Rideshard")
 	local list = {}
 	if p then
 		for line in p:lines() do if line:match("%.lua$") then list[#list + 1] = line end end
@@ -235,7 +235,7 @@ local function firstUse(name, files)
 			end
 		end
 	end
-	return first or "Wuber/Wuber.toc:1", math.max(calls, 1)
+	return first or "Rideshard/Rideshard.toc:1", math.max(calls, 1)
 end
 
 ---------------------------------------------------------------------------

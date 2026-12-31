@@ -1,4 +1,4 @@
--- Wave 4 of the localisation round, rider screens (Wuber/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
+-- Wave 4 of the localisation round, rider screens (Rideshard/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
 --   1. place names in the client's language, display only: a German client reads the client's own map name of a city
 --      or zone on the booking card, the English client reads the same bytes as before, and what is sent and saved
 --      is still the English name;
@@ -28,7 +28,7 @@ local function client(w, opts)
 		o.languageOn = true
 		o.prepare = function(env) env.GetLocale = function() return loc end end
 		o.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Rideshard" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end

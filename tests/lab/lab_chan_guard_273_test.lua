@@ -14,7 +14,7 @@ local GAME = { "General", "Trade", "Services", "LocalDefense", "LookingForGroup"
 local function setup(prepare, opts)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000,
-		faction = "Horde", addons = { "Wuber", "WuberLab" }, prepare = prepare, channels = opts and opts.channels })
+		faction = "Horde", addons = { "Rideshard", "WuberLab" }, prepare = prepare, channels = opts and opts.channels })
 	settle(w)
 	return w, c, function() clean(w) end
 end
@@ -51,17 +51,17 @@ test("lab chan guard 273: on the live game without /lab chantests on, the Lab jo
 	done()
 end)
 
-test("lab chan guard 273: /lab chantests on allows them; Wuber's Streaming settings refuse them on that character", function()
+test("lab chan guard 273: /lab chantests on allows them; Rideshard's Streaming settings refuse them on that character", function()
 	local w, c, done = setup()
 	local G = c.env.WuberLabChanGuard
 	c.env.SlashCmdList.WUBERLAB("chantests on")
 	eq(c.env.WuberLabDB.chanTests, true, "the switch is saved")
 	eq(G.allowed("x"), true, "allowed with the switch")
-	c.env.Wuber.db.streamHide = true
+	c.env.Rideshard.db.streamHide = true
 	eq(G.allowed("x"), false, "Streaming: hide names on: refused")
-	c.env.Wuber.db.streamHide, c.env.Wuber.db.streamMark = nil, true
+	c.env.Rideshard.db.streamHide, c.env.Rideshard.db.streamMark = nil, true
 	eq(G.allowed("x"), false, "Streaming: login cover marker on: refused")
-	c.env.Wuber.db.streamMark = nil
+	c.env.Rideshard.db.streamMark = nil
 	eq(G.allowed("x"), true, "both off: allowed again")
 	c.env.SlashCmdList.WUBERLAB("chantests off")
 	eq(G.allowed("x"), false, "the switch off: refused")
@@ -73,7 +73,7 @@ test("lab chan guard 273: a test or beta client needs no switch; streaming still
 	local G = c.env.WuberLabChanGuard
 	c.cvars.portal = "test"
 	eq(G.allowed("x"), true, "a test client: allowed")
-	c.env.Wuber.db.streamHide = true
+	c.env.Rideshard.db.streamHide = true
 	eq(G.allowed("x"), false, "streaming: refused")
 	done()
 end)
@@ -93,7 +93,7 @@ test("lab chan guard 273: never joins or leaves a name of the game's or the play
 	for _, x in ipairs(calls) do
 		local name = x:match("^%a+ (.*)$") or ""
 		local low = name:lower()
-		ok(low:find("^wuber") or low:find("^wlab") or low:find("^zz"), "the Lab only ever touched its own or Wuber's: " .. x)
+		ok(low:find("^wuber") or low:find("^wlab") or low:find("^zz"), "the Lab only ever touched its own or Rideshard's: " .. x)
 	end
 	done()
 end)
@@ -134,7 +134,7 @@ test("lab chan guard 273: the Lab Bar's Network test buttons do nothing while ch
 	local calls = {}
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, faction = "Horde",
-		addons = { "Wuber", "WuberLab", "WuberLabBar" }, allowMissing = true, prepare = function(env) spy(env, calls) end })
+		addons = { "Rideshard", "WuberLab", "WuberLabBar" }, allowMissing = true, prepare = function(env) spy(env, calls) end })
 	settle(w)
 	w:advance(10)
 	local n0 = #calls

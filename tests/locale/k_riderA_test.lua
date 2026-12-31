@@ -1,4 +1,4 @@
--- Tests of the rider ride, booking and pay screens' whole-sentence keys (Wuber/UI/Rider/Ride.lua, Confirm.lua, Pay.lua,
+-- Tests of the rider ride, booking and pay screens' whole-sentence keys (Rideshard/UI/Rider/Ride.lua, Confirm.lua, Pay.lua,
 -- SeaRoute.lua): each sentence with names or numbers is one W.Lf / W.Plural key. A made-up German pack ("[de] " + the key)
 -- is put into Locales/deDE.lua as the client loads it (harness option rewrite), the client reads German from login, and
 -- the same words on an English client are asserted byte for byte.
@@ -17,7 +17,7 @@ local KEYS = {
 	"Click Accept invite below to join %s's group.", "%s invited you", "Your portal to %s is coming.", "Welcome to %s.",
 	"Put %s in the trade window and click Trade.", "Summoned by %s.", "Summoned by %s", "%d%% tip",
 	"Not %s - check before accepting", "Don't pay this trade: pay %s.", "You're %s in line", "about %d min",
-	"Wuber accepted %s's invite for you.", "%s fare", "Waiting for %s to trade", "Joining %s's group...", "Your first ride with %s",
+	"Rideshard accepted %s's invite for you.", "%s fare", "Waiting for %s to trade", "Joining %s's group...", "Your first ride with %s",
 	"Summon is about %s faster", "Net %s vs flying", "Flying is %s cheaper, about %s slower", "Summon about %d min.", "Fly about %d min.", "%s summons you to %s.", "Bring %d friend to click the portal.",
 }
 
@@ -34,7 +34,7 @@ local function client(w, lang)
 		local extra = packSource()
 		opts.locale, opts.languageOn = "deDE", true
 		opts.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Rideshard" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end

@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "The text \"50s to Thunder Bluff\" is cut off (Build.lua:96(Tokens.lua)).",
 	situation = { phone = "drive", place = "fm_known", role = "warlock", saved = "acct4_main" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

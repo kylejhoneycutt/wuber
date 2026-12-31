@@ -11,14 +11,14 @@ local HAVE_UI = T.HAVE_UI
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/Passive.lua") then
-	test("lab passive: Wuber Lab's Passive.lua not found (skipped)", function() end)
+	test("lab passive: Rideshard Lab's Passive.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function labOf(c) return c.ns.WuberLab end
 
--- WuberDB as text, keys sorted: the same text means the same saved file
+-- RideshardDB as text, keys sorted: the same text means the same saved file
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then
@@ -47,7 +47,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -134,7 +134,7 @@ end
 
 local function client(w, name, class, opts)
 	opts = opts or {}
-	local c = w:addClient(name, { spot = opts.spot or "Undercity", class = class or "MAGE", money = 100000, addons = opts.addons or { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = opts.spot or "Undercity", class = class or "MAGE", money = 100000, addons = opts.addons or { "Rideshard", "WuberLab" },
 		allowMissing = not HAVE_UI, screenW = 1920, screenH = 1080, saved = opts.saved })
 	return c
 end
@@ -223,7 +223,7 @@ test("lab passive: rides mark themselves - done passes, failed fails, cancelled 
 	eq(got[1].r, "pass", "the done ride: " .. show(got))
 	ok(got[1].why:find("paid", 1, true), "it says it was paid: " .. got[1].why)
 	eq(got[2].r, "fail", "the failed ride")
-	ok(got[2].why:find("summon didn't come", 1, true), "with Wuber's reason: " .. got[2].why)
+	ok(got[2].why:find("summon didn't come", 1, true), "with Rideshard's reason: " .. got[2].why)
 	eq(got[3].r, "skip", "the cancelled ride")
 	eq(got[4].r, "skip", "the declined ride")
 	-- stuck: one stage too long (the ride is still Wuber's ride)
@@ -246,7 +246,7 @@ test("lab passive: rides mark themselves - done passes, failed fails, cancelled 
 	clean(w)
 end)
 
-test("lab passive: a trade with gold in from a customer passes only when Wuber marks them paid", function()
+test("lab passive: a trade with gold in from a customer passes only when Rideshard marks them paid", function()
 	local w = newWorld()
 	local c = client(w, "Anita Lift", "WARLOCK")
 	settle(w)
@@ -321,7 +321,7 @@ test("lab passive: a big-button Summon click passes when a cast starts, fails wh
 	fresh(L)
 	L.PassiveSet(true)
 	w:advance(2) -- (the click hook goes on within a tick)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b, "the big button exists")
 	local plan, refresh = b.plan, W.Drive.Button.Refresh
 	W.Drive.Button.Refresh = function() end -- (the plan stays as the test sets it)
@@ -344,7 +344,7 @@ test("lab passive: a big-button Summon click passes when a cast starts, fails wh
 	clean(w)
 end)
 
-test("lab passive: a portal click on a crew mate's ritual passes when Wuber counts it", function()
+test("lab passive: a portal click on a crew mate's ritual passes when Rideshard counts it", function()
 	local w = newWorld()
 	local c = client(w, "Farra Way", "WARLOCK")
 	settle(w)
@@ -368,10 +368,10 @@ test("lab passive: a portal click on a crew mate's ritual passes when Wuber coun
 	clean(w)
 end)
 
-test("lab passive: a crew window joining the group passes when its Wuber says hello", function()
+test("lab passive: a crew window joining the group passes when its Rideshard says hello", function()
 	local w = newWorld()
 	local c = client(w, "Anita Lift", "WARLOCK", { spot = "Ratchet" })
-	w:addClient("Farra Way", { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" }, allowMissing = not HAVE_UI })
+	w:addClient("Farra Way", { spot = "Ratchet", class = "WARLOCK", addons = { "Rideshard" }, allowMissing = not HAVE_UI })
 	w:addClient("Hayley Cab", { spot = "Ratchet", class = "WARLOCK", addons = {}, allowMissing = true }) -- (her Wuber is off)
 	settle(w)
 	local L, W = labOf(c), c.W
@@ -409,7 +409,7 @@ test("lab passive: login checks, blocked actions and errors are noted; a clean s
 	local got = linesOf(c, "login")
 	eq(#got, 1, "the login checks judged once: " .. show(lines(c)))
 	ok(got[1] and (got[1].r == "pass" or got[1].r == "fail"), "a verdict: " .. show(got))
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "CastSpellByName()")
+	c:fire("ADDON_ACTION_BLOCKED", "Rideshard", "CastSpellByName()")
 	c.W.Error("test", "something broke")
 	w:advance(1)
 	got = linesOf(c, "blocked")
@@ -417,7 +417,7 @@ test("lab passive: login checks, blocked actions and errors are noted; a clean s
 	eq(got[1].r, "fail", "a fail")
 	ok(got[1].why:find("CastSpellByName", 1, true), got[1].why)
 	local errs = linesOf(c, "error")
-	ok(#errs >= 1 and errs[1].r == "fail" and errs[1].subject == "Wuber", "Wuber's error: " .. show(errs))
+	ok(#errs >= 1 and errs[1].r == "fail" and errs[1].subject == "Rideshard", "Rideshard's error: " .. show(errs))
 	c.W.lastError = nil
 	clean(w)
 	-- a clean session of 10 minutes or more: "blocked" passes at logout
@@ -437,7 +437,7 @@ end)
 -- "error fail Wuber" because the lab's own handler (WuberLab/Log.lua) is in its stack. The name comes
 -- from the error's own file path (Interface\AddOns\<name>\...): another addon is "other addon: <name>"
 -- and only looked at, Wuber's own is a fail, the lab's is the lab.
-test("lab passive: another addon's Lua error is 'other addon: <name>' from its file path, never 'Wuber'", function()
+test("lab passive: another addon's Lua error is 'other addon: <name>' from its file path, never 'Rideshard'", function()
 	local w = newWorld()
 	local c = client(w, "Wuber Rocks", "MAGE", { saved = { WuberLab = { chars = {}, passive = { on = true } } } })
 	local L = labOf(c)
@@ -447,7 +447,7 @@ test("lab passive: another addon's Lua error is 'other addon: <name>' from its f
 	L.Log("err", "[handler] ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3422: bad argument #1 to 'fn' (Usage: local isLeader = UnitIsGroupLeader(unit [, partyCategory])) [C]: in function 'fn' [Interface/AddOns/DaylightUI_UnitFrames/Unit" .. STACK)
 	L.Log("err", "[handler] (seen 10 times) ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3243: bad argument #1 to 'UnitThreatSituation' (Usage: local result = UnitThreatSituation(unit [, mobGUID]))" .. STACK)
 	L.Log("err", "[BugGrabber] Interface\\AddOns\\Bagnon\\core.lua:12: attempt to index a nil value")
-	L.Log("err", "[handler] Interface/AddOns/Wuber/Drive/Queue.lua:10: attempt to index a nil value" .. STACK)
+	L.Log("err", "[handler] Interface/AddOns/Rideshard/Drive/Queue.lua:10: attempt to index a nil value" .. STACK)
 	L.Log("err", "[handler] Interface/AddOns/WuberLab/Photo.lua:5: attempt to call a nil value" .. STACK)
 	L.Log("err", "[handler] [string \"x\"]:1: oops" .. STACK)
 	w:advance(1)
@@ -455,7 +455,7 @@ test("lab passive: another addon's Lua error is 'other addon: <name>' from its f
 	eq(#errs, 6, "one line each: " .. show(errs))
 	local want = {
 		{ "other addon: DaylightUI_UnitFrames", "look" }, { "other addon: DaylightUI_UnitFrames", "look" },
-		{ "other addon: Bagnon", "look" }, { "Wuber", "fail" }, { "the lab", "look" }, { "another addon", "look" },
+		{ "other addon: Bagnon", "look" }, { "Rideshard", "fail" }, { "the lab", "look" }, { "another addon", "look" },
 	}
 	for i, x in ipairs(want) do
 		eq(errs[i] and errs[i].subject, x[1], "line " .. i .. ": " .. show(errs))
@@ -490,7 +490,7 @@ local function untilDone(w, L)
 	end
 end
 
-test("lab passive: idle in a city out of combat, the photo tour starts by itself - nothing sent, WuberDB put back, once per Wuber version", function()
+test("lab passive: idle in a city out of combat, the photo tour starts by itself - nothing sent, RideshardDB put back, once per Rideshard version", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" }) -- someone listening
 	local c, L = idleClient(w)
@@ -506,13 +506,13 @@ test("lab passive: idle in a city out of combat, the photo tour starts by itself
 	untilDone(w, L)
 	ok(#shots > 40, "screenshots taken: " .. #shots)
 	eq(sentBy(w, "Wuber Rocks") - sent, 0, "nothing sent during the tour")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	w:advance(1)
 	local got = linesOf(c, "tour")
 	eq(#got, 1, "the tour judged: " .. show(lines(c)))
 	eq(got[1] and got[1].r, "pass", show(got))
 	local rec = c.env.WuberLabDB.passive.tours[c.W.VERSION]
-	ok(rec and rec.done, "done for this Wuber version")
+	ok(rec and rec.done, "done for this Rideshard version")
 	ok(c.env.WuberLabDB.passive.release.tour.pass, "the release checklist's evidence")
 	ok(L.PassiveSeen():find("the photo tour ok", 1, true), "/lab passive status says so: " .. L.PassiveSeen())
 	ok(L.PassiveSeen():find("a trade not yet", 1, true), "and what it hasn't seen: " .. L.PassiveSeen())
@@ -596,7 +596,7 @@ test("lab passive: the auto tour stops at once on any input - a key, the mouse, 
 		case[2](c)
 		w:advance(0.5)
 		ok(not L.Touring(), case[1] .. ": the tour stopped")
-		eq(dbText(c), before, case[1] .. ": WuberDB put back")
+		eq(dbText(c), before, case[1] .. ": RideshardDB put back")
 		w:advance(1)
 		local got = linesOf(c, "tour")
 		eq(got[1] and got[1].r, "skip", case[1] .. ": a stopped tour is a skip, tried again later: " .. show(got))
@@ -646,7 +646,7 @@ test("lab passive: a real whisper during the auto tour never stops it", function
 	c:fire("CHAT_MSG_WHISPER_INFORM", "on my way", "Bob Stone")
 	c:fire("CHAT_MSG_ADDON", "OtherAddon", "x", "WHISPER", "Bob Stone")
 	ok(L.Touring(), "the tour goes on")
-	eq(#heard, 0, "Wuber's own frame did not hear it while the tour holds its data")
+	eq(#heard, 0, "Rideshard's own frame did not hear it while the tour holds its data")
 	f:SetScript("OnEvent", orig)
 	-- a manual tour (/lab tour) goes on too
 	local c2w = newWorld()
@@ -778,7 +778,7 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	local snap = rawget(c2.env, "WuberLabPhotoSnap")
 	ok(not (snap and snap:IsShown()), "no Snap button to click")
 	eq(L2.lastTour and L2.lastTour.reason, "this client needs a click per shot", "why it ended")
-	eq(dbText(c2), before, "WuberDB put back")
+	eq(dbText(c2), before, "RideshardDB put back")
 	w2:advance(1)
 	local got = linesOf(c2, "tour")
 	eq(got[1] and got[1].r, "skip", show(got))
@@ -789,9 +789,9 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	clean(w2)
 end)
 
--- WuberDB is all of it as before; only its log has new rows, and every one of them is of the trade that Wuber heard
+-- RideshardDB is all of it as before; only its log has new rows, and every one of them is of the trade that Wuber heard
 local function putBack(c, before)
-	local mine = c.env.WuberDB.log.chars[c.W.myKey]
+	local mine = c.env.RideshardDB.log.chars[c.W.myKey]
 	local at, n, had, row = mine.at, mine.n, tonumber(before:match('%["n"%]=(%d+),%["old"%]')), {}
 	ok(had and n > had, "the log has the trade")
 	for i = had * 7 + 1, n * 7 do
@@ -799,12 +799,12 @@ local function putBack(c, before)
 		row[i], mine.live[i] = mine.live[i], nil
 	end
 	mine.n, mine.at = had, tonumber(before:match('%["at"%]=(%d+),%["live"%]'))
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	for i, v in pairs(row) do mine.live[i] = v end
 	mine.n, mine.at = n, at
 end
 
-test("lab passive: a real trade during the auto tour stops it first, then reaches Wuber; a manual tour too (job 4578)", function()
+test("lab passive: a real trade during the auto tour stops it first, then reaches Rideshard; a manual tour too (job 4578)", function()
 	local w = newWorld()
 	local c, L = idleClient(w)
 	cameraOn(c)
@@ -821,7 +821,7 @@ test("lab passive: a real trade during the auto tour stops it first, then reache
 	w:advance(3)
 	c:fire("TRADE_SHOW")
 	ok(not L.Touring(), "the tour stopped")
-	eq(list(heard), "TRADE_SHOW", "Wuber heard the trade, after the tour had put its data back")
+	eq(list(heard), "TRADE_SHOW", "Rideshard heard the trade, after the tour had put its data back")
 	putBack(c, before)
 	c:fire("TRADE_CLOSED")
 	f:SetScript("OnEvent", orig)
@@ -846,7 +846,7 @@ test("lab passive: a real trade during the auto tour stops it first, then reache
 	for _, ev in ipairs({ "TRADE_SHOW", "TRADE_MONEY_CHANGED", "TRADE_ACCEPT_UPDATE", "TRADE_CLOSED", "CANCEL_SUMMON" }) do c2:fire(ev) end
 	ok(not L2.Touring(), "a manual tour stops for a real trade")
 	eq(L2.lastTour and L2.lastTour.reason, "a trade", "why")
-	eq(list(heard2), "TRADE_SHOW; TRADE_MONEY_CHANGED; TRADE_ACCEPT_UPDATE; TRADE_CLOSED; CANCEL_SUMMON", "Wuber heard all of it, after the tour had put its data back")
+	eq(list(heard2), "TRADE_SHOW; TRADE_MONEY_CHANGED; TRADE_ACCEPT_UPDATE; TRADE_CLOSED; CANCEL_SUMMON", "Rideshard heard all of it, after the tour had put its data back")
 	putBack(c2, before2)
 	f2:SetScript("OnEvent", orig2)
 	clean(w2)
@@ -872,7 +872,7 @@ test("lab passive: on or off, the same play sends the same messages and makes no
 			c:fire("TRADE_SHOW")
 			w:advance(1)
 			c:fire("TRADE_CLOSED")
-			c:fire("ADDON_ACTION_BLOCKED", "Wuber", "CastSpellByName()")
+			c:fire("ADDON_ACTION_BLOCKED", "Rideshard", "CastSpellByName()")
 			c:fire("UNIT_SPELLCAST_CHANNEL_START", "player", "g", 23598)
 			c:fire("PLAYER_STARTED_MOVING")
 			c.W.Fire("DRIVE_RITUAL", "Dan Rider", "c", { mine = false })

@@ -18,7 +18,7 @@ test("sound master: fresh saved data defaults soundMaster=false and leadSound=tr
 	eq(W.DEFAULTS.leadSound, true, "W.DEFAULTS.leadSound is true")
 	eq(W.db.soundMaster, false, "fresh W.db.soundMaster is false")
 	eq(W.db.leadSound, true, "fresh W.db.leadSound is true")
-	ok(W.SOUND.lead:find("chat_lead.ogg", 1, true), "the ping is Wuber's own sound (3.0.0)")
+	ok(W.SOUND.lead:find("chat_lead.ogg", 1, true), "the ping is Rideshard's own sound (3.0.0)")
 	eq(W.SOUND_ELSE.lead[1], 278769, "and the game's 278769 where the file will not play")
 	T.clean(w)
 end)
@@ -139,7 +139,7 @@ end)
 test("sound master: Lab Lead sound button calls PlaySound(278769, Master) and saves LEADSOUND fact", function()
 	local prevLab = H.ADDONS.WuberLab
 	H.ADDONS.WuberLab = LAB_DIR
-	local w, c = newClient({ spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Wuber", "WuberLab" } })
+	local w, c = newClient({ spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Rideshard", "WuberLab" } })
 	local G = c.ns.WuberLab.GameFacts
 
 	local names = {}

@@ -82,7 +82,7 @@ test("r5 ui: scenario 7: the rider is told to pay Bea (the summoner), on the Fou
 	r:fire("TRADE_SHOW")
 	w:advance(1)
 	ok(has(r, "Pay Bea", true), "pay strip: " .. texts(r))
-	local strip = r:findText("^Wuber: Pay Bea")
+	local strip = r:findText("^Rideshard: Pay Bea")
 	ok(#strip > 0, "the strip under the trade window: " .. texts(r))
 	ok(not has(r, "one click"), "never a one-click payment claim")
 	clean(w)
@@ -221,7 +221,7 @@ test("r5 ui: wizard step 3 orders the summoners (ticks and arrows) and saves the
 	w:advance(0.5)
 	eq(saved[1], key(BEA), "Bea casts first")
 	ok(has(a, "summons first", true), texts(a))
-	ok(has(a, "no Wuber", true), "the no-Wuber Warlock is marked: " .. texts(a))
+	ok(has(a, "no Rideshard", true), "the no-Rideshard Warlock is marked: " .. texts(a))
 	clean(w)
 end)
 
@@ -275,7 +275,7 @@ test("r5 ui: scenario 6: the Sell / Raid header switches to the raid console (St
 	-- (3.0.0) on the page in full, and short on the status line, which is always one line
 	ok(has(d, "Summoned tonight: 14", true), "tonight: " .. texts(d))
 	ok(v.status.gold:IsVisible() and v.status.gold:GetText() == "14" and v.status.rides:GetText() == "today", "and on the line: " .. texts(d))
-	ok(has(d, "no Wuber", true), "the summoner strip marks Cal: " .. texts(d))
+	ok(has(d, "no Rideshard", true), "the summoner strip marks Cal: " .. texts(d))
 	ok(has(d, "summoning (Bea)", true), "a claimed raider: " .. texts(d))
 	ok(has(d, "Not here (2)", true), "Not here: " .. texts(d))
 	-- nothing in public chat, no invites from the console
@@ -308,7 +308,7 @@ test("r5 ui: scenario 6: the Sell / Raid header switches to the raid console (St
 	clean(w)
 end)
 
-test("r5 ui: scenario 6: Pick summoners lists the raid's Warlocks (Wuber yes/no, shards) and sends a raid offer", function()
+test("r5 ui: scenario 6: Pick summoners lists the raid's Warlocks (Rideshard yes/no, shards) and sends a raid offer", function()
 	local w, d, st = raidRunner()
 	st.mode = "raid"
 	openTab(d)
@@ -316,7 +316,7 @@ test("r5 ui: scenario 6: Pick summoners lists the raid's Warlocks (Wuber yes/no,
 	w:advance(1)
 	ok(has(d, "Pick summoners", true), texts(d))
 	ok(has(d, "4 shards", true) and has(d, "0 shards", true), "shards: " .. texts(d))
-	ok(has(d, "no Wuber", true) and has(d, "Wuber", true), "Wuber yes/no: " .. texts(d))
+	ok(has(d, "no Rideshard", true) and has(d, "Rideshard", true), "Rideshard yes/no: " .. texts(d))
 	local s = d.W.UI.drive.screens.raidpick
 	local eve
 	for _, r in ipairs(s.rows.list) do if r:IsShown() and r.p and r.p.key == "eve night" then eve = r end end
@@ -384,7 +384,7 @@ test("r5 ui: two stations: filter chips and station chips on the queue, the Stat
 	clean(w)
 end)
 
-test("r5 ui: a rider whose payee has no Wuber: 'paid? ask Bea' on the row", function()
+test("r5 ui: a rider whose payee has no Rideshard: 'paid? ask Bea' on the row", function()
 	local w = newWorld()
 	local a = w:addClient("Mia Runner", { spot = "Undercity", class = "MAGE" })
 	w:advance(15)
@@ -453,7 +453,7 @@ test("r5 ui: Confirm, one sheet: 'Summon me · 1g' is still the secure button, a
 	ok(has(r, "Summon me · 1g", true), "the big button: " .. texts(r))
 	ok(has(r, "Pay 1g when you land", true), "how you pay: " .. texts(r))
 	local pill = r.W.UI.state.screens.confirm.request
-	local b = r.env.WuberRequestButton
+	local b = r.env.RideshardRequestButton
 	ok(H.visible(b), "the secure button is over it")
 	local pr, br = H.rect(pill), H.rect(b)
 	ok(math.abs(pr.l - br.l) < 0.6 and math.abs(pr.b - br.b) < 0.6 and math.abs(pr.w - br.w) < 0.6, "same place and size")

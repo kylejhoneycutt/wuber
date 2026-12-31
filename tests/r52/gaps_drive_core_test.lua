@@ -179,7 +179,7 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: broken saved driver data is repaired at login; good values stay", function()
-	local w, a, DR = setup({ saved = { Wuber = { drive = {
+	local w, a, DR = setup({ saved = { Rideshard = { drive = {
 		opts = { maxGroup = 99, adEvery = 1, whisperMode = "direct", keywords = "", autoInvite = "yes", lowShards = 4,
 			target = 200000, watchChannels = 5 },
 		log = "junk", stats = { rides = "x", copper = 5 }, bell = { name = 7, team = "x" },
@@ -281,12 +281,12 @@ test("drive.core: an old Ritual Rides still driving locks the engine off; a Warl
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.core: crew by full name only; a helper without Wuber is crew but never trusted over the wire", function()
+test("drive.core: crew by full name only; a helper without Rideshard is crew but never trusted over the wire", function()
 	local w, a, DR = setup({ bots = { BEA, CAL } })
 	local me = a.W.myKey
 	ok(DR.AddPlainHelper(BEA), "Bea added as a plain helper")
-	ok(DR.SetCrewMember(CAL, "lock", true), "Cal added with Wuber")
-	eq(DR.CrewEntry(key(BEA)).app, false, "Bea has no Wuber")
+	ok(DR.SetCrewMember(CAL, "lock", true), "Cal added with Rideshard")
+	eq(DR.CrewEntry(key(BEA)).app, false, "Bea has no Rideshard")
 	eq(DR.CrewEntry(key(BEA)).role, "helper")
 	ok(DR.IsCrewKey(key(BEA)) and DR.IsCrewKey(key(CAL)), "both are crew")
 	eq(DR.TrustKey(key(BEA)), false, "Bea's word never counts over the wire") -- Core.lua:523-527
@@ -299,7 +299,7 @@ test("drive.core: crew by full name only; a helper without Wuber is crew but nev
 	eq(DR.SummonerHasApp(me), true) eq(DR.SummonerHasApp(key(BEA)), false) eq(DR.SummonerHasApp(key(CAL)), true)
 	eq(DR.SummonerHasApp(nil), false) eq(DR.SummonerHasApp("zed moss"), false, "not crew, never heard")
 	DR.peers["zed moss"] = { name = "Zed Moss", at = a.env.GetTime() }
-	eq(DR.SummonerHasApp("zed moss"), true, "heard on the wire: runs Wuber") -- Core.lua:571
+	eq(DR.SummonerHasApp("zed moss"), true, "heard on the wire: runs Rideshard") -- Core.lua:571
 	DR.peers["zed moss"] = nil
 	-- no name, no helper
 	eq(DR.AddPlainHelper(""), nil)
@@ -348,7 +348,7 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: the crew as the UI shows it: me first, who was heard, who went silent, shards only for summoners", function()
-	local saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local saved = { Rideshard = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } } } } } }
 	local w, a, DR = setup({ saved = saved, bots = { BEA, CAL }, shards = 10 })
 	local now = a.env.GetTime()
@@ -529,7 +529,7 @@ test("drive.core: the public warning is left where the game put it without an op
 	local DR = W.Drive
 	eq(DR.RestorePublicWarning(nil), false) eq(DR.RestorePublicWarning({}), false, "nothing of ours to put back")
 	eq(DR.PlacePublicWarning(nil), false)
-	local phone = r.env.WuberFrame
+	local phone = r.env.RideshardFrame
 	ok(not (phone and phone:IsShown()), "the phone is closed")
 	local pop = r.env.CreateFrame("Frame", nil, r.env.UIParent)
 	eq(DR.PlacePublicWarning(pop), false, "no phone: not moved") -- Core.lua:256-260
@@ -596,9 +596,9 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: the old addon's kept settings reach a character that never imported, only within 90 days", function()
 	local function seeded(at, char)
-		local s = { Wuber = { drive = { imported = { at = H.EPOCH, from = "1.4.1", retiredMerge = H.EPOCH,
+		local s = { Rideshard = { drive = { imported = { at = H.EPOCH, from = "1.4.1", retiredMerge = H.EPOCH,
 			charSeed = { price = 77777, service = "Giga Rides", team = {}, at = at } } } } }
-		if char then s.Wuber.chars = { [key(char.name)] = char.data } end
+		if char then s.Rideshard.chars = { [key(char.name)] = char.data } end
 		return s
 	end
 	local w = H.NewWorld({})
@@ -628,7 +628,7 @@ test("drive.core: the old addon's team: first names are left out with a note; no
 	local ch = DR.char()
 	eq(#ch.crew, 1, "Ana only: me and the first names are left out") -- Core.lua:1009-1011, 1051
 	eq(ch.crew[1] and ch.crew[1].name, ANA)
-	eq(ch.caster, "-", "the old \"anyone\" caster is Wuber's \"-\"") -- Core.lua:1040
+	eq(ch.caster, "-", "the old \"anyone\" caster is Rideshard's \"-\"") -- Core.lua:1040
 	eq(ch.captain, ANA, "no caster: the first of us by name (ana < bea) leads") -- Core.lua:1079-1083
 	eq(ch.wizard, true)
 	local note = false

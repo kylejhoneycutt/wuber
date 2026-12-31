@@ -2,10 +2,10 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-test("no news: a player who updated gets no card, with any value an older Wuber saved, and keeps what they saved", function()
+test("no news: a player who updated gets no card, with any value an older Rideshard saved, and keeps what they saved", function()
 	for _, old in ipairs({ {}, { newsSeen = "2.9.9", newsCard = true }, { newsSeen = "2.3.2", newsCard = false }, { newsSeen = 7, newsCard = "yes" } }) do
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, sizeAsked = true, tipsOn = false, newsSeen = old.newsSeen, newsCard = old.newsCard, scale = 1.1 } } })
+		local r = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true, sizeAsked = true, tipsOn = false, newsSeen = old.newsSeen, newsCard = old.newsCard, scale = 1.1 } } })
 		w:advance(30)
 		eq(r.W.UI.OtherCardUp(), nil, "no card by itself")
 		r.W.UI.Toggle(true)
@@ -18,9 +18,9 @@ test("no news: a player who updated gets no card, with any value an older Wuber 
 	end
 end)
 
-test("no news: a typed /wuber news is answered like any unknown word, and /wuber why goes through", function()
+test("no news: a typed /rideshard news is answered like any unknown word, and /rideshard why goes through", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true } } })
 	T.settle(w)
 	local function said(words)
 		local n = #r.chatLines
@@ -32,16 +32,16 @@ test("no news: a typed /wuber news is answered like any unknown word, and /wuber
 		if r.W.UI.IsShown() ~= shown then out[#out + 1] = "window" r.W.UI.Toggle(shown) w:advance(1) end
 		return table.concat(out, "\n")
 	end
-	local other = said("/wuber qwertz")
-	for _, word in ipairs({ "news", "whatsnew", "new" }) do eq(said("/wuber " .. word), other, "/wuber " .. word) end
-	ok(#said("/wuber why") > 0, "/wuber why answers")
+	local other = said("/rideshard qwertz")
+	for _, word in ipairs({ "news", "whatsnew", "new" }) do eq(said("/rideshard " .. word), other, "/rideshard " .. word) end
+	ok(#said("/rideshard why") > 0, "/rideshard why answers")
 	eq(#w.errors, 0, table.concat(w.errors, "; "))
 	T.clean(w)
 end)
 
 test("no news: Settings, Riding has no Update card, the search does not find it, and its rows stand without a hole", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsCard = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true, newsCard = true } } })
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	r.W.UI.OpenSettings("riding")

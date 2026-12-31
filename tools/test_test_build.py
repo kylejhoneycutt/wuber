@@ -11,13 +11,13 @@ def run(*args):
 
 def folder(toc=TOC, crlf=False):
     d = tempfile.mkdtemp()
-    with open(os.path.join(d, "Wuber.toc"), "wb") as f:
+    with open(os.path.join(d, "Rideshard.toc"), "wb") as f:
         f.write((toc.replace("\n", "\r\n") if crlf else toc).encode())
     return d
 
 
 def toc_of(d):
-    with open(os.path.join(d, "Wuber.toc"), "rb") as f:
+    with open(os.path.join(d, "Rideshard.toc"), "rb") as f:
         return f.read().decode()
 
 
@@ -55,14 +55,14 @@ class Marker(unittest.TestCase):
         self.assertIn("MARKED", r.stdout)
         z = os.path.join(tempfile.mkdtemp(), "w.zip")
         with zipfile.ZipFile(z, "w") as f:
-            f.writestr("Wuber/Wuber.toc", TOC)
+            f.writestr("Rideshard/Rideshard.toc", TOC)
         self.assertEqual(run("check", z).returncode, 0)
         with zipfile.ZipFile(z, "w") as f:
-            f.writestr("Wuber/Wuber.toc", toc_of(d))
+            f.writestr("Rideshard/Rideshard.toc", toc_of(d))
         self.assertEqual(run("check", z).returncode, 1)
 
     def test_the_repo_toc_is_unmarked(self):
-        self.assertEqual(run("check", os.path.join(HERE, "..", "Wuber")).returncode, 0)
+        self.assertEqual(run("check", os.path.join(HERE, "..", "Rideshard")).returncode, 0)
 
 
 if __name__ == "__main__":

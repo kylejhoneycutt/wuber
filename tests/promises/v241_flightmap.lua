@@ -13,7 +13,7 @@ return function(Hunt)
 
 	local function FPOf(ctx)
 		local FP = ctx:mod("UI.FlightPins")
-		if not (FP and type(FP.Pins) == "function") then ctx:cannot("this Wuber has no UI.FlightPins") end
+		if not (FP and type(FP.Pins) == "function") then ctx:cannot("this Rideshard has no UI.FlightPins") end
 		return FP
 	end
 
@@ -61,7 +61,7 @@ return function(Hunt)
 	end
 
 	-- every Wuber frame the player can see now
-	local NAMES = { "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberInFlight", "WuberCrewOffer", "WuberBell" }
+	local NAMES = { "RideshardDriveButton", "RideshardDriveMini", "RideshardDriveFrame", "WuberInFlight", "RideshardCrewOffer", "RideshardBell" }
 	local function wuberRects(ctx)
 		local out = {}
 		local K = ctx:mod("UI.Kit")
@@ -69,7 +69,7 @@ return function(Hunt)
 		for _, f in ipairs({ s.win, s.phone, s.top }) do
 			if type(f) == "table" and ctx:visible(f) then
 				local r = rect(ctx, f)
-				if r and r.r > r.l and r.t > r.b then out[#out + 1] = { name = "the Wuber window", r = r } end
+				if r and r.r > r.l and r.t > r.b then out[#out + 1] = { name = "the Rideshard window", r = r } end
 			end
 		end
 		for _, n in ipairs(NAMES) do
@@ -102,17 +102,17 @@ return function(Hunt)
 	end
 	local function openWuber(ctx)
 		if not ctx.W.UI.IsShown() then
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/rideshard")
+			ctx:note("/rideshard")
 			ctx:advance(0.6)
 		end
-		if not ctx.W.UI.IsShown() then ctx:cannot("Wuber did not open on /wuber") end
+		if not ctx.W.UI.IsShown() then ctx:cannot("Rideshard did not open on /rideshard") end
 	end
 	-- drops the Wuber window with its left edge 2 px inside the first tag
 	local function dropOverTag(ctx, FP)
 		local K = ctx:mod("UI.Kit")
 		local win = K and K.ui and K.ui.win
-		if not win then ctx:cannot("no Wuber window") end
+		if not win then ctx:cannot("no Rideshard window") end
 		local tag
 		for _, p in ipairs(FP.Pins()) do if p.tag and ctx:visible(p.tag) then tag = p.tag break end end
 		if not tag then ctx:na("no tag to drop over") end
@@ -132,8 +132,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.tags_clear_of_window",
 		area = "FlightMap",
-		text = "You open the flight map, then open Wuber: no price tag sits under Wuber's window, and the tags come back when you close it.",
-		source = "r49 D (every shown Wuber frame); H24-04",
+		text = "You open the flight map, then open Rideshard: no price tag sits under Rideshard's window, and the tags come back when you close it.",
+		source = "r49 D (every shown Rideshard frame); H24-04",
 		kind = "scenario",
 		when = applies,
 		check = function(ctx)
@@ -141,11 +141,11 @@ return function(Hunt)
 			openWuber(ctx)
 			ctx:advance(0.6)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "You open Wuber over the flight map") end
+			if node then failUnder(ctx, node, what, "You open Rideshard over the flight map") end
 			ctx.W.UI.Toggle(false)
-			ctx:note("close Wuber")
+			ctx:note("close Rideshard")
 			ctx:advance(0.8)
-			if ctx.W.UI.IsShown() then ctx:cannot("Wuber did not close") end
+			if ctx.W.UI.IsShown() then ctx:cannot("Rideshard did not close") end
 			-- a driver's own small cards (drive button, mini card) may still lie over flight points: then tags may stay hidden
 			local left = wuberRects(ctx)
 			for _, p in ipairs(FP.Pins()) do
@@ -158,7 +158,7 @@ return function(Hunt)
 						for _, f in ipairs(left) do if crosses(box, f.r) then near = true end end
 					end
 					if not near then
-						ctx:fail(("You close Wuber and the price tag for %s does not come back, though no Wuber card is near that flight point."):format(tostring(p.node)), "")
+						ctx:fail(("You close Rideshard and the price tag for %s does not come back, though no Rideshard card is near that flight point."):format(tostring(p.node)), "")
 					end
 				end
 			end
@@ -173,21 +173,21 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			local ui = K and K.ui or {}
 			local g = grip(ui)
-			if not (g and g.GetScript and g:GetScript("OnDragStop")) then ctx:na("this Wuber window has no such drag handle") end
+			if not (g and g.GetScript and g:GetScript("OnDragStop")) then ctx:na("this Rideshard window has no such drag handle") end
 			if g:GetScript("OnDragStart") then g:GetScript("OnDragStart")(g) end
 			dropOverTag(ctx, FP)
 			g:GetScript("OnDragStop")(g)
 			ctx:note("drag the window over a price tag")
 			ctx:advance(0.1)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "You drag Wuber over a price tag by its handle") end
+			if node then failUnder(ctx, node, what, "You drag Rideshard over a price tag by its handle") end
 		end
 	end
 
 	Hunt.promise{
 		id = "v241.flightmap.drag_by_pill",
 		area = "FlightMap",
-		text = "You drag Wuber by its pill over a price tag on the flight map: the tag steps aside when you let go.",
+		text = "You drag Rideshard by its pill over a price tag on the flight map: the tag steps aside when you let go.",
 		source = "H24-04 (r50 E)",
 		kind = "scenario",
 		when = applies,
@@ -197,7 +197,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.drag_by_status_bar",
 		area = "FlightMap",
-		text = "You drag Wuber by its status bar over a price tag on the flight map: the tag steps aside when you let go.",
+		text = "You drag Rideshard by its status bar over a price tag on the flight map: the tag steps aside when you let go.",
 		source = "H24-04 (r50 E)",
 		kind = "scenario",
 		when = applies,
@@ -207,7 +207,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.moved_window_within_a_moment",
 		area = "FlightMap",
-		text = "Wuber is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
+		text = "Rideshard is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
 		source = "r49 D (re-checked every 0.25 s)",
 		kind = "scenario",
 		when = applies,
@@ -219,7 +219,7 @@ return function(Hunt)
 			ctx:note("the window lands over a price tag (no drag event)")
 			ctx:advance(0.6)
 			local node, what = tagUnder(ctx, FP)
-			if node then failUnder(ctx, node, what, "Wuber's window moved over the flight map and half a second later") end
+			if node then failUnder(ctx, node, what, "Rideshard's window moved over the flight map and half a second later") end
 		end,
 	}
 
@@ -227,7 +227,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.guard_drag_by_header",
 		area = "FlightMap",
-		text = "You drag Wuber by its header over a price tag on the flight map: the tag steps aside (guard: this worked before 2.4.1).",
+		text = "You drag Rideshard by its header over a price tag on the flight map: the tag steps aside (guard: this worked before 2.4.1).",
 		source = "H24-04 guard",
 		kind = "scenario",
 		when = applies,
@@ -238,7 +238,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.flightmap.guard_prices_off_no_tags",
 		area = "FlightMap",
-		text = "With flight map prices off in Settings the flight map shows no Wuber price tag.",
+		text = "With flight map prices off in Settings the flight map shows no Rideshard price tag.",
 		source = "UI.FlightPins header (flightOffers setting)",
 		kind = "scenario",
 		when = applies,

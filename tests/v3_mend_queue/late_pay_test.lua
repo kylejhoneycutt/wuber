@@ -1,4 +1,4 @@
--- Who left owing and pays the whole fare later is not blocked for not paying any more, however late (Wuber/Drive/Mail.lua). A part of it, or
+-- Who left owing and pays the whole fare later is not blocked for not paying any more, however late (Rideshard/Drive/Mail.lua). A part of it, or
 -- a block for another reason or by the driver's own hand, changes nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

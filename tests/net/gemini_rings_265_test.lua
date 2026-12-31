@@ -69,7 +69,7 @@ local NEW_265 = { ["Net/Channels.lua"] = true, ["Net/HelperChannels.lua"] = true
 	["Net/ChannelSlots.lua"] = true, ["Net/ChannelScale.lua"] = true, ["Net/ChannelSpread.lua"] = true } -- (the last: 2.9.9)
 local function oldFileList(addon, file, text)
 	text = R.onAll(addon, file, text)
-	if addon == "Wuber" and NEW_265[(file:gsub("\\", "/"))] then return "" end
+	if addon == "Rideshard" and NEW_265[(file:gsub("\\", "/"))] then return "" end
 	return text
 end
 

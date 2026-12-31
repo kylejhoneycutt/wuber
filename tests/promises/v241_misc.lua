@@ -127,7 +127,7 @@ return function(Hunt)
 		cap.W.Drive.OfferCrew(ctx.name)
 		ctx:advance(2)
 		-- the player taps Yes on the offer card
-		local card = ctx.me.env.WuberCrewOffer
+		local card = ctx.me.env.RideshardCrewOffer
 		if card and card.yes and ctx:visible(card.yes) then ctx.me:clickOn(card.yes) ctx:note("tap Yes on the crew offer") else mine.AnswerOffer(capName, true) end
 		ctx:advance(6)
 		if key(mine.char().captain or "") ~= key(capName) then ctx:cannot("the crew offer did not join") end
@@ -239,7 +239,7 @@ return function(Hunt)
 		w:addBot("Dan Moss", { spot = "Orgrimmar" })
 		w:botWhisper("Dan Moss", me, "summon pls")
 		ctx:advance(3)
-		local b = me.env.WuberDriveButton
+		local b = me.env.RideshardDriveButton
 		if not (b and ctx:visible(b)) then ctx:na("the big button is not shown") end
 		pcall(me.click, me, b)
 		ctx:note("click the big button")
@@ -271,7 +271,7 @@ return function(Hunt)
 		check = function(ctx)
 			local helped, tok = ritualRide(ctx)
 			holds(ctx, tok, 15407)
-			if credited(helped) then ctx:fail("A group mate channels Mind Flay for 3 seconds and Wuber credits him as a portal helper.") end
+			if credited(helped) then ctx:fail("A group mate channels Mind Flay for 3 seconds and Rideshard credits him as a portal helper.") end
 		end,
 	}
 	Hunt.promise{
@@ -293,7 +293,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.misc.add_anyway_full_crew",
 		area = "Crew",
-		text = "Your crew is full (eight beside you) and you click Add anyway on a ninth person: Wuber says the crew is full, and never that he was added.",
+		text = "Your crew is full (eight beside you) and you click Add anyway on a ninth person: Rideshard says the crew is full, and never that he was added.",
 		source = "AU24-21 (UI/Driver/Crew.lua)",
 		kind = "scenario",
 		needs = SOLO,
@@ -338,7 +338,7 @@ return function(Hunt)
 				if t:lower():find("full", 1, true) then full = true end
 				if t:find("added as a clicker", 1, true) then added = t end
 			end
-			if added then ctx:fail("You click Add anyway on a full crew and Wuber says '" .. added .. "', but he was not added.") end
+			if added then ctx:fail("You click Add anyway on a full crew and Rideshard says '" .. added .. "', but he was not added.") end
 			if not full then ctx:fail("You click Add anyway on a full crew and nothing says the crew is full (" .. (#seen == 0 and "no message" or table.concat(seen, " | ")) .. ").") end
 		end,
 	}

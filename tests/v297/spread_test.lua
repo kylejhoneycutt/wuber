@@ -442,7 +442,7 @@ end)
 
 test("297 spread: updated and only /reload typed (the new file is not loaded yet): no Lua error, the driver is found, and the game names the missing part", function()
 	local w = world(41)
-	local function old(addon, file, text) if addon == "Wuber" and file:gsub("\\", "/") == "Net/ChannelSpread.lua" then return "" end return text end -- (as the game does it: the old file list)
+	local function old(addon, file, text) if addon == "Rideshard" and file:gsub("\\", "/") == "Net/ChannelSpread.lua" then return "" end return text end -- (as the game does it: the old file list)
 	local d = w:addClient("Dria Ashvale", { spot = "Ratchet", class = "WARLOCK", rewrite = old })
 	local r = w:addClient(RIDER, { spot = "Orgrimmar", class = "MAGE", money = 100000, rewrite = old })
 	d.W.Char().frontDoor, r.W.Char().frontDoor = true, true

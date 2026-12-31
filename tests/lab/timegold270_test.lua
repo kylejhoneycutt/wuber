@@ -17,7 +17,7 @@ local ID = "a270_time_gold"
 local function setup(read, spot)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = spot or "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+		addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	if read then
@@ -115,7 +115,7 @@ test("lab timegold270: a character who has read no flight map is checked with ma
 	clean(w)
 end)
 
-test("lab timegold270: a Wuber that flies to a path the character lacks fails the check", function()
+test("lab timegold270: a Rideshard that flies to a path the character lacks fails the check", function()
 	local w, c, L = setup(true)
 	local W = c.W
 	local real = W.OwnWay
@@ -138,7 +138,7 @@ test("lab timegold270: a Wuber that flies to a path the character lacks fails th
 	clean(w)
 end)
 
-test("lab timegold270: a card that changes with what an older Wuber saved as the worth of time fails the check", function()
+test("lab timegold270: a card that changes with what an older Rideshard saved as the worth of time fails the check", function()
 	local w, c, L = setup(true)
 	local W = c.W
 	local Booking = W.Mod("UI.Rider.Booking")
@@ -155,7 +155,7 @@ test("lab timegold270: a card that changes with what an older Wuber saved as the
 	clean(w)
 end)
 
-test("lab timegold270: switched off in the code, or not in this Wuber: skip, nothing drawn, nothing failed", function()
+test("lab timegold270: switched off in the code, or not in this Rideshard: skip, nothing drawn, nothing failed", function()
 	local w, c, L = setup(true)
 	c.W.TIMEGOLD_ON = false
 	runIt(w, L)

@@ -9,13 +9,13 @@ local function nm(f) return f and f.GetName and (f:GetName() or "unnamed") or to
 
 test("minimap icon: a window dragged over it covers it, every part of it, and is shut with its own x; where the icon shows, a click on it closes the window", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Rideshard" } })
 	w:advance(2)
 	local env = a.env
 	a.W.Drive.SetOpen(true)
 	a.W.UI.Show("drive")
 	w:advance(1)
-	local f, b = env.WuberFrame, env.WuberMinimapButton
+	local f, b = env.RideshardFrame, env.RideshardMinimapButton
 	ok(f and f:IsShown(), "the window is open while hosting")
 	-- away from the icon: the icon answers
 	local hit = a:clickOn(b)

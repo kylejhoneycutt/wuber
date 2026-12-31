@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 451733633,
 	seen = "Text is cut off: Booking.lua:289(Tokens.lua) line \"Summon is 3 min faster · wo~\".",
 	situation = { place = "fm_unknown", size = "3840x2160@1.5" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

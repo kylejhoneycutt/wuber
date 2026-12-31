@@ -19,7 +19,7 @@ local SCREENS = { "a_proof_hover_raised", "a_proof_hover_owncolour" }
 local function runAuto(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local L, W = c.ns.WuberLab, c.W
@@ -90,7 +90,7 @@ test("b5 proof hover: a_proof_hover_raised says look when OnLeave sets card fill
 	local find = 'T.Tip(st.controls["drive.bell"].edit, W.L["Alert character"], bellTip)' -- (a line of the page's build)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("target line not found in Pages.lua") end
 		hit = true
@@ -134,7 +134,7 @@ test("b5 proof hover: a_proof_hover_owncolour says look when a hover paints the 
 	local find = "b.label:SetTextColor(T.RGB(st.text))"
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("Theme/Widgets.lua", 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find("Theme/Widgets.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("target line not found in Widgets.lua") end
 		hit = true

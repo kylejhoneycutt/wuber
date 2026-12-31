@@ -9,7 +9,7 @@ H.ADDONS.WuberLab = LAB_DIR
 local function setup(opts)
 	opts = opts or {}
 	local w = newWorld({})
-	local addons = opts.addons or { "Wuber", "WuberLab" }
+	local addons = opts.addons or { "Rideshard", "WuberLab" }
 	local c = w:addClient(opts.name or "Anita Lift", {
 		spot = opts.spot or "Orgrimmar",
 		class = opts.class or "WARLOCK",
@@ -102,7 +102,7 @@ end)
 
 test("lab 263fix netwatch: 60s ticker logs only on flag change and LeaveChannelByName logs rejoin", function()
 	local w, c, done = setup()
-	c.ns.Wuber.net.rejoined = true
+	c.ns.Rideshard.net.rejoined = true
 	setChannelList(c, 6, "WuberNet", true)
 	c:fire("CHAT_MSG_CHANNEL_NOTICE", "NOT_ALLOWED_IN_CHANNEL", "", "", "6. WuberNet", "", "", 0, 6, "WuberNet")
 	local atStart = #lines(c, "chan", "WuberNet index=")
@@ -115,7 +115,7 @@ test("lab 263fix netwatch: 60s ticker logs only on flag change and LeaveChannelB
 
 	-- (the NOT_ALLOWED_IN_CHANNEL above makes Wuber itself leave and join WuberNet again, Net.Base joinRefused: that
 	-- leave of OUR channel is logged by the hook, so only the lines added from here on are the other channel's)
-	eq(#lines(c, "chan", "WuberNet rejoin: left, off-before=true why=refused"), 1, "Wuber's own repair of the refused join is logged, once, with why")
+	eq(#lines(c, "chan", "WuberNet rejoin: left, off-before=true why=refused"), 1, "Rideshard's own repair of the refused join is logged, once, with why")
 	eq(#lines(c, "chan", "rejoin: left"), 1, "one rejoin line for that repair") -- (2.6.5: the refused-sends repair shares it, no second line)
 	local leftBefore = #lines(c, "chan", "rejoin: left")
 	c.env.LeaveChannelByName("General")
@@ -141,7 +141,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 	}
 	for _, cs in ipairs(cases) do
 		local w, c, done = setup()
-		local W = c.ns.Wuber
+		local W = c.ns.Rideshard
 		local t = c.env.GetTime()
 		W.net.rejoined = false
 		W.InCombat = function() return false end
@@ -149,7 +149,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 		W.fallback.pingAt = t + 1
 		W.fallback.rejoinAt = nil
 		W.fallback.chanOthersAt = nil
-		if cs.name == "not a rider" then c.ns.Wuber.Drive.SetOpen(true) else cs.prep(W, t) end
+		if cs.name == "not a rider" then c.ns.Rideshard.Drive.SetOpen(true) else cs.prep(W, t) end
 		setChannelList(c, 6, "WuberNet", true)
 		c:fire("CHAT_MSG_CHANNEL_NOTICE", "NOT_ALLOWED_IN_CHANNEL", "", "", "6. WuberNet", "", "", 0, 6, "WuberNet")
 		eq(#lines(c, "chan", "rejoin-watch joined"), 1, cs.name .. ": joined line written")
@@ -163,7 +163,7 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 	-- All true -> rule (b) true
 	do
 		local w, c, done = setup()
-		local W = c.ns.Wuber
+		local W = c.ns.Rideshard
 		local t = c.env.GetTime()
 		W.net.rejoined = false
 		W.DriverBeacon = function() return nil end
@@ -189,8 +189,8 @@ test("lab 263fix netwatch: rejoin-watch logs joined, 80s false reasons, rule tru
 	do
 		local w, c, done = setup({ addons = { "WuberLab" }, allowMissing = true })
 		w:advance(90)
-		eq(#lines(c, "chan", "rejoin-watch"), 0, "no Wuber: no rejoin-watch line")
-		eq(#lines(c, "laberr"), 0, "no Wuber: no lab fault")
+		eq(#lines(c, "chan", "rejoin-watch"), 0, "no Rideshard: no rejoin-watch line")
+		eq(#lines(c, "laberr"), 0, "no Rideshard: no lab fault")
 		done()
 	end
 end)
@@ -222,9 +222,9 @@ test("lab 263fix netwatch: member count once a minute when off=false, skipped wh
 	done2()
 end)
 
-test("lab 263fix netwatch: counter lines every 5 min and at logout, with and without results and Wuber", function()
+test("lab 263fix netwatch: counter lines every 5 min and at logout, with and without results and Rideshard", function()
 	local w, c, done = setup()
-	local W = c.ns.Wuber
+	local W = c.ns.Rideshard
 	W.net.sent = 17
 	W.net.results = { WHISPER = { ["0"] = 12, ["3"] = 2 }, CHANNEL = { ["0"] = 5 } }
 	w:advance(305)
@@ -244,14 +244,14 @@ test("lab 263fix netwatch: counter lines every 5 min and at logout, with and wit
 
 	local w2, c2, done2 = setup({ addons = { "WuberLab" }, allowMissing = true })
 	w2:advance(305)
-	eq(#lines(c2, "net", "no Wuber"), 1, "no Wuber logs no Wuber")
-	eq(#lines(c2, "laberr"), 0, "no Wuber logs no lab fault")
+	eq(#lines(c2, "net", "no Rideshard"), 1, "no Rideshard logs no Rideshard")
+	eq(#lines(c2, "laberr"), 0, "no Rideshard logs no lab fault")
 	done2()
 end)
 
 test("lab 263fix netwatch: push line counts 330s riders and 60s D whispers, ignores community channel", function()
 	local w, c, done = setup()
-	local W = c.ns.Wuber
+	local W = c.ns.Rideshard
 	local t = c.env.GetTime()
 	setChannelList(c, 6, "WuberNet", false)
 	W.fallback.riders = {

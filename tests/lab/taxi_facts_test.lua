@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 local function setup()
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI })
+		addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
 	return w, c, c.ns.WuberLab
 end

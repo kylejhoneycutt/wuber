@@ -35,7 +35,7 @@ test("b4 api units: ledger rows are well formed, honest, and have no duplicates"
 		eq(type(r.calls), "number", ctx .. ": calls is number")
 		ok(r.calls >= 1, ctx .. ": calls >= 1")
 		eq(type(r.first), "string", ctx .. ": first is string")
-		ok(r.first:match("^Wuber/.+:%d+$") ~= nil, ctx .. ": first has path:line")
+		ok(r.first:match("^Rideshard/.+:%d+$") ~= nil, ctx .. ": first has path:line")
 		eq(type(r.fake), "string", ctx .. ": fake is string")
 		ok(r.fake ~= "", ctx .. ": fake non-empty")
 

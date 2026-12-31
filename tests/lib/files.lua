@@ -155,7 +155,7 @@ end
 
 local function norm(old) return (tostring(old):gsub("%.lua$", "")) end
 
-function F.dir() return H.ADDONS.Wuber end
+function F.dir() return H.ADDONS.Rideshard end
 
 -- old -> the TOC files holding its code, in TOC order (relative, "/" paths)
 function F.sources(old)
@@ -163,7 +163,7 @@ function F.sources(old)
 	local want = { [old .. ".lua"] = true }
 	for _, p in ipairs(F.NEW[old] or {}) do want[p] = true end
 	local out = {}
-	for _, file in ipairs(H.tocFiles("Wuber") or {}) do
+	for _, file in ipairs(H.tocFiles("Rideshard") or {}) do
 		if want[file] then out[#out + 1] = file end
 	end
 	return out

@@ -9,7 +9,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local ANA, BEA, CAL = "Ana Smith", "Bea Jones", "Cal Brown"
 local SPOT = "Undercity"
 local STAYS = "You can close this window. The big button stays on screen and keeps hosting."
-local NEEDED = "Keep this window open to summon. The big button is set to show only in Wuber."
+local NEEDED = "Keep this window open to summon. The big button is set to show only in Rideshard."
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -25,8 +25,8 @@ local function setup(button)
 	local crew = { { name = BEA, role = "lock", app = false }, { name = CAL, role = "lock", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local saved = { Wuber = { coach = true, chars = chars } }
-	if button then saved.Wuber.drive = { button = button } end
+	local saved = { Rideshard = { coach = true, chars = chars } }
+	if button then saved.Rideshard.drive = { button = button } end
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = saved })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "WARLOCK" }) end
 	T.settle(w)
@@ -58,14 +58,14 @@ test("close window line 1: hosting with nobody waiting, the Drive tab says the w
 	openByClick(w, a, DR)
 	ok(shows(a, "It can take a while. That is normal."), "control: the waiting room card is up")
 	ok(shows(a, STAYS), "the line under the card says the window can be closed")
-	ok(not shows(a, NEEDED), "not the Only-in-Wuber line")
+	ok(not shows(a, NEEDED), "not the Only-in-Rideshard line")
 	closeWindow(w, a)
 	ok(DR.button and DR.button:IsShown(), "the big button stays on screen with the window closed")
 	ok(DR.IsOpen(), "and the service is still open (hosting)")
 	T.clean(w)
 end)
 
-test("close window line 2: with 'Big button on screen: Only in Wuber' it says the window is needed instead", function()
+test("close window line 2: with 'Big button on screen: Only in Rideshard' it says the window is needed instead", function()
 	local w, a, DR = setup({ shown = false })
 	openByClick(w, a, DR)
 	ok(shows(a, NEEDED), "the line says to keep the window open")

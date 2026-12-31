@@ -48,7 +48,7 @@ local function silentJoins(w, bad)
 	end
 end
 
--- M1: a driver whose beacon comes from another addon (WuberAPI.SetDriver, or Net's own plain driver with the engine
+-- M1: a driver whose beacon comes from another addon (RideshardAPI.SetDriver, or Net's own plain driver with the engine
 -- locked off: the simulations' light drivers) is an open driver for the slots (the beacon) but was never one for the walk
 -- (W.Drive.IsOpen): on a world whose first name is dead she held the dead name for ever and never reached name 2.
 test("fable 265 M1: a driver whose addon drives for her on a world whose first name is dead speaks on name 2", function()

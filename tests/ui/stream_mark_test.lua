@@ -48,7 +48,7 @@ test("stream mark: the Settings switch draws the block at once, top left, 32 x 1
 	eq(p, "TOPLEFT", "anchored by its top left")
 	eq(rp, "TOPLEFT", "to the top left of the screen")
 	eq(x, 0, "no gap on the left") eq(y, 0, "no gap on top")
-	eq(f:GetFrameStrata(), "TOOLTIP", "above everything Wuber and the game draw")
+	eq(f:GetFrameStrata(), "TOOLTIP", "above everything Rideshard and the game draw")
 	local pw, ph = pixels(r, f)
 	eq(pw, 32, "two 16-pixel blocks wide") eq(ph, 16, "16 pixels tall")
 	local a, b = H.state[f.a].color, H.state[f.b].color

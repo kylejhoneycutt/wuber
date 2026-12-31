@@ -1,4 +1,4 @@
--- Mutant-killing tests for Wuber/Drive/Leads.lua (Wuber 2.7.0, L2).
+-- Mutant-killing tests for Rideshard/Drive/Leads.lua (Wuber 2.7.0, L2).
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

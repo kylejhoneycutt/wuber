@@ -15,7 +15,7 @@ on:
       - "tools/build-site.py"
       - "docs/release-notes-*.md"
       - "release/CHANGELOG-*.md"
-      - "Wuber/Wuber.toc"
+      - "Rideshard/Rideshard.toc"
       - ".github/workflows/pages.yml"
   pull_request:
     paths:

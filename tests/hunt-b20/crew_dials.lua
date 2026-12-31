@@ -229,7 +229,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	Hunt.dial{
 		name = "crew_setup",
-		about = "whether the three-person crew rule is active, with plain helpers or Wuber crew mates",
+		about = "whether the three-person crew rule is active, with plain helpers or Rideshard crew mates",
 		phase = 62,
 		default = "off",
 		excludes = {},
@@ -264,10 +264,10 @@ return function(Hunt)
 		end,
 		values = {
 			{ id = "off", about = "crew rule off (upstream solo-capable test mode)" },
-			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no Wuber) in the driver's group",
+			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no Rideshard) in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, false) end },
-			{ id = "wuber_crew", about = "crew rule on: crew mates run Wuber in the driver's group",
+			{ id = "wuber_crew", about = "crew rule on: crew mates run Rideshard in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, true) end },
 		},
@@ -455,7 +455,7 @@ return function(Hunt)
 			spot = away,
 			class = "MAGE",
 			money = 1000000,
-			saved = { Wuber = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
+			saved = { Rideshard = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
 		})
 		r.player.acceptsInvites = false
 		ctx.peers.extraRider = r
@@ -506,7 +506,7 @@ return function(Hunt)
 		end
 		ctx:advance(2.5)
 		ctx.facts.appAsk = { ride = ride, why = why, staleCache = sentDirect, stateAfter = r.W.ride and r.W.ride.state or nil }
-		ctx:note(BOOKER_NAME .. " requests via Wuber (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
+		ctx:note(BOOKER_NAME .. " requests via Rideshard (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
 	end
 
 	Hunt.dial{
@@ -520,7 +520,7 @@ return function(Hunt)
 				apply = doWhisperAsk },
 			{ id = "public_asked", about = "a buyer asks 'lf summon <dest>' in Trade chat in this state",
 				apply = doPublicAsk },
-			{ id = "app_asked", about = "a Wuber rider clicks Request for this driver in this state",
+			{ id = "app_asked", about = "a Rideshard rider clicks Request for this driver in this state",
 				apply = doAppAsk },
 			{ id = "reload_mid", about = "the player runs /reload right in the middle of this state",
 				apply = function(ctx)

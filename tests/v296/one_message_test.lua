@@ -87,7 +87,7 @@ test("296 one message: an older driver's count is judged, the mark gives no gold
 	T.clean(w)
 end)
 
-test("296 one message: a driver whose mark is false is still another Wuber on the channel (Can riders see you?)", function()
+test("296 one message: a driver whose mark is false is still another Rideshard on the channel (Can riders see you?)", function()
 	local w = T.newWorld()
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -113,8 +113,8 @@ local OWN = { D = true, X = true, Q = true, K = true, F = true, VG = true, U = t
 local function rides(dDir, rDir, cast)
 	local w = world()
 	local function client(make, name, dir, o)
-		o.addonDirs = dir and { Wuber = dir } or nil
-		o.saved = dir and { Wuber = { vig = true, vigSeen = true } } or nil
+		o.addonDirs = dir and { Rideshard = dir } or nil
+		o.saved = dir and { Rideshard = { vig = true, vigSeen = true } } or nil
 		local c = make(w, name, o)
 		if not dir then
 			now296(c)

@@ -16,7 +16,7 @@ local function setup(o)
 	local crew = {}
 	for _, name in ipairs(o.crew or {}) do crew[#crew + 1] = { name = name, role = "helper", app = false } end
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		captain = o.captain or "", wizard = true, welcomed = true, crew = crew, mode = o.mode } } } } })
 	a.crewRule = true
 	local b = o.bea and w:addClient(BEA, { spot = SPOT, class = "MAGE" }) or nil
@@ -78,7 +78,7 @@ test("mark crew 1: closed, the Ready card names who is here; one click takes the
 	a:clickOn(btn)
 	w:advance(1)
 	ok(DR.CrewEntry(key(BEA)) ~= nil and DR.CrewEntry(key(CAL)) ~= nil, "both are helpers now")
-	eq(DR.CrewEntry(key(CAL)).app, false, "Cal is a helper without Wuber")
+	eq(DR.CrewEntry(key(CAL)).app, false, "Cal is a helper without Rideshard")
 	eq(DR.CrewHere(), 3, "three can click")
 	eq(#DR.char().crew, 2, "these two and nobody else")
 	eq(DR.CrewGuests(), nil, "nothing left to say")
@@ -224,7 +224,7 @@ test("mark crew 5: raid summons, a crew member, a helper and a full crew see not
 	T.clean(w2)
 end)
 
-test("mark crew 6: a Warlock without Wuber can summon at once, as from the Crew page", function()
+test("mark crew 6: a Warlock without Rideshard can summon at once, as from the Crew page", function()
 	local w, a, DR = setup({ lock = true, group = { ANA, BEA } })
 	ok(DR.AddCrewGuests(DR.CrewGuests().sig), "added")
 	eq(DR.CrewEntry(key(BEA)).role, "lock", "a Warlock")

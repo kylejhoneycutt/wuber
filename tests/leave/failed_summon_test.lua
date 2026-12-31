@@ -190,7 +190,7 @@ test("failed summon: a finished ritual without an offer never says the summon is
 	eq(says(r, ACCEPT), false, "no accept button" .. screen(r))
 	w:advance(30)
 	eq(everUp, false, "never 'portal'")
-	eq(c.state, "joined", "the rider's Wuber said no summon here")
+	eq(c.state, "joined", "the rider's Rideshard said no summon here")
 	eq(count(alerts, FAILED_DRIVER), 1, "one line (" .. table.concat(alerts, " | ") .. ")")
 	ok(says(r, FAILED_RIDER), "and the rider is told" .. screen(r))
 	w:advance(120)

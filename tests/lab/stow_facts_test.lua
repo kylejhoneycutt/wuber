@@ -49,7 +49,7 @@ end
 local function setup(withStow)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI })
+		addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
 	local S = withStow and fakeStow(c) or nil
 	c.W.Stow = S
@@ -107,9 +107,9 @@ end
 
 test("lab stow facts: source matcher ignores checkout folder names containing stow", function()
 	eq(isStowSource("@/tmp/wt-stow/lab/WuberLab/Init.lua"), false, "Init.lua in stow folder is not Stow")
-	eq(isStowSource("@/tmp/wt-stow/Wuber/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
+	eq(isStowSource("@/tmp/wt-stow/Rideshard/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
 	eq(isStowSource("@/tmp/wt-stow/lab/WuberLab/StowFacts.lua"), true, "StowFacts.lua matches")
-	eq(isStowSource("@/tmp/wt-stow/Wuber/Stow/Core.lua"), true, "Wuber/Stow/Core.lua matches")
+	eq(isStowSource("@/tmp/wt-stow/Rideshard/Stow/Core.lua"), true, "Rideshard/Stow/Core.lua matches")
 	eq(isStowSource("@/tmp/wt-stow/tests/lab/stow_facts_test.lua"), true, "stow_facts_test.lua matches")
 end)
 
@@ -139,8 +139,8 @@ test("lab stow facts: with the Stow files each check records what it says, and n
 	w:advance(2)
 	eq(#saved(c, "here"), n, "the same place again is not a new record")
 
-	local frame = c.env.WuberFrame or c.env.CreateFrame("Frame", "WuberFrame")
-	c.env.WuberFrame = frame
+	local frame = c.env.RideshardFrame or c.env.CreateFrame("Frame", "RideshardFrame")
+	c.env.RideshardFrame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	frame.GetRect = function() return 10, 20, 300, 400 end
 	c.env.GetCursorPosition = function() return 100, 200 end
@@ -192,8 +192,8 @@ test("lab stow facts: without the Stow files the stage is skipped, no cursor or 
 	w:advance(2)
 	local here = saved(c, "here")
 	ok(#here >= 1, "DestHere is still recorded") eq(here[#here].spots, nil)
-	local frame = c.env.WuberFrame or c.env.CreateFrame("Frame", "WuberFrame")
-	c.env.WuberFrame = frame
+	local frame = c.env.RideshardFrame or c.env.CreateFrame("Frame", "RideshardFrame")
+	c.env.RideshardFrame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	w:advance(3)
 	eq(#saved(c, "cursor"), 0) eq(#saved(c, "hold"), 0) eq(#saved(c, "stage"), 0)

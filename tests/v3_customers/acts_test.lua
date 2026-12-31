@@ -246,7 +246,7 @@ test("v3 customers acts: a request that is not taken yet keeps its fare: neither
 	T.clean(p.w)
 end)
 
-test("v3 customers acts: opening the row menu or a row's tooltip remembers that a rider has Wuber; painting does not", function()
+test("v3 customers acts: opening the row menu or a row's tooltip remembers that a rider has Rideshard; painting does not", function()
 	for _, view in ipairs({ "menu", "row" }) do
 		local dan = rider(DAN, { source = "wuber", wuberRide = "abcdef" })
 		local p = driver({ queue = { dan } })
@@ -278,7 +278,7 @@ test("v3 customers acts: Gift ride takes this fare off, and the book has the dat
 	T.clean(p.w)
 end)
 
-test("v3 customers acts: Get Wuber waits for the big button, and a click on an old drawing never turns it round", function()
+test("v3 customers acts: Get Rideshard waits for the big button, and a click on an old drawing never turns it round", function()
 	local dan = rider(DAN)
 	local p = driver({ queue = { dan } })
 	ride(p, DAN, 600)

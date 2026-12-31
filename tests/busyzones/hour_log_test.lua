@@ -132,7 +132,7 @@ test("hourlog: old buckets (>35 days) are dropped on login, traffic cannot excee
 	local oldBucket = hourKeyAt(todayNoon - 40 * 86400)
 
 	local saved = {
-		Wuber = {
+		Rideshard = {
 			hourLog = {
 				[oldBucket] = { drivers = 5, asks = 5, nobody = 5, empty = 5 },
 				[yesterday20] = { drivers = 2, asks = 4, nobody = 1, empty = 3 },

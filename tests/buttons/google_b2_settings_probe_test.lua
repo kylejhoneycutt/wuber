@@ -287,7 +287,7 @@ local PROBES = {
 		prep = function(W) W.db.glowOthers = false end,
 		get = function(W) return W.db.glowOthers ~= false end },
 	{ key = "nameplates", sec = "sound", adv = false,
-		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Wuber saved setting" },
+		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Rideshard saved setting" },
 
 	-- This window (Simple)
 	{ key = "advanced", sec = "window", adv = false, kind = "toggle",
@@ -375,7 +375,7 @@ end
 -- (3.0.0) a row that stands only while it is changed: put back, it is gone the next time Settings opens
 local function gone(p, ctl)
 	if not p.onlyChanged then return false end
-	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Wuber does by itself, its row is gone")
+	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Rideshard does by itself, its row is gone")
 	return true
 end
 

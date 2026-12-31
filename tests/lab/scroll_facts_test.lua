@@ -13,7 +13,7 @@ H.ADDONS.WuberLab = LAB_DIR
 
 local function setup(class)
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Rideshard", "WuberLab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end

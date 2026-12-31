@@ -88,7 +88,7 @@ test("bg blocked: W.Restricted says when the game restricts addons", function()
 end)
 
 test("bg blocked: the setting's words promise only what can reach a battleground", function()
-	local f = assert(io.open(T.dir .. "/../Wuber/UI/Settings/Rows.lua", "rb"))
+	local f = assert(io.open(T.dir .. "/../Rideshard/UI/Settings/Rows.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local s = src:find("local function bgAlertsRow", 1, true)

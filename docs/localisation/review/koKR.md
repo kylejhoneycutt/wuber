@@ -1,6 +1,6 @@
 # Korean (`koKR`) Localisation Review
 
-- **Locale file:** `Wuber/Locales/koKR.lua`
+- **Locale file:** `Rideshard/Locales/koKR.lua`
 - **Changed keys:** 88
 - **Keys added / removed / renamed:** 0
 
@@ -111,7 +111,7 @@
    - `Drive/Button.lua` & `Drive/Net.lua`: `secure attribute`, `drive beacon`, `drive request`, `drive cancel`, `drive rating` (internal debug/error tags).
    - `Theme/Tokens.lua`: `uruuru uruuru` (Inter font width measurement probe).
    - `FX/Nameplates.lua`: `Moo`, `Sweep` (addon name / internal hook slot).
-   - `UI/Commands.lua`: `BINDING_NAME_CLICK WuberDriveButton:LeftButton` (`_G` key name; the visible binding label is `L["Key for the big button"]`).
+   - `UI/Commands.lua`: `BINDING_NAME_CLICK RideshardDriveButton:LeftButton` (`_G` key name; the visible binding label is `L["Key for the big button"]`).
 
 ## Strings Unsure About for a Native Speaker
 

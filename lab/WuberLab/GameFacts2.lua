@@ -92,7 +92,7 @@ local function realmChar(why)
 	end
 	-- Wuber: the ruleset it works out now, and the one it remembered for this character
 	local W = L.W and L.W() or nil
-	a.wuberRuleset, a.wuberRemembered = "no Wuber", "no Wuber"
+	a.wuberRuleset, a.wuberRemembered = "no Rideshard", "no Rideshard"
 	if type(W) == "table" then
 		a.wuberRuleset = type(W.Ruleset) == "function" and val(W.Ruleset) or NOCALL
 		local ok, m = pcall(function()
@@ -104,7 +104,7 @@ local function realmChar(why)
 	local line = "realm " .. tostring(a.GetRealmName) .. " (" .. tostring(a.GetNormalizedRealmName) .. ", id " .. tostring(a.GetRealmID) ..
 		"), region " .. tostring(a.GetCurrentRegion) .. ", hardcore " .. tostring(a.IsHardcoreActive) .. ", war mode " ..
 		tostring(a.IsWarModeActive) .. " (wanted " .. tostring(a.IsWarModeDesired) .. "), realm in the full name " .. tostring(a.fullNameRealm) ..
-		"; Wuber says " .. tostring(a.wuberRuleset) .. ", remembered " .. tostring(a.wuberRemembered)
+		"; Rideshard says " .. tostring(a.wuberRuleset) .. ", remembered " .. tostring(a.wuberRemembered)
 	return putIfNew("L16.char", line, a)
 end
 G.RealmChar = realmChar

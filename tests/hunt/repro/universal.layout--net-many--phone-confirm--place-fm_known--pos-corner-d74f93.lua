@@ -9,12 +9,12 @@ local f = io.open(lib, "rb")
 if f then f:close() else lib = "tests/hunt/lib.lua" end
 local Hunt = dofile(lib)
 os.exit(Hunt.repro({
-	addon = "Wuber",
+	addon = "Rideshard",
 	found = "pairs-s1-addon (pairs) after fix234.second_booking_keeps_first_ride",
 	id = "universal.layout--net-many--phone-confirm--place-fm_known--pos-corner-d74f93",
 	promise = "universal.layout",
 	seed = 1080804703,
 	seen = "A layout problem (offscreen): FlightPins.lua:238(Tokens.lua) FontString \"2g 50s\".",
 	situation = { net = "many", phone = "confirm", place = "fm_known", pos = "corner" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

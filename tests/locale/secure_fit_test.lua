@@ -118,7 +118,7 @@ local function luaString(s, i) -- s:sub(i, i) is the opening quote; returns the 
 end
 
 local function planKeys()
-	local f = assert(io.open(H.root .. "/Wuber/Drive/Plan.lua", "rb"))
+	local f = assert(io.open(H.root .. "/Rideshard/Drive/Plan.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local out, seen, ln = {}, {}, 0
@@ -356,8 +356,8 @@ for _, loc in ipairs(LOCALES) do
 	test("secure_fit: " .. loc .. ": every Drive button word Drive/Plan.lua names fits the button (margin 1.08)", function()
 		ran["drive" .. loc] = true
 		local w, d = driverWorld(loc)
-		local b = d.env.WuberDriveButton
-		ok(b, "WuberDriveButton exists")
+		local b = d.env.RideshardDriveButton
+		ok(b, "RideshardDriveButton exists")
 		local Cast = d.W.Mod("Drive.Cast")
 		-- the box: the smaller of floating (Drive.Cast WIDTH) and docked on the Drive tab; text insets 20 and 16 (Button.lua)
 		local bw = math.min(Cast.WIDTH, b:GetWidth())
@@ -392,7 +392,7 @@ local function lineH(Th, px, n) return n * Th.DrawnSize(px) + (n - 1) * Th.Spaci
 for _, loc in ipairs(LOCALES) do
 	test("secure_fit: " .. loc .. ": the Drive button's title and sub stay inside the button", function()
 		local w, d = driverWorld(loc)
-		local b = d.env.WuberDriveButton
+		local b = d.env.RideshardDriveButton
 		local DR, Th = d.W.Drive, d.W.Theme
 		local keys = planKeys()
 		local function need(k, fs, weight)
@@ -494,7 +494,7 @@ for _, loc in ipairs(LOCALES) do
 			if box.name:find("^share") then
 				r = box.client
 				local W = r.W
-				W.UI.Share.Register(box.pill, function() return "Summoned to Undercity with Wuber - 9 min saved." end, { label = W.L["Share"] })
+				W.UI.Share.Register(box.pill, function() return "Summoned to Undercity with Rideshard - 9 min saved." end, { label = W.L["Share"] })
 			end
 		end
 		w:addBot("Sly Fox", { spot = "Orgrimmar" })
@@ -555,13 +555,13 @@ for _, loc in ipairs(LOCALES) do
 		T.openConfirm(r, T.ANITA:lower())
 		local S = r.W.UI.state.screens
 		r.W.UI.SyncSecure()
-		samePlace(r, "Request", r.env.WuberRequestButton, S.confirm.request)
+		samePlace(r, "Request", r.env.RideshardRequestButton, S.confirm.request)
 		T.requestVia(r, T.ANITA:lower())
 		w:advance(1)
 		r.W.UI.SyncSecure()
 		local cancel = r.W.Mod("UI.Secure") and nil
 		cancel = (S.finding and S.finding.cancel:IsVisible() and S.finding.cancel) or (S.found and S.found.cancel)
-		samePlace(r, "Cancel", r.env.WuberCancelButton, cancel)
+		samePlace(r, "Cancel", r.env.RideshardCancelButton, cancel)
 		T.clean(w)
 		-- Share: the Wrapped story's pill, in a group
 		w = T.newWorld()
@@ -584,7 +584,7 @@ for _, loc in ipairs(LOCALES) do
 		local st = Wr.Story()
 		for _ = 1, #st.slides - 1 do Wr.Next() end
 		r.W.UI.SyncSecure()
-		samePlace(r, "Share", r.env.WuberShareButton, st.share)
+		samePlace(r, "Share", r.env.RideshardShareButton, st.share)
 		Wr.Close()
 		T.clean(w)
 		-- Heard: the Whisper pill of a heard seller
@@ -611,7 +611,7 @@ for _, loc in ipairs(LOCALES) do
 		visited[id] = true
 		local up = r.W.UI.HeardBlock.Target() == row.button
 		if up then
-			samePlace(r, "Heard", r.env.WuberHeardButton, row.button)
+			samePlace(r, "Heard", r.env.RideshardHeardButton, row.button)
 			ok(not EXPECTED_RED[id], "now the overlay comes: take it off the list: " .. id)
 		else
 			local what = ("no overlay: the Whisper pill's bottom %.1f is under the list's clip %.1f after scrolling"):format(
@@ -630,12 +630,12 @@ for _, loc in ipairs(LOCALES) do
 		local v = D.ui.console
 		d.W.UI.SyncSecure()
 		ok(D.AdvertTarget("go") == v.open, "setup: Open is the Go overlay's target")
-		samePlace(d, "Go", d.env.WuberGoButton, v.open)
+		samePlace(d, "Go", d.env.RideshardGoButton, v.open)
 		T.goOnline(d)
 		w:advance(2)
 		d.W.UI.SyncSecure()
 		ok(D.AdvertTarget("advert") == v.advert, "setup: Advertise is the Advert overlay's target")
-		samePlace(d, "Advert", d.env.WuberAdvertButton, v.advert)
+		samePlace(d, "Advert", d.env.RideshardAdvertButton, v.advert)
 		T.clean(w)
 	end)
 end

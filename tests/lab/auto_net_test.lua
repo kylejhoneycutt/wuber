@@ -1,7 +1,7 @@
 -- tests/lab/auto_net_test.lua: the Auto check's network rows (lab/WuberLab/AutoNet.lua) in the fake game.
 -- On the current Wuber every step passes (NET-1 joined, NET-2 a refused channel left alone, NET-3 counters, NET-4 bounce back-off,
 -- NET-5 priorities under a burst), what one player cannot do is "skipped: alone" (NET-6), the only messages that leave are
--- the burst's whispers to the player's own name, and WuberDB, the stubbed names and the channel are as before.
+-- the burst's whispers to the player's own name, and RideshardDB, the stubbed names and the channel are as before.
 -- On a Wuber copy with one 2.6.5 fix undone (the client's opts.rewrite changes the source it loads) the step says look.
 -- Skipped with one passing note when the Lab isn't there. Wuber Lab is never shipped.
 local T = ...
@@ -44,7 +44,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -52,7 +52,7 @@ end
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n") -- a CRLF checkout must still find the text
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -63,7 +63,7 @@ local function undo(file, find, repl)
 end
 
 local function client(w, rewrite, before)
-	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	if before then before(c) end
 	settle(w)
@@ -111,7 +111,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab auto net: on the current Wuber every network step passes, only whispers to the player's own name leave, everything is put back", function()
+test("lab auto net: on the current Rideshard every network step passes, only whispers to the player's own name leave, everything is put back", function()
 	local last, c, w, was = autoRun({ "a_net" })
 	local W = c.W
 	eq(last.reason, nil, "the Auto check ended by itself")
@@ -165,8 +165,8 @@ test("lab auto net: on the current Wuber every network step passes, only whisper
 		for _, e in ipairs(w[k] or {}) do if e.from == ME then n = n + 1 end end
 		eq(n, 0, k .. " by the player")
 	end
-	eq(dbText(c), was.db, "WuberDB after the Auto check")
-	ok(W.CheckChannel == was.check and W.FlushQueue == was.flush and W.SendTo == was.sendTo, "W.CheckChannel, W.FlushQueue and W.SendTo are Wuber's own again")
+	eq(dbText(c), was.db, "RideshardDB after the Auto check")
+	ok(W.CheckChannel == was.check and W.FlushQueue == was.flush and W.SendTo == was.sendTo, "W.CheckChannel, W.FlushQueue and W.SendTo are Rideshard's own again")
 	eq(#w.errors, 0, "Lua errors: " .. table.concat(w.errors, "; "))
 	clean(w)
 end)
@@ -215,7 +215,7 @@ lookTest("flight prices at a ride message's priority: NET-5 says look", { "a_net
 lookTest("a give-up not counted by kind: NET-3 says look", { "a_net_burst", "a_net_counters" },
 	"Net/Transport.lua", "by[kind] = (by[kind] or 0) + 1", "by[kind] = (by[kind] or 0) + 0", "NET-3", "they do not add up")
 
-test("lab auto net: the network watch counts Wuber's own bounces, and those of a name that had bounced in the 5 minutes before", function()
+test("lab auto net: the network watch counts Rideshard's own bounces, and those of a name that had bounced in the 5 minutes before", function()
 	local w = newWorld()
 	local c = client(w)
 	local L, W = c.ns.WuberLab, c.W
@@ -235,7 +235,7 @@ test("lab auto net: the network watch counts Wuber's own bounces, and those of a
 	bounce(W.PREFIX, "Nobody Two") -- and one after more than 5 minutes: not a repeat
 	local f = L.NetWatchFacts()
 	eq(f.wired, true, "the watch runs")
-	eq(f.wuber, 4, "four bounces after Wuber's own whispers (another addon's is not counted)")
+	eq(f.wuber, 4, "four bounces after Rideshard's own whispers (another addon's is not counted)")
 	eq(f.again, 1, "one of them a name that had bounced in the 5 minutes before")
 	clean(w)
 end)
@@ -356,7 +356,7 @@ test("lab auto net: stopped in the middle of the burst: the burst is over and th
 	eq(L.netOwn.sent - sent0, (sentSince(w, before)), "the Lab's sends at the stop")
 	eq(L.netOwn.dropped - dropped0, 2, "the two refused flight prices")
 	w:advance(30)
-	eq(W.QueueLength(), 0, "the rest left by Wuber's own flush")
+	eq(W.QueueLength(), 0, "the rest left by Rideshard's own flush")
 	eq((sentSince(w, before)), 9, "all nine left")
 	eq(L.netOwn.sent - sent0, 9, "and all nine are counted as the Lab's own")
 	eq(L.netOwn.dropped - dropped0, 2, "give-ups unchanged")

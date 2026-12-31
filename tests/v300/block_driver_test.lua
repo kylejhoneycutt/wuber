@@ -199,7 +199,7 @@ test("v300 block driver: not while a ride goes on, on no page and in no menu", f
 end)
 
 test("v300 block driver: somebody hidden in 2.9 stays blocked, and Settings brings everybody back", function()
-	local w, r, W = rider({ saved = { Wuber = { hidden = { [KEY] = true } } } })
+	local w, r, W = rider({ saved = { Rideshard = { hidden = { [KEY] = true } } } })
 	eq(W.HiddenByMe(KEY), true)
 	eq(plan(W), "bob stone")
 	eq(listed(W, KEY), false)

@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 923526919,
 	seen = "You /reload on the console screen and this is gone afterwards: \" · came with Dan? · in your group\".",
 	situation = { combat = "before", phone = "drive_direct", ride = "paid", role = "warlock" },
-	text = "After a /reload Wuber shows you the same things as before: the same ride, the same drivers, the same settings.",
+	text = "After a /reload Rideshard shows you the same things as before: the same ride, the same drivers, the same settings.",
 }))

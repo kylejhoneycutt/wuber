@@ -5,7 +5,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local BEA, CAL, WUB = "Bea Jones", "Cal Brown", "Wuber Rocks"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b and H.visible(b), c.player.name .. ": big button not visible")
 	return c:click(b)
 end
@@ -21,18 +21,18 @@ end
 
 local function scenario(ANA)
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } },
 		captain = "", wizard = true, runner = true, summoners = { ANA, BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } }, captain = ANA, wizard = true } } } } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(CAL)] = {
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Rideshard = { chars = { [key(CAL)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = BEA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	local wub = w:addClient(WUB, { spot = "Orgrimmar", class = "MAGE" })
 	w:addBot("Oda One", { spot = "Orgrimmar" })
 	w:group({ ANA, BEA, CAL, "Oda One" })
 	w:advance(20)
-	for _, c in ipairs({ ana, bea, cal }) do c:slash("/wuber drive bell " .. WUB) end
+	for _, c in ipairs({ ana, bea, cal }) do c:slash("/rideshard drive bell " .. WUB) end
 	w:advance(3)
 	ok(ana.W.Drive.SetOpen(true))
 	w:advance(20)

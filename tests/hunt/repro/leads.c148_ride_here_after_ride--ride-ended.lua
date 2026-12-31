@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c148_ride_here_after_ride--ride-ended",
 	promise = "leads.c148_ride_here_after_ride",
 	seed = 1731813387,
-	seen = "You press Ride here on the world map after a ride and Wuber opens on the old ride's screen (done), not on the drivers to that place.",
+	seen = "You press Ride here on the world map after a ride and Rideshard opens on the old ride's screen (done), not on the drivers to that place.",
 	situation = { ride = "ended" },
-	text = "The world map's Ride here opens Wuber on that place's drivers, even when your last ride's Done screen has not been dismissed.",
+	text = "The world map's Ride here opens Rideshard on that place's drivers, even when your last ride's Done screen has not been dismissed.",
 }))

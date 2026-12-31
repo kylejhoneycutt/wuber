@@ -93,7 +93,7 @@ a = sys.argv[1:]
 ref, out = a[-2], a[-1]
 tree = subprocess.run(["git", "rev-parse", ref + "^{tree}"], capture_output=True, text=True).stdout.strip()
 with zipfile.ZipFile(out, "w") as z:
-    z.writestr("Wuber/tree.txt", tree)
+    z.writestr("Rideshard/tree.txt", tree)
 open(out + ".ref", "w").write(subprocess.run(["git", "rev-parse", ref + "^{commit}"], capture_output=True, text=True).stdout.strip())
 '''
 
@@ -129,11 +129,11 @@ class Release(unittest.TestCase):
         for rel in ("tools/release.sh", "tools/release-body.py", "tools/release-text-check.py", "tools/release-text-rules.txt", "tools/release-holds.py", "tools/vig-issue.py", "tools/pioneer-list.py", "scrub-check.py"):
             os.makedirs(os.path.dirname(os.path.join(w, rel)) or w, exist_ok=True)
             shutil.copy(os.path.join(ROOT, rel), os.path.join(w, rel))
-        put(os.path.join(w, "Wuber/Wuber.toc"), "## Interface: 16001\n## Version: 2.5.2\n")
-        put(os.path.join(w, "Wuber/Core/Base.lua"), 'local W = {}\nW.VERSION = "2.5.2"\nreturn W\n')
-        put(os.path.join(w, "Wuber/Core/Proof.lua"), 'local Mod = {}\nMod.PUBLIC = "%s"\n' % REAL_KEY)
+        put(os.path.join(w, "Rideshard/Rideshard.toc"), "## Interface: 16001\n## Version: 2.5.2\n")
+        put(os.path.join(w, "Rideshard/Core/Base.lua"), 'local W = {}\nW.VERSION = "2.5.2"\nreturn W\n')
+        put(os.path.join(w, "Rideshard/Core/Proof.lua"), 'local Mod = {}\nMod.PUBLIC = "%s"\n' % REAL_KEY)
         put(os.path.join(w, "tests/fixtures/vig-proofs.txt"), "public\t%s\n" % TEST_KEY)
-        put(os.path.join(w, "Wuber/Core/PioneerList.lua"), PIONEERS % (1000, ""))
+        put(os.path.join(w, "Rideshard/Core/PioneerList.lua"), PIONEERS % (1000, ""))
         put(os.path.join(w, ".gitignore"), "tests/out/\n")
         git(w, "add", "-A")
         git(w, "commit", "-qm", "base")
@@ -203,7 +203,7 @@ class Release(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
 
     def test_the_test_key_never_goes_out(self):
-        proof = os.path.join(self.wt, "Wuber/Core/Proof.lua")
+        proof = os.path.join(self.wt, "Rideshard/Core/Proof.lua")
         put(proof, read(proof).replace(REAL_KEY, TEST_KEY))
         git(self.wt, "commit", "-qam", "The test key")
         before = git(self.wt, "rev-parse", "HEAD")
@@ -232,8 +232,8 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 0, out)
         head = git(self.wt, "rev-parse", "HEAD")
         self.assertEqual(git(self.wt, "log", "-1", "--format=%s"), "Release %s: set the version" % VER)
-        self.assertIn("## Version: %s" % VER, read(os.path.join(self.wt, "Wuber/Wuber.toc")))
-        self.assertIn('W.VERSION = "%s"' % VER, read(os.path.join(self.wt, "Wuber/Core/Base.lua")))
+        self.assertIn("## Version: %s" % VER, read(os.path.join(self.wt, "Rideshard/Rideshard.toc")))
+        self.assertIn('W.VERSION = "%s"' % VER, read(os.path.join(self.wt, "Rideshard/Core/Base.lua")))
         self.assertEqual(git(self.wt, "--git-dir", self.origin, "rev-parse", "refs/heads/release/" + VER), head)
         self.assertEqual(read(self.gate_sha).strip(), head, "the local gate ran on the pushed commit")
         st = self.gh()
@@ -263,13 +263,13 @@ class Release(unittest.TestCase):
         code, out = self.run_release(RELEASE_PIONEERS=self.pioneers((1, "Rowan Vale")))
         self.assertEqual(code, 0, out)
         self.assertEqual(git(self.wt, "log", "-2", "--format=%s"), "Release %s: set the version\nThe Pioneer Drivers of today" % VER)
-        self.assertEqual(git(self.wt, "show", "--format=", "--name-only", "HEAD~1"), "Wuber/Core/PioneerList.lua")
-        self.assertEqual(read(os.path.join(self.wt, "Wuber/Core/PioneerList.lua")), PIONEERS % (999, '\t["EU-PvE"] = "1=rowan vale,",\n'))
+        self.assertEqual(git(self.wt, "show", "--format=", "--name-only", "HEAD~1"), "Rideshard/Core/PioneerList.lua")
+        self.assertEqual(read(os.path.join(self.wt, "Rideshard/Core/PioneerList.lua")), PIONEERS % (999, '\t["EU-PvE"] = "1=rowan vale,",\n'))
         self.assertIn("release: pioneer-list: new, look at the name: EU-PvE rowan vale", out)
 
     def test_a_bad_or_missing_pioneer_answer_never_stops_a_release(self):
-        path = os.path.join(self.wt, "Wuber/Core/PioneerList.lua")
-        crash = "echo half > Wuber/Core/PioneerList.lua; exit 1"
+        path = os.path.join(self.wt, "Rideshard/Core/PioneerList.lua")
+        crash = "echo half > Rideshard/Core/PioneerList.lua; exit 1"
         for how in (self.pioneers((1, 'Rowan"Vale')), '"%s" tools/pioneer-list.py --url http://127.0.0.1:9/' % sys.executable.replace("\\", "/"), crash):
             code, out = self.run_release(RELEASE_PIONEERS=how)
             self.assertEqual(code, 0, out)
@@ -316,10 +316,10 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("not release/" + VER, out)
         git(self.wt, "switch", "-q", "release/" + VER)
-        put(os.path.join(self.wt, "Wuber/Core/Base.lua"), "dirty\n")
+        put(os.path.join(self.wt, "Rideshard/Core/Base.lua"), "dirty\n")
         code, out = self.run_release()
         self.assertIn("uncommitted changes", out)
-        git(self.wt, "checkout", "--", "Wuber/Core/Base.lua")
+        git(self.wt, "checkout", "--", "Rideshard/Core/Base.lua")
         git(self.wt, "rm", "-q", "docs/release-notes-%s.md" % VER)
         git(self.wt, "commit", "-qm", "drop notes")
         code, out = self.run_release()

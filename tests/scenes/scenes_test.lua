@@ -18,7 +18,7 @@ local function loadFixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.WuberDB
+	return env.RideshardDB
 end
 
 local ALL_OFF = {
@@ -44,7 +44,7 @@ local function login(extra, file, class)
 	return function(ctx)
 		local w = T.newWorld()
 		local o = extra or {}
-		if file then o = { saved = { Wuber = loadFixture(file) }, class = class } end
+		if file then o = { saved = { Rideshard = loadFixture(file) }, class = class } end
 		ctx.fromStart, ctx.measureKB = true, true
 		-- a first login loads and caches the addon's files; the figure is the second, so it does not depend on test order
 		do local w0 = T.newWorld() client(w0, T.TESTCHAR, o) w0:advance(20) end
@@ -54,7 +54,7 @@ local function login(extra, file, class)
 	end
 end
 scene("login", login())
-scene("login_everything_off", login({ saved = { Wuber = ALL_OFF } }))
+scene("login_everything_off", login({ saved = { Rideshard = ALL_OFF } }))
 scene("upgrade_rider_22", login(nil, "wuber_22_rider.lua", "MAGE"))
 scene("upgrade_driver_231", login(nil, "wuber_231_driver.lua", "WARLOCK"))
 
@@ -78,7 +78,7 @@ scene("busy_capital_driver", function()
 	local w = T.newWorld()
 	local speakers = {}
 	for i = 1, 8 do speakers[i] = "Trader" .. string.char(96 + i) .. " Test" w:addBot(speakers[i], { spot = "Orgrimmar" }) end
-	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { Wuber = loadFixture("wuber_231_driver.lua") } })
+	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { Rideshard = loadFixture("wuber_231_driver.lua") } })
 	w:advance(20)
 	return w, c, function()
 		local say = { "LFG summon to Undercity please", "anyone have a summon to Orgrimmar", "WTS [Linen Cloth] x20 cheap", "need a warlock summon, paying 5g", "WTB Mageweave" }

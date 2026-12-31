@@ -153,7 +153,7 @@ return function(T)
 		eq(d.W.Drive.IsOpen(), true, d.player.name .. " is open")
 	end
 
-	-- WuberDB of a crew member, as the wizard leaves it: lock1 is the captain
+	-- RideshardDB of a crew member, as the wizard leaves it: lock1 is the captain
 	function P.crewSaved(me, locks, helpers, extra)
 		local crew = {}
 		for i, list in ipairs({ locks, helpers }) do
@@ -161,7 +161,7 @@ return function(T)
 		end
 		local ch = { crew = crew, captain = me == locks[1] and "" or locks[1], wizard = true, price = 10000 }
 		for k, v in pairs(extra or {}) do ch[k] = v end
-		return { Wuber = { chars = { [key(me)] = ch } } }
+		return { Rideshard = { chars = { [key(me)] = ch } } }
 	end
 
 	-- a whole crew of Wuber windows, grouped, the captain (locks[1]) open. o.extra: more saved fields of the captain
@@ -186,7 +186,7 @@ return function(T)
 	-- One click on the big button, with the mouse, or with the driver's key when the script gave c.key. True when it did
 	-- something the game saw (a cast, a macro, a trade accepted).
 	function P.press(c)
-		local b = c.env.WuberDriveButton
+		local b = c.env.RideshardDriveButton
 		ok(b and H.visible(b), c.player.name .. ": the big button is hidden")
 		-- a driver presses what the button says: a step that is due this very moment is drawn first (a click does only what the words say)
 		if b.plan and b.plan.title ~= c.W.Drive.Plan().title then c.world:advance(0.1) end
@@ -229,7 +229,7 @@ return function(T)
 		r.W.UI.Show("confirm", key(name))
 		w:advance(3)
 		if first then first() end
-		P.clickWords(r, P.REQUEST, "WuberRequestButton")
+		P.clickWords(r, P.REQUEST, "RideshardRequestButton")
 		w:advance(0.3)
 		ok(r.W.ride and r.W.ride.driverKey == key(name), r.player.name .. ": the click asked " .. name)
 		return r.W.ride
@@ -240,7 +240,7 @@ return function(T)
 		r.W.UI.Show("place", place)
 		w:advance(3)
 		if first then first() end
-		P.clickWords(r, "Summon me · up to %s", "WuberRequestButton")
+		P.clickWords(r, "Summon me · up to %s", "RideshardRequestButton")
 		w:advance(0.3)
 		ok(r.W.Booking.State().active and r.W.ride, r.player.name .. ": the click started a booking for " .. place)
 		return r.W.ride
@@ -278,7 +278,7 @@ return function(T)
 	function P.cancel(w, r)
 		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
 		w:advance(1)
-		P.clickWords(r, { "Cancel request", "Cancel ride" }, "WuberCancelButton")
+		P.clickWords(r, { "Cancel request", "Cancel ride" }, "RideshardCancelButton")
 		w:advance(1)
 		ok(not r.W.RideActive(), r.player.name .. ": the click on Cancel ended the ride (" .. tostring(P.state(r)) .. ")")
 	end

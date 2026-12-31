@@ -30,7 +30,7 @@ local function label(g, a, what)
 	eq(g.num.wuberText, n ~= nil and tostring(n) or "", what .. ": the number alone, no word")
 end
 
--- guards Wuber/UI/Driver/Build.lua PaintFuel
+-- guards Rideshard/UI/Driver/Build.lua PaintFuel
 test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in every state: closed, open, paused (by hand, flight, instance, away, crew), combat, any role; nothing for an unknown count", function()
 	local w = T.newWorld()
 	local chars = {
@@ -39,7 +39,7 @@ test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in
 			crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } },
 		},
 	}
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = { Rideshard = { chars = chars } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -198,7 +198,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	-- the mini console lays its pills out by the gauge's whole width and keeps the picture on a narrow button
 	DR.Button.Floating = function() return true end
 	w:advance(1)
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	local origBtnW = DR.button:GetWidth()
 	DR.button:SetWidth(170)
 	if W.UI.drive and W.UI.drive.mini then W.UI.drive.mini.dirty = true end

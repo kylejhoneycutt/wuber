@@ -16,7 +16,7 @@ local function setup()
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { coach = true, chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)

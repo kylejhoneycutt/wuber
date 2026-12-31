@@ -9,11 +9,11 @@ local test, eq, ok = T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
--- A client on server id `server` whose game names no realm. opts.driver: a Warlock; opts.db: the account's WuberDB.
+-- A client on server id `server` whose game names no realm. opts.driver: a Warlock; opts.db: the account's RideshardDB.
 local function add(w, name, server, opts)
 	opts = opts or {}
 	local c = w:addClient(name, { spot = opts.spot or "Orgrimmar", class = opts.driver and "WARLOCK" or "MAGE",
-		money = 100000, realm = "", saved = opts.db and { Wuber = opts.db } or nil, allowMissing = true })
+		money = 100000, realm = "", saved = opts.db and { Rideshard = opts.db } or nil, allowMissing = true })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end
@@ -311,7 +311,7 @@ test("zero setup 282: when the game names the realm again, the name decides and 
 	r.W.Ping()
 	w:advance(30)
 	eq(r.W.RulesetSource(), "peers", "a guess while the game names nothing")
-	r.env.GetRealmName = function() return "Wuber EU PvE" end
+	r.env.GetRealmName = function() return "Rideshard EU PvE" end
 	eq(r.W.Ruleset(), "EU-PvE", "the name decides")
 	eq(r.W.RulesetSource(), "named")
 	eq(r.W.RulesetKnown(), "EU-PvE", "known")

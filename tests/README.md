@@ -4,7 +4,7 @@
 
 Wuber talks to the game through hundreds of API calls (frames, chat, groups, trades, maps). We cannot start the game for
 every change, so `tests/harness.lua` is a **fake game**: a small model of the client that the addon is loaded into, file by
-file, exactly as the game loads it from `Wuber/Wuber.toc`. A test builds a world, adds one or more game windows
+file, exactly as the game loads it from `Rideshard/Rideshard.toc`. A test builds a world, adds one or more game windows
 ("clients": a rider, a driver), moves the clock, clicks things where they are drawn, and asserts on what the addon did.
 
 The mental model:
@@ -67,7 +67,7 @@ lua5.1 tests/run.lua --compare-transcript  # and fail on any behaviour change
 
 The old Ritual Rides addon is not in this repository. Where a test needs an old driver addon next to Wuber
 (`loadRR = "1.4.1"`), it gets the small stand-in in `tests/fixtures/addons/OldDriver` (the global that Wuber's lock reads,
-a driver registered through `WuberAPI.SetDriver`, saved data in `RitualRidesDB`); `tests/oldaddon/` tests what Wuber does
+a driver registered through `RideshardAPI.SetDriver`, saved data in `RitualRidesDB`); `tests/oldaddon/` tests what Wuber does
 with such an addon. Tests that only exercised the old addon's own code are in `tests/retired/` (not run). The transcript
 baseline (about 110 MB) is not stored; `WUBER_BASELINE=<file>` makes a run compare with another baseline file. With no baseline file `--compare-transcript` prints `transcript: NO BASELINE ...` (nothing was compared, not a failure); make one with `bash tools/make-baseline.sh <repo> <commit>` (two full runs on a fresh clone; the file is kept only when both transcripts are byte-identical; `--update-transcript` is the reviewed way to accept a change).
 
@@ -322,7 +322,7 @@ The fake game is a model. Each line: a thing it does not simulate (or models fro
 - Animation facts beyond the four measured (PF-059, PF-116): the fake keeps GetAlpha at the from value, moves nothing under a Translation, plays on a hidden frame and runs no OnUpdate there, as measured; it does not draw, so Scale on text (never do it) and the real look of an Alpha fade are not shown. In game: the Lab Auto check row a_anim.
 - The API census (PF-060) beyond WOW_PROJECT_ID 18, no SetGradientAlpha and nothing from the edge getters of an unplaced frame: the other 295 answers are not compared. In game: the Lab Auto check row a_census.
 - The ride's network timings (fact ride.network.stages): the fake's whispers and channel messages arrive on its own clock, not the real 0.4 to 12 s stages. In game step: a two-account ride, reading the ride lines of the Lab.
-- A new file needs a full restart (PF-115), frames made in combat (PF-122) and a real emote from a timer (PF-124): the fake reloads any file and has no combat lockdown of frames or emote engine. In game: restart after a new file; click each secure button in and out of combat; use /wuber emote steps by hand.
+- A new file needs a full restart (PF-115), frames made in combat (PF-122) and a real emote from a timer (PF-124): the fake reloads any file and has no combat lockdown of frames or emote engine. In game: restart after a new file; click each secure button in and out of combat; use /rideshard emote steps by hand.
 - Font load after login (PF-117) is off by default in the fake (opt-in world.fontReadyAt); the real Inter font loads after about 0.6 s (PF-063). In game: the Lab Auto check row a_font.
 - HasAccessConstraints: the fake answers false for every frame; only TradeFrameTradeButton is proven (PF-065). In game: the Lab's Game facts row TRADEBTN at a trade window, and a click on each secure button by hand.
 - GetTime beside time() (docs/FIELD-NOTES-WOW-FOREVER.md 8.6): in the fake both run on the world's clock; the real GetTime counts from start-up, so a time saved with it means nothing after a restart. In game: close the game for a few minutes and start it again; what Wuber saved before (a ride in Trips, a blocked name) still shows its true age.

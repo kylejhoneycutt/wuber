@@ -549,7 +549,7 @@ local function until_(w, limit, fn)
 	return nil
 end
 
-test("baller mode: with ChannelSlots on, other Wuber players see a rider's shades and see them go on undo", function()
+test("baller mode: with ChannelSlots on, other Rideshard players see a rider's shades and see them go on undo", function()
 	local w = slotWorld(2)
 	local driver = T.driver(w, BOB, { dest = "Undercity", price = 5000 })
 	local rider = T.rider(w, TESTCHAR)

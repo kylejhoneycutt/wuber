@@ -105,7 +105,7 @@ test("v3 names: a label takes the font that has the letters, at the size that lo
 	local fs = Th.Text(c.env.UIParent, "body", "ink", "LEFT", "bold")
 	fs:SetText("Mia Runner")
 	local usual, size = fs:GetFont()
-	ok(usual:find("Inter", 1, true), "an English name in Wuber's own font: " .. usual)
+	ok(usual:find("Inter", 1, true), "an English name in Rideshard's own font: " .. usual)
 	for _, p in ipairs({ { "Метелица", ARIAL, math.floor(size * 1.05 + 0.5) }, { "바람소리", KOREAN, size }, { "山風", HAN, size }, { "Éloïse", usual, size } }) do
 		fs:SetText(p[1])
 		local path, px, box = drawn(fs)
@@ -119,7 +119,7 @@ test("v3 names: a label takes the font that has the letters, at the size that lo
 	eq((fs:GetFont()), HAN, "another size keeps the font")
 	fs:SetText("Mia Runner")
 	local path, px = fs:GetFont()
-	eq(path, usual, "back in Wuber's own font")
+	eq(path, usual, "back in Rideshard's own font")
 	eq(px, Th.DrawnSize and Th.DrawnSize(Th.SIZE.title) or Th.SIZE.title, "at the size asked for meanwhile")
 end)
 
@@ -162,7 +162,7 @@ test("v3 names: a font the game will not set is not used: the word instead of bo
 	local fs = Th.Text(c.env.UIParent, "body", "ink", "LEFT", "medium")
 	fs:SetText("바람소리")
 	eq(fs:GetText(), W.L["Someone"], "the word")
-	ok((fs:GetFont()):find("Inter", 1, true), "in Wuber's own font")
+	ok((fs:GetFont()):find("Inter", 1, true), "in Rideshard's own font")
 end)
 
 test("v3 names: the first name in a font leaves the size a page picked for another label", function()

@@ -26,7 +26,7 @@ local function watch(r)
 		local f = old(ftype, name, parent, ...)
 		-- the Wuber line that asked, past the map helper that makes the frame
 		local file, line
-		local dir = (H.ADDONS.Wuber):gsub("\\", "/")
+		local dir = (H.ADDONS.Rideshard):gsub("\\", "/")
 		for level = 2, 12 do
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
@@ -81,7 +81,7 @@ local function drive()
 	return w, r, rec, map
 end
 
-test("pst01 noparent: no Wuber frame is created with a parent under the world map, and each still ends up under it", function()
+test("pst01 noparent: no Rideshard frame is created with a parent under the world map, and each still ends up under it", function()
 	local w, r, rec, map = drive()
 	local seen = {}
 	for _, c in ipairs(rec.calls) do seen[c.file] = true end
@@ -107,7 +107,7 @@ test("pst01 noparent: no Wuber frame is created with a parent under the world ma
 	T.clean(w)
 end)
 
-test("pst01 noparent: a pin still takes a real click (it is the topmost frame at its centre) and opens Wuber on that driver", function()
+test("pst01 noparent: a pin still takes a real click (it is the topmost frame at its centre) and opens Rideshard on that driver", function()
 	local w, r, rec, map = drive()
 	local child = map.ScrollContainer.Child
 	local pin
@@ -121,7 +121,7 @@ test("pst01 noparent: a pin still takes a real click (it is the topmost frame at
 	r.W.UI.Show = function(screen, arg) shown[#shown + 1] = tostring(screen) .. ":" .. tostring(arg) end
 	r:clickOn(pin)
 	w:advance(0.2)
-	eq(shown[1], "confirm:bob stone", "the click opens Wuber on Confirm for that driver")
+	eq(shown[1], "confirm:bob stone", "the click opens Rideshard on Confirm for that driver")
 	T.clean(w)
 end)
 

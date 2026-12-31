@@ -37,7 +37,7 @@ function X.install(L, W)
 			for _, m in ipairs(w.Drive.Crew() or {}) do
 				if not m.me and m.app ~= false and m.here ~= false and not who then who = m.key end
 			end
-			if not who then return "nobody in the crew has Wuber" end
+			if not who then return "nobody in the crew has Rideshard" end
 			if shotStub(w.Drive, "Unlinked", function(k) return k == who end) == false then return "no shot stub (L.PhotoKit)" end
 			shotStub(w.Drive, "IsCaptain", function() return true end)
 			shotStub(w.Drive, "NoWord", function(k) return k == who and state == "noapp" end)
@@ -62,13 +62,13 @@ function X.install(L, W)
 	end, "Add anyway")
 
 	local function hideOffer()
-		local f = env.WuberCrewOffer
+		local f = env.RideshardCrewOffer
 		if type(f) == "table" and type(f.Hide) == "function" then f.from = nil f:Hide() end
 	end
 	local function clear(w) -- the card alone: no window, no big button under it
 		if w.UI.IsShown and w.UI.IsShown() then w.UI.Toggle(false) end
 		for _, f in ipairs({ w.UI.state.win or false, w.UI.state.phone or false }) do if f then f:Hide() end end
-		for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberInFlight", "WuberNewsCard", "WuberBell" }) do
+		for _, name in ipairs({ "RideshardDriveButton", "RideshardDriveMini", "RideshardDriveFrame", "WuberInFlight", "WuberNewsCard", "RideshardBell" }) do
 			local f = env[name]
 			if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 		end

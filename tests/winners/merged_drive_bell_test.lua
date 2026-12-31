@@ -22,14 +22,14 @@ test("breakit Drive.Bell: the hello still names a crew member the captain also n
 		end
 		local crew = {}
 		for _, n in ipairs({ T.BEA, T.CAL, T.TESTCHAR, T.BOB, T.ANITA }) do crew[#crew + 1] = { name = n, role = "lock", app = true } end
-		local saved = { Wuber = { chars = { [key(T.ANA)] = { wizard = true, captain = T.BEA, crew = crew } } } }
+		local saved = { Rideshard = { chars = { [key(T.ANA)] = { wizard = true, captain = T.BEA, crew = crew } } } }
 		local ana = T.rider(w, T.ANA, { spot = "Undercity", class = "WARLOCK", saved = saved })
 		local wub = T.rider(w, "Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 		T.settle(w)
-		ana:slash("/wuber drive bell Wuber Rocks")
+		ana:slash("/rideshard drive bell Wuber Rocks")
 		w:advance(3)
 		local team = wub.W.db and wub.W.db.drive and wub.W.db.drive.bell and wub.W.db.drive.bell.team
-		ok(has(team, "wuber testcharacter"), "the alert character knows Wuber from the hello")
+		ok(has(team, "wuber testcharacter"), "the alert character knows Rideshard from the hello")
 		T.clean(w)
 		end)
 		if not good then failed[#failed + 1] = case[1] .. ": " .. tostring(err) end
@@ -77,9 +77,9 @@ test("breakit Drive.Bell: a new player can choose an alert character (4 cases)",
 	    local w = T.newWorld()
 	    local r = T.rider(w, T.TESTCHAR)
 	    T.settle(w)
-	    r.env.WuberDB.drive = nil
+	    r.env.RideshardDB.drive = nil
 	    r.W.Drive.BellSet(T.ANITA)
-	    local b = r.env.WuberDB.drive and r.env.WuberDB.drive.bell
+	    local b = r.env.RideshardDB.drive and r.env.RideshardDB.drive.bell
 	    ok(b ~= nil and b.name == T.ANITA, "alert character saved")
 	    T.clean(w)
 		end)

@@ -17,7 +17,7 @@ H.ADDONS.WuberLab = LAB_DIR
 
 local function loadLab(rewrite)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	return w, c, c.ns.WuberLab

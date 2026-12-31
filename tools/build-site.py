@@ -115,7 +115,7 @@ def tidy(md):
         if skip:
             continue
         line = re.sub(r"\s*\((?:#\d+[,\s]*)+\)", "", line)            # (#277), (#393, #416)
-        line = re.sub(r"\s*\([^()]*\.(?:lua|md|py|xml)\b[^()]*\)", "", line)  # (`Wuber/Net/Notes.lua`, ...)
+        line = re.sub(r"\s*\([^()]*\.(?:lua|md|py|xml)\b[^()]*\)", "", line)  # (`Rideshard/Net/Notes.lua`, ...)
         out.append(line)
     return "\n".join(out)
 
@@ -702,7 +702,7 @@ def main(argv):
         cfg["base_url"] = argv[argv.index("--base-url") + 1]
     if not cfg["base_url"].endswith("/"):
         cfg["base_url"] += "/"
-    m = re.search(r"^## Version:\s*(\S+)", read(os.path.join(ROOT, "Wuber", "Wuber.toc")), re.M)
+    m = re.search(r"^## Version:\s*(\S+)", read(os.path.join(ROOT, "Rideshard", "Rideshard.toc")), re.M)
     cfg["version"] = m.group(1) if m else "?"
     if "--offline" in argv:
         cfg["downloads_count"] = f"{int(cfg.get('downloads_fallback') or 0):,}"

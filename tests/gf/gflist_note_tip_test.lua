@@ -34,7 +34,7 @@ test("gf note tip 1: hovering the big note shows the steps under the button's na
 	ok(over and over:IsVisible() and math.abs(over:GetWidth() - sh.card:GetWidth()) < 1 and math.abs(over:GetHeight() - sh.card:GetHeight()) < 1, "the tooltip's area is the card with the note")
 	over:GetScript("OnEnter")(over)
 	w:advance(0.5)
-	local card = d.env.WuberTip
+	local card = d.env.RideshardTip
 	ok(card and card:IsShown(), "a tip card is up over the note")
 	if card then
 		eq(card.title:GetText(), WD.listButton, "its title")

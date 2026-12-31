@@ -91,8 +91,8 @@ test("player outcomes: ring-told driver appears under Open now without Group ful
 	ok(confirm and H.visible(confirm.frame), "Confirm screen opened for Bea Told")
 	ok(confirm.request and confirm.request:IsShown(), "Request button is shown")
 	ok(confirm.request:IsEnabled(), "Request button is enabled/active")
-	local reqBtn = r.env.WuberRequestButton
-	ok(reqBtn and reqBtn:IsShown(), "secure WuberRequestButton overlay is shown")
+	local reqBtn = r.env.RideshardRequestButton
+	ok(reqBtn and reqBtn:IsShown(), "secure RideshardRequestButton overlay is shown")
 
 	T.clean(w)
 end)
@@ -190,7 +190,7 @@ test("player outcomes: paid ride survives driver /reload and remains visible in 
 		w:join(d.player, w:player(n))
 	end
 	w:advance(0.5)
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(b and H.visible(b), "Drive button is visible for summon")
 	local cast = false
 	for _ = 1, 4 do
@@ -324,7 +324,7 @@ test("player outcomes: Bug and Improve sheets draw above docked Drive strip and 
 	w:advance(3)
 
 	local v = W.Driver.ui and W.Driver.ui.console
-	local btn = d.env.WuberDriveButton
+	local btn = d.env.RideshardDriveButton
 	ok(v and v.statusBox and H.visible(v.statusBox), "driver status strip is visible")
 	ok(v.fare and H.visible(v.fare), "driver fare button is visible")
 	ok(W.Drive.Button.Docked() and btn and btn:IsShown(), "docked Drive button is visible")

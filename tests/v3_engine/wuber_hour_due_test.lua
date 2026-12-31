@@ -33,7 +33,7 @@ local function heard(W)
 	return out
 end
 
-test("v3 engine: WUBER HOUR asks by an event: from 4:15 at every tick until the driver has answered, then once more", function()
+test("v3 engine: RIDESHARD HOUR asks by an event: from 4:15 at every tick until the driver has answered, then once more", function()
 	local w = T.newWorld()
 	local d = driver(w)
 	local W = d.W
@@ -54,8 +54,8 @@ test("v3 engine: WUBER HOUR asks by an event: from 4:15 at every tick until the 
 	T.clean(w)
 end)
 
-test("v3 engine: the engine names no screen of WUBER HOUR", function()
-	local files, root = T.H.tocFiles("Wuber")
+test("v3 engine: the engine names no screen of RIDESHARD HOUR", function()
+	local files, root = T.H.tocFiles("Rideshard")
 	for _, file in ipairs(files) do
 		file = file:gsub("\\", "/")
 		if not file:find("^UI/") then
@@ -69,7 +69,7 @@ end)
 
 -- A bug report prints the last 20 events (W.eventLog). The question comes back every five seconds for up to an hour, with other
 -- events in between: it is no event a report needs, and it may not push out the ones that are.
-test("v3 engine: a WUBER HOUR question that waits for an answer takes no room in the bug report's events", function()
+test("v3 engine: a RIDESHARD HOUR question that waits for an answer takes no room in the bug report's events", function()
 	local w = T.newWorld()
 	local d = driver(w)
 	local W = d.W
@@ -107,7 +107,7 @@ local STATES = {
 	{ "another addon drives", function(d) d.W.provider = { name = "Other" } end, false },
 }
 for _, s in ipairs(STATES) do
-	test("v3 engine: WUBER HOUR due, engine and screen say the same: " .. s[1], function()
+	test("v3 engine: RIDESHARD HOUR due, engine and screen say the same: " .. s[1], function()
 		local w = T.newWorld()
 		local d = driver(w)
 		clock(d, 16, 15)
@@ -119,7 +119,7 @@ for _, s in ipairs(STATES) do
 	end)
 end
 
-test("v3 engine: WUBER HOUR is not asked of a rider, and not of somebody in a crew", function()
+test("v3 engine: RIDESHARD HOUR is not asked of a rider, and not of somebody in a crew", function()
 	local w = T.newWorld()
 	local m = T.rider(w, "Pop Mage", { class = "MAGE" })
 	local h = T.rider(w, "Pop Helper", { class = "ROGUE" })

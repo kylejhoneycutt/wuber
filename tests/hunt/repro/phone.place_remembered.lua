@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "phone.place_remembered",
 	promise = "phone.place_remembered",
 	seed = 11004105,
-	seen = "You drag Wuber to a new place, close it, open it again and it is somewhere else.",
+	seen = "You drag Rideshard to a new place, close it, open it again and it is somewhere else.",
 	situation = {},
-	text = "Where you drag Wuber is where it opens next time, after closing it and after a /reload.",
+	text = "Where you drag Rideshard is where it opens next time, after closing it and after a /reload.",
 }))

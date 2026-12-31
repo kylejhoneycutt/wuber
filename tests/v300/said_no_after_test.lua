@@ -12,9 +12,9 @@ local function key(name) return P.key(name) end
 local function joined()
 	local w = T.newWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Rideshard = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = FARE, summoners = { key(BEA) }, crew = { { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Rideshard = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = FARE, crew = { { name = ANA, role = "helper", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })

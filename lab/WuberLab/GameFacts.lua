@@ -41,13 +41,13 @@ G.IDS = {
 	{ "L1", "Summon state", "passive", "no change seen yet (needs a group)" },
 	{ "L1.table", "C_IncomingSummon", "passive", "not in a group yet" },
 	{ "L3.read", "Chat lock (reading)", "passive", "no loading screen or boss seen yet" },
-	{ "L5", "Wuber channel", "passive", "not read yet (20 seconds after login)" },
+	{ "L5", "Rideshard channel", "passive", "not read yet (20 seconds after login)" },
 	{ "L5.notice", "Channel notices", "passive", "no notice yet" },
 	{ "L12.self", "Player name shapes", "passive", "not read yet (5 seconds after login)" },
 	{ "L12.whisper", "Whisper name and GUID", "passive", "no whisper yet" },
 	{ "L13.style", "Input style", "passive", "not read yet" },
 	{ "L13.blocked", "Blocked actions", "passive", "none seen this session" },
-	{ "L15.wuber", "Chat font after Wuber's window", "passive", "Wuber's window not shown yet" },
+	{ "L15.wuber", "Chat font after Rideshard's window", "passive", "Rideshard's window not shown yet" },
 	{ "L10", "Send result codes", "instant" },
 	{ "L15", "Chat font", "instant" },
 	{ "L16", "Realm facts", "instant" },
@@ -55,7 +55,7 @@ G.IDS = {
 	{ "L4", "Right after loading", "moment" },
 	{ "L3.send", "Chat lock send", "moment" },
 	{ "L8", "Mounted click", "moment" },
-	{ "L14.wuber", "Map opened by Wuber", "moment" },
+	{ "L14.wuber", "Map opened by Rideshard", "moment" },
 	{ "L14.safe", "Map opened the safe way", "moment" },
 	{ "B18", "Can I remove?", "moment" },
 	{ "B16", "Flight map facts", "moment" },
@@ -220,7 +220,7 @@ local function ritualId()
 	local W = L.W()
 	local d = W and type(W.Drive) == "table" and W.Drive or nil
 	local id = d and num(d.RITUAL_ID)
-	return id or 698, id and "Wuber" or "default"
+	return id or 698, id and "Rideshard" or "default"
 end
 
 local function spellbook()
@@ -400,7 +400,7 @@ local function chatLockRead(event)
 			local n2 = netNow()
 			if not n2 then return end
 			e.a.after = { sent = (n2.sent or 0) - (a.net.sent or 0), failed = (n2.failed or 0) - (a.net.failed or 0), dropped = (n2.dropped or 0) - (a.net.dropped or 0) }
-			e.line = e.line .. "; Wuber sent " .. e.a.after.sent .. ", failed " .. e.a.after.failed .. " in 6 s"
+			e.line = e.line .. "; Rideshard sent " .. e.a.after.sent .. ", failed " .. e.a.after.failed .. " in 6 s"
 		end)
 	end
 end
@@ -564,7 +564,7 @@ end
 G.chatFont = chatFont
 
 local function wuberShown()
-	local f = rawget(_G, "WuberFrame")
+	local f = rawget(_G, "RideshardFrame")
 	return type(f) == "table" and m(f, "IsShown") == true
 end
 
@@ -574,7 +574,7 @@ local function watchWuberWindow()
 	local f, e = chatFont()
 	local before = S.fontBefore
 	local same = f and before and f.file == before.file and f.size == before.size and f.flags == before.flags
-	G.Put("L15.wuber", "chat box font after Wuber's window was shown: " .. (f and (tostring(f.file) .. " " .. tostring(f.size)) or tostring(e)) ..
+	G.Put("L15.wuber", "chat box font after Rideshard's window was shown: " .. (f and (tostring(f.file) .. " " .. tostring(f.size)) or tostring(e)) ..
 		(before and (same and " (the same)" or " (CHANGED)") or " (no earlier reading)"), { font = f or e, before = before, same = same })
 end
 
@@ -687,7 +687,7 @@ local function chatFontNow()
 		local f2 = chatFont()
 		a.afterWuber = f2 and { file = f2.file, size = f2.size, flags = f2.flags, same = f ~= nil and f2.file == f.file and f2.size == f.size } or "unreadable"
 	else
-		a.afterWuber = S.wuberSeen and "shown earlier: see L15.wuber" or "Wuber's window not shown"
+		a.afterWuber = S.wuberSeen and "shown earlier: see L15.wuber" or "Rideshard's window not shown"
 	end
 	G.Put("L15", "chat box font " .. (f and (tostring(f.file) .. " " .. tostring(f.size) .. " " .. tostring(f.flags)) or tostring(e)) ..
 		"; bare EditBox shares the font object: " .. tostring(a.sameObject), a, true)
@@ -713,13 +713,13 @@ local function labelRoots()
 	local function add(f)
 		if type(f) == "table" and not seen[f] and m(f, "IsShown") == true then seen[f] = true; out[#out + 1] = f end
 	end
-	add(rawget(_G, "WuberFrame"))
+	add(rawget(_G, "RideshardFrame"))
 	for _, holder in ipairs({ rawget(_G, "UIParent") or false, rawget(_G, "Minimap") or false }) do
 		if type(holder) == "table" and type(holder.GetChildren) == "function" then
 			local kids = { pcall(holder.GetChildren, holder) }
 			for i = 2, #kids do
 				local nm = type(kids[i]) == "table" and str(m(kids[i], "GetName"))
-				if nm and nm:find("^Wuber") and not nm:find("^WuberLab") and not nm:find("^WuberRec") and not nm:find("^WuberTest") then add(kids[i]) end
+				if nm and nm:find("^Rideshard") and not nm:find("^WuberLab") and not nm:find("^WuberRec") and not nm:find("^WuberTest") then add(kids[i]) end
 			end
 		end
 	end
@@ -778,7 +778,7 @@ local function labels(done)
 		for _, it in ipairs(first.cut) do known[it.f .. "|" .. it.t] = true end
 		local onlyLater = {}
 		for _, it in ipairs(later.cut) do if not known[it.f .. "|" .. it.t] then onlyLater[#onlyLater + 1] = it end end
-		G.Put("LBL", first.texts .. " texts on shown Wuber frames: " .. #first.blank .. " blank, " .. #first.cut .. " cut now, " .. #later.cut ..
+		G.Put("LBL", first.texts .. " texts on shown Rideshard frames: " .. #first.blank .. " blank, " .. #first.cut .. " cut now, " .. #later.cut ..
 			" cut a frame later (" .. #onlyLater .. " only later)", { texts = first.texts, blank = first.blank, cutNow = first.cut, cutLater = later.cut, cutOnlyLater = onlyLater,
 			blankLater = #later.blank })
 		if done then done() end
@@ -904,7 +904,7 @@ function G.Mounted()
 		if run.e then run.e.line = shortc("(done) " .. words(), 320) end
 		L.Log("facts", "L8: " .. (run.e and run.e.line or ""))
 	end)
-	say("Mounted click: watching for 60 seconds. Click Wuber's big button twice, a few seconds apart.")
+	say("Mounted click: watching for 60 seconds. Click Rideshard's big button twice, a few seconds apart.")
 end
 
 -- L14: the world map opened by Wuber's way (ShowUIPanel) or the safe way (C_Map.OpenWorldMap); blocked actions for 3 minutes
@@ -1252,8 +1252,8 @@ local LINE_HEAD = "Second account: test lines (target the driver first)"
 local PANEL = {
 	{ "Right after loading", "Press within a second of a loading screen ending (log in, /reload or a zone). Sends 10 addon messages to yourself back to back and saves each result.", G.L4 },
 	{ "Chat lock send", "Press inside a dungeon or in a boss fight (and once in town). Sends one addon message to your own party and saves the result.", G.L3Send },
-	{ "Mounted click", "Mount up, press this, then click Wuber's big button twice, a few seconds apart. Watches 60 seconds. Sends nothing.", G.Mounted },
-	{ "Map opened by Wuber", "Out of combat, map closed. Opens the world map the way Wuber's show-driver-on-the-map does, closes it after 1 second, and watches 3 minutes for blocked actions. Then pull one mob and press M.", function() G.Map("wuber") end },
+	{ "Mounted click", "Mount up, press this, then click Rideshard's big button twice, a few seconds apart. Watches 60 seconds. Sends nothing.", G.Mounted },
+	{ "Map opened by Rideshard", "Out of combat, map closed. Opens the world map the way Rideshard's show-driver-on-the-map does, closes it after 1 second, and watches 3 minutes for blocked actions. Then pull one mob and press M.", function() G.Map("wuber") end },
 	{ "Map opened the safe way", "The same, opened with C_Map.OpenWorldMap. Press it after a /reload, then do the same fight test.", function() G.Map("safe") end },
 	{ "Can I remove?", "Target a player in YOUR party (you must lead it), out of combat. One press tries to remove that one player from your party and says removed or blocked.", G.Remove },
 	{ "Flight map facts", "Press with a flight map open (it reads the game's own flight buttons and the map's inner area). Press first and it waits 3 minutes for the next flight map.", G.Flight },

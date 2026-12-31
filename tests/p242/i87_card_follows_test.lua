@@ -9,7 +9,7 @@ end
 
 local function setup()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768, saved = { Wuber = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768, saved = { Rideshard = { coach = true } } })
 	T.settle(w)
 	local names = { "Orgrimmar", "Crossroads", "Ratchet" }
 	r.W.drivers = r.W.drivers or {}
@@ -41,7 +41,7 @@ end
 test("i87: after the window moves over a price tag, half a second later no tag is under the window", function()
 	local w, r, Pins, K = setup()
 	local win = K.ui.win
-	ok(win and H.visible(win), "control: Wuber shows")
+	ok(win and H.visible(win), "control: Rideshard shows")
 	local tag
 	for _, p in ipairs(Pins.Pins()) do if p.tag and H.visible(p.tag) then tag = p.tag break end end
 	ok(tag, "control: a tag shows")

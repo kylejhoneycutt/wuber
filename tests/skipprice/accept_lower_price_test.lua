@@ -79,7 +79,7 @@ test("accept lower 1: the rule table (skip on, lowest unset, below, at, between,
 	eq(DR.LowestPrice("Undercity"), GOLD, "lowest above my price: my price")
 	eq(deal("wtb summon to uc 2g"), nil, "at my price: the normal price")
 	DR.SetLowestPrice(100)
-	eq(DR.char().lowestPrice, 10000, "stored no lower than Wuber's lowest fare")
+	eq(DR.char().lowestPrice, 10000, "stored no lower than Rideshard's lowest fare")
 	DR.SetLowestPrice(nil)
 	eq(DR.char().lowestPrice, nil, "empty: off")
 	eq(deal("wtb summon to uc 50c"), "tell", "lowest unset, skip off: (3.0.0) told my price first")
@@ -261,10 +261,10 @@ end)
 
 test("accept lower 11: crew: the helper hears the offer and passes their price; the leader's ride uses it", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Rideshard = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Rideshard = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })
@@ -298,7 +298,7 @@ test("accept lower 11: crew: the helper hears the offer and passes their price; 
 	T.clean(w)
 end)
 
-test("accept lower 12: an asker with Wuber who books in the app is charged the agreed price", function()
+test("accept lower 12: an asker with Rideshard who books in the app is charged the agreed price", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
@@ -329,7 +329,7 @@ end)
 
 test("accept lower 13: saved data: old data has no lowest price (as today); the deal is saved with the queue", function()
 	local w = T.newWorld()
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { drive = { opts = { skipLowOffers = false } } } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Rideshard = { drive = { opts = { skipLowOffers = false } } } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	eq(DR.char().lowestPrice, nil, "no lowest price in old data")

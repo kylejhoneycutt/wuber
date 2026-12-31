@@ -28,7 +28,7 @@ local function setup(opts)
 		for _, n in ipairs(locks) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		for _, n in ipairs(helpers) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true,
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true,
 			runner = mine and class ~= "WARLOCK" or nil, caster = mine and opts.caster or nil, summoners = mine and opts.summoners or nil } } } }
 	end
 	local all = { ANA }
@@ -55,7 +55,7 @@ local function state(c, name) local x = c.W.Drive.customers[key(name)] return x 
 local function caster(c, name) local x = c.W.Drive.customers[key(name)] return x and x.caster or nil end
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.RideshardDriveButton)
 end
 
 -- The clickers complete this caster's portal (the fake's click goes to any portal up: the others are put aside).
@@ -106,7 +106,7 @@ for _, mode in ipairs({ "me (the default)", "whoever clicks" }) do
 		local w, ana, bea = setup({ caster = mode == "whoever clicks" and "-" or nil, on = false })
 		eq(ana.W.Drive.TakesNext(), false) eq(bea.W.Drive.TakesNext(), false)
 		w:advance(1)
-		eq(bea.W.Drive.TakesNext(), false, "the captain's word, though her own Wuber is version 3")
+		eq(bea.W.Drive.TakesNext(), false, "the captain's word, though her own Rideshard is version 3")
 		press(ana)
 		w:advance(2)
 		eq(title(ana), "Summoning Dan") eq(title(bea), "CLICK THE PORTAL")
@@ -226,7 +226,7 @@ test("next rider switch: turned off between the end of the channel and the bag e
 	T.clean(w)
 end)
 
-test("next rider switch: a crew member with an older Wuber clicks the portal as ever; never two casts on one rider", function()
+test("next rider switch: a crew member with an older Rideshard clicks the portal as ever; never two casts on one rider", function()
 	local w, ana, bea = setup({})
 	-- stub: 2.7.4 has neither function: the new field is not read and nothing lets her take the next rider (the fake
 	-- game runs one version of Wuber for everybody)
@@ -246,7 +246,7 @@ test("next rider switch: a crew member with an older Wuber clicks the portal as 
 	T.clean(w)
 end)
 
-test("next rider switch: a driver with an older Wuber sends no such field: off in the crew, also after it was on", function()
+test("next rider switch: a driver with an older Rideshard sends no such field: off in the crew, also after it was on", function()
 	local w, ana, bea = setup({ on = true })
 	eq(bea.W.Drive.TakesNext(), true)
 	ana.W.Drive.TakeNextWire = nil

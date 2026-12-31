@@ -66,5 +66,5 @@ os.exit(Hunt.repro({
 		{ args = { delta = -1, ord = 1 }, id = "scroll" },
 		{ args = { secs = 1 }, id = "wait" },
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

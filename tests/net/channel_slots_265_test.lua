@@ -607,7 +607,7 @@ test("channel slots 265: B15 the netreport counts; the test addon's channel log:
 	T.clean(w)
 end)
 
--- The Helper reads WuberDB.chanCycle.worlds after logout: per world "ruleset|H" / "ruleset|A" the LIVE name last proven
+-- The Helper reads RideshardDB.chanCycle.worlds after logout: per world "ruleset|H" / "ruleset|A" the LIVE name last proven
 -- live (live, liveAt = time()) and the dead names (dead = { [lower name] = time() }).
 test("channel slots 265: saved per world: the LIVE name proven live and when, a dead name with its time; each faction its own key", function()
 	local w = slotWorld(1)
@@ -878,7 +878,7 @@ test("channel slots 265: B11 v4 four alts and two modified clients naming 400 fo
 end)
 
 -- (failing first: v3 had no cap on Net.Channels' held names beside LIVE and NEXT)
-test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never three Wuber names, and her control runs in NEXT's slot", function()
+test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never three Rideshard names, and her control runs in NEXT's slot", function()
 	local w = slotWorld(7)
 	local d = T.driver(w, ANITA)
 	T.settle(w, 30)
@@ -898,7 +898,7 @@ test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never
 		most = math.max(most, n)
 		others = math.min(others, all - n)
 	end
-	ok(most <= 2, "never three Wuber names (most at once: " .. most .. ")")
+	ok(most <= 2, "never three Rideshard names (most at once: " .. most .. ")")
 	eq(others, mine, "her " .. mine .. " channels were never left")
 	eq(d.W.CHANNEL, n3, "her control ran and she speaks on 3 " .. why(d, d, w))
 	T.clean(w)
@@ -1063,7 +1063,7 @@ test("channel slots 265: v4 a /reload in an open shift: the leftover look leaves
 end)
 
 -- (B2 v4 with room to spare: the cap is the walk's own, not the channel limit's)
-test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control: never three Wuber names", function()
+test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control: never three Rideshard names", function()
 	for seed = 1, 3 do
 		local w = slotWorld(20 + seed)
 		local d = T.driver(w, ANITA)
@@ -1089,7 +1089,7 @@ test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control
 				end
 			end
 		end
-		ok(most <= 2, "seed " .. seed .. ": never three Wuber names (most at once: " .. most .. ") " .. tostring(seen))
+		ok(most <= 2, "seed " .. seed .. ": never three Rideshard names (most at once: " .. most .. ") " .. tostring(seen))
 		eq(d.W.CHANNEL, n3, "seed " .. seed .. ": she speaks on 3 " .. why(d, d, w))
 		T.clean(w)
 	end

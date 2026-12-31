@@ -33,7 +33,7 @@ local TMP = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
 local seq = 0
 local function sh(cmd)
 	seq = seq + 1
-	local path = TMP .. "/wuber-qc-noplain-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = TMP .. "/rideshard-qc-noplain-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -80,7 +80,7 @@ local function makeRepo()
 	seq = seq + 1
 	local d = outDir() .. "/qc-noplain-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
 	created[#created + 1] = d
-	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Wuber" "' .. d .. '/qc-cache"')
+	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Rideshard" "' .. d .. '/qc-cache"')
 	sh('cp "' .. root() .. '/tools/quick-check.sh" "' .. d .. '/tools/quick-check.sh"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { tools = true }\n")
 	put(d .. "/tests/surface-guard.lua", "-- the guard is here, so the surface group may run\n")
@@ -106,10 +106,10 @@ case "$args" in
   *) exit 0 ;;
 esac
 ]])
-	put(d .. "/Wuber/Foo.lua", "local x = 1\n")
+	put(d .. "/Rideshard/Foo.lua", "local x = 1\n")
 	sh('chmod +x "' .. d .. '/fakelua.sh" "' .. d .. '/tools/quick-check.sh"')
 	sh('cd "' .. d .. '" && { git init -q 2>/dev/null; true; } && git config user.name "Test" && git config user.email "test@example.com" && git add -A && git commit -q --allow-empty -m "base"')
-	put(d .. "/Wuber/Foo.lua", "local x = " .. os.time() .. seq .. "\n")
+	put(d .. "/Rideshard/Foo.lua", "local x = " .. os.time() .. seq .. "\n")
 	sh('cd "' .. d .. '" && git add -A && git commit -q -m "change Foo"')
 	return d
 end

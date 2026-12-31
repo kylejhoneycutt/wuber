@@ -13,7 +13,7 @@ local function client(off)
 	local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", prepare = function(_, cl)
 		if off then
 			cl.rewrite = function(addon, file, text)
-				if addon == "Wuber" and file:gsub("/", "\\") == FILES[1] then
+				if addon == "Rideshard" and file:gsub("/", "\\") == FILES[1] then
 					local out, n = text:gsub("\nStow%.ENABLED = true", "\nStow.ENABLED = false", 1)
 					assert(n == 1, "the switch line")
 					return out
@@ -129,7 +129,7 @@ end
 test("stow silent: the Stow files hold no secure template, no forbidden call, no send and no running frame script", function()
 	local list = dofile(T.dir .. "/../tools/forbidden.lua")
 	for _, file in ipairs(FILES) do
-		local src = T.readFile(T.dir .. "/../Wuber/" .. file:gsub("\\", "/"))
+		local src = T.readFile(T.dir .. "/../Rideshard/" .. file:gsub("\\", "/"))
 		ok(src, file)
 		local body = code(src or "")
 		-- (the game page's one frame script runs only while a game or the payoff is on screen; tests/ui/stow/stage_test.lua
@@ -146,7 +146,7 @@ end)
 
 test("stow silent: the English lines never say catch, trainer, evolve, shiny or a dex", function()
 	for _, file in ipairs(FILES) do
-		local body = code(T.readFile(T.dir .. "/../Wuber/" .. file:gsub("\\", "/")) or "")
+		local body = code(T.readFile(T.dir .. "/../Rideshard/" .. file:gsub("\\", "/")) or "")
 		for line in body:gmatch("\"([^\n]-)\"") do
 			for word in line:lower():gmatch("%a+") do
 				ok(not (word:find("^catch") or word:find("^caught") or word:find("^trainer") or word:find("^evolv") or word == "shiny"

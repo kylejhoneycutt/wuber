@@ -2,7 +2,7 @@
 local T = ...
 local test, eq, ok, H, S = T.test, T.eq, T.ok, T.H, T.S
 
-local MEDIA = T.dir .. "/../Wuber/Media"
+local MEDIA = T.dir .. "/../Rideshard/Media"
 
 local function tgaFull(t, idLen, kind, wd, ht)
 	local off, want = 18 + idLen, wd * ht * 4
@@ -63,7 +63,7 @@ test("new media: fold 64x32, dash 32x8, shield 64x64; 32-bit power of two", func
 		eq(g.h, want[2], name .. " height")
 		ok(pow2(g.w) and pow2(g.h), name .. " power of two")
 	end
-	local tokens = assert(io.open(T.dir .. "/../Wuber/Theme/Tokens.lua", "rb")):read("*a")
+	local tokens = assert(io.open(T.dir .. "/../Rideshard/Theme/Tokens.lua", "rb")):read("*a")
 	local atlas = assert(loadstring("return " .. assert(tokens:match("T%.ATLAS%s*=%s*(%b{})"))))()
 	local sc = atlas.shield
 	ok(sc, "shield is in T.ATLAS")

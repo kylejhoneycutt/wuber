@@ -167,15 +167,15 @@ test("net.bounty: driver demand: 3 riders aggregated, one per sender a minute, f
 	eq(dem[1].riders, 3, "three riders")
 	eq(dem[1].low, 7500, "the median")
 	eq(dem[1].high, 10000, "the highest")
-	eq(DW.bounties.Gadgetzan["wuber testcharacter"].copper, 5000, "Wuber's 4th within 60 s ignored")
+	eq(DW.bounties.Gadgetzan["wuber testcharacter"].copper, 5000, "Rideshard's 4th within 60 s ignored")
 	eq(n, 3, "BOUNTY demand per counted one")
 	-- the same sender's newer one replaces the older, after a minute; cancels count at once
 	w:advance(61)
 	w:inject(TESTCHAR, "W~1~Everlook~6000~H~30", "CHANNEL")
 	dem = DW.Bounty.Demand()
 	eq(#dem, 2, "two places")
-	eq(dem[1].place, "Gadgetzan", "the most wanted first") eq(dem[1].riders, 2, "Wuber moved")
-	eq(dem[2].place, "Everlook", "Everlook") eq(dem[2].riders, 1, "Wuber")
+	eq(dem[1].place, "Gadgetzan", "the most wanted first") eq(dem[1].riders, 2, "Rideshard moved")
+	eq(dem[2].place, "Everlook", "Everlook") eq(dem[2].riders, 1, "Rideshard")
 	w:inject(TESTCHAR, "W~1~Everlook~0~H~1", "CHANNEL")
 	eq(#DW.Bounty.Demand(), 1, "a cancel counts at once")
 	-- the minutes run out

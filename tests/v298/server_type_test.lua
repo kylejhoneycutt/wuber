@@ -24,8 +24,8 @@ local function add(w, name, server, o)
 	o = o or {}
 	local ver = o.ver or "now"
 	local at = { spot = o.driver and "Ratchet" or "Orgrimmar", class = o.driver and "WARLOCK" or "WARRIOR", light = not o.driver,
-		realm = "", saved = o.db and { Wuber = o.db } or nil }
-	if ver ~= "now" then at.addonDirs, at.version = { Wuber = OLD[ver] }, ver end
+		realm = "", saved = o.db and { Rideshard = o.db } or nil }
+	if ver ~= "now" then at.addonDirs, at.version = { Rideshard = OLD[ver] }, ver end
 	local c = Swarm.addClient(w, name, at)
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
@@ -208,7 +208,7 @@ end)
 test("298 server type: in doubt it is asked once more with their type marked, and the check page says it", function()
 	local w = T.newWorld({ realm = "", seed = 5 })
 	local function join(db)
-		local c = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 28, realm = "", saved = db and { Wuber = db } or nil })
+		local c = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 28, realm = "", saved = db and { Rideshard = db } or nil })
 		local old = c.env.UnitGUID
 		c.env.UnitGUID = function(unit) if unit == "player" then return "Player-" .. SERVER .. "-0A1B2C3D" end return old(unit) end
 		T.settle(w)

@@ -27,7 +27,7 @@
 --     two outgoing queues are held (W.FlushQueue / DR.FlushComm; released after, with only the
 --     real messages in them), and incoming chat / addon messages, invites and summons are not
 --     passed to Wuber (so nobody real can mix into a shot or be answered from demo state);
---   * never saved: WuberDB is snapshotted at the start and put back exactly at the end, in
+--   * never saved: RideshardDB is snapshotted at the start and put back exactly at the end, in
 --     place (every table keeps its identity), also on logout / reload mid-tour;
 --   * nothing on screen says "DEMO": the lab's own flag L.photo marks the tour. While it is on,
 --     the lab logs only "photo" lines and errors, and sends no signals (no checklist or plan
@@ -850,9 +850,9 @@ function L.TourCan()
 	local busy = tradeOrSummon()
 	if busy then return false, busy end
 	local W = W_()
-	if not W then return false, "Wuber isn't loaded" end
-	if not (type(W.UI) == "table" and fn(W.UI, "Show") and fn(W.UI, "Toggle")) then return false, "Wuber's window isn't there" end
-	if type(W.db) ~= "table" then return false, "Wuber's settings aren't loaded yet" end
+	if not W then return false, "Rideshard isn't loaded" end
+	if not (type(W.UI) == "table" and fn(W.UI, "Show") and fn(W.UI, "Toggle")) then return false, "Rideshard's window isn't there" end
+	if type(W.db) ~= "table" then return false, "Rideshard's settings aren't loaded yet" end
 	if fn(W, "RideActive") and call(W.RideActive) then return false, "a ride is under way: finish it first" end
 	local DR = W.Drive
 	if type(DR) == "table" and fn(DR, "IsOpen") and call(DR.IsOpen) == true then
@@ -922,7 +922,7 @@ local function step(myGen, i)
 	local plan = tour.plan
 	local e = plan[i]
 	if not e then return finish(nil) end
-	if not W then return finish("Wuber went away") end
+	if not W then return finish("Rideshard went away") end
 	-- (job 4578) a hand-started tour does not set up a screen while Shift, Ctrl or Alt is held (Wuber reads them on a click: a
 	-- shift-click does something else): it waits for the key to come up, at most L.PHOTO_MOD_WAIT s, and never stops for it
 	if not tour.passive and modDown() then
@@ -1112,14 +1112,14 @@ finish = function(reason)
 		local fs = type(W.UI) == "table" and type(W.UI.state) == "table" and type(W.UI.state.screens) == "table" and W.UI.state.screens.found
 		if type(fs) == "table" then fs.picking = false end
 	end
-	-- everything put back: incoming events, the stubbed names and swapped tables, then WuberDB
+	-- everything put back: incoming events, the stubbed names and swapped tables, then RideshardDB
 	pcall(unquiet, W)
 	savedHook = nil
 	unstubAll()
 	if t.late then t.late.till = now() + L.PHOTO_LATE end -- (what the tour's own timers still do is not sent)
 	local okDb, errDb = pcall(function()
 		restore(t.db)
-		if rawget(_G, "WuberDB") ~= t.db.ref then _G.WuberDB = t.db.ref end
+		if rawget(_G, "RideshardDB") ~= t.db.ref then _G.RideshardDB = t.db.ref end
 		if W and W.db ~= t.wdb then W.db = t.wdb end
 	end)
 	if not okDb then L.Bug("photo db restore", errDb) end
@@ -1180,7 +1180,7 @@ finish = function(reason)
 		t.shots, t.shots == 1 and "" or "s", #t.plan, #t.skipped > 0 and (", skipped: " .. table.concat(t.skipped, ", ")) or "",
 		#t.missed > 0 and (", no shot: " .. table.concat(t.missed, ", ")) or "")
 	if (t.unshot or 0) > 0 then msg = msg .. (", %d checked without a screenshot"):format(t.unshot) end
-	L.Log("photo", msg .. " in " .. ("%.0f"):format(now() - t.started) .. " s; WuberDB and Wuber put back")
+	L.Log("photo", msg .. " in " .. ("%.0f"):format(now() - t.started) .. " s; RideshardDB and Rideshard put back")
 	L.lastTour = { shots = t.shots, planned = #t.plan, visited = t.visited, shot = t.shot, skipped = t.skipped, missed = t.missed, reason = reason }
 	if t.auto then
 		-- (job 105c) the Auto check says its own last line (how many passed, how many need a look)
@@ -1353,7 +1353,7 @@ function L.TourStart(opts)
 		gen = gen, saved = {}, seen = {}, list = list, plan = plan, shots = 0, visited = {}, shot = {}, skipped = {}, missed = {},
 		rides = {}, failed = {}, click = opts.passive ~= true and (opts.click == true or (L.db and L.db.photoClick == true)) or false,
 		passive = opts.passive == true, started = now(), auto = type(opts.auto) == "table" and opts.auto or nil,
-		db = snapshot(rawget(_G, "WuberDB") or W.db), wdb = W.db, pos = win and points(win) or nil,
+		db = snapshot(rawget(_G, "RideshardDB") or W.db), wdb = W.db, pos = win and points(win) or nil,
 		ui = { shown = fn(UI, "IsShown") and UI.IsShown() or false, tab = st.tab, manual = st.manual, confirmKey = st.confirmKey,
 			search = st.filter },
 		fakes = L.fakesOn,
@@ -1371,8 +1371,8 @@ function L.TourStart(opts)
 	local ok, err = pcall(quiet, W)
 	if not ok then
 		L.Bug("photo quiet", err)
-		finish("could not quiet Wuber")
-		return false, "could not quiet Wuber"
+		finish("could not quiet Rideshard")
+		return false, "could not quiet Rideshard"
 	end
 	local cf = buildCatcher()
 	cf:Show()
@@ -1410,7 +1410,7 @@ function L.Touring() return tour ~= nil end
 -- (job 4578) passive play's own tour is running (Passive.lua stops only that one on input)
 function L.TourPassive() return tour ~= nil and tour.passive == true end
 
--- The tour never outlives a fight, a logout or a reload (WuberDB is put back before it is saved).
+-- The tour never outlives a fight, a logout or a reload (RideshardDB is put back before it is saved).
 L.On("PLAYER_REGEN_DISABLED", function() if tour then finish("combat started") end end)
 L.On("PLAYER_LOGOUT", function() if tour then finish("logout") end end)
 -- (job 4578) a loading screen (a portal, a boat, a zone line) stops any tour: the screens under it would not be Wuber's

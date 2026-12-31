@@ -16,7 +16,7 @@ test("v300 lowest price: a greyed box takes no cursor, wherever it is clicked; s
 	w:advance(1)
 	local box = W.UI.settings.controls["drive.lowestPrice"]
 	ok(box and box.edit, "control: the box")
-	ok(not box.disabled, "it can be used as Wuber comes")
+	ok(not box.disabled, "it can be used as Rideshard comes")
 	eq(box:GetAlpha(), 1, "and does not look greyed")
 	-- the page's own way to grey a control: the rows of a member's crew settings use it
 	W.Mod("UI.Settings.Pages").lock("drive.lowestPrice", true)

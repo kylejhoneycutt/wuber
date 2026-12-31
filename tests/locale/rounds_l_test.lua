@@ -14,12 +14,12 @@ local function client(w, name, class, loc, extra)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Rideshard = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Rideshard shows")
 	return c
 end
 
@@ -283,7 +283,7 @@ end
 
 test("rounds l 7: the folded Help title takes the lines it needs and the cards start under it", function()
 	local en = helpProbe(nil)
-	eq(en.text, "How Wuber finds drivers", "English: the title")
+	eq(en.text, "How Rideshard finds drivers", "English: the title")
 	eq(en.max, 2, "English: two lines at most, as before")
 	eq(en.clipTop, 52, "English: the cards start at 52, 4 under a title of two lines") -- (48 before 3.0.0: they touched)
 	for _, loc in ipairs({ "esES", "frFR" }) do

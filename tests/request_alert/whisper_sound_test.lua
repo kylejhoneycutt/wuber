@@ -54,7 +54,7 @@ test("whisper sound: a question that waits for a click rings once, chatting on i
 	T.clean(w)
 end)
 
-test("whisper sound: a rider Wuber invites by itself rings too, then never again while they are on the list", function()
+test("whisper sound: a rider Rideshard invites by itself rings too, then never again while they are on the list", function()
 	local w, a, DR = openDriver(true)
 	whisper(w, ASKER, "can i get a summon to orgrimmar")
 	ok(DR.Find(ASKER).state ~= "lead", "on the list, no click needed")

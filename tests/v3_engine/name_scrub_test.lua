@@ -13,7 +13,7 @@ local function driver()
 	return w, d, d.W, d.W.Drive
 end
 
-test("v3 engine: a request Wuber was unsure about is kept without names, also when there is no bug report sheet", function()
+test("v3 engine: a request Rideshard was unsure about is kept without names, also when there is no bug report sheet", function()
 	local w, _, W, DR = driver()
 	W.UI.Bug = nil
 	eq(DR.RecordUnsure("dan miller here, need a ride with Cal-Forever pls", "unclear", "Dan Miller"), true, "kept")
@@ -53,7 +53,7 @@ test("v3 engine: the bug report's own names for it still work, and say the same"
 end)
 
 test("v3 engine: no engine file asks the bug report's sheet", function()
-	local files, root = T.H.tocFiles("Wuber")
+	local files, root = T.H.tocFiles("Rideshard")
 	local n = 0
 	for _, file in ipairs(files) do
 		file = file:gsub("\\", "/")

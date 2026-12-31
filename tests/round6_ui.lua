@@ -72,7 +72,7 @@ test("r6 ui: tradecheck - no ride, no warning (strangers may trade you any time)
 	w:openTrade(w:player(SLY), r.player)
 	w:advance(1)
 	ok(not anyFind(seen, "isn't your driver"), "no warning without a ride: " .. list(seen))
-	ok(#r:findText("^Wuber: ") == 0, "no strip")
+	ok(#r:findText("^Rideshard: ") == 0, "no strip")
 	clean(w)
 end)
 
@@ -117,7 +117,7 @@ test("r6 ui: helperpause - a helper's mini Pause, minimap shift-right-click and 
 	eq(D.SetPaused(true), false, "D.SetPaused refuses")
 	-- the minimap: shift-right-click
 	h.env.IsShiftKeyDown = function() return true end
-	local mm = h.env.WuberMinimapButton
+	local mm = h.env.RideshardMinimapButton
 	ok(mm, "the minimap button")
 	h:click(mm, "RightButton")
 	w:advance(1)
@@ -125,7 +125,7 @@ test("r6 ui: helperpause - a helper's mini Pause, minimap shift-right-click and 
 	-- the mini console's Pause (built on demand): its click does nothing, its label says so
 	local mini = h.W.UI.drive.mini
 	if not mini then
-		DR.button = DR.button or h.env.WuberDriveButton
+		DR.button = DR.button or h.env.RideshardDriveButton
 		D.UpdateMini()
 		mini = h.W.UI.drive.mini
 	end
@@ -164,7 +164,7 @@ test("r6 ui: timers - the mini console's ticker never runs on a rider, and only 
 	DR.Button = DR.Button or {}
 	local realFloating = DR.Button.Floating
 	DR.Button.Floating = function() return floating end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	ok(DR.button, "the big button")
 	H.state[DR.button].shown = true
 	D.SyncMini()
@@ -309,7 +309,7 @@ test("r6 ui: rrmentions - the retire card says 'Your old summoning addon is stil
 		for _, f in ipairs(src) do files[#files + 1] = f end
 	end
 	for _, f in ipairs(files) do
-		local t = T.readFile(H.ADDONS.Wuber .. "/" .. f) or ""
+		local t = T.readFile(H.ADDONS.Rideshard .. "/" .. f) or ""
 		-- (anchors) only the strings a player could see: the words "Ritual Rides" in a comment or a code name are no mention
 		local at = {}
 		for _, p in ipairs(SRC.pieces(t)) do
@@ -361,7 +361,7 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	eq(r.W.net.advertsHeard, 0, "a hint is not a tagged advert")
 	ok(not (r.W.queue and r.W.queue["some body"]), "never a buyer")
 	-- the driver typed wuber himself: a Q goes out, he is listed only after his own D
-	w:chatFrom("Bob Stone", "WTS summons, Wuber ok", "CHANNEL", "Trade")
+	w:chatFrom("Bob Stone", "WTS summons, Rideshard ok", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(r.W.fallback.unconfirmed["bob stone"], nil, "a mention is not an unconfirmed advert name")
 	w:advance(25)
@@ -375,13 +375,13 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	d2.W.Driver.SetOnline(false)
 	T.goOnline(d2)
 	local n = 0
-	for _, t in ipairs(seen) do if t:find("put the word Wuber in any advert", 1, true) then n = n + 1 end end
+	for _, t in ipairs(seen) do if t:find("put the word Rideshard in any advert", 1, true) then n = n + 1 end end
 	eq(n, 1, "the tip toast shows once: " .. list(seen))
 	ok(d2.W.Char().advertTipShown, "flag stored")
 	-- the editor line
 	openTab(d, "Drive")
 	d.W.UI.ShowDrive("messages", "advert")
 	w:advance(1)
-	ok(has(d, "Put Wuber in them", true), "editor line: " .. texts(d))
+	ok(has(d, "Put Rideshard in them", true), "editor line: " .. texts(d))
 	clean(w)
 end)

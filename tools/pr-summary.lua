@@ -3,7 +3,7 @@
 --   * new API names (names the file did not use at <base>), each with its apisurface flags when tests/surface/apisurface.lua exists
 --     (hr = hardware click, sr = secret return, so = secure only, csa = secret accessor, combat, sa = secret arguments);
 --     the section says so when the file is absent (it lands with PR #253)
---   * new uses of names in tools/forbidden.lua (Wuber/ and lab/ files; a name in a comment does not count)
+--   * new uses of names in tools/forbidden.lua (Rideshard/ and lab/ files; a name in a comment does not count)
 --   * new direct test clicks (GetScript("OnClick")(...), :Click(, :click( : see tools/click-ratchet.lua), a line with
 --     "-- direct-click: <reason>" is not one
 -- Usage: lua5.1 tools/pr-summary.lua <base> <head> [--diff <file>] [--root <dir>] [--surface <file>] [--strict] [--gate] [--help]
@@ -154,7 +154,7 @@ function P.static(opts, changed)
 		-- fixture mode: only the changed addon files are read (cross-file definitions are not known: U is noisy here, so U is not listed)
 		local list = {}
 		for path in pairs(changed) do
-			if path:find("^Wuber/") or path:find("^lab/") then
+			if path:find("^Rideshard/") or path:find("^lab/") then
 				local t = opts.sources(path)
 				if t then list[#list + 1] = { name = path, text = t } end
 			end
@@ -251,7 +251,7 @@ function P.ledger(files, changed, opts)
 	end
 	-- (a) a changed addon line that names something a rule is about (rule field "names")
 	for _, f in ipairs(files) do
-		if f.path:find("^Wuber/") or f.path:find("^lab/") then
+		if f.path:find("^Rideshard/") or f.path:find("^lab/") then
 			for _, l in ipairs(f.lines) do
 				local c = R.code(l.text)
 				for _, r in ipairs(rules) do
@@ -338,7 +338,7 @@ function P.analyse(diff, opts)
 	for _, f in ipairs(parsed) do
 		res.files = res.files + 1
 		local isTest = f.path:find("^tests/") ~= nil
-		local isAddon = f.path:find("^Wuber/") or f.path:find("^lab/")
+		local isAddon = f.path:find("^Rideshard/") or f.path:find("^lab/")
 		if isTest then res.tests = res.tests + 1 elseif isAddon then res.addon = res.addon + 1 end
 		local baseText = (isAddon and not opts.noBase) and gitShow(opts.root, opts.base, f.path) or nil
 		local defined = {}
@@ -416,7 +416,7 @@ local function md(res, opts)
 		local flagged = {}
 		for _, x in ipairs(res.names) do if x.flags and x.flags ~= "none" then flagged[#flagged + 1] = x end end
 		o[#o + 1] = "**New API names with flags (apisurface build " .. tostring(opts.surface.meta and opts.surface.meta.build or "?") .. "):** "
-			.. (#flagged == 0 and "none flagged" or "") .. " (" .. #res.names .. " documented new names, " .. res.unknown .. " not in the API docs: Wuber's own helpers or a lead for the guard)"
+			.. (#flagged == 0 and "none flagged" or "") .. " (" .. #res.names .. " documented new names, " .. res.unknown .. " not in the API docs: Rideshard's own helpers or a lead for the guard)"
 		for _, x in ipairs(flagged) do o[#o + 1] = "- " .. x.path .. ":" .. x.n .. " " .. x.name .. " [" .. x.flags .. "]" end
 	else
 		o[#o + 1] = "**New API names:** apisurface not available (tests/surface/apisurface.lua lands with PR #253): names only, no flags."
@@ -463,7 +463,7 @@ local function main(argv)
 			io.write([[
 tools/pr-summary.lua <base> <head>: a markdown block for a PR body, from the Lua lines added between two git refs:
   new API names (with their apisurface flags when tests/surface/apisurface.lua exists), new uses of the names in
-  tools/forbidden.lua (Wuber/ and lab/), new direct test clicks (see tools/click-ratchet.lua), the static pass findings on changed lines,
+  tools/forbidden.lua (Rideshard/ and lab/), new direct test clicks (see tools/click-ratchet.lua), the static pass findings on changed lines,
   the guard log on changed lines, the evidence ledger rules the changed lines lean on and the client-facts staleness line.
   lua5.1 tools/pr-summary.lua <base> <head> [--diff <file>] [--tree <dir>] [--root <dir>] [--surface <file>] [--strict] [--gate]
        [--guard-log <file>] [--hits <file>] [--ledger-run] [--no-static] [--no-staleness]

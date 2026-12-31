@@ -23,7 +23,7 @@ Warlock summon service and summoning portals, plus Mage conjured food and water 
 
 **Never type "WTB summon" again.**
 
-WoW Forever · Command: `/wuber` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/WuberAddon/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+WoW Forever · Command: `/rideshard` · Click-gated: every cast and trade is yours · [Open source on GitHub](https://github.com/WuberAddon/wuber) · [Website and guides](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
 
 Wuber is a summoning service for WoW Forever: book a Warlock's summon like a ride, earn gold by selling summons, or deliver food & water to other players as a Mage.
 
@@ -50,7 +50,7 @@ Hungry or thirsty, and no Mage nearby? Open Wuber, press **Order water** or **Or
 
 - **Riders:** press Order water or Order food on the Ride screen. Wuber picks a Mage for you and chooses a stack. Check it, press Order, and wait where you are: the Mage opens a trade, and you type the fee yourself. Want another rank or another Mage? Press More.
 - **Mages:** press Start delivering once. Set your own fee, see your stock at a glance and accept orders as they come in. The hand-over is a normal trade.
-- **Quiet by design:** Wuber Eats never opens a card by itself to offer you food or water. A small mark by the minimap button shows when Mages are delivering. Wuber Eats can be switched off in Settings or with `/wuber eats off`.
+- **Quiet by design:** Wuber Eats never opens a card by itself to offer you food or water. A small mark by the minimap button shows when Mages are delivering. Wuber Eats can be switched off in Settings or with `/rideshard eats off`.
 - **Your gold stays yours:** Wuber never puts gold in a trade for you.
 
 [How Wuber Eats works](https://wuber.io/guides/wuber-eats/)
@@ -93,11 +93,11 @@ Wuber never casts, trades or touches your gold: every cast and trade is your own
 
 - **GLOW UP:** Riders' tips of 10% or more now light up their driver (a BALLER MODE tip adds three bars and at least one whole tier). Four tiers — **LIT** (1), **GLOWING** (3), **BLAZING** (6) and **SUPERNOVA** (10) — start with five gold stars over the driver's head and build up to SUPERNOVA, with tier-ups visible to everyone nearby with Wuber 2.9.0. Bars never fade below SUPERNOVA; SUPERNOVA lasts 60 minutes (each tipped ride adds 10 more, up to 2 hours) before cooling back to BLAZING. Drivers see their tier (and SUPERNOVA's minutes left) on a console chip with the ten bars in its tooltip; no-tip rides are never mentioned. Two switches in **Settings, Riding** (both on by default) control it: "Show my GLOW UP" and "Show GLOW UP on other players". Reduce motion holds the stars and effects still.
 - **Window size choice:** The first time you open Wuber (and once for existing players; never during a ride or a fight), a small card beside the window asks how big it should be: **Small**, **Medium**, **Large** or **Fit my screen**. New players start at 100% (Medium), and any size you already saved is kept. Change it any time from the new **Size** row in **Settings, This window** (above the Window size slider), and drivers can also pick **Small**, **Medium** or **Large** (with **Reset**) for the driving window in the same card or in **Settings, Driving**. Whatever size you pick, text now fits cleanly in all nine languages without being cut off or overlapping.
-- **Christmas Santa hat (24–25 Dec):** On Christmas Eve and Christmas Day (24 and 25 Dec), everyone with Wuber wears a Santa hat over their head. It stacks neatly above BALLER MODE shades and pauses other head badges during those two days. Turn it off in **Settings, Sound and effects** ("Christmas hat", on by default) or toggle it with `/wuber xmas`.
+- **Christmas Santa hat (24–25 Dec):** On Christmas Eve and Christmas Day (24 and 25 Dec), everyone with Wuber wears a Santa hat over their head. It stacks neatly above BALLER MODE shades and pauses other head badges during those two days. Turn it off in **Settings, Sound and effects** ("Christmas hat", on by default) or toggle it with `/rideshard xmas`.
 
 **Booking, discovery and Wuber Eats**
 
-- **First-click Request summon:** Request summon works on the first click for players with a UI pack, ultrawide or multi-monitor setup, and `/wuber status` says whether the Request button is ready.
+- **First-click Request summon:** Request summon works on the first click for players with a UI pack, ultrawide or multi-monitor setup, and `/rideshard status` says whether the Request button is ready.
 - **Realm type learned by itself:** Wuber now works out your server's realm type automatically from the Wuber Helper's server list, from 3 or more other Wuber players on the same server, or from the realm type you picked in the Helper, so there is nothing to set up. If nothing knows it yet, one small card asks once with one tap. Your own pick in Settings always wins, and a learned type is never passed on to other players.
 - **Wuber Eats finds Mages faster:** When you are low on food or water (sitting down to eat or drink, or health or mana under half with nothing to eat or drink in your bags), Wuber now listens quietly for delivering Mages even while its window is shut (sending nothing while it listens, never in a fight, dungeon or raid). Opening Wuber Eats asks once (at most once a minute) so delivering Mages show within seconds instead of up to a minute.
 - **Clearer Wuber Helper messages:** When the Wuber Helper is installed but has no character ticked (or no list fetched yet), the signal bars now show amber instead of red, tell you how to fix it (open the Helper from its icon by the clock, tick this character, then type `/reload`), and open the help page instead of the download link when tapped.
@@ -149,7 +149,7 @@ The Wuber Eats guide and the Mage food and water guide on [wuber.io](https://wub
 
 **Effects and polish**
 
-- **Turn effects down fast:** type `/wuber fx off`, `/wuber fx light` or `/wuber fx on`, or use the **Effects** row in Settings, This window.
+- **Turn effects down fast:** type `/rideshard fx off`, `/rideshard fx light` or `/rideshard fx on`, or use the **Effects** row in Settings, This window.
 - Report a bug and Improve Wuber draw cleanly above the driver strip, the Block toast and raid picker show full character names, portal requests in public chat are matched better, and translations are updated in all nine languages.
 
 ## New in 2.7.0
@@ -177,7 +177,7 @@ The Wuber Eats guide and the Mage food and water guide on [wuber.io](https://wub
 
 - 27 more towns with a flight master are now places you can be summoned to, for both factions. Each character sees the places its own faction can use.
 - Alliance riders are now offered the Alliance capitals on Home.
-- Type `/wuber tanaris` or `/ride booty bay` to jump straight to a place. Typos are forgiven. Booking still takes your own click.
+- Type `/rideshard tanaris` or `/ride booty bay` to jump straight to a place. Typos are forgiven. Booking still takes your own click.
 
 **For riders**
 
@@ -217,7 +217,7 @@ The Wuber Eats guide and the Mage food and water guide on [wuber.io](https://wub
 - **Chat channels:** Wuber uses your faction's own hidden channel. Without the channel you can still find drivers and book rides by hidden whispers, and if a channel stops working Wuber moves on by itself. You are in the hidden channel only while the window is open or your shift is running, and for two minutes after (a Wuber Eats Mage who is delivering stays in it too). For the fastest updates, keep 3 chat channel slots free: **Check my game** shows how many you have.
 - **Tonight's goal:** Set a gold goal for tonight on **Earnings**, watch it on a thin bar on your Drive console and see progress on **Shift complete**. It stays on your computer.
 - **Riders waiting & pinned wishes:** Warlocks who are online and not driving see when two or more riders are waiting at places where no driver is open (a gold dot and place list on the minimap button, a mark on the **Drive** tab, and a quiet note with **Open up** or **See how**, switchable in **Settings** under **Driving**). Warlocks who are online with their crew in the group and not driving also get a quiet note with **Open my shift** when two or more riders pin a wish for the same place.
-- **Customers, Blocked, sound, Tall window & `/wuber improve`:** Block or unblock a player directly from **Customers**, search **Blocked** by name with newest entries first, hear a sound when a customer's payment is ready to accept on the big button, pick **Normal** or **Tall** window height in **Settings** > **Window**, and type `/wuber improve` to copy chat lines Wuber was unsure about, with player names removed (Wuber sends nothing; `/wuber improve clear` empties the list).
+- **Customers, Blocked, sound, Tall window & `/rideshard improve`:** Block or unblock a player directly from **Customers**, search **Blocked** by name with newest entries first, hear a sound when a customer's payment is ready to accept on the big button, pick **Normal** or **Tall** window height in **Settings** > **Window**, and type `/rideshard improve` to copy chat lines Wuber was unsure about, with player names removed (Wuber sends nothing; `/rideshard improve clear` empties the list).
 - **Fixes:** many fixes to finding drivers, chat channels, booking and payments, small game windows and speed. Recent early leavers now show as manual leads instead of being invited again automatically, and trainer questions are no longer read as summon leads.
 
 Upgrading from 2.6.4 or earlier: replace the folder, then exit the game completely and start it again once. A `/reload` is not enough, because this update adds new files.
@@ -273,7 +273,7 @@ Upgrading from 2.6.0: exit the game completely and start it again once; this upd
 
 Wuber Eats, a new flat look, a Trophy shelf and your week in one card.
 
-- **Wuber Eats:** Mages can deliver conjured water and food to other Wuber players for a small fee. A Mage signs up as a courier and switches Delivering on. While a Mage is doing deliveries, the Ride home screen shows "A Mage can bring you food and water." with Order water and Order food: no Mage delivering, no card. The hand-over is a normal trade and you type the fee yourself. Settings, "Wuber Eats: on/off", or `/wuber eats off` turns it off. [How Wuber Eats works](https://wuber.io/guides/wuber-eats/).
+- **Wuber Eats:** Mages can deliver conjured water and food to other Wuber players for a small fee. A Mage signs up as a courier and switches Delivering on. While a Mage is doing deliveries, the Ride home screen shows "A Mage can bring you food and water." with Order water and Order food: no Mage delivering, no card. The hand-over is a normal trade and you type the fee yourself. Settings, "Wuber Eats: on/off", or `/rideshard eats off` turns it off. [How Wuber Eats works](https://wuber.io/guides/wuber-eats/).
 - **A new flat look:** every badge, driver title, rider level and milestone is redrawn in one crisp style, with Bronze, Silver and Gold medals and matching effects. The portal marks on the map turn slowly.
 - **Trophy shelf:** the trophy button on the Milestones card in Trips shows every medal, title and rider level, and how to earn the ones you don't have yet.
 - **Your week:** once a week Wuber offers a card with your rides, time saved and medals. "Show my week" on Trips opens it any time.

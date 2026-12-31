@@ -18,7 +18,7 @@ local function texts(c)
 	return "|" .. table.concat(out, "|") .. "|"
 end
 local function card(c)
-	local f = rawget(c.env, "WuberCrewOffer")
+	local f = rawget(c.env, "RideshardCrewOffer")
 	return f and f:IsVisible() and (f:GetAlpha() or 1) > 0.5 and f or nil
 end
 -- (own numbers: math.random gives others on the hosted machines)
@@ -49,9 +49,9 @@ local function evening(seed)
 	for i, n in ipairs(names) do
 		local ch, was = remembers(roll, names, i)
 		local db = { coach = true, chars = { [key(n)] = ch } }
-		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Wuber" end
+		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Rideshard" end
 		local copy = roll(3) == 1 and "other" or nil
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = db }, channelCopy = copy })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Rideshard = db }, channelCopy = copy })
 		group[i] = n
 		tell("%s: %s%s", n, was, copy and ", the other server" or "")
 	end
@@ -164,7 +164,7 @@ local function evening(seed)
 		for i = 1, #names do if title(i) ~= want then fail(("ride %d: %s's button says '%s'"):format(ride, names[i], title(i))) end end
 		local up
 		for _ = 1, 8 do
-			local b = cs[first].env.WuberDriveButton
+			local b = cs[first].env.RideshardDriveButton
 			if b and H.visible(b) then cs[first]:clickOn(b) end
 			w:advance(0.8)
 			up = w.rituals and w.rituals[names[first]]

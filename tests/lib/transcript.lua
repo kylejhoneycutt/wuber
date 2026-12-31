@@ -14,7 +14,7 @@
 --              strata, level, rect (0.1); every visible text, sorted; a digest of the full
 --              state of every widget (creation order, type, name, parent, shown, rect,
 --              alpha, text; frames: strata, level, secure)
---     saved    WuberDB (and RitualRidesDB, GigaLocksTeam when present), flattened to sorted
+--     saved    RideshardDB (and RitualRidesDB, GigaLocksTeam when present), flattened to sorted
 --              `path = value` lines (a list over 12 long: its length, a digest of all of it,
 --              its first and last 3); W.ride; W.drivers (key, state, price); W.incoming
 --     wiring   events registered on the client's frames (sorted, with counts); W.On handlers and
@@ -27,7 +27,7 @@
 -- the checkout says a plain "a.b.c" (a stamped release tree) every Wuber window is started as
 -- "a.b.c-dev" (the harness's opts.version), so it behaves as master does: a released 2.3.2 beside
 -- the tests' "2.3.0" windows would otherwise hear itself as newer (Net.Update: NEWER_VERSION,
--- WuberDB.newer, the "Wuber 2.3.2 is out" toast), which a -dev build never does. Versions a test
+-- RideshardDB.newer, the "Wuber 2.3.2 is out" toast), which a -dev build never does. Versions a test
 -- sets itself ("2.3.0", "2.3.3", "2.3.0-dev") are written as they are.
 -- WUBER_TRANSCRIPT_DETAIL=1 writes every widget's line and every list in full (to find what
 -- a digest change is).
@@ -41,9 +41,9 @@ local byte, format, concat, sort = string.byte, string.format, table.concat, tab
 local LONG = 12 -- lists longer than this are written as length + digest + their ends
 local VER = { token = "<ver>" } -- this build's version (TR.start): build, dev, pattern
 
--- W.VERSION as Wuber/Core/Base.lua under root says it (nil: not found)
+-- W.VERSION as Rideshard/Core/Base.lua under root says it (nil: not found)
 function TR.buildVersion(root)
-	local f = root and io.open(root .. "/Wuber/Core/Base.lua", "rb")
+	local f = root and io.open(root .. "/Rideshard/Core/Base.lua", "rb")
 	if not f then return nil end
 	local text = f:read("*a")
 	f:close()
@@ -316,7 +316,7 @@ end
 -- Saved data and live state
 ---------------------------------------------------------------------------
 
-local SAVED = { "WuberDB", "RitualRidesDB", "GigaLocksTeam" }
+local SAVED = { "RideshardDB", "RitualRidesDB", "GigaLocksTeam" }
 
 local function saved(c, emit)
 	local env = c.env or {}

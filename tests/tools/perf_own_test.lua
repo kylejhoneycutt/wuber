@@ -25,7 +25,7 @@ end
 local temp = (os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
 local unique = os.tmpname()
 os.remove(unique) -- only the name is wanted; on Windows tmpname makes a file in the drive root
-local mine = temp .. "/wuber-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
+local mine = temp .. "/rideshard-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
 	.. ((unique:gsub("\\", "/"):match("([^/]*)$")):gsub("%W", ""))
 local tests, base, copied = 0, nil, false -- the running test's folder, and whether the addon is in it yet
 local function remove(dir)
@@ -46,11 +46,11 @@ end
 
 -- a copy of the addon, in a folder named Wuber as the tool wants it
 local originals = {}
-for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.Wuber .. "/" .. file) end
+for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.Rideshard .. "/" .. file) end
 local function copy()
-	local to = base .. "/Wuber"
+	local to = base .. "/Rideshard"
 	if not copied then
-		local from = H.ADDONS.Wuber
+		local from = H.ADDONS.Rideshard
 		if windows then
 			os.execute('mkdir "' .. base:gsub("/", "\\") .. '" 2>nul')
 			os.execute('xcopy /E /I /Q /Y "' .. from:gsub("/", "\\") .. '" "' .. to:gsub("/", "\\") .. '" >nul')

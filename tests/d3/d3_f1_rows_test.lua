@@ -52,7 +52,7 @@ test("d3 f1 rows: the chips and the Options button never overlap at any width; t
 						D.PaintRow(r, c, 1000)
 						local tag = wdt .. "/" .. base .. (stations and " stations " or " ") .. c.name .. " pass " .. pass
 						local rr, more = rect(r), rect(r.more)
-						ok(base < 50 or r.getapp and r.getapp:IsShown(), "setup: the Get Wuber button shows at " .. tag)
+						ok(base < 50 or r.getapp and r.getapp:IsShown(), "setup: the Get Rideshard button shows at " .. tag)
 						local chips = {} -- (a row over the game leaves out what its tooltip and Options say as well)
 						for _, key in ipairs({ "getapp", "again", "station" }) do if r[key] and r[key]:IsShown() then chips[#chips + 1] = r[key] end end
 						ok(base < 50 or #chips == (stations and 3 or 2), "setup: all of them in the console at " .. tag)
@@ -96,7 +96,7 @@ test("d3 f1 rows: the mini console places each row under the one before, whateve
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
 	DR.Button.MiniRows = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	H.state[DR.button].shown = true
 	local list = {
 		{ name = "Dan Rider", key = "dan rider", state = "joined", source = "whisper", at = 1000 },

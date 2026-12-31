@@ -53,7 +53,7 @@ test("v300 earnings: a guild ride on the house, a tip after they left the group:
 	T.clean(s.w)
 end)
 
-test("v300 earnings: marked as paid for a Warlock of the crew without Wuber: their ride, not one of mine", function()
+test("v300 earnings: marked as paid for a Warlock of the crew without Rideshard: their ride, not one of mine", function()
 	local s = G.scene({ guild = false })
 	local c = G.ride(s)
 	s.DR.PayeeKey = function() return "bea jones" end

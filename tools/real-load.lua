@@ -110,7 +110,7 @@ for _, e in ipairs(RL.KNOBS.mix) do
 	if dir then
 		oldDirs[ver] = dir
 	elseif ver == RL.KNOBS.mix[1][1] then
-		io.stderr:write("real-load: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wuber folder>\n")
+		io.stderr:write("real-load: " .. tostring(why) .. "; give --old " .. ver .. "=<its Rideshard folder>\n")
 		os.exit(1)
 	else
 		io.stderr:write("real-load: " .. tostring(why) .. ": the clients of " .. ver .. " run the code of " .. RL.KNOBS.mix[1][1] .. "\n")

@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "home.empty_not_alarming--net-none",
 	promise = "home.empty_not_alarming",
 	seed = 1,
-	seen = "You log in, open Wuber at once with nobody listed, and it says it can't reach the Wuber network; a few seconds later it has joined and the line is gone.",
+	seen = "You log in, open Rideshard at once with nobody listed, and it says it can't reach the Rideshard network; a few seconds later it has joined and the line is gone.",
 	situation = { net = "none" },
-	text = "Wuber only says it cannot reach its network when it truly cannot: opening it just after logging in, while it is still joining, does not say so.",
+	text = "Rideshard only says it cannot reach its network when it truly cannot: opening it just after logging in, while it is still joining, does not say so.",
 }))

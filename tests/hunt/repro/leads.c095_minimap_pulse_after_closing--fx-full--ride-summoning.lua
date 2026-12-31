@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c095_minimap_pulse_after_closing--fx-full--ride-summoning",
 	promise = "leads.c095_minimap_pulse_after_closing",
 	seed = 1563406603,
-	seen = "Your summon is up and you closed the Wuber window, and the minimap button does not pulse.",
+	seen = "Your summon is up and you closed the Rideshard window, and the minimap button does not pulse.",
 	situation = { fx = "full", ride = "summoning" },
 	text = "While your summon is up and the window is closed, the minimap button pulses (also after you opened the window and closed it again).",
 }))

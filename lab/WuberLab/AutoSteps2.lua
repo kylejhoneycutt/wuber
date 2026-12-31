@@ -17,7 +17,7 @@
 --   a_font           (job 135) the font: its files load, the game's widths match Wuber's width table, digits line up, every label
 --                     is on the size scale (L.AutoFontCheck; no step id)
 -- Same rules as AutoSteps.lua: only a button's own insecure OnClick or an edit box's own handlers, everything local to
--- this window, WuberDB put back by the tour's snapshot. Nothing here opens the driver, invites, whispers (the crew
+-- this window, RideshardDB put back by the tour's snapshot. Nothing here opens the driver, invites, whispers (the crew
 -- offer's whisper is stubbed for that one screen, and reported if Wuber asks for one), advertises, trades or summons.
 -- tools/steps2lua.py --auto reads the quoted step ids in every Auto*.lua of this folder.
 
@@ -174,7 +174,7 @@ screen({ id = "a_bug_report", side = "settings",
 		local special = rawget(_G, "UISpecialFrames")
 		if name and type(special) == "table" then
 			b.listed = false
-			-- an open sheet takes its window's slot (Wuber/Theme/Forms.lua escTake): the sheet's name counts too, and the sheet is what Escape hides
+			-- an open sheet takes its window's slot (Rideshard/Theme/Forms.lua escTake): the sheet's name counts too, and the sheet is what Escape hides
 			local sheetName = type(f) == "table" and fn(f, "GetName") and str(f:GetName())
 			local target = holder
 			for _, n in ipairs(special) do
@@ -204,14 +204,14 @@ screen({ id = "a_bug_report", side = "settings",
 	end,
 	verify = function()
 		local b = data().bug
-		if not b then return "skip", "this Wuber has no UI.Bug.Open / Shown / Report" end
+		if not b then return "skip", "this Rideshard has no UI.Bug.Open / Shown / Report" end
 		local out = {}
 		local function add(name, status, detail, steps) out[#out + 1] = { name = name, status = status, detail = detail, steps = steps } end
 		if b.escBox == nil then add("Escape in its box", "skip", "no box found", { "HUNT-56", "HUNT-57" })
 		else add("Escape in its box", b.escBox and "pass" or "look", b.escBox and "one Escape closes the report" or "the report is still open after Escape in the box", { "HUNT-56", "HUNT-57" }) end
 		if b.listed == nil then add("Escape with the keyboard free", "skip", "the report's frame has no name", { "HUNT-40" })
 		elseif not b.listed then add("Escape with the keyboard free", "look", "the report is not among the windows the game closes with Escape", { "HUNT-40" })
-		else add("Escape with the keyboard free", b.escGame and "pass" or "look", b.escGame and "the game's Escape closes the report" or "hidden by the game's Escape, Wuber still counts the report as open", { "HUNT-40" }) end
+		else add("Escape with the keyboard free", b.escGame and "pass" or "look", b.escGame and "the game's Escape closes the report" or "hidden by the game's Escape, Rideshard still counts the report as open", { "HUNT-40" }) end
 		if not b.name then add("a player's name", "look", "the report could not be made", { "AUD-217" })
 		elseif b.name:find("Quinn", 1, true) or b.name:find("Argent", 1, true) then add("a player's name", "look", '"' .. BUG_NAME .. '" is in the report with the name', { "AUD-217" })
 		elseif not b.name:find("player ?%d+ hurt me") then add("a player's name", "look", 'the report has no "player1 hurt me" for "' .. BUG_NAME .. '"', { "AUD-217" })
@@ -235,7 +235,7 @@ local function frameZ(fr)
 end
 
 screen({ id = "a_bug_driver_overlap", side = "driver",
-	title = "Report a bug and Improve Wuber draw above the Drive tab status strip and docked Drive button",
+	title = "Report a bug and Improve Rideshard draw above the Drive tab status strip and docked Drive button",
 	run = function(W)
 		return P.console(W, { open = true, queue = {}, plan = function(W) return { color = "idle", title = P.say(W, "Open · waiting for riders"), sub = "" } end })
 	end,
@@ -245,7 +245,7 @@ screen({ id = "a_bug_driver_overlap", side = "driver",
 		local B = type(W.UI) == "table" and W.UI.Bug
 		if type(B) ~= "table" or not (fn(B, "Open") and fn(B, "OpenImprove") and fn(B, "Close")) then return true end
 		local dr = type(W.Driver) == "table" and W.Driver.ui and W.Driver.ui.console
-		local btn = rawget(_G, "WuberDriveButton")
+		local btn = rawget(_G, "RideshardDriveButton")
 		local docked = type(W.Drive) == "table" and type(W.Drive.Button) == "table"
 			and fn(W.Drive.Button, "Docked") and W.Drive.Button.Docked() == true
 			and type(btn) == "table" and fn(btn, "IsShown") and btn:IsShown() == true
@@ -263,7 +263,7 @@ screen({ id = "a_bug_driver_overlap", side = "driver",
 				{ name = "statusBox", fr = dr and dr.statusBox },
 				{ name = "fare", fr = dr and dr.fare },
 			}
-			if docked then targets[#targets + 1] = { name = "WuberDriveButton", fr = btn } end
+			if docked then targets[#targets + 1] = { name = "RideshardDriveButton", fr = btn } end
 			for _, t in ipairs(targets) do
 				local tz, tt = frameZ(t.fr)
 				if tz and (sz <= tz or cz <= tz) then
@@ -279,9 +279,9 @@ screen({ id = "a_bug_driver_overlap", side = "driver",
 	end,
 	verify = function()
 		local r = data().bugOverlap
-		if not r then return "skip", "this Wuber has no UI.Bug.Open / OpenImprove" end
+		if not r then return "skip", "this Rideshard has no UI.Bug.Open / OpenImprove" end
 		if #r.fails > 0 then return "look", table.concat(r.fails, "; ") end
-		return "pass", r.docked and "Bug and Improve sheets draw above statusBox, fare, and docked WuberDriveButton"
+		return "pass", r.docked and "Bug and Improve sheets draw above statusBox, fare, and docked RideshardDriveButton"
 			or "Bug and Improve sheets draw above statusBox and fare"
 	end })
 
@@ -322,7 +322,7 @@ screen({ id = "a_pause_closed", side = "driver", title = "Drive while closed: th
 
 local LONG = ("please take the summon and open trade when you land "):rep(4) -- 208 letters, plain words
 screen({ id = "a_msg_toolong", side = "driver", unfold = true,
-	title = "Messages, the greeting: too long is refused with a red line above the buttons; empty shows Wuber's own words",
+	title = "Messages, the greeting: too long is refused with a red line above the buttons; empty shows Rideshard's own words",
 	covers = { any = { verify = { "AUD-167", "HUNT-74", "HUNT-75" } } },
 	run = runOf("messages"),
 	post = function(W)
@@ -362,7 +362,7 @@ screen({ id = "a_msg_toolong", side = "driver", unfold = true,
 	end,
 	verify = function()
 		local m = data().msg
-		if not m then return "skip", "this Wuber's Messages editor is not the one the check knows" end
+		if not m then return "skip", "this Rideshard's Messages editor is not the one the check knows" end
 		local out = {}
 		local function add(name, status, detail, steps) out[#out + 1] = { name = name, status = status, detail = detail, steps = steps } end
 		if not m.emptyPreview or m.emptyPreview == "" then add("an empty box", "look", "the preview is blank", { "HUNT-75" })
@@ -420,7 +420,7 @@ screen({ id = "a_addbyname", side = "driver", title = 'Crew, Add by name: your o
 	end,
 	verify = function()
 		local a = data().add
-		if not a then return "skip", "this Wuber's Crew screen has no Add by name box the check knows" end
+		if not a then return "skip", "this Rideshard's Crew screen has no Add by name box the check knows" end
 		for _, t in ipairs(a.tries) do
 			if not t.ok then return "look", "Add with " .. t.name .. ": " .. tostring(t.why) end
 		end
@@ -504,7 +504,7 @@ screen({ id = "a_home_rings", side = "rider", title = "Home with nobody online: 
 	end,
 	verify = function()
 		local r = data().rings
-		if not r then return "skip", "this Wuber's Home has no ring pulse the check knows" end
+		if not r then return "skip", "this Rideshard's Home has no ring pulse the check knows" end
 		if r.err then return "look", "typing in the search broke: " .. r.err end
 		if r.v3 then
 			if not r.there then return "look", "the portal on the empty Home did not come back after the search was cleared" end
@@ -544,7 +544,7 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 	run = runOf("home"),
 	verify = function(W)
 		local Pl = W.Plates
-		if type(Pl) ~= "table" or not fn(Pl, "LookFor") then return "skip", "this Wuber has no W.Plates.LookFor" end
+		if type(Pl) ~= "table" or not fn(Pl, "LookFor") then return "skip", "this Rideshard has no W.Plates.LookFor" end
 		local realm = str(gameCall("GetRealmName")) or "?"
 		local ruleset = fn(W, "Ruleset") and str(W.Ruleset()) or "?"
 		local founders = fn(W, "OnFounderRuleset") and W.OnFounderRuleset() == true
@@ -577,7 +577,7 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 			end
 		end
 		local count = fn(Pl, "Count") and num(Pl.Count()) or 0
-		local facts = ('friendly nameplates %s; realm "%s", ruleset %s, the founders\' ruleset here: %s; %d other players\' nameplates in view, %d should wear a crown or badge, %d do (Wuber counts %d drawn)')
+		local facts = ('friendly nameplates %s; realm "%s", ruleset %s, the founders\' ruleset here: %s; %d other players\' nameplates in view, %d should wear a crown or badge, %d do (Rideshard counts %d drawn)')
 			:format(friendly and "on" or "off", realm, ruleset, founders and "yes" or "no", seen, want, got, count)
 		if seen == 0 then return "skip", facts .. ". Nobody else's nameplate is in view: stand next to your other characters with friendly nameplates on" end
 		if #listed > 0 then return "look", facts .. ". On the founder list but given nothing: " .. table.concat(listed, ", ") end
@@ -597,7 +597,7 @@ screen({ id = "a_plates", side = "rider", title = "Nameplates in view: who shoul
 local FONT_WEIGHTS = { "regular", "medium", "bold" }
 local FONT_SIZES = { 11, 14, 22 }
 local FONT_PROBES = { "abcdefghijklmnopqrstuvwxyz", "The quick brown fox jumps over the lazy dog", "0123456789", "123g 45s", "Warlock summon", 
-	"Wuber finds you a Warlock who will summon you to Feathermoon Stronghold, so you can skip the long bird ride and be there in about half a minute" }
+	"Rideshard finds you a Warlock who will summon you to Feathermoon Stronghold, so you can skip the long bird ride and be there in about half a minute" }
 local FONT_DIGITS = { "1111", "0000", "8888" }
 -- (#317) sizes above 11: 4% was the table's room; the game's widths at 14 and 22 were measured at 4.0 to 4.2% over the raw table
 -- (job 2885, FONT-WIDTHS-REPORT, and run 4 saw +4.2% at 14), so the line is 5%: widened only to what was measured, not further
@@ -650,7 +650,7 @@ end
 L.AutoFontCheck = function(W)
 	local T = type(W) == "table" and type(W.Theme) == "table" and W.Theme or nil
 	if not (T and type(T.FONTS) == "table" and type(T.MeasureText) == "function") then
-		return { { name = "font", status = "skip", detail = "this Wuber has no W.Theme.FONTS and MeasureText" } }
+		return { { name = "font", status = "skip", detail = "this Rideshard has no W.Theme.FONTS and MeasureText" } }
 	end
 	local fs = fontFs()
 	if not fs then return { { name = "font", status = "skip", detail = "the game gave no font string to try with" } } end
@@ -694,7 +694,7 @@ L.AutoFontCheck = function(W)
 			end
 		end
 	end
-	add("widths", bad, n .. " strings at sizes 11, 14 and 22 in each weight: the game's widths are within 5% (8% at size 11, where the game snaps to whole pixels) of Wuber's table", n .. " tried, off by more than 5% (8% at size 11): ")
+	add("widths", bad, n .. " strings at sizes 11, 14 and 22 in each weight: the game's widths are within 5% (8% at size 11, where the game snaps to whole pixels) of Rideshard's table", n .. " tried, off by more than 5% (8% at size 11): ")
 
 	-- 3. digits line up: 1111, 0000 and 8888 are as wide as each other
 	bad = {}
@@ -716,7 +716,7 @@ L.AutoFontCheck = function(W)
 
 	-- 4. every visible label is on the scale
 	if type(T.SCALE) ~= "table" or type(T.allText) ~= "table" then
-		out[#out + 1] = { name = "sizes", status = "skip", detail = "this Wuber has no W.Theme.SCALE: skipped" }
+		out[#out + 1] = { name = "sizes", status = "skip", detail = "this Rideshard has no W.Theme.SCALE: skipped" }
 	else
 		local onScale = {}
 		for _, s in ipairs(T.SCALE) do onScale[s] = true end
@@ -745,22 +745,22 @@ L.AutoFontCheck = function(W)
 	-- 5. the late-font probe now: Wuber's own test of "is the font here" (WatchFont itself cannot be asked twice)
 	local wait = T.FONT_WAIT
 	if type(wait) ~= "table" or not wait.probe then
-		out[#out + 1] = { name = "arrived", status = "skip", detail = "this Wuber has no W.Theme.FONT_WAIT probe: skipped" }
+		out[#out + 1] = { name = "arrived", status = "skip", detail = "this Rideshard has no W.Theme.FONT_WAIT probe: skipped" }
 	else
 		local got = drawnWidth(fs, T.FONTS.regular, wait.size or 22, wait.probe)
 		local okM, m = pcall(T.MeasureText, wait.probe, wait.size or 22, "regular")
 		local want = okM and num(m) and m / 1.03 or nil
 		local near = tonumber(wait.near) or FONT_TOL
 		if got and want and math.abs(got - want) <= want * near then
-			out[#out + 1] = { name = "arrived", status = "pass", detail = ("the probe is %.1f wide, Wuber expects %.1f: the font was there"):format(got, want) }
+			out[#out + 1] = { name = "arrived", status = "pass", detail = ("the probe is %.1f wide, Rideshard expects %.1f: the font was there"):format(got, want) }
 		else
-			out[#out + 1] = { name = "arrived", status = "look", detail = ("fail: the probe is %s wide, Wuber expects %s: the font is not (yet) the one drawn"):format(got and ("%.1f"):format(got) or "?", want and ("%.1f"):format(want) or "?") }
+			out[#out + 1] = { name = "arrived", status = "look", detail = ("fail: the probe is %s wide, Rideshard expects %s: the font is not (yet) the one drawn"):format(got and ("%.1f"):format(got) or "?", want and ("%.1f"):format(want) or "?") }
 		end
 	end
 	-- 6. line heights (fact-finder): one line, and two lines at width 120 with Wuber's spacing, against the fake game's
 	-- rule, which is Wuber's own layout rule (one line is as tall as its size; n lines are n x size + (n - 1) x T.Spacing)
 	if type(T.Spacing) ~= "function" or type(T.FONTS.regular) ~= "string" then
-		out[#out + 1] = { name = "line heights", status = "skip", detail = "this Wuber has no W.Theme.Spacing or regular font: skipped" }
+		out[#out + 1] = { name = "line heights", status = "skip", detail = "this Rideshard has no W.Theme.Spacing or regular font: skipped" }
 	else
 		local function call(obj, name, ...)
 			local f = obj[name]
@@ -808,7 +808,7 @@ L.AutoFontCheck = function(W)
 	return out
 end
 
-screen({ id = "a_font", side = "rider", title = "Font: the files load, the game draws Wuber's widths, digits line up, every label is on the size scale",
+screen({ id = "a_font", side = "rider", title = "Font: the files load, the game draws Rideshard's widths, digits line up, every label is on the size scale",
 	run = function(W, view)
 		pcall(L.AutoFontWarm, W)
 		return runOf("home")(W, view)
@@ -822,7 +822,7 @@ screen({ id = "a_font", side = "rider", title = "Font: the files load, the game 
 --              8 s (read twice, 1 s apart); with Reduce motion on it does not move (the setting is put back)
 --   a_tabs     on the live ride page UI.TabsHidden() is true and the tab bar is not on screen; the back chevron leads Home
 --              with the tabs; the ride page is put back (the pill)
---   a_tip      T.TipShow on a visible Wuber button: WuberTip shows, alpha 1, clear of its owner, on the screen, GameTooltip
+--   a_tip      T.TipShow on a visible Wuber button: RideshardTip shows, alpha 1, clear of its owner, on the screen, GameTooltip
 --              not shown; hidden again
 --   a_world    the World view's two continent boxes: width, height, "tall" (answers the open note REC-G07; never fails)
 -- No step id. Each also runs in Wuber's fake game (test/autocheck_test.lua). Not part of any of these: the look of the turn
@@ -939,7 +939,7 @@ screen({ id = "a_portal", side = "rider", maxWait = 10,
 		if p.phase ~= 4 then portalPut(W, p) end
 		local art = portalArt(W)
 		local secs = p.secs or PORTAL_SECS
-		if not art then return "skip", "this Wuber's Ride page has no portal picture (s.portal, s.hero.art)" end
+		if not art then return "skip", "this Rideshard's Ride page has no portal picture (s.portal, s.hero.art)" end
 		local path = str(art.GetTextureFilePath and art:GetTextureFilePath() or art.GetTexture and art:GetTexture())
 		local fileId = num(art.GetTextureFilePath and art:GetTextureFilePath() or art.GetTexture and art:GetTexture())
 		if path and (path:find("portal_still", 1, true) or path:lower():find("swirl", 1, true)) then
@@ -1048,7 +1048,7 @@ screen({ id = "a_tabs", side = "rider", maxWait = 5,
 	verify = function(W)
 		local d = data().tabs
 		if not d then return "skip", "the tabs screen did not set up" end
-		if d.noApi then return "skip", "this Wuber has no UI.TabsHidden or no ride page (older than 2.4)" end
+		if d.noApi then return "skip", "this Rideshard has no UI.TabsHidden or no ride page (older than 2.4)" end
 		if d.noBack then return "skip", "the ride page has no back chevron (s.back)" end
 		local out = {}
 		local b = d.before
@@ -1121,10 +1121,10 @@ end
 local function tipRead(W, d)
 	local T = W.Theme
 	local out = {}
-	local card = rawget(_G, "WuberTip")
+	local card = rawget(_G, "RideshardTip")
 	local owner = d.owner
 	if type(card) ~= "table" or not vis(card) then
-		d.fail = "after T.TipShow the card WuberTip is " .. (type(card) == "table" and "not shown" or "not there")
+		d.fail = "after T.TipShow the card RideshardTip is " .. (type(card) == "table" and "not shown" or "not there")
 		return
 	end
 	d.title = str(card.title and card.title.GetText and card.title:GetText()) or "?"
@@ -1140,7 +1140,7 @@ local function tipRead(W, d)
 end
 
 screen({ id = "a_tip", side = "rider", maxWait = 6,
-	title = "Wuber's own tip card: T.TipShow on a Wuber button shows WuberTip, whole, beside the button, on the screen; the game's tooltip is not used",
+	title = "Rideshard's own tip card: T.TipShow on a Rideshard button shows RideshardTip, whole, beside the button, on the screen; the game's tooltip is not used",
 	run = function(W, view)
 		data().tip = { phase = 0 }
 		return runOf("home")(W, view)
@@ -1174,13 +1174,13 @@ screen({ id = "a_tip", side = "rider", maxWait = 6,
 	verify = function(W)
 		local d = data().tip
 		if not d then return "skip", "the tip screen did not set up" end
-		if d.old then return "skip", "this Wuber has no T.TipShow (older than 2.4): its tips are on the game's tooltip" end
-		if d.noOwner then return "skip", "no visible Wuber button to point at" end
+		if d.old then return "skip", "this Rideshard has no T.TipShow (older than 2.4): its tips are on the game's tooltip" end
+		if d.noOwner then return "skip", "no visible Rideshard button to point at" end
 		if d.ok == false then return "look", "fail: T.TipShow broke: " .. tostring(d.err) end
 		if d.fail then return "look", "fail: " .. d.fail end
 		if d.phase ~= 2 or not d.title then gtUnwatch(d) L.Tip.hide() return "look", "fail: the card was not read in time" end
 		local out = {}
-		out[#out + 1] = { name = "tip card shows", status = "pass", detail = "WuberTip shows: " .. d.title }
+		out[#out + 1] = { name = "tip card shows", status = "pass", detail = "RideshardTip shows: " .. d.title }
 		local alpha = d.alpha
 		out[#out + 1] = { name = "tip alpha", status = (alpha and alpha >= 0.999) and "pass" or "look",
 			detail = (alpha and alpha >= 0.999 and "alpha 1: " or "fail: alpha ") .. (alpha and ("%.3f"):format(alpha) or "?") .. " after the fade" }
@@ -1201,7 +1201,7 @@ screen({ id = "a_tip", side = "rider", maxWait = 6,
 			out[#out + 1] = { name = "tip beside its owner", status = "skip", detail = "the game gave no rectangle for the card or the button" }
 		end
 		out[#out + 1] = { name = "game tooltip unused", status = d.game and "look" or "pass",
-			detail = d.game and ("fail: Wuber drew on GameTooltip as well (" .. tostring(d.gameWords) .. ")") or "no call on GameTooltip: Wuber's card is the only tip" }
+			detail = d.game and ("fail: Rideshard drew on GameTooltip as well (" .. tostring(d.gameWords) .. ")") or "no call on GameTooltip: Rideshard's card is the only tip" }
 		out[#out + 1] = { name = "tip hides", status = d.hidden and "pass" or "look",
 			detail = d.hidden and "T.TipHide put the card away" or "fail: after T.TipHide the card still shows or has an owner" }
 		return out
@@ -1221,7 +1221,7 @@ screen({ id = "a_world", side = "rider", only = "unfolded",
 	end,
 	verify = function(W)
 		local WM = P.mod(W, "UI.Rider.WorldMap")
-		if not (WM and fn(WM, "Box")) then return "skip", "this Wuber's World view has no Box(cont)" end
+		if not (WM and fn(WM, "Box")) then return "skip", "this Rideshard's World view has no Box(cont)" end
 		local function box(name, cont)
 			local ok, x, y, w, h = pcall(WM.Box, cont)
 			w, h = ok and num(w) or nil, ok and num(h) or nil
@@ -1256,6 +1256,6 @@ function L.PortalTurn()
 		return false
 	end
 	local ok, why = L.TourStart({ screens = { portalTurnScreen }, subset = "portal turn" })
-	if ok then L.Say(("Portal turn: Wuber shows the ride's portal for %d seconds. Watch it turn; then everything goes back by itself."):format(L.PORTAL_HOLD)) end
+	if ok then L.Say(("Portal turn: Rideshard shows the ride's portal for %d seconds. Watch it turn; then everything goes back by itself."):format(L.PORTAL_HOLD)) end
 	return ok, why
 end

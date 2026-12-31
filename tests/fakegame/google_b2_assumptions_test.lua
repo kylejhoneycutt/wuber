@@ -422,7 +422,7 @@ test("fake assumption: addon messages deliver on world clock without network jit
 	T.clean(w)
 end)
 
--- In game: full restart after a new file; secure buttons in/out of combat; /wuber emote steps.
+-- In game: full restart after a new file; secure buttons in/out of combat; /rideshard emote steps.
 test("fake assumption: CreateFrame succeeds in combat and DoEmote is absent", function()
 	local w, c, env = bare()
 	eq(env.DoEmote, nil, "DoEmote is absent in the fake")
@@ -438,7 +438,7 @@ test("fake assumption: fontReadyAt is nil by default so fonts are ready at login
 	local f = env.CreateFrame("Frame", nil, env.UIParent)
 	f:SetSize(200, 20)
 	local fs = f:CreateFontString(nil, "OVERLAY")
-	fs:SetFont("Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", 11)
+	fs:SetFont("Interface\\AddOns\\Rideshard\\Media\\fonts\\Inter-Regular.ttf", 11)
 	fs:SetText("Orgrimmar")
 	fs:SetWidth(200)
 	eq(H.truncation(fs), nil, "no stale font reported when fontReadyAt is nil")

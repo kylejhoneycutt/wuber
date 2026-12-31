@@ -84,7 +84,7 @@ do
 		local part = tostring(path):gsub("\\", "/")
 		local rel = part:sub(1, #dir + 1) == dir .. "/" and part:sub(#dir + 2):gsub("%.lua$", "")
 		-- a feature's test lives in its own folder; its part is "features/<Name>/<x>_test" (docs/FEATURES.md)
-		if part:find("/Wuber/Features/[%w_]+/tests/") then rel = part:gsub("^.*/Wuber/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
+		if part:find("/Rideshard/Features/[%w_]+/tests/") then rel = part:gsub("^.*/Rideshard/Features/([%w_]+)/tests/(.+)%.lua$", "features/%1/%2") end
 		-- only the parts run.lua itself loads are stubbed; whatever a part, the harness or the old peer
 		-- (tests/round1) loads through loadfile is real
 		local from = debug.getinfo(2, "S")
@@ -354,14 +354,14 @@ local function goOnline(c, opts)
 end
 
 -- Nothing the game forbids happened, no Lua error was raised or swallowed.
-local SAVED = { WuberDB = true, RitualRidesDB = true, GigaLocksTeam = true }
+local SAVED = { RideshardDB = true, RitualRidesDB = true, GigaLocksTeam = true }
 local function clean(w, opts)
 	opts = opts or {}
 	if H.taint then for _, c in ipairs(w.clients) do H.taint.scan(c) end end -- the taint guard (tests/fakegame/taint-allow.lua)
 	-- (decisions K) a blocked action handed to the game's error handler (at most once in 30 s) is not a Lua error
 	local errs = {}
 	for _, e in ipairs(w.errors) do
-		if not tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then errs[#errs + 1] = e end
+		if not tostring(e):find("errorhandler: Rideshard: the game blocked ", 1, true) then errs[#errs + 1] = e end
 	end
 	eq(#errs, 0, "Lua errors (" .. list(errs, "\n") .. ")")
 	if not opts.violations then eq(#w.violations, 0, "violations (" .. list(w.violations, "\n") .. ")") end
@@ -392,7 +392,7 @@ end
 ---------------------------------------------------------------------------
 
 local function needUI(c)
-	ok(HAVE_UI, "Wuber's UI files (UI.lua or UI/*.lua) are not in the TOC")
+	ok(HAVE_UI, "Rideshard's UI files (UI.lua or UI/*.lua) are not in the TOC")
 	ok(c.W.UI and type(c.W.UI.Show) == "function", "W.UI.Show is missing")
 end
 
@@ -417,8 +417,8 @@ end
 local function clickRequest(r)
 	if #r:findText("^Summon me") > 0 then return r:clickText("^Summon me", { pattern = true }) end
 	r.requestLabelWrong = true
-	local b = r.env.WuberRequestButton
-	ok(b and H.visible(b), "no Request pill and no WuberRequestButton (" .. list(r:visibleTexts()) .. ")")
+	local b = r.env.RideshardRequestButton
+	ok(b and H.visible(b), "no Request pill and no RideshardRequestButton (" .. list(r:visibleTexts()) .. ")")
 	return r:clickOn(b)
 end
 
@@ -445,7 +445,7 @@ local function openDrive(d)
 end
 
 -- GO ONLINE is the console's Open / Close pill; a click where it is drawn (the
--- secure WuberGoButton lies over it while going online also posts the advert)
+-- secure RideshardGoButton lies over it while going online also posts the advert)
 local function clickGo(d)
 	local ui = d.W.Driver and d.W.Driver.ui
 	local pill = ui and ui.console and ui.console.open
@@ -501,7 +501,7 @@ end
 -- (REFACTOR-MAP fact 3) the UI is expected: a missing or unloadable UI fails here instead of
 -- quietly skipping every `if HAVE_UI` check and letting clients load with files missing
 test("HAVE_UI is true: the UI's files are in the TOC, exist, and the UI loads (W.UI)", function()
-	ok(F.expected("UI"), "Wuber's TOC lists no UI file (UI.lua or UI/*.lua)")
+	ok(F.expected("UI"), "Rideshard's TOC lists no UI file (UI.lua or UI/*.lua)")
 	ok(HAVE_UI, "a UI file the TOC lists does not exist: " .. list(F.sources("UI")))
 	local w = newWorld()
 	local r = rider(w)
@@ -518,7 +518,7 @@ end)
 -- every file in the TOC holds the code of exactly one old file (or is one the restructure
 -- added), so F.sources / F.read / F.has see all of it: a module file missing from
 -- tests/lib/files.lua would make the structural tests read less than they should
-test("tests/lib/files.lua accounts for every Wuber TOC file", function()
+test("tests/lib/files.lua accounts for every Rideshard TOC file", function()
 	local owner, added = {}, {}
 	for _, f in ipairs(F.ADDED) do added[f] = true end
 	local olds = {}
@@ -533,7 +533,7 @@ test("tests/lib/files.lua accounts for every Wuber TOC file", function()
 		end
 	end
 	local stray = {}
-	for _, f in ipairs(H.tocFiles("Wuber")) do
+	for _, f in ipairs(H.tocFiles("Rideshard")) do
 		if not owner[f] and not added[f] and not f:find("^Features/") then stray[#stray + 1] = f end -- (tools/features.lua knows its own)
 	end
 	eq(#stray, 0, "TOC files tests/lib/files.lua does not know: " .. list(stray))
@@ -542,7 +542,7 @@ test("tests/lib/files.lua accounts for every Wuber TOC file", function()
 end)
 
 test("every TOC file exists and parses (Lua 5.1)", function()
-	for _, addon in ipairs({ "Wuber", "RitualRides" }) do
+	for _, addon in ipairs({ "Rideshard", "RitualRides" }) do
 		local files, d = H.tocFiles(addon)
 		ok(files, "no TOC for " .. addon)
 		for _, file in ipairs(files) do
@@ -616,8 +616,8 @@ local MAP = assert(loadfile(dir .. "/../tools/map.lua"))("--lib")
 test("tools/map.lua lists every TOC module in TOC order, each with its name, size and purpose", function()
 	local root = dir .. "/.."
 	local mods = MAP.modules(root)
-	-- the expected modules are the Lua files of Wuber/Wuber.toc (every one is a module); no count is typed in
-	local tocFiles = H.tocFiles("Wuber")
+	-- the expected modules are the Lua files of Rideshard/Rideshard.toc (every one is a module); no count is typed in
+	local tocFiles = H.tocFiles("Rideshard")
 	local want = {}
 	for i, f in ipairs(tocFiles) do want[i] = (f:gsub("/", "."):gsub("%.lua$", "")) end
 	ok(#want > 0, "the TOC lists files")
@@ -696,7 +696,7 @@ test("tools/check.lua catches each kind of problem (synthetic files)", function(
 	ok(not fails:find("Load.lua", 1, true), "allow-listed load-time calls: " .. fails)
 end)
 
-test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in Wuber and the lab addon; comments are fine", function()
+test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in Rideshard and the lab addon; comments are fine", function()
 	local list = CHECK.readForbidden(dir .. "/..")
 	ok(type(list) == "table" and #list >= 3, "tools/forbidden.lua lists them")
 	local names = {}
@@ -756,12 +756,12 @@ test("tools/check.lua fails on what this client forbids (tools/forbidden.lua) in
 	ok(report:find("lab: 3 files scanned", 1, true), report)
 end)
 
-test("Wuber never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
-	local files = H.tocFiles("Wuber")
+test("Rideshard never names the old summoning addon where a player could see it (SPEC5 rrmentions)", function()
+	local files = H.tocFiles("Rideshard")
 	ok(files and #files > 20, "the TOC's files")
 	local hits, scanned = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file)
+		local t = readFile(H.ADDONS.Rideshard .. "/" .. file)
 		ok(t, "read " .. file)
 		scanned = scanned + 1
 		for _, s in ipairs(luaStrings(t)) do
@@ -771,8 +771,8 @@ test("Wuber never names the old summoning addon where a player could see it (SPE
 		end
 	end
 	ok(scanned == #files, "every file scanned")
-	local toc = readFile(H.ADDONS.Wuber .. "/Wuber.toc") or ""
-	if toc:lower():find("ritual") then hits[#hits + 1] = "Wuber.toc" end
+	local toc = readFile(H.ADDONS.Rideshard .. "/Rideshard.toc") or ""
+	if toc:lower():find("ritual") then hits[#hits + 1] = "Rideshard.toc" end
 	-- the scanner works (a check that can't scan proves nothing)
 	local probe = luaStrings('local a = "Ritual Rides" -- "not this"\nlocal b = [[x]]')
 	ok(probe[1] == "Ritual Rides" and probe[2] == "x" and #probe == 2, "the string scanner")
@@ -781,11 +781,11 @@ end)
 
 -- review of round 12: a header's hook slot must still be set by the module it names
 test("module headers: every hook slot a header says another module sets is set there", function()
-	local files = H.tocFiles("Wuber")
+	local files = H.tocFiles("Rideshard")
 	ok(files and #files > 20, "the TOC's files")
 	local bad, seen = {}, 0
 	for _, file in ipairs(files) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+		local t = readFile(H.ADDONS.Rideshard .. "/" .. file) or ""
 		local head = {}
 		for line in (t .. "\n"):gmatch("([^\n]*)\n") do
 			if not line:match("^%-%-") then break end
@@ -794,7 +794,7 @@ test("module headers: every hook slot a header says another module sets is set t
 		local internals = table.concat(head, " "):match("Internals:(.-)Uses:") or ""
 		for name, setter in internals:gmatch("([%w_]+)%s*%(%s*s?e?t?%s*b?y?%s*([A-Z]%a+%.[A-Z][%w]+)%)") do
 			seen = seen + 1
-			local src = readFile(H.ADDONS.Wuber .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
+			local src = readFile(H.ADDONS.Rideshard .. "/" .. setter:gsub("%.", "/") .. ".lua") or ""
 			if not src:find("%." .. name .. "%s*=") then bad[#bad + 1] = file .. ": " .. name .. " (" .. setter .. ")" end
 		end
 	end
@@ -804,7 +804,7 @@ end)
 
 -- Wuber never mentions the separate network test addon, not even in a comment: every string and every comment is
 -- read word by word; a name in the code (a local called lab) is no mention (tests/lib/srctext.lua pieces)
-test("Wuber never mentions the lab, not even in comments", function()
+test("Rideshard never mentions the lab, not even in comments", function()
 	local SRC = dofile(dir .. "/lib/srctext.lua")
 	local function names(text) return SRC.hasWord(text, "lab") or SRC.hasWord(text, "wuberlab") end
 	-- the scanner works (a check that can't scan proves nothing): the comment and the string, not the code name
@@ -812,8 +812,8 @@ test("Wuber never mentions the lab, not even in comments", function()
 	for _, p in ipairs(SRC.pieces('local lab = labs -- see the Lab\nx = "WuberLab"')) do if names(p.text) then seen[#seen + 1] = p.kind end end
 	eq(table.concat(seen, ","), "comment,string", "the scanner reads comments and strings, not names")
 	local hits = {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.Wuber .. "/" .. file) or "")) do
+	for _, file in ipairs((H.tocFiles("Rideshard"))) do
+		for _, p in ipairs(SRC.pieces(readFile(H.ADDONS.Rideshard .. "/" .. file) or "")) do
 			if names(p.text) then hits[#hits + 1] = file .. ":" .. p.line end
 		end
 	end
@@ -821,22 +821,22 @@ test("Wuber never mentions the lab, not even in comments", function()
 end)
 
 test("every Media texture the Lua names exists as Media/<name>.tga, and the TOC icon", function()
-	ok(H.exists(H.ADDONS.Wuber .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
+	ok(H.exists(H.ADDONS.Rideshard .. "/Media/icon.tga"), "Media/icon.tga (the TOC's IconTexture)")
 	local missing = {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+	for _, file in ipairs((H.tocFiles("Rideshard"))) do
+		local t = readFile(H.ADDONS.Rideshard .. "/" .. file) or ""
 		for name in t:gmatch("Media\\\\([%w_]+)\"") do
-			if not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Rideshard .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 		for name in t:gmatch("MEDIA%s*%.%.%s*\"([%w_]+)\"") do
-			if not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
+			if not H.exists(H.ADDONS.Rideshard .. "/Media/" .. name .. ".tga") then missing[#missing + 1] = file .. ": " .. name end
 		end
 	end
 	eq(#missing, 0, "missing media: " .. list(missing))
 end)
 
 test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga, and every T.ATLAS entry is valid", function()
-	local tokens = readFile(H.ADDONS.Wuber .. "/Theme/Tokens.lua") or ""
+	local tokens = readFile(H.ADDONS.Rideshard .. "/Theme/Tokens.lua") or ""
 	local atlasBlock = tokens:match("T%.ATLAS%s*=%s*(%b{})")
 	ok(atlasBlock, "T.ATLAS table found in Theme/Tokens.lua")
 	local atlas = assert(loadstring("return " .. atlasBlock))()
@@ -847,21 +847,21 @@ test("every T.Tex/T.Icon/T.SetIcon name exists in T.ATLAS or as Media/<name>.tga
 		end
 	end
 	eq(#badAtlas, 0, "invalid T.ATLAS coords: " .. list(badAtlas))
-	ok(H.exists(H.ADDONS.Wuber .. "/Media/icons.tga"), "Media/icons.tga exists")
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		local t = readFile(H.ADDONS.Wuber .. "/" .. file) or ""
+	ok(H.exists(H.ADDONS.Rideshard .. "/Media/icons.tga"), "Media/icons.tga exists")
+	for _, file in ipairs((H.tocFiles("Rideshard"))) do
+		local t = readFile(H.ADDONS.Rideshard .. "/" .. file) or ""
 		for name in t:gmatch('T%.Icon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Rideshard .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Icon " .. name
 			end
 		end
 		for name in t:gmatch('T%.Tex%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Rideshard .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.Tex " .. name
 			end
 		end
 		for name in t:gmatch('T%.SetIcon%([^,]+,%s*"([%w_]+)"') do
-			if not atlas[name] and not H.exists(H.ADDONS.Wuber .. "/Media/" .. name .. ".tga") then
+			if not atlas[name] and not H.exists(H.ADDONS.Rideshard .. "/Media/" .. name .. ".tga") then
 				missing[#missing + 1] = file .. ": T.SetIcon " .. name
 			end
 		end
@@ -871,7 +871,7 @@ end)
 
 test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", function()
 	local bad, n = {}, 0
-	for _, path in ipairs(H.listFiles(H.ADDONS.Wuber .. "/Media", "tga")) do -- (no ls)
+	for _, path in ipairs(H.listFiles(H.ADDONS.Rideshard .. "/Media", "tga")) do -- (no ls)
 		n = n + 1
 		local t = readFile(path)
 		local imgType, w, h, bpp = t:byte(3), t:byte(13) + t:byte(14) * 256, t:byte(15) + t:byte(16) * 256, t:byte(17)
@@ -884,32 +884,32 @@ test("TGA files are 32-bit (uncompressed or RLE) with power-of-two sizes", funct
 	eq(#bad, 0, "bad TGA: " .. list(bad))
 end)
 
-test("no stray globals: only Wuber, WuberDB, WuberAPI, SLASH_WUBER*, frames named Wuber*", function()
+test("no stray globals: only Rideshard, RideshardDB, RideshardAPI, SLASH_RIDESHARD*, frames named Rideshard*", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
 	settle(w)
 	goOnline(d)
 	if HAVE_UI then r.W.UI.Toggle() w:advance(2) r.W.UI.Toggle() end
-	r:slash("/wuber")
+	r:slash("/rideshard")
 	w:advance(2)
 	for _, c in ipairs({ d, r }) do
 		for k in pairs(c.env) do
-			local allowed = k == "_G" or k == "Wuber" or k == "WuberDB" or k == "WuberAPI"
-				or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber/Bindings.xml
-				or (type(k) == "string" and (k:match("^SLASH_WUBER%d+$") or (k:match("^Wuber") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
+			local allowed = k == "_G" or k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI"
+				or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Rideshard/Bindings.xml
+				or (type(k) == "string" and (k:match("^SLASH_RIDESHARD%d+$") or (k:match("^Rideshard") and (H.state[c.env[k]] ~= nil or H.fonts[c.env[k]]))))
 				or (type(c.env[k]) == "table" and H.state[c.env[k]] ~= nil and H.state[c.env[k]].atLogin == true) -- (the game's own frames made at login: TaxiFrame, TaxiRouteMap)
 			ok(allowed, c.player.name .. ": a stray global: " .. tostring(k) .. " (written at " .. tostring(c.globalWrites[k]) .. ")")
 		end
 		for k, at in pairs(c.globalWrites) do
-			ok(k == "Wuber" or k == "WuberDB" or k == "WuberAPI" or k == "_G" or tostring(k):match("^SLASH_WUBER%d+$") or k == "BINDING_HEADER_WUBER" or k == "BINDING_NAME_WUBER_TOGGLE" or k == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" or at == "harness",
+			ok(k == "Rideshard" or k == "RideshardDB" or k == "RideshardAPI" or k == "_G" or tostring(k):match("^SLASH_RIDESHARD%d+$") or k == "BINDING_HEADER_RIDESHARD" or k == "BINDING_NAME_RIDESHARD_TOGGLE" or k == "BINDING_NAME_CLICK RideshardDriveButton:LeftButton" or at == "harness",
 				"global write " .. tostring(k) .. " at " .. tostring(at))
 		end
-		-- slash commands: /wuber and /ride only (never /w)
+		-- slash commands: /rideshard and /ride only (never /w)
 		local i = 1
-		while rawget(c.env, "SLASH_WUBER" .. i) do
-			local cmd = rawget(c.env, "SLASH_WUBER" .. i):lower()
-			ok(cmd == "/wuber" or cmd == "/ride", "slash command " .. cmd)
+		while rawget(c.env, "SLASH_RIDESHARD" .. i) do
+			local cmd = rawget(c.env, "SLASH_RIDESHARD" .. i):lower()
+			ok(cmd == "/rideshard" or cmd == "/ride", "slash command " .. cmd)
 			i = i + 1
 		end
 	end
@@ -945,9 +945,9 @@ test("a driver goes online (Driver.lua) and a rider sees the driver", function()
 	eq(f[12], "H", "faction field") eq(f[13], r.W.VERSION, "version field (this build's W.VERSION)")
 	ok(f[13]:match("^%d+%.%d+%.%d+$") or f[13]:match("^%d+%.%d+%.%d+%-dev$"), "a.b.c or, for an internal build, a.b.c-dev")
 	-- the list API
-	local list_ = r.env.WuberAPI.Drivers()
-	eq(#list_, 1, "WuberAPI.Drivers")
-	eq(r.env.WuberAPI.IsOnNetwork(), true)
+	local list_ = r.env.RideshardAPI.Drivers()
+	eq(#list_, 1, "RideshardAPI.Drivers")
+	eq(r.env.RideshardAPI.IsOnNetwork(), true)
 	clean(w)
 end)
 
@@ -1024,7 +1024,7 @@ test("beacons: once a minute or so, not on movement alone, at most one per 5 s",
 	local before = #msgs(w, "D", ANITA, "CHANNEL")
 	for i = 1, 5 do
 		d.W.Char().price = 10000 + i * 100
-		d.env.WuberAPI.Beacon()
+		d.env.RideshardAPI.Beacon()
 		w:advance(0.2)
 	end
 	w:advance(6)
@@ -1047,8 +1047,8 @@ local function assertLocked(c)
 	if type(DR.Lock) == "function" then eq(DR.Lock(), "rr", c.player.name .. " DR.Lock()") end
 	if type(DR.Active) == "function" then eq(DR.Active() and true or false, false, c.player.name .. " DR.Active() while RR 1.4.1 is loaded") end
 	eq(W.engine, nil, c.player.name .. ": W.engine set while RR 1.4.1 drives")
-	local b = rawget(c.env, "WuberDriveButton")
-	ok(not (b and H.visible(b)), c.player.name .. ": WuberDriveButton shown while locked")
+	local b = rawget(c.env, "RideshardDriveButton")
+	ok(not (b and H.visible(b)), c.player.name .. ": RideshardDriveButton shown while locked")
 	for _, e in ipairs(c.world.addonLog) do
 		ok(not (e.prefix == "WUBERT" and e.from == c.player.name), c.player.name .. " sent a WUBERT message while locked: " .. e.text)
 	end
@@ -1069,7 +1069,7 @@ local function rrTeam(w, opts)
 	return cs
 end
 
-local function rrNeeded() ok(HAVE_RR, "Ritual Rides 1.4.0 (RitualRides/Wuber.lua) not found") end
+local function rrNeeded() ok(HAVE_RR, "Ritual Rides 1.4.0 (RitualRides/Rideshard.lua) not found") end
 
 ---------------------------------------------------------------------------
 -- 4. Requesting
@@ -1086,8 +1086,8 @@ local function checkSecure(c)
 		for _, p in ipairs(s.points) do
 			local rel = p.rel
 			while rel do
-				ok(rel == c.env.UIParent or S[rel].parent == nil or S[rel].isUIParent or not (S[rel].name == "WuberFrame"),
-					"a secure button anchored to the Wuber window")
+				ok(rel == c.env.UIParent or S[rel].parent == nil or S[rel].isUIParent or not (S[rel].name == "RideshardFrame"),
+					"a secure button anchored to the Rideshard window")
 				rel = nil
 			end
 		end
@@ -1676,8 +1676,8 @@ test("map pins: OpenMap stitched (Azeroth), its callbacks and menu toggle", func
 	local x, y = pinAt(r, p[1])
 	ok(math.abs(x - u) < 0.01 and math.abs(y - v) < 0.01, ("stitched pin at %.3f, %.3f, expected %.3f, %.3f"):format(x, y, u, v))
 	ok(S[p[1]].level == nil or p[1]:GetFrameLevel() > 500, "above OpenMap's art (level " .. p[1]:GetFrameLevel() .. ")")
-	ok(r.openMap.toggles["Wuber.drivers"], "menu toggle registered")
-	local tog = r.openMap.toggles["Wuber.drivers"]
+	ok(r.openMap.toggles["Rideshard.drivers"], "menu toggle registered")
+	local tog = r.openMap.toggles["Rideshard.drivers"]
 	tog.set(false)
 	w:advance(0.5)
 	eq(#pins(r), 0, "toggled off from OpenMap's menu")
@@ -1719,7 +1719,7 @@ test("map pins: OpenMap without RegisterCallback (no CallbackHandler)", function
 	clean(w2)
 end)
 
-test("a pin click opens the Wuber window on Confirm for that driver", function()
+test("a pin click opens the Rideshard window on Confirm for that driver", function()
 	local w = newWorld()
 	local d = driver(w)
 	local r = rider(w)
@@ -1747,12 +1747,12 @@ test("the window: toggles, Escape closes it, scales for a small window", functio
 	needUI(r)
 	r.W.UI.Toggle()
 	w:advance(1)
-	local f = r.env.WuberFrame
-	ok(f, "the window is named WuberFrame")
+	local f = r.env.RideshardFrame
+	ok(f, "the window is named RideshardFrame")
 	ok(f:IsVisible(), "shown")
 	local found = false
-	for _, n in ipairs(r.env.UISpecialFrames) do if n == "WuberFrame" then found = true end end
-	ok(found, "WuberFrame in UISpecialFrames")
+	for _, n in ipairs(r.env.UISpecialFrames) do if n == "RideshardFrame" then found = true end end
+	ok(found, "RideshardFrame in UISpecialFrames")
 	ok(r:pressEscape(), "Escape closes it")
 	w:advance(1)
 	ok(not f:IsVisible(), "closed")
@@ -1863,7 +1863,7 @@ test("harness self-check: a secure button registered for down and up whispers tw
 	eq(pre, 2, "modern: PreClick twice")
 end)
 
-test("W.Driver.Toggle (minimap right-click, /wuber drive) shows the Drive screen", function()
+test("W.Driver.Toggle (minimap right-click, /rideshard drive) shows the Drive screen", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
@@ -1880,14 +1880,14 @@ test("minimap button: left click opens the window, right click the Drive screen"
 	local d = driver(w)
 	settle(w)
 	d.W.Char().wizard = true
-	local b = d.env.WuberMinimapButton
-	ok(b and H.visible(b), "WuberMinimapButton shown")
+	local b = d.env.RideshardMinimapButton
+	ok(b and H.visible(b), "RideshardMinimapButton shown")
 	d:click(b, "LeftButton")
 	w:advance(2.5)
-	ok(d.env.WuberFrame:IsVisible(), "window open")
+	ok(d.env.RideshardFrame:IsVisible(), "window open")
 	d:click(b, "LeftButton")
 	w:advance(1)
-	ok(not d.env.WuberFrame:IsVisible(), "window closed")
+	ok(not d.env.RideshardFrame:IsVisible(), "window closed")
 	d:click(b, "RightButton")
 	w:advance(2.5)
 	local pill = d.W.Driver.ui and d.W.Driver.ui.console and d.W.Driver.ui.console.open
@@ -1896,16 +1896,16 @@ test("minimap button: left click opens the window, right click the Drive screen"
 	clean(w)
 end)
 
-test("slash commands: /wuber, /ride, drive, price, ping, map, minimap, status, help", function()
+test("slash commands: /rideshard, /ride, drive, price, ping, map, minimap, status, help", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	for _, line in ipairs({ "/wuber", "/wuber", "/ride", "/ride", "/wuber drive", "/wuber price 2g 50s", "/wuber ping",
-		"/wuber map", "/wuber map", "/wuber minimap", "/wuber minimap", "/wuber status", "/wuber help", "/wuber drive off" }) do
+	for _, line in ipairs({ "/rideshard", "/rideshard", "/ride", "/ride", "/rideshard drive", "/rideshard price 2g 50s", "/rideshard ping",
+		"/rideshard map", "/rideshard map", "/rideshard minimap", "/rideshard minimap", "/rideshard status", "/rideshard help", "/rideshard drive off" }) do
 		d:slash(line)
 		w:advance(1)
 	end
-	eq(d.W.Char().price, 25000, "/wuber price 2g 50s")
+	eq(d.W.Char().price, 25000, "/rideshard price 2g 50s")
 	clean(w)
 end)
 
@@ -2001,14 +2001,14 @@ test("minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never 
 	clean(w)
 end)
 
-test("minimum fare 1g: /wuber price and the Drive price box refuse less", function()
+test("minimum fare 1g: /rideshard price and the Drive price box refuse less", function()
 	local w = newWorld()
 	local d = driver(w)
 	settle(w)
-	d:slash("/wuber price 10s")
-	ok(d:said("lowest fare on Wuber is 1g"), "told")
+	d:slash("/rideshard price 10s")
+	ok(d:said("lowest fare on Rideshard is 1g"), "told")
 	eq(d.W.Char().price, 10000, "price unchanged")
-	d:slash("/wuber price 2g")
+	d:slash("/rideshard price 2g")
 	eq(d.W.Char().price, 20000, "2g taken")
 	openDrive(d)
 	d:clickOn(d.W.Driver.ui.console.fare)
@@ -2159,7 +2159,7 @@ for _, size in ipairs({ { 1024, 520 }, { 1920, 1080, 1.5 }, { 1920, 1080, 0.6 } 
 		goOnline(d)
 		if size[3] then r.W.db.scale = size[3] end
 		openConfirm(r, "anita lift")
-		local scale = H.effScale(r.env.WuberFrame)
+		local scale = H.effScale(r.env.RideshardFrame)
 		ok(math.abs(scale - 1) > 0.05, "the window is scaled: " .. scale)
 		-- move the window, as a player would, then ask again
 		local hits = r:findText("^Summon me")
@@ -2179,7 +2179,7 @@ test("the Request overlay follows the window when it is dragged", function()
 	settle(w)
 	goOnline(d)
 	openConfirm(r, "anita lift")
-	local win = r.env.WuberFrame
+	local win = r.env.RideshardFrame
 	local before = H.rect(win).l
 	local bar
 	for _, f in ipairs(r.frames) do
@@ -2590,7 +2590,7 @@ do
 			if path:match("_test%.lua$") then assert(loadfile(path))(T) end
 		end
 	end
-	-- and every test in a feature's own folder, Wuber/Features/<Name>/tests/*_test.lua
+	-- and every test in a feature's own folder, Rideshard/Features/<Name>/tests/*_test.lua
 	for _, t in ipairs(assert(loadfile(dir .. "/../tools/features.lua"))("--lib").tests(dir .. "/..")) do
 		assert(loadfile(dir .. "/../" .. t.path))(T)
 	end

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Wuber: builds every texture in Wuber/Media as a 32-bit uncompressed TGA.
+"""Wuber: builds every texture in Rideshard/Media as a 32-bit uncompressed TGA.
 
 All art is original and drawn here from simple shapes. Shapes are white on transparent so
 the addon tints them with SetVertexColor; a few (the icons, the map backdrops) carry their
 own colours. Everything is drawn 8x larger and scaled down, so the edges are smooth.
 
-    python3 tools/make_media.py          # writes Wuber/Media/*.tga and checks each one
+    python3 tools/make_media.py          # writes Rideshard/Media/*.tga and checks each one
     python3 tools/make_media.py --emblem-preview tools/emblems_phone_preview.png
                                          # the flat phone emblems at their in-game sizes (a picture for people)
     python3 tools/make_media.py --flatfx-preview tools/flat_effects_preview.png
@@ -31,7 +31,7 @@ import sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "Wuber", "Media")
+OUT = os.path.join(HERE, "..", "Rideshard", "Media")
 SS = 8  # supersampling factor
 
 FONT_DIRS = ["/usr/share/fonts/truetype/google-fonts", "/usr/share/fonts/opentype/inter", "/usr/share/fonts/truetype/dejavu"]
@@ -586,18 +586,18 @@ def winbg():
 
 
 def wordmark():
-    """256x64 'Wuber' in a heavy sans, white, left-aligned, vertically centred.
+    """256x64 'Rideshard' in a heavy sans, white, left-aligned, vertically centred.
     Shown at 96x24 (keep the 4:1 shape)."""
     big = Image.new("L", (S(256), S(64)), 0)
     d = ImageDraw.Draw(big)
     font = bold_font(int(S(64) * 0.80))
-    x0, y0, x1, y1 = d.textbbox((0, 0), "Wuber", font=font)
+    x0, y0, x1, y1 = d.textbbox((0, 0), "Rideshard", font=font)
     tw, th = x1 - x0, y1 - y0
     if tw > S(250):  # never clip
         font = bold_font(int(S(64) * 0.80 * S(250) / tw))
-        x0, y0, x1, y1 = d.textbbox((0, 0), "Wuber", font=font)
+        x0, y0, x1, y1 = d.textbbox((0, 0), "Rideshard", font=font)
         tw, th = x1 - x0, y1 - y0
-    d.text((S(2) - x0, (S(64) - th) / 2.0 - y0), "Wuber", font=font, fill=255)
+    d.text((S(2) - x0, (S(64) - th) / 2.0 - y0), "Rideshard", font=font, fill=255)
     return finish(big, 256, 64)
 
 
@@ -1924,7 +1924,7 @@ def top_titles_preview(path):
     out = Image.new("RGBA", (W_, H_), (0x0E, 0x0C, 0x1D, 255))
     d = ImageDraw.Draw(out)
     d.text((pad, pad), "Wuber 2.9.2 Top Ranks V2 (11 Tiers) — Frame 0 (Reduce motion) + 10-Frame Shine Strip", font=head, fill=(249, 197, 62))
-    d.text((pad, pad + 26), "Sheet: Wuber/Media/fx/title_emblems_top.tga (1024x512, 16x8 cells of 64px, 110 frames; Gold begins at Rung 9 / 5,000+)", font=small, fill=(195, 188, 224))
+    d.text((pad, pad + 26), "Sheet: Rideshard/Media/fx/title_emblems_top.tga (1024x512, 16x8 cells of 64px, 110 frames; Gold begins at Rung 9 / 5,000+)", font=small, fill=(195, 188, 224))
     y = pad + 58
     for gname, ground in grounds:
         d.rectangle([0, y, W_, y + sec_h - 6], fill=ground + (255,))
@@ -2083,7 +2083,7 @@ FX_GREEN = ("#5BD98E", "#22A35A")
 FX_GOLD = ("#FFE07A", "#E2A416")
 FX_GOLDRIM = ("#F5C842", "#B9800C")
 # the preview's portal spiral (100 grid), as drawn in the approved preview: its arms trail an anticlockwise turn,
-# and the map pins turn it anticlockwise, one turn every 4 s (Wuber/UI/Map/Pins.lua; the maintainer, 5 Dec ~17:20,
+# and the map pins turn it anticlockwise, one turn every 4 s (Rideshard/UI/Map/Pins.lua; the maintainer, 5 Dec ~17:20,
 # after the animated previews: the mark really spins, the preview's way, not the mirrored drawing of #517).
 FX_SPIRAL = "M50 50 m0 -4 a4 4 0 1 1 -4 4 a8 8 0 0 1 8 -8 a12 12 0 0 1 12 12 a16 16 0 0 1 -16 16 a20 20 0 0 1 -20 -20 a24 24 0 0 1 24 -24"
 FX_STAR = "M50 26 L56 44 L74 50 L56 56 L50 74 L44 56 L26 50 L44 44 Z"
@@ -3857,7 +3857,7 @@ def baller_main():
 # The over-head art (five gold stars, beam, aura, sparks, the SUPERNOVA sheet, starburst, tier-up burst)
 # is the painted sheets in Media/fx/glow_up/ (W.GLOW.ART; FX.Nameplates GL.SHEETS). This atlas holds only the flat
 # pictures the screens draw; the gold taxi roof light is gone (the maintainer, 19 Dec 2026): every tier is five stars.
-# The cells (atlas pixels x, y, w, h; FX.GLOW_CELLS in Wuber/FX/Moments.lua holds the same numbers, and
+# The cells (atlas pixels x, y, w, h; FX.GLOW_CELLS in Rideshard/FX/Moments.lua holds the same numbers, and
 # FX.GlowBadge / FX.GlowSign are the only callers' way in):
 #   sign_off 0,0,64,32   sign_lit 64,0,64,32   sign_baller 128,0,64,32   the rider's sign: five stars in a gentle arc
 #                        (off: dark, only inside windows; lit: gold; baller: white-gold, SUPERNOVA too)

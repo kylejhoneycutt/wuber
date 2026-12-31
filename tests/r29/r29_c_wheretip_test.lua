@@ -15,7 +15,7 @@ end
 local function runnerSaved(me, crew, extra)
 	local ch = { crew = crew, captain = "", wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { Wuber = { chars = { [key(me)] = ch } } }
+	return { Rideshard = { chars = { [key(me)] = ch } } }
 end
 
 -- a member of `captain`'s crew; all = every crew name { name, role }
@@ -24,12 +24,12 @@ local function memberSaved(me, captain, all)
 	for _, m in ipairs(all) do
 		if m.name ~= me then crew[#crew + 1] = { name = m.name, role = m.role, app = m.app ~= false } end
 	end
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.RideshardDriveButton
+	ok(b, c.player.name .. ": no RideshardDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end

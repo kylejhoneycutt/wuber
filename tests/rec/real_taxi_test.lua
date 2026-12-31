@@ -105,7 +105,7 @@ local function authorsCase(screenW, screenH)
 	local W = r.W
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "Wuber", heard = r.env.GetTime() }
+		service = "Rideshard", heard = r.env.GetTime() }
 	W.ride = { id = "gJBrSi", state = "done", driver = "anita lift", driverKey = "anita lift", dest = "Orgrimmar", price = 5000 }
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Thunder Bluff", { known = { "Orgrimmar" } }))
 	w:advance(0.5)
@@ -126,7 +126,7 @@ end)
 test("rec: real: Core/Flights.lua learns the right things from the 22 real nodes (taxi.nodeids, taxi.positions)", function()
 	local w, r, W = authorsCase(1365, 768)
 	local e = W.db.flights["H|thunder bluff|orgrimmar"]
-	eq(e and e.c, 50, "the cost, as the real WuberDB.flights has it")
+	eq(e and e.c, 50, "the cost, as the real RideshardDB.flights has it")
 	local n = 0
 	for k in pairs(W.db.flights) do if k:find("^H|thunder bluff|") then n = n + 1 end end
 	eq(n, 1, "only the one known route")
@@ -144,7 +144,7 @@ test("rec: real: Core/Flights.lua learns the right things from the 22 real nodes
 	local pts = 0
 	for _ in pairs(cal and cal.pts or {}) do pts = pts + 1 end
 	eq(pts, 21, "21 positions, as the real mapCal[1].pts")
-	-- the real fit (WuberDB.mapCal[1], 21 Nov 00:12): c = 0.45069867942054, f = 0.5123252224478,
+	-- the real fit (RideshardDB.mapCal[1], 21 Nov 00:12): c = 0.45069867942054, f = 0.5123252224478,
 	-- b = d = -4.108e-05
 	ok(math.abs(cal.c - 0.45069867942054) < 1e-6 and math.abs(cal.f - 0.5123252224478) < 1e-6, "the same fit: " .. cal.c .. ", " .. cal.f)
 	ok(math.abs(cal.b + 4.1084571100005e-05) < 1e-9 and math.abs(cal.d + 4.1084591833974e-05) < 1e-9, "the same scale")

@@ -47,7 +47,7 @@ local function landed(wuber, copper)
 	local s = scene(wuber)
 	s.c = G.ride(s)
 	for _ = 1, 8 do if s.dan.trade then break end s.w:advance(1) end
-	ok(s.dan.trade, "control: Wuber opened the trade by itself")
+	ok(s.dan.trade, "control: Rideshard opened the trade by itself")
 	eq(s.d.W.Drive.trade.key, G.key(DAN))
 	s.w:tradeMoney(s.dan, copper or FARE)
 	s.w:advance(0.3)
@@ -59,7 +59,7 @@ local function stuck(c) c.env.CloseTrade = function() end end -- stub: a refused
 local function both(s, c) s.w:tradeAccept(c or s.d) s.w:tradeAccept(s.dan) end
 
 for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with Wuber" or "without Wuber"
+	local who = wuber and "with Rideshard" or "without Rideshard"
 	for _, accepted in ipairs({ "nobody", "the rider", "the driver" }) do
 		test("v3 gift, trade open: the gift stands at once and the trade is closed: rider " .. who .. ", accepted by " .. accepted, function()
 			local s = landed(wuber)
@@ -208,7 +208,7 @@ end)
 local function crew(wuber)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
+		return { Rideshard = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
 	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), version = G.VER })
@@ -245,7 +245,7 @@ local function crew(wuber)
 end
 
 for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with Wuber" or "without Wuber"
+	local who = wuber and "with Rideshard" or "without Rideshard"
 	test("v3 gift, crew trade: the gift reaches the window that has the trade, and it closes it: rider " .. who, function()
 		local s = crew(wuber)
 		if s.r then stuck(s.r) end -- (their own Wuber would close it too)

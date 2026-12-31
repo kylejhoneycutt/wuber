@@ -194,7 +194,7 @@ test("seller invite: never while the rider is in a group", function()
 	T.clean(w)
 end)
 
-test("seller invite: never while a Wuber ride or a booking is on", function()
+test("seller invite: never while a Rideshard ride or a booking is on", function()
 	for _, case in ipairs({ "ride", "booking" }) do
 		local w, r, W = world()
 		whisper(w, r)

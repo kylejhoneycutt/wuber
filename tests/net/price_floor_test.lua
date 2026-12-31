@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local Ride = dofile(T.dir .. "/lib/reload_ride.lua")(T)
-local LOWEST = "Wuber's lowest fare is %s: your price is %s"
+local LOWEST = "Rideshard's lowest fare is %s: your price is %s"
 
 local function told(c)
 	local n = 0
@@ -19,7 +19,7 @@ local function saved(w, char, name)
 	name = name or T.ANITA
 	local ch = { wizard = true }
 	for k, v in pairs(char) do ch[k] = v end
-	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { Wuber = { chars = { [P.key(name)] = ch } } } })
+	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { Rideshard = { chars = { [P.key(name)] = ch } } } })
 	c.priceNews = {}
 	c.W.Listen("DRIVE_ALERT", function(text) c.priceNews[#c.priceNews + 1] = text end)
 	return c
@@ -51,7 +51,7 @@ test("price floor: 1g is the least that can be set, 50s the least that is heard"
 	T.clean(w)
 end)
 
-test("price floor: an older Wuber's 50s driver and 50s offer are heard as they are, less is not", function()
+test("price floor: an older Rideshard's 50s driver and 50s offer are heard as they are, less is not", function()
 	local w = T.newWorld()
 	local d, r = T.driver(w), T.rider(w)
 	T.settle(w)
@@ -79,7 +79,7 @@ test("price floor: an older Wuber's 50s driver and 50s offer are heard as they a
 	T.clean(w)
 end)
 
-test("price floor: another addon's fare is held to 1g, WUBER HOUR's is not", function()
+test("price floor: another addon's fare is held to 1g, RIDESHARD HOUR's is not", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
 	T.settle(w)
@@ -90,7 +90,7 @@ test("price floor: another addon's fare is held to 1g, WUBER HOUR's is not", fun
 	fare = 25000
 	eq(d.W.DriverBeacon().price, 25000, "2g 50s as it is")
 	fare, hour = 6700, true
-	eq(d.W.DriverBeacon().price, 6700, "67s in WUBER HOUR")
+	eq(d.W.DriverBeacon().price, 6700, "67s in RIDESHARD HOUR")
 	d.W.provider = nil
 	T.clean(w)
 end)
@@ -190,7 +190,7 @@ local function hour(driverSide, riderSide)
 		end
 		d.W.Char().wuberHourAuto = true
 		T.settle(w)
-		eq(d.W.Drive.WuberHourActive(), true, "WUBER HOUR is on")
+		eq(d.W.Drive.WuberHourActive(), true, "RIDESHARD HOUR is on")
 		P.open(w, d)
 		eq(P.knows(w, r, P.DRIVER).price, 6700, "the list says 67s")
 		P.request(w, r, P.DRIVER)
@@ -203,8 +203,8 @@ local function hour(driverSide, riderSide)
 		T.clean(w)
 	end)
 end
-test("price floor: WUBER HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
-test("price floor: WUBER HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
+test("price floor: RIDESHARD HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
+test("price floor: RIDESHARD HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
 
 -- what the driver's record of a rider says was agreed: a WUBER HOUR fare, and a lower offer from chat taken before the update
 test("price floor: a fare the driver agreed to under 1g stays as agreed on their own record", function()

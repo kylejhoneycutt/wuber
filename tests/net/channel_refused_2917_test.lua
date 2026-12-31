@@ -356,7 +356,7 @@ test("channel refused 2917: nothing goes on a name beside the one spoken on befo
 	T.clean(w)
 end)
 
-test("channel refused 2917: while names refuse a player one after the other no other part of Wuber joins one before its time", function()
+test("channel refused 2917: while names refuse a player one after the other no other part of Rideshard joins one before its time", function()
 	local w = world(1)
 	local d = T.driver(w, ANITA)
 	T.settle(w, 40)
@@ -617,7 +617,7 @@ end)
 test("channel refused 2917: a remembered refusal ends six hours after the last one", function()
 	local w = world(1)
 	local one, _, saved = refusedOnce(w, TESTCHAR, false)
-	for _, s in pairs(saved.Wuber.chanCycle.worlds) do
+	for _, s in pairs(saved.Rideshard.chanCycle.worlds) do
 		for n, at in pairs(s.refused or {}) do s.refused[n] = at - 21600 end
 	end
 	local joins = watchJoins(w, TESTCHAR)

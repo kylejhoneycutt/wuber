@@ -23,7 +23,7 @@ end
 
 local function inter(fs, what)
 	local path = fs:GetFont()
-	ok(type(path) == "string" and path:find("Wuber\\Media\\fonts\\Inter-", 1, true), what .. " uses Wuber's font file, got " .. tostring(path))
+	ok(type(path) == "string" and path:find("Rideshard\\Media\\fonts\\Inter-", 1, true), what .. " uses Rideshard's font file, got " .. tostring(path))
 end
 local function shadowed(fs)
 	local x, y = fs:GetShadowOffset()
@@ -89,7 +89,7 @@ test("d1 g: the fake game's wrapped label is lines x size + (lines - 1) x spacin
 end)
 
 test("d1 g: T.Para's height counts the line spacing, and holds its text", function()
-	local words = "Wuber only says what to type. The trade needs your own steps, and the driver sees the same words."
+	local words = "Rideshard only says what to type. The trade needs your own steps, and the driver sees the same words."
 	local w, r, Th = rider()
 	local p = Th.Para(r.env.UIParent, 11, "muted", 150)
 	local one = p:SetPara("Short")
@@ -111,7 +111,7 @@ test("d1 g: T.Para's height counts the line spacing, and holds its text", functi
 	end)
 end)
 
-test("d1 g: the sea arrow's label uses Wuber's font, with no shadow", function()
+test("d1 g: the sea arrow's label uses Rideshard's font, with no shadow", function()
 	local w, r = rider()
 	local M = r.W.Mod("UI.Rider.SeaRoute")
 	local f = r.env.CreateFrame("Frame", nil, r.env.UIParent)
@@ -124,14 +124,14 @@ test("d1 g: the sea arrow's label uses Wuber's font, with no shadow", function()
 	T.clean(w)
 end)
 
-test("d1 g: the alert banner and its counter use Wuber's font, with the world shadow; the banner grows by the text's step", function()
+test("d1 g: the alert banner and its counter use Rideshard's font, with the world shadow; the banner grows by the text's step", function()
 	local w = T.newWorld()
 	local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
 	c.env.UIParent:SetSize(1024, 768)
 	c.W.Drive.BellAlert("Anita: Summon Dan")
 	w:advance(1)
-	local b = c.env.WuberBell
+	local b = c.env.RideshardBell
 	ok(b and b:IsShown(), "control: the banner is up")
 	eq(b:GetHeight(), 120, "a short alert keeps the 120 high banner")
 	for _, k in ipairs({ "text", "sub", "hint" }) do
@@ -142,7 +142,7 @@ test("d1 g: the alert banner and its counter use Wuber's font, with the world sh
 	eq(size, 28, "the alert is display, 28")
 	local hr, hg, hb = b.hint:GetTextColor()
 	eq(hr, 0.5, "the hint is still grey") eq(hg, 0.5, "g") eq(hb, 0.5, "b")
-	local n = c.env.WuberBellCount
+	local n = c.env.RideshardBellCount
 	if n then inter(n.text, "the counter") end
 	w:advance(3)
 	c.W.Drive.BellAlert("Anita: Three invites in a row went unanswered. If those players never saw one, invite by hand (/invite Name): they still become riders.")
@@ -152,11 +152,11 @@ test("d1 g: the alert banner and its counter use Wuber's font, with the world sh
 	T.clean(w)
 end)
 
-test("d1 g: the big button's words use Wuber's font and keep the world shadow", function()
+test("d1 g: the big button's words use Rideshard's font and keep the world shadow", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(b and b.title and b.sub, "control: the button and its words")
 	inter(b.title, "the title") inter(b.sub, "the subtitle")
 	ok(shadowed(b.title) and shadowed(b.sub), "both keep a shadow")

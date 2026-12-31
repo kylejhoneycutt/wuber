@@ -18,7 +18,7 @@
 #   push to main or claude/look-260,   quick, suite x18, layout x9, layout-extra, layout-languages x5, all-checks (waits for every job)
 #   workflow_dispatch, nightly         (quick-changed is skipped: it only makes sense for a pull request)
 # tools/ci-scope.py (step "scope" of quick) decides what a pull request needs: docs only = every changed file is under docs/,
-# .agents/ or release/changes/, a *.md outside Wuber/, lab/, tests/, tools/ and .github/, or text under site/. Nothing that
+# .agents/ or release/changes/, a *.md outside Rideshard/, lab/, tests/, tools/ and .github/, or text under site/. Nothing that
 # is code. Push to main, nightly and runs by hand always run everything. The heavy jobs start only after "quick" passed.
 # Every pull request that changes code gets the FULL suite here: hosted runners are free for a public repository and pull requests run side by side,
 # so the local gate stays light (tools/pr-checks.sh: check.lua, the changed-file tests, scrub) and these jobs prove the rest.
@@ -39,7 +39,7 @@
 #   layout-extra   the Daylight pass and the route walks (under a minute)
 #   layout-languages (x5)  (text fit gate) the layout check's languages pass split across 5 runners (--languages-only --locales ...: nine languages at 1920x1080@1, each with its
 #                  margin, judged by tests/locale/fit_known.lua); on a pull request only when tools/text-scope.sh says words players see
-#                  changed (Wuber/Theme, UI, Locales, player text in Drive, the gate's own files; else the job passes at once and says so);
+#                  changed (Rideshard/Theme, UI, Locales, player text in Drive, the gate's own files; else the job passes at once and says so);
 #                  always on main, by hand and nightly. tools/pr-checks.sh runs the same pass locally only when asked (--mode fast).
 #   all-checks     merges the failing-test lists; it needs every job
 # The heavy jobs (suite, layout, layout-extra, layout-languages: 33 jobs) live in .github/workflows/checks-heavy.yml.

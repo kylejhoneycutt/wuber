@@ -22,7 +22,7 @@ local function scene()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -45,7 +45,7 @@ local function book_ride(s)
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	s.w:advance(9)
 	local c = s.DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the Wuber ride")
+	ok(c and c.wuberRide, "Ana took the Rideshard ride")
 	return c
 end
 
@@ -65,22 +65,22 @@ test("r33 c2 AUD-105: a rider already in the group books again: the crew's other
 	eq(cb and (cb.wuberRide or cb.rideId), c.wuberRide, "control: a rider who joins after booking: Bea's window knows the ride id")
 	-- Wuber cancels, stays in the group; Ana then raises her fare; Wuber (still showing the old fare) books again
 	s.r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
-	ok(s.r.W.CancelRide(), "Wuber cancels")
+	ok(s.r.W.CancelRide(), "Rideshard cancels")
 	w:advance(3)
 	s.r.W.ride = nil
-	ok(w:player(TESTCHAR).group, "Wuber is still in the group")
+	ok(w:player(TESTCHAR).group, "Rideshard is still in the group")
 	DR.char().price = FARE + 1500
 	wire(s, FARE)
-	ok(s.r.W.RequestRide(key(ANA)), "Wuber books Ana again")
+	ok(s.r.W.RequestRide(key(ANA)), "Rideshard books Ana again")
 	w:advance(9)
 	local c2 = DR.customers[key(TESTCHAR)]
 	ok(c2 and c2.wuberRide, "Ana took the new ride")
 	eq(c2.price, FARE, "control: Ana locked the old fare for him")
 	local cb2 = s.bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb2, "Bea lists Wuber")
+	ok(cb2, "Bea lists Rideshard")
 	local bid = cb2 and (cb2.wuberRide or cb2.rideId)
 	ok(bid == c2.wuberRide,
-		"Ana's window has the new ride " .. tostring(c2.wuberRide) .. " for Wuber but Bea's window shows ride " .. tostring(bid)
+		"Ana's window has the new ride " .. tostring(c2.wuberRide) .. " for Rideshard but Bea's window shows ride " .. tostring(bid)
 		.. " (the crew never hears the ride id, so passphrase and prepaid tracking miss it)")
 	eq(cb2 and tonumber(cb2.price), FARE, "Bea's window has the fare Ana locked for him")
 	T.clean(s.w)

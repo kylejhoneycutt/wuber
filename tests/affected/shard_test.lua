@@ -59,20 +59,20 @@ unset GITHUB_BASE_REF GITHUB_EVENT_PATH HEAVY HEAD_REF GITHUB_ACTIONS
 box="$here/tests/out/@ID@"; mkdir -p "$box/repo"; cd "$box/repo" || exit 1
 g() { git -c user.name=x -c user.email=none -c core.autocrlf=false -c commit.gpgsign=false "$@"; }
 g init -q . && g checkout -q -b claude/300-base
-mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Wuber .github/workflows .github/actions/merge-check
+mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Rideshard .github/workflows .github/actions/merge-check
 cp "$here"/tools/affected/*.* tools/affected/; cp "$here"/tools/{ci-shard,branch-base}.sh "$here"/tools/long-branches.txt tools/
 cp "$here"/tools/ci-overflow/{common.py,split.yml} tools/ci-overflow/
 printf 'tests/out/\n__pycache__/\n' > .gitignore
 cp "$here/tests/out/@ID@.lua" tests/run.lua
 echo 'return 1' > tests/harness.lua; : > tests/fixtures/test-times.txt; echo 'safe/* 1' > tests/safety-tests.txt
-printf 'local _, W = ...\nfunction W.One() return 1 end\nfunction W.Two() return 2 end\n' > Wuber/A.lua
+printf 'local _, W = ...\nfunction W.One() return 1 end\nfunction W.Two() return 2 end\n' > Rideshard/A.lua
 for t in t/one t/two safe/ride; do echo "-- $t" > tests/${t}_test.lua; done
-hashes=$("$lua" -e 'local C = dofile("tools/affected/chunks.lua") for _, f in ipairs(C.functions(io.open("Wuber/A.lua"):read("*a"))) do io.write(f.hash, " ") end')
+hashes=$("$lua" -e 'local C = dofile("tools/affected/chunks.lua") for _, f in ipairs(C.functions(io.open("Rideshard/A.lua"):read("*a"))) do io.write(f.hash, " ") end')
 read -r hmain hone htwo <<< "$hashes"
 mkdir -p tests/out/affected
 { echo "record 1"; printf 'machinery\ttests/harness.lua\n'
-  printf 'part\tsafe/ride_test\t1\t\n'; printf 'part\tt/one_test\t1\t\nran\tWuber/A.lua\t%s %s\n' "$hmain" "$hone"
-  printf 'part\tt/two_test\t1\t\nran\tWuber/A.lua\t%s %s\n' "$hmain" "$htwo"; echo end; } > tests/out/affected/record-1-of-1.txt
+  printf 'part\tsafe/ride_test\t1\t\n'; printf 'part\tt/one_test\t1\t\nran\tRideshard/A.lua\t%s %s\n' "$hmain" "$hone"
+  printf 'part\tt/two_test\t1\t\nran\tRideshard/A.lua\t%s %s\n' "$hmain" "$htwo"; echo end; } > tests/out/affected/record-1-of-1.txt
 "$lua" tools/affected/select.lua --join 1 tests/out/affected > /dev/null || exit 1
 cp tests/fixtures/affected-map.txt "$box/map.txt"
 g add -A && g commit -q -m base
@@ -89,7 +89,7 @@ shards() { # both shards at once, as a runner does; prints what ran, how the sha
   echo "ran: $(cat "$box"/[12].txt | sed -n 's/^PASS  test of //p' | sort | paste -sd' ' -)| exit $ca $cb"
   bash tools/affected/agree.sh tests/out > "$box/agree.txt" 2>&1; echo "agree: $? $(cut -c1-60 "$box/agree.txt")"
 }
-one='sed -i "s/return 1/return 11/" Wuber/A.lua'
+one='sed -i "s/return 1/return 11/" Rideshard/A.lua'
 ]==]
 local function run(body)
 	local f = assert(io.open(T.dir .. "/out/" .. ID .. ".lua", "wb"))

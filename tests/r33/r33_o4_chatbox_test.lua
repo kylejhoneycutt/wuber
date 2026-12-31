@@ -19,7 +19,7 @@ end
 local function setup(boxMode)
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
+		saved = { Rideshard = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot(PAT, { spot = SPOT, class = "PRIEST" })
 	w:group({ MIA, BEA, PAT })
@@ -37,7 +37,7 @@ local function setup(boxMode)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is hidden")
 	return c:click(b)
 end
@@ -52,7 +52,7 @@ test("r33 o4 AUD-101: control, whispers on (macro): the call line goes with Dan'
 	T.clean(w)
 end)
 
-test("r33 o4 AUD-101: whispers by chat box: Dan, summoned by a Warlock without Wuber, still gets his greeting", function()
+test("r33 o4 AUD-101: whispers by chat box: Dan, summoned by a Warlock without Rideshard, still gets his greeting", function()
 	local w, mia, DR = setup(true)
 	eq(DR.ChatMode(), "box")
 	local p = DR.Plan()
@@ -87,7 +87,7 @@ local FARE = 10000
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- WuberDB with this character's crew agreed (as the wizard or the import leaves it)
+-- RideshardDB with this character's crew agreed (as the wizard or the import leaves it)
 local function crewSaved(me, names, captain, extra, roles)
 	local crew = {}
 	for _, n in ipairs(names) do
@@ -105,7 +105,7 @@ local function team(opts)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		local saved = opts.named ~= false and { Wuber = crewSaved(n, names, ANA) } or nil
+		local saved = opts.named ~= false and { Rideshard = crewSaved(n, names, ANA) } or nil
 		cs[i] = w:addClient(n, { spot = opts.spot or SPOT, class = "WARLOCK", shards = (i == 1 and opts.anaShards) or nil,
 			prepare = opts.prepare, saved = saved })
 	end
@@ -125,10 +125,10 @@ end
 local function plan(c) return c.W.Drive.Plan() end
 local function nCustomers(c) return count(c.W.Drive.customers) end
 
--- One click on the big button (WuberDriveButton) where it is drawn.
+-- One click on the big button (RideshardDriveButton) where it is drawn.
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.RideshardDriveButton
+	ok(b, c.player.name .. ": no RideshardDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end

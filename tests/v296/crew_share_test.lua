@@ -16,7 +16,7 @@ local function team()
 		local crew = {}
 		for _, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		c[i] = w:addClient(me, { spot = "Undercity", class = "WARLOCK",
-			saved = { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
+			saved = { Rideshard = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
 	end
 	w:addBot(DAN, { spot = "Orgrimmar" })
 	w:addBot(EVE, { spot = "Orgrimmar" })

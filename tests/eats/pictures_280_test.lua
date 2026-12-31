@@ -16,8 +16,8 @@ end
 
 test("pictures 280: the five card pictures are 128 x 128, 32-bit uncompressed TGAs", function()
 	for _, n in ipairs({ "hungry", "thirsty", "here", "magetip", "mage" }) do
-		local t = tga(H.root .. "/Wuber/Media/eats_pic_" .. n .. ".tga")
-		ok(t ~= nil, "eats_pic_" .. n .. ".tga is in Wuber/Media")
+		local t = tga(H.root .. "/Rideshard/Media/eats_pic_" .. n .. ".tga")
+		ok(t ~= nil, "eats_pic_" .. n .. ".tga is in Rideshard/Media")
 		if t then
 			eq(t.kind, 2, n .. ": uncompressed true colour")
 			eq(t.bits, 32, n .. ": 32 bits")

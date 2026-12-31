@@ -23,7 +23,7 @@ local function rideScene(opts)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
 	w:group(names)
@@ -51,7 +51,7 @@ local function rideScene(opts)
 	ok(ride, "the rider requested")
 	w:advance(9)
 	local c = cs[1].W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the Wuber ride")
+	ok(c and c.wuberRide, "Ana took the Rideshard ride")
 	return w, cs[1], cs[2], cs[3], r, sent, c
 end
 
@@ -77,7 +77,7 @@ test("drive.kitchen: contract (registered, deps, header, public names); version 
 	eq(DR.RiderVersionOk("2.2.10"), false)
 	eq(DR.RiderVersionOk(nil), false)
 	eq(DR.RiderVersionOk("junk"), false)
-	eq(DR.KitchenSend({}, "c"), nil, "not a Wuber ride: nothing")
+	eq(DR.KitchenSend({}, "c"), nil, "not a Rideshard ride: nothing")
 	T.clean(w)
 end)
 

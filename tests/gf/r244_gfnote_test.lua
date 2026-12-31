@@ -43,12 +43,12 @@ test("gf typed note 2: the steps say type, never paste or Ctrl", function()
 	T.clean(w)
 end)
 
-test("gf typed note 3: the note still matches Wuber's own detection (a rider's search marks the driver)", function()
+test("gf typed note 3: the note still matches Rideshard's own detection (a rider's search marks the driver)", function()
 	local w, d, sh = sheet("Ashenvale")
 	local WD = d.W.GroupFinder.DRAFT_WORDS
-	ok(sh.note:GetText():lower():find("wuber", 1, true), "the note holds Wuber")
+	ok(sh.note:GetText():lower():find("wuber", 1, true), "the note holds Rideshard")
 	for _, dest in ipairs({ "Orgrimmar", "Booty Bay", WD.here }) do
-		ok(string.format(WD.note, dest):lower():find("wuber", 1, true), "Wuber is in the note for " .. dest)
+		ok(string.format(WD.note, dest):lower():find("wuber", 1, true), "Rideshard is in the note for " .. dest)
 	end
 	T.clean(w)
 end)

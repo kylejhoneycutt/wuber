@@ -1,4 +1,4 @@
--- Ride home (Wuber/UI/Rider/Home.lua with Cards.lua): a refresh of the list with twenty drivers (some paused), when nothing
+-- Ride home (Rideshard/UI/Rider/Home.lua with Cards.lua): a refresh of the list with twenty drivers (some paused), when nothing
 -- changed and when only time has passed. What must not change: after drivers come and go, are paused and open again, and a
 -- place is searched and cleared, every text on the page stands where a page opened once on the last list puts it (words,
 -- places, sizes), and a paused row is faded. What must change: the game calls and the garbage of a steady refresh.

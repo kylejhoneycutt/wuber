@@ -34,7 +34,7 @@ local function guessRows()
 end
 
 local function loadApiFacts3(w)
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" } })
 	settle(w)
 	local L = c.ns.WuberLab
 	local chunk = assert(loadfile(API_FACTS3))

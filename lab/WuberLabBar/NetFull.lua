@@ -12,7 +12,7 @@ local T = WuberLabNetTest
 if not T then return end
 
 local PREFIX, MEET, FILL = "WCKF", "zzAutoTest", "zzSlot"
-local TIP = "Wuber works best with 3 free chat channel slots. You have %d free: leave a channel you don't use (type /leave and its number) for faster driver updates."
+local TIP = "Rideshard works best with 3 free chat channel slots. You have %d free: leave a channel you don't use (type /leave and its number) for faster driver updates."
 local FIND_WITHIN, QUIET_FOR, STAYS_FOR, ROUND_MAX = 30, 180, 120, 2400
 local NO_SEED_WITHIN = 60
 local KEEP_RUNS = 10
@@ -26,7 +26,7 @@ local listener, reloadBtn, reloadText
 local gen = 0
 local tips, chatLeaks = {}, {} -- the slot tip lines and channel names seen in chat, this session
 
-local function W() return rawget(_G, "Wuber") end
+local function W() return rawget(_G, "Rideshard") end
 local function stamp() return type(date) == "function" and date("%H:%M:%S") or "?" end
 local function clock() return type(GetTime) == "function" and GetTime() or 0 end
 local function say(msg) print("|cffcd7df5AT|r " .. msg) end
@@ -172,10 +172,10 @@ T.endCrewWaiver = function() crewWaiver(false) end
 local function setOpen(on)
 	local w = W()
 	local d = w and w.Driver
-	if not (d and d.SetOnline) then return false, "no driver screen in this Wuber" end
+	if not (d and d.SetOnline) then return false, "no driver screen in this Rideshard" end
 	local ok, res = pcall(d.SetOnline, on, nil, true)
 	if not ok then return false, tostring(res) end
-	if isOpen() ~= on then return false, "Wuber refused (" .. tostring(res) .. ")" end
+	if isOpen() ~= on then return false, "Rideshard refused (" .. tostring(res) .. ")" end
 	return true
 end
 
@@ -210,7 +210,7 @@ end
 local function netReport(wantDrivers, who, done)
 	local w = W()
 	local bug = w and w.UI and w.UI.Bug
-	if not (bug and bug.NetReport) then return done(false, "no net report in this Wuber") end
+	if not (bug and bug.NetReport) then return done(false, "no net report in this Rideshard") end
 	if bug.OpenNetReport then pcall(bug.OpenNetReport) end
 	later(1, function()
 		local text = bug.NetReport()
@@ -369,20 +369,20 @@ local PLAN = {
 		openWindow("home")
 		untilTrue(FIND_WITHIN, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 	end },
-	{ by = "B", name = "B closes and reopens Wuber: the driver is there within 5 s", wait = 30, run = function(done, s)
+	{ by = "B", name = "B closes and reopens Rideshard: the driver is there within 5 s", wait = 30, run = function(done, s)
 		closeWindow()
 		later(5, function()
 			openWindow("home")
 			untilTrue(5, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 		end)
 	end },
-	{ by = "A", name = "A is in one or two Wuber channels", run = function(done)
+	{ by = "A", name = "A is in one or two Rideshard channels", run = function(done)
 		later(10, function()
 			local c = wuberChannels()
 			done(#c >= 1 and #c <= 2, #c > 0 and table.concat(c, ", ") or "none")
 		end)
 	end },
-	{ by = "B", name = "B shares a Wuber channel with the driver (within 30 s)", wait = 50, arg = function() return table.concat(wuberChannels(), ",") end, run = function(done, _, arg)
+	{ by = "B", name = "B shares a Rideshard channel with the driver (within 30 s)", wait = 50, arg = function() return table.concat(wuberChannels(), ",") end, run = function(done, _, arg)
 		openWindow("home")
 		local function shared()
 			for _, n in ipairs(wuberChannels()) do
@@ -409,14 +409,14 @@ local PLAN = {
 	{ by = "B", name = "The closed driver does not come back (2 minutes)", wait = STAYS_FOR + 30, run = function(done, s)
 		untilTrue(STAYS_FOR, function() return listed(s.partner) end, function(back, took) done(not back, back and ("back after " .. took .. " s") or "") end)
 	end },
-	{ by = "B", name = "B, window closed 3 minutes: no Wuber channel", wait = QUIET_FOR + 30, run = function(done)
+	{ by = "B", name = "B, window closed 3 minutes: no Rideshard channel", wait = QUIET_FOR + 30, run = function(done)
 		closeWindow()
 		later(QUIET_FOR, function()
 			local c = wuberChannels()
 			done(#c == 0, stillIn(c))
 		end)
 	end },
-	{ by = "A", name = "A, closed for over 3 minutes: no Wuber channel", run = function(done)
+	{ by = "A", name = "A, closed for over 3 minutes: no Rideshard channel", run = function(done)
 		local c = wuberChannels()
 		done(#c == 0, stillIn(c))
 	end },
@@ -431,7 +431,7 @@ local PLAN = {
 		openWindow("home")
 		untilTrue(FIND_WITHIN, function() return listed(s.partner) end, function(ok, took) done(ok, took .. " s") end)
 	end },
-	{ by = "B", name = "No free slot: Wuber takes none", run = function(done)
+	{ by = "B", name = "No free slot: Rideshard takes none", run = function(done)
 		later(3, function()
 			local c = wuberChannels()
 			done(#c == 0, #c > 0 and table.concat(c, ", ") or "")
@@ -447,7 +447,7 @@ local PLAN = {
 	end, resume = function(done, s)
 		if W().db.tipsOn == false then
 			freeSlots()
-			return done(nil, "tips are switched off in Wuber: not checked")
+			return done(nil, "tips are switched off in Rideshard: not checked")
 		end
 		untilTrue(150, function() return #tips > 0 end, function(shown, took)
 			local c = W().Char()
@@ -510,7 +510,7 @@ local PLAN = {
 			done(nil, "WuberNet id=" .. id("WuberNet") .. ", world id=" .. id("world") .. "; channels: " .. table.concat(c, ", "))
 		end)
 	end },
-	{ by = "B", name = "No Wuber channel line in B's chat", run = function(done)
+	{ by = "B", name = "No Rideshard channel line in B's chat", run = function(done)
 		done(#chatLeaks == 0, chatLeaks[1] or "")
 	end },
 	{ by = "B", name = "B is finished", last = true, run = function(done) done(nil, "waiting for A's Auto round") end },
@@ -519,11 +519,11 @@ local PLAN = {
 		closeWindow()
 		done(ok, why)
 	end },
-	{ by = "A", name = "No Wuber channel line in A's chat", run = function(done) done(#chatLeaks == 0, chatLeaks[1] or "") end },
+	{ by = "A", name = "No Rideshard channel line in A's chat", run = function(done) done(#chatLeaks == 0, chatLeaks[1] or "") end },
 	{ by = "A", name = "Auto round: nothing to fix", wait = ROUND_MAX + 60, run = function(done)
 		local L = rawget(_G, "WuberLab")
 		local slash = SlashCmdList and SlashCmdList.WUBERLAB
-		if not (L and L.AutoRunning and slash) then return done(false, "Wuber Lab isn't loaded") end
+		if not (L and L.AutoRunning and slash) then return done(false, "Rideshard Lab isn't loaded") end
 		local before = rawget(_G, "WuberLabDB") and WuberLabDB.autoCheck
 		slash("round")
 		later(10, function()
@@ -739,7 +739,7 @@ local function register()
 		local s = state()
 		if event == "CHAT_MSG_ADDON" then
 			if a == PREFIX then onMessage(b, d) end
-		elseif s and not s.done and tostring(a):find("^Wuber") then
+		elseif s and not s.done and tostring(a):find("^Rideshard") then
 			s.blocked = s.blocked or {}
 			if #s.blocked < 5 then s.blocked[#s.blocked + 1] = event .. " " .. tostring(a) .. " " .. tostring(b) end
 		end
@@ -753,7 +753,7 @@ end
 local function start()
 	if not (G and G.allowed("Auto test")) then return say("not started: channel tests are off (lab/WuberLab/ChanGuard.lua)") end
 	if inCombat() then return say("not in a fight: press Auto test again after it") end
-	if not W() then return say("Wuber is not loaded") end
+	if not W() then return say("Rideshard is not loaded") end
 	if state() then restore() end
 	crewWaiver(false)
 	gen = gen + 1
@@ -854,7 +854,7 @@ if type(hooksecurefunc) == "function" then
 		if f and f.AddMessage then
 			hooksecurefunc(f, "AddMessage", function(_, msg)
 				if type(msg) ~= "string" or msg:find("|cffcd7df5", 1, true) then return end
-				for name in msg:gmatch("Wuber%a+") do
+				for name in msg:gmatch("Rideshard%a+") do
 					if walkName(name) and #chatLeaks < 3 then chatLeaks[#chatLeaks + 1] = msg:sub(1, 80) end
 				end
 			end)

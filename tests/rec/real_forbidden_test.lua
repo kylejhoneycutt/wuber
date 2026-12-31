@@ -44,14 +44,14 @@ test("rec: real: C_TradeInfo.SetTradeMoney is refused as ADDON_ACTION_FORBIDDEN(
 end)
 
 -- What Wuber does with an unnamed refusal of an action it tried through W.Try: the capability is remembered as
--- refused on this build (WuberDB.blockedBuild[build][cap], as the real saved variables showed for 70938) and the
+-- refused on this build (RideshardDB.blockedBuild[build][cap], as the real saved variables showed for 70938) and the
 -- chat says it in plain words, never "UNKNOWN()".
-test("rec: real: Wuber remembers an unnamed refusal under the capability it tried and says it in plain words (trade.forbidden.func)", function()
+test("rec: real: Rideshard remembers an unnamed refusal under the capability it tried and says it in plain words (trade.forbidden.func)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	local W = r.W
-	local okTry = W.Try("trade", function() r:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "UNKNOWN()") end)
+	local okTry = W.Try("trade", function() r:fire("ADDON_ACTION_FORBIDDEN", "Rideshard", "UNKNOWN()") end)
 	eq(okTry, false, "the try failed")
 	eq(W.IsBlocked("trade"), true, "trade is blocked on this build")
 	eq(W.db.blockedBuild["71037"] and W.db.blockedBuild["71037"].trade, true, "saved under the build")
@@ -59,7 +59,7 @@ test("rec: real: Wuber remembers an unnamed refusal under the capability it trie
 	for _, l in ipairs(r.chatLines or {}) do
 		local t = type(l) == "table" and (l.text or l[1]) or l
 		if tostring(t):find("UNKNOWN", 1, true) then error("the chat said UNKNOWN(): " .. tostring(t)) end
-		if tostring(t):find("blocked one of Wuber's actions", 1, true) then said = true end
+		if tostring(t):find("blocked one of Rideshard's actions", 1, true) then said = true end
 	end
 	ok(said, "the plain-words line")
 	T.clean(w)

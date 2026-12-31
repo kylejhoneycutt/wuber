@@ -1,23 +1,35 @@
+Rideshard
+Based on Wuber 4.2.0 by Anita Lift. Modified versions of its files are part of Rideshard: changed on 2026-12-31 (the addon's name, its
+folder and .toc, player texts in all ten languages, saved variable, slash command, key bindings, frame names, five pictures, and the
+tests and tools that go with them). It is not made, endorsed or supported by Wuber's author.
+The changes are under the same licence: the GNU General Public License, version 3 only.
+
+The rest of this notice is Wuber's own, with the folder names of today. Where it says Wuber, it means the work Rideshard is based on.
+
 Wuber
 Copyright (c) 2026 Anita Lift. Licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only).
-The full text is in LICENSE; the release zip carries a copy as Wuber/LICENSE.
+The full text is in LICENSE; the release zip carries a copy as Rideshard/LICENSE.
 
 Wuber is released without any warranty; see the licence. Old tagged releases (before this change) stay under the MIT License.
 
 What the licence covers, and what it does not:
 
-  Code: every Lua, XML, Python and JavaScript file written for Wuber (Wuber/, lab/, tools/, tests/) is under the GPL-3.0-only.
+  Code: every Lua, XML, Python and JavaScript file written for Wuber (Rideshard/, lab/, tools/, tests/) is under the GPL-3.0-only.
 
-  Art and logo: the textures in Wuber/Media (drawn by the scripts in tools/ or by the author), the Wuber logo and wordmark in
+  Art and logo: the textures in Rideshard/Media (drawn by the scripts in tools/ or by the author, except the five pictures below), the Wuber logo and wordmark in
   brand/ and any sound are NOT relicensed by this change. They stay under the terms they were published with (textures: the MIT
   License as in the old releases; logo and wordmark: the author's own terms, shown only to name Wuber). The scripts that draw the
   textures are code and are GPL-3.0-only. See docs/THIRD-PARTY.md.
 
+  Rideshard's own pictures: badge, crest, header, wordmark and eats_sign in Rideshard/Media are new and replace the ones that showed
+  the Wuber logo. tools/make_rideshard_art.py draws them, from Wuber's portal texture (portal_still, MIT) and the Inter font.
+  brand/ still holds the Wuber logo; it is not shipped and not used by Rideshard.
+
 Third-party material included in this repository (the full list, with licences and what is shipped, is docs/THIRD-PARTY.md):
 
-  Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-Bold.ttf in Wuber/Media/fonts/)
+  Inter (Inter-Regular.ttf, Inter-Medium.ttf, Inter-Bold.ttf in Rideshard/Media/fonts/)
     Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-    Licensed under the SIL Open Font License, Version 1.1. The licence text is in Wuber/Media/fonts/OFL.txt.
+    Licensed under the SIL Open Font License, Version 1.1. The licence text is in Rideshard/Media/fonts/OFL.txt.
     The fonts keep that licence; it allows them to be bundled with GPL software. They are not relicensed.
 
   Poppins (fonts inside tests/round1/, an old copy of the addon's media kept as a test fixture)
@@ -27,7 +39,7 @@ Third-party material included in this repository (the full list, with licences a
 
 The wordmark in brand/wuber-logo*.png is set in Poppins (see above).
 
-Polestar (localisation code in Wuber/Core/Locale.lua and tools/i18n/i18n.lua, and the layout of Wuber/Locales/)
+Polestar (localisation code in Rideshard/Core/Locale.lua and tools/i18n/i18n.lua, and the layout of Rideshard/Locales/)
     Copyright (c) 2026 The Polestar authors. Licensed under the GNU General Public License, version 3.
     Adapted and modified for Wuber; each such file's header says what was taken and what changed. The game-term rows of
     docs/localisation/glossary.lua from flight path on come from Polestar's data/i18n/glossary. No Polestar art,

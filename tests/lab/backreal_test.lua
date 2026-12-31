@@ -17,7 +17,7 @@ local SCREENS = { "a_backreal_ride", "a_backreal_drive", "a_backreal_crew", "a_b
 local function autoRun(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local L, W = c.ns.WuberLab, c.W
@@ -61,7 +61,7 @@ test("lab backreal: BACK-REAL says look when the header strip covers the arrow a
 	local find, repl = "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)"
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Window.lua", 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find("UI/Window.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in Window.lua") end
 		hit = true

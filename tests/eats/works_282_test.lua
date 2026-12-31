@@ -6,7 +6,7 @@
 --   share their spot -> the trade -> delivered, counted and rated on both sides; then the ways it can go wrong: no answer,
 --   decline, cancel, the 30-minute limit, a Mage who reloads or logs out, a Mage too low to conjure, the buyer changing
 --   zone, a second Mage, a rider without Wuber, Eats switched off, both factions and every sender spelling.
--- The two fixes this file proves (Wuber/UI/Eats/Card.lua; the tests named below failed before):
+-- The two fixes this file proves (Rideshard/UI/Eats/Card.lua; the tests named below failed before):
 --   1. Simple mode: Ride home opened on the "Where to?" tiles with no Eats card, so a buyer found no Order and a Mage no
 --      Start delivering and no Accept (cardPage; the three "Simple mode" tests).
 --   2. A card with nothing to show when Ride home was drawn (no Mage heard yet) had no place on the page when the first
@@ -98,7 +98,7 @@ local function pair(seed, buyerOpts, worldOpts)
 	deliver(w, m)
 	b.W.UI.Show("home")
 	local t = until_(w, 120, function() return #b.W.Eats.Couriers() >= 1 end)
-	ok(t ~= nil, "setup: the buyer hears the Mage's beacon within two minutes of opening Wuber")
+	ok(t ~= nil, "setup: the buyer hears the Mage's beacon within two minutes of opening Rideshard")
 	return w, m, b, t
 end
 
@@ -132,7 +132,7 @@ test("eats works: with the 2.6.5 channel walk on, an order runs end to end with 
 	w:advance(20)
 	b.W.UI.Show("home")
 	local t = until_(w, 120, function() return #b.W.Eats.Couriers() >= 1 end)
-	ok(t ~= nil, "the buyer lists the Mage within two minutes of opening Wuber")
+	ok(t ~= nil, "the buyer lists the Mage within two minutes of opening Rideshard")
 	if not t then T.clean(w) return end
 	eq(m.W.CHANNEL, b.W.CHANNEL, "both in the same channel name of the faction")
 	local c = b.W.Eats.Couriers()[1]
@@ -172,13 +172,13 @@ test("eats works: with the 2.6.5 channel walk on, an order runs end to end with 
 	eq(tm.rated, 1, "rated")
 	eq(tm.stars, 5, "five stars")
 	eq(tb.got, 1, "the buyer's count: got")
-	eq(type(m.W.db.eats), "table", "the counts are saved (WuberDB.eats)")
+	eq(type(m.W.db.eats), "table", "the counts are saved (RideshardDB.eats)")
 	eq(m.W.Eats.Stock().water, 20, "40 of the Mage's 60 water went")
 	eq(#w.errors, 0, "no Lua error")
 	T.clean(w)
 end)
 
-test("eats works: the whole order by the buttons a player presses inside the Wuber window: the Eats tab, Start delivering, a Mage's name, Order, Accept; nobody is asked to rate, and a rating still counts", function()
+test("eats works: the whole order by the buttons a player presses inside the Rideshard window: the Eats tab, Start delivering, a Mage's name, Order, Accept; nobody is asked to rate, and a rating still counts", function()
 	if not T.HAVE_UI then return end
 	local w = realWorld(3)
 	local m = E.mage(w, MAGE)
@@ -243,14 +243,14 @@ end)
 -- Simple mode, where every player starts (these failed before 2.8.2: no Eats card on Ride home at all)
 ---------------------------------------------------------------------------
 
-test("eats works: Simple mode buyer: asking for Wuber Eats (the minimap mark, a food or water card) opens the Eats tab, and Order sends the order", function()
+test("eats works: Simple mode buyer: asking for Rideshard Eats (the minimap mark, a food or water card) opens the Eats tab, and Order sends the order", function()
 	if not T.HAVE_UI then return end
 	local w, m, b = pair(4, { simple = true })
 	eq(b.W.Advanced(), false, "setup: the buyer is in Simple mode")
 	eq(b.W.Eats.OpenOrder({ water = true }), true, "Eats.OpenOrder (what the mark and the cards call)")
 	w:advance(2)
 	local card = homeCard(b)
-	ok(card ~= nil and H.visible(card), "the page of Wuber Eats is up")
+	ok(card ~= nil and H.visible(card), "the page of Rideshard Eats is up")
 	if not (card and H.visible(card)) then T.clean(w) return end
 	local order = card.shop and card.shop.order
 	ok(order ~= nil and H.visible(order), "with the order screen and its Order button")
@@ -276,7 +276,7 @@ test("eats works: Simple mode Mage: Deliver as a Mage (Settings, the Mage tip) o
 	eq(m.W.Eats.OpenMage(), true, "Eats.OpenMage (Settings' Show and the Mage tip's Set it up)")
 	w:advance(3)
 	local card = homeCard(m)
-	ok(card ~= nil and H.visible(card), "the page of Wuber Eats is up")
+	ok(card ~= nil and H.visible(card), "the page of Rideshard Eats is up")
 	local start = card and button(card, m.W.L["Start delivering"])
 	ok(start ~= nil, "with Start delivering")
 	if not start then T.clean(w) return end
@@ -299,9 +299,9 @@ test("eats works: Simple mode Mage: Deliver as a Mage (Settings, the Mage tip) o
 	if not toast then T.clean(w) return end
 	m:clickOn(toast) -- ("... Open Wuber to answer.")
 	w:advance(2)
-	ok(m.W.UI.IsShown(), "a press on the toast opens Wuber")
+	ok(m.W.UI.IsShown(), "a press on the toast opens Rideshard")
 	-- (3.0.0) on the page with Accept at once: no row on Ride home to press first
-	ok(m.W.Mod("UI.Eats.Card").page:IsOpen(), "the page of Wuber Eats is open")
+	ok(m.W.Mod("UI.Eats.Card").page:IsOpen(), "the page of Rideshard Eats is open")
 	local row = offerRow(m)
 	ok(row ~= nil and H.visible(row.accept), "on the page with Accept")
 	if not (row and H.visible(row.accept)) then T.clean(w) return end
@@ -416,20 +416,20 @@ test("eats works: a Mage who reloads mid-order: the buyer's order ends within a 
 	ok(until_(w, 90, function() return #T.msgs(w, "E", MAGE, "CHANNEL") > sentE end) ~= nil, "her beacon goes out again")
 	w:advance(2)
 	eq(#b.W.Eats.Couriers(), 1, "the buyer lists her")
-	m:slash("/wuber eats off")
+	m:slash("/rideshard eats off")
 	w:advance(3)
 	eq(#b.W.Eats.Couriers(), 0, "Eats off on the Mage's side: her row goes at once")
 	local id2, why2 = b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })
 	eq(id2, nil, "no order to a Mage who is not delivering")
 	eq(why2, "mage", "the reason")
-	b:slash("/wuber eats off")
+	b:slash("/rideshard eats off")
 	eq(b.W.Eats.OpenOrder(nil), false, "Eats off on the buyer's side: no order screen")
 	eq(select(2, b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })), "off", "and no order")
 	eq(#w.errors, 0, "no Lua error")
 	T.clean(w)
 end)
 
-test("eats works: a Mage who logged out: the order to her ends at once (she went offline); a rider without Wuber trades with a Mage and nothing is counted", function()
+test("eats works: a Mage who logged out: the order to her ends at once (she went offline); a rider without Rideshard trades with a Mage and nothing is counted", function()
 	local w, m, b = pair(10)
 	-- a player without Wuber whispers and trades: no order, no count, no error
 	w:addBot("Bob Nowuber", { class = "WARRIOR", spot = "Orgrimmar" })

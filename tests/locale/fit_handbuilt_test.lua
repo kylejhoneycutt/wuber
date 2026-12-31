@@ -37,16 +37,16 @@ local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", "")
 local function client(w, name, class, loc, spot, coachNew)
 	-- (the layout check's game window: 1920x1080 at UI scale 1, 768 units high)
 	local opts = { spot = spot or "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+		saved = { Rideshard = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Rideshard.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Rideshard shows")
 	return c
 end
 
@@ -206,7 +206,7 @@ PROBES[#PROBES + 1] = { name = "bird Book", run = function(loc)
 	w:advance(10)
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "Wuber", heard = r.env.GetTime() }
+		service = "Rideshard", heard = r.env.GetTime() }
 	w:advance(5)
 	w:openTaxiMap(r, NODES)
 	w:advance(1)
@@ -386,7 +386,7 @@ test("fit handbuilt: in every language the crew offer that names a blocked playe
 			d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = { reason = "you left without paying last time", at = "1" }
 			d.W.UI.CrewOffer("Wilhelmina Thunderstrike", "")
 			w:advance(0.5)
-			local f = d.env.WuberCrewOffer
+			local f = d.env.RideshardCrewOffer
 			local t, y = H.rect(f.text), H.rect(f.yes)
 			local foot = t.b + t.h - (tonumber(f.text:GetStringHeight()) or 0) * H.effScale(f.text) -- the last line's
 			if f.text:IsTruncated() == true then bad[#bad + 1] = (loc or "enUS") .. ": cut: " .. f.text:GetText() end
@@ -414,7 +414,7 @@ test("fit handbuilt: in every language the crew offer's words begin under its ti
 				d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = o[2] and { reason = "you left without paying last time", at = "1" } or nil
 				d.W.UI.CrewOffer(o[1], "")
 				w:advance(0.5)
-				local f = d.env.WuberCrewOffer
+				local f = d.env.RideshardCrewOffer
 				local a, t = H.rect(f.title), H.rect(f.text)
 				local what = (loc or "enUS") .. ": " .. o[1] .. (o[2] and ", blocked" or "")
 				if o[1] ~= "Bo Li" then ok(f.title.wuberWrapped, what .. ": setup, two lines") end

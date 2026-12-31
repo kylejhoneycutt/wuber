@@ -117,7 +117,7 @@ local DOCUMENTED = {
 }
 
 local function wuberEventNames()
-	local files, dir = H.tocFiles("Wuber")
+	local files, dir = H.tocFiles("Rideshard")
 	local seen, out = {}, {}
 	local function add(name)
 		if not seen[name] then
@@ -168,7 +168,7 @@ local function listOf(t) return table.concat(t, ", ") end
 ---------------------------------------------------------------------------------------------------------------
 
 -- guard: every event name in Wuber's source is documented by Blizzard for this client (the DOCUMENTED table above)
-test("fga f: every event Wuber registers is in the real client's API documentation", function()
+test("fga f: every event Rideshard registers is in the real client's API documentation", function()
 	local names = wuberEventNames()
 	local missing = {}
 	for _, name in ipairs(names) do
@@ -183,13 +183,13 @@ end)
 ---------------------------------------------------------------------------------------------------------------
 
 -- guard: infra, failed before because the fake (tests/harness.lua, not reverted by failing-first; proved by hand on the base harness: 11 of 14 fail) lacked it
-test("fga f: every game event Wuber's source asks for is known to the fake", function()
+test("fga f: every game event Rideshard's source asks for is known to the fake", function()
 	local names = wuberEventNames()
 	local unknown = {}
 	for _, name in ipairs(names) do
 		if not H.KNOWN_EVENTS[name] and not BY_DESIGN[name] then unknown[#unknown + 1] = name end
 	end
-	print("      fga f: Wuber asks for " .. #names .. " events; unknown to the fake: " .. (#unknown > 0 and listOf(unknown) or "none"))
+	print("      fga f: Rideshard asks for " .. #names .. " events; unknown to the fake: " .. (#unknown > 0 and listOf(unknown) or "none"))
 	ok(#unknown == 0, "documented in the real game, unknown to the fake (RegisterEvent raises, W.On hides it): " .. listOf(unknown))
 end)
 
@@ -266,7 +266,7 @@ test("fga f: a real click anywhere ends the opening splash", function()
 	T.clean(w)
 end)
 
--- Wuber/UI/Rider/Cards.lua:142-144: the right-click menu on a driver card closes on a press that is not on it.
+-- Rideshard/UI/Rider/Cards.lua:142-144: the right-click menu on a driver card closes on a press that is not on it.
 local function openCardMenu(r)
 	local card = dofile(T.dir .. "/v3_drivers/row.lua")(r)
 	card:GetScript("OnClick")(card, "RightButton")
@@ -334,12 +334,12 @@ test("fga f: TRADE_UPDATE makes the driver read the trade window again", functio
 	A.customers["dan miller"] = { name = "Dan Miller", key = "dan miller", state = "arrived", price = 5000, paid = 0, at = 0, tries = 1 }
 	ok(w:openTrade(dan, a.player), "control: the trade opens")
 	w:advance(0.5)
-	ok(A.trade, "control: Wuber noticed the trade window (TRADE_SHOW)")
+	ok(A.trade, "control: Rideshard noticed the trade window (TRADE_SHOW)")
 	eq(A.trade.money, 0, "control: nothing in the window yet")
 	-- the other side's gold changes with no other event (what TRADE_UPDATE is for): the fake's trade state is player.trade.money[name]
 	a.player.trade.money[dan.name] = 5000
 	a:fire("TRADE_UPDATE") -- today: the harness refuses the event ("doesn't list"), and Wuber's registration was refused too
-	eq(A.trade.money, 5000, "Wuber read the new amount")
+	eq(A.trade.money, 5000, "Rideshard read the new amount")
 	T.clean(w)
 end)
 

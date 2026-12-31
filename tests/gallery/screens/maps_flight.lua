@@ -40,7 +40,7 @@ return {
 		w:openTaxiMap(g.c, g.data.points or ROWS)
 		g.wait(1.5)
 	end,
-	frame = function(g) return g.env.WuberFlightPins end,
+	frame = function(g) return g.env.RideshardFlightPins end,
 	states = {
 		{ id = "one", title = "one driver", data = function(g) driver(g, "Lou Carter", "Ratchet", 15000) return {} end, shows = { "1g 50s" } },
 		{ id = "prices", title = "a price at many flight points", data = function(g)
@@ -63,7 +63,7 @@ return {
 				driver(g, "Ann Lee", "Grom'gol", 125000) driver(g, "Kit Marsh", "Booty Bay", 30000)
 				return { points = EDGES }
 			end, shows = { "1g 50s", "2g 25s", "%s · no flight" } },
-		{ id = "window", title = "beside Wuber's window", data = function(g)
+		{ id = "window", title = "beside Rideshard's window", data = function(g)
 				driver(g, "Lou Carter", "Ratchet", 15000) driver(g, "Mia Runner", "Crossroads", 5000)
 				return { window = true }
 			end, shows = { "1g 50s", "50s" } },

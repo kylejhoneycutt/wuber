@@ -35,7 +35,7 @@ function M.install(L, W)
 			if r ~= true then return r end
 			local P = mod(w, "UI.Settings.Panel")
 			if type(L.PhotoOpenSetting) == "function" and P then
-				L.PhotoOpenSetting(w.UI, P, "List me in Wuber's starter list")
+				L.PhotoOpenSetting(w.UI, P, "List me in Rideshard's starter list")
 				local st = w.UI and w.UI.settings
 				if type(st) == "table" and type(st.scroll) == "number" and st.content and st.clip then
 					local y = math.min(st.scrollMax or st.scroll, st.scroll + 45)

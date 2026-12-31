@@ -238,7 +238,7 @@ end)
 
 local SIGNS = {
 	{ "a chat whisper", function(_, a) a:fire("CHAT_MSG_WHISPER", "hi", "Gone Driver") end },
-	{ "a public line that names Wuber", function(_, a) a:fire("CHAT_MSG_SAY", "wuber is up", "Gone Driver") end },
+	{ "a public line that names Rideshard", function(_, a) a:fire("CHAT_MSG_SAY", "wuber is up", "Gone Driver") end },
 	{ "a D over the channel", function(w, a) w:inject("Gone Driver", "D~1~Gadgetzan~1446~515~285~5000~Rides~open~1~1~H~2.6.4", "CHANNEL", a) end },
 	{ "a Q over the channel", function(w, a) w:inject("Gone Driver", "Q~1~0", "CHANNEL", a) end },
 	{ "a guild message", function(w, a) w:inject("Gone Driver", "Q~1~0", "GUILD", a) end },

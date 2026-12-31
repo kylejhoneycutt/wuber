@@ -187,7 +187,7 @@ test("296 first name: a quiet realm: three short questions a round, on names nob
 	ok(joins[2] - joins[1] <= 4, "and four joins, not " .. (joins[2] - joins[1]))
 end)
 
-test("296 first name: no look round on a ride, nor with room for one Wuber name only", function()
+test("296 first name: no look round on a ride, nor with room for one Rideshard name only", function()
 	local w, drivers = realm(5, 1, 0)
 	local r = newRider(w)
 	ok(until_(w, 12, function() return lists(r, drivers) == 1 end), "setup: her driver is listed")

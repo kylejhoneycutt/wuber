@@ -11,18 +11,18 @@
 #     and the summary line "pr-checks: mode=light ... => PASS ..."; paste the summary line into the pull request description.
 #     Run one local gate at a time. --layout auto|full|quick, --mode fast, --mode full, --suite, --wide, --baseline, --record and
 #     --hosted ask for more and run the gates below.
-#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside Wuber/ (not the rule files), release/ text,
+#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside Rideshard/ (not the rule files), release/ text,
 #     lab/, a NEW test file in an existing tests/ folder, or a tools/ script that is not gate or CI machinery (pr-scope.lua lists them):
 #     ONLY the scrub check (and the click ratchet, 2 seconds, when it adds a test file), in seconds; it prints "pr-checks: PASS (small change: scrub only)". The hosted checks and main's own hosted
 #     full suite are the safety net; a red main is fixed first. --mode small on a branch that is not small is refused (exit 2).
-#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside Wuber/ and lab/:
+#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside Rideshard/ and lab/:
 #     1. lua5.1 tools/check.lua   2. the click ratchet   3. the new test files (and the test files that name a changed Markdown
 #     file) 3 times, in 3 processes at once   4. the scrub check. No full suite and no layout check here: the hosted checks run the
 #     full suite on every pull request, and a branch like that cannot change another test's result except through shared state.
 #   FAST gate for changed code (the maintainer, 4 Dec 2026; the default until 9 Dec 2026), the same flags on anything else (addon code,
 #   tools, a changed or deleted test, test machinery): 1. check.lua  2. tools/quick-check.sh --since <merge base> (the tests for the
 #   changed files plus every test file the branch adds or edits; with --no-plain when addon Lua changed, so each runs once: qc_once)  3. a SHORT layout check on the changed screens only (layout-check.lua
-#   --no-languages --quick --files <the changed Wuber/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
+#   --no-languages --quick --files <the changed Rideshard/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
 #   words players see changed  5. scrub. Seconds to many minutes. It prints "pr-checks: PASS (fast gate)".
 #   The hosted full suite on every pull request is the required check; a release is proven by the hosted checks on the release commit
 #   (tools/release.sh; --local-wide there also runs --wide here).
@@ -36,12 +36,12 @@
 #        --baseline and --record always mean --suite.
 #     2 (with --suite). the full suite (tools/suite-par.sh, --shards N, default 8 when the PC is free; more than 8 only in wide mode, below); --baseline <file> compares the transcript with that file
 #        (WUBER_BASELINE, --compare-transcript); --record <file> records this tree's transcript and copies it there
-#     3. AT THE SAME TIME as 2, the layout check (when anything under Wuber/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
-#        auto (the default: full, but skipped when nothing under Wuber/ or the layout check's own files changed)
+#     3. AT THE SAME TIME as 2, the layout check (when anything under Rideshard/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
+#        auto (the default: full, but skipped when nothing under Rideshard/ or the layout check's own files changed)
 #        (always with --no-languages: the languages pass is its own step, LANGUAGES below)
 #     LANGUAGES (text fit gate), in the FAST and the FULL gate alike (never in the light gate): when the branch adds or changes words players see
-#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: Wuber/Locales, Wuber/UI, Wuber/Theme,
-#        player text in a Wuber/Drive file, or the gate's own files), the hosted job's own command runs here too:
+#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: Rideshard/Locales, Rideshard/UI, Rideshard/Theme,
+#        player text in a Rideshard/Drive file, or the gate's own files), the hosted job's own command runs here too:
 #        lua5.1 tools/layout-check.lua --languages-only --jobs 8 (the nine languages at 1920x1080@1, each with its margin, judged by
 #        tests/locale/fit_known.lua; a few minutes). While Wow.exe runs, --jobs drops to 2 (friendly_jobs) and the pass waits for the
 #        other phases instead of running beside them. A failure prints one line a problem, "pr-checks: languages FAIL: <scene> |
@@ -273,7 +273,7 @@ run_scrub_local() {
 }
 # EACH PICKED TEST ONCE (8 Dec 2026): quick-check runs the picked tests plain and again with the surface guard, and the hosted suite
 # already runs every test plain on the same commit. So outside --suite/--full-suite/--wide it gets --no-plain, only when its surface
-# group will run (its own rule: a Wuber/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
+# group will run (its own rule: a Rideshard/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
 # $1: the diff base quick-check gets. Sets qcflags.
 # quick-check with $qcjobs processes since $since; sets st and fail. A chunk killed by its time limit (exit 3) is named here and
 # is its own result, quick-TIMEOUT: still not a PASS.
@@ -290,7 +290,7 @@ qc_once() {
     0|off) return 0 ;;
     1|on) ;;
     *) { git diff --name-only "$(git merge-base "$1" HEAD 2>/dev/null || echo "$1")"; git ls-files --others --exclude-standard; } 2>/dev/null |
-         grep -E '^Wuber/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
+         grep -E '^Rideshard/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
   esac
   qcflags=(--no-plain)
   echo "pr-checks: quick-check --no-plain: each picked test runs once, with the surface guard (the hosted suite runs every test plain)"
@@ -445,9 +445,9 @@ start_layout() {
   [ "$layout" = quick ] && lflags=(--quick)
   [ "$layout" = full ] && lflags=(--no-languages)
   if [ "$layout" = changed ]; then
-    # the fast gate: 2 game windows, only the shots the changed Wuber/ files draw (all shots when only the layout check's own files changed)
+    # the fast gate: 2 game windows, only the shots the changed Rideshard/ files draw (all shots when only the layout check's own files changed)
     lflags=(--no-languages --quick)
-    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Wuber/; git ls-files --others --exclude-standard -- Wuber/; } 2>/dev/null | sort -u | grep .)
+    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Rideshard/; git ls-files --others --exclude-standard -- Rideshard/; } 2>/dev/null | sort -u | grep .)
     [ "${#lfiles[@]}" -gt 0 ] && lflags+=(--files "${lfiles[@]}")
   fi
   timeout "${WUBER_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua "${lflags[@]}" > "$out/pr-checks-layout.txt" 2>&1 &

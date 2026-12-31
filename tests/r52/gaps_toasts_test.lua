@@ -1,4 +1,4 @@
--- Tests of UI.Toasts (Wuber/UI/Toasts.lua). Loaded by tests/run.lua with its helper table T.
+-- Tests of UI.Toasts (Rideshard/UI/Toasts.lua). Loaded by tests/run.lua with its helper table T.
 -- Final home: tests/ui/toasts_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins: UI.Toast (nil or malformed text shows nothing, a repeat inside 2 s is not shown twice, one toast at a time,
 -- Pins:   each kind stays its own number of seconds, the sticky portal toast is not pushed off by a lesser one);
@@ -152,10 +152,10 @@ test("ui.toasts: a click runs the toast's action once, with the toast already go
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.toasts: a click on a toast with no action opens Wuber", function()
+test("ui.toasts: a click on a toast with no action opens Rideshard", function()
 	local w, r, UI = world()
 	if UI.IsShown() then UI.Toggle(false) w:advance(1.5) end
-	ok(not UI.IsShown(), "control: Wuber is closed")
+	ok(not UI.IsShown(), "control: Rideshard is closed")
 	local t = UI.Toast("Just a note", "info")
 	t:GetScript("OnClick")(t)
 	w:advance(1)

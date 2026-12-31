@@ -64,7 +64,7 @@ test("rec: real: removed from the group after an accepted summon: CANCEL_SUMMON 
 	w:uninvite(d, RIDER)
 	w:advance(1)
 	exitShape(rec, "removed")
-	eq(T.rideState(r), "arrived", "Wuber leaves an arrived ride alone on CANCEL_SUMMON")
+	eq(T.rideState(r), "arrived", "Rideshard leaves an arrived ride alone on CANCEL_SUMMON")
 	T.clean(w)
 end)
 

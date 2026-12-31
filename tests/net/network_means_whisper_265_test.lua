@@ -84,11 +84,11 @@ test("network means whisper 265: a rider whose channel is given up is not told t
 	UI.Refresh(true)
 	w:advance(2)
 	check(not shows(r, "Can't send"), "no amber Network offline chip on the map")
-	check(not shows(r, "Wuber can't send messages"), "the empty list does not say it can't reach the network")
+	check(not shows(r, "Rideshard can't send messages"), "the empty list does not say it can't reach the network")
 	-- Ping drivers, the chat command and the button
 	r.chatLines = {}
-	r:slash("/wuber ping")
-	check(not saidPlain(r, "Wuber can't send messages"), "/wuber ping does not say not on the network")
+	r:slash("/rideshard ping")
+	check(not saidPlain(r, "Rideshard can't send messages"), "/rideshard ping does not say not on the network")
 	local toasts = {}
 	local realToast = UI.Toast
 	UI.Toast = function(msg, ...) toasts[#toasts + 1] = tostring(msg); return realToast(msg, ...) end
@@ -105,7 +105,7 @@ test("network means whisper 265: a rider whose channel is given up is not told t
 	for _, m in ipairs(toasts) do check(m ~= "Can't send right now", "the Ping drivers button does not say it can't reach the network") end
 	-- the bounty offer for the usual place, nobody listed
 	local why = r.W.Mod("UI.Rider.Home").WhyBounty()
-	check(why ~= "Ask for a summon: Wuber can't send messages right now.", "the bounty offer is not refused for the network (" .. tostring(why) .. ")")
+	check(why ~= "Ask for a summon: Rideshard can't send messages right now.", "the bounty offer is not refused for the network (" .. tostring(why) .. ")")
 	-- the usual-place hint: a driver listed elsewhere, nobody at the usual place
 	local list = { drv(r.env, "Zed", "Undercity", 7500) }
 	UI.Drivers = function() return list end
@@ -131,9 +131,9 @@ test("network means whisper 265: a driver whose channel is given up is not told 
 	d.W.SetDriving = function() return true end
 	d.W.DriverBeacon = function() return true end
 	d.chatLines = {}
-	d:slash("/wuber drive on")
+	d:slash("/rideshard drive on")
 	check(saidPlain(d, "You're online as a driver at"), "the driver is online (said: " .. table.concat(d.chatLines, " | ") .. ")")
-	check(not saidPlain(d, "Wuber can't send messages"), "no line saying riders can't see her")
+	check(not saidPlain(d, "Rideshard can't send messages"), "no line saying riders can't see her")
 	done("driver")
 	T.clean(w)
 end)
@@ -196,12 +196,12 @@ test("network means whisper 265: just logged in, being repaired, the quiet try a
 	T.clean(w)
 end)
 
-test("network means whisper 265: Wuber opened within 30 s of logging in on a refused character shows no Network offline chip", function()
+test("network means whisper 265: Rideshard opened within 30 s of logging in on a refused character shows no Network offline chip", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { spot = "Orgrimmar" })
 	r.refuseJoins = 99
 	refuseSendsWhileDeaf(w, r)
-	r:slash("/wuber")
+	r:slash("/rideshard")
 	local at = {}
 	for i = 1, 30 do
 		w:advance(1)
@@ -226,7 +226,7 @@ test("network means whisper 265: Ping drivers whispers the known drivers at once
 	local function pingWhispers(what, name)
 		base.rememberSeen(name:lower(), name, name, nil, nil, "Undercity")
 		local from = #w.addonLog
-		r:slash("/wuber ping")
+		r:slash("/rideshard ping")
 		local n = 0
 		for i = from + 1, #w.addonLog do
 			local e = w.addonLog[i]

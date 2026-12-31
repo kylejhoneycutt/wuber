@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Theme/Anim.lua.
+-- Mutation run guards for Rideshard/Theme/Anim.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -33,8 +33,8 @@ local function makeLegacyScaleFrame(env)
 	return f, calls
 end
 
--- guards Wuber/Theme/Anim.lua:114 (drop statement: SetFromScale fallback skipped in scaleAnim)
--- guards Wuber/Theme/Anim.lua:115 (drop statement: SetToScale fallback skipped in scaleAnim)
+-- guards Rideshard/Theme/Anim.lua:114 (drop statement: SetFromScale fallback skipped in scaleAnim)
+-- guards Rideshard/Theme/Anim.lua:115 (drop statement: SetToScale fallback skipped in scaleAnim)
 test("mutation b7 theme.anim: scaleAnim falls back to SetFromScale and SetToScale when SetScaleFrom is absent", function()
 	local w, c, _, Th = setupClient()
 	local f, calls = makeLegacyScaleFrame(c.env)
@@ -45,8 +45,8 @@ test("mutation b7 theme.anim: scaleAnim falls back to SetFromScale and SetToScal
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:319 (drop statement: SetFromScale fallback skipped in rescale)
--- guards Wuber/Theme/Anim.lua:320 (drop statement: SetToScale fallback skipped in rescale)
+-- guards Rideshard/Theme/Anim.lua:319 (drop statement: SetFromScale fallback skipped in rescale)
+-- guards Rideshard/Theme/Anim.lua:320 (drop statement: SetToScale fallback skipped in rescale)
 test("mutation b7 theme.anim: rescale falls back to SetFromScale and SetToScale on ZoomIn", function()
 	local w, c, _, Th = setupClient()
 	local f, calls = makeLegacyScaleFrame(c.env)
@@ -57,8 +57,8 @@ test("mutation b7 theme.anim: rescale falls back to SetFromScale and SetToScale 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:124 (swap or->and: wuberToken arithmetic fails when nil in A.Stop)
--- guards Wuber/Theme/Anim.lua:126 (cmp ~=->==: A.Stop stops excepted animation instead of others)
+-- guards Rideshard/Theme/Anim.lua:124 (swap or->and: wuberToken arithmetic fails when nil in A.Stop)
+-- guards Rideshard/Theme/Anim.lua:126 (cmp ~=->==: A.Stop stops excepted animation instead of others)
 test("mutation b7 theme.anim: A.Stop increments nil wuberToken and skips excepted animation kind", function()
 	local w, c, _, Th = setupClient()
 	local f = c.env.CreateFrame("Frame", nil, c.env.UIParent)
@@ -75,9 +75,9 @@ test("mutation b7 theme.anim: A.Stop increments nil wuberToken and skips excepte
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:145 (drop statement: W.Error not reported when guarded animation fails)
--- guards Wuber/Theme/Anim.lua:152 (drop statement: showPlain fallback skips SetAlpha(1))
--- guards Wuber/Theme/Anim.lua:153 (drop statement: showPlain fallback skips Show())
+-- guards Rideshard/Theme/Anim.lua:145 (drop statement: W.Error not reported when guarded animation fails)
+-- guards Rideshard/Theme/Anim.lua:152 (drop statement: showPlain fallback skips SetAlpha(1))
+-- guards Rideshard/Theme/Anim.lua:153 (drop statement: showPlain fallback skips Show())
 test("mutation b7 theme.anim: FadeIn failure logs error and falls back to visible full-alpha frame", function()
 	local w, c, W, Th = setupClient()
 	local errs = {}
@@ -96,7 +96,7 @@ test("mutation b7 theme.anim: FadeIn failure logs error and falls back to visibl
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:277 (drop statement: SlideOut fallback skips frame:Hide())
+-- guards Rideshard/Theme/Anim.lua:277 (drop statement: SlideOut fallback skips frame:Hide())
 test("mutation b7 theme.anim: SlideOut failure hides frame and invokes onDone", function()
 	local w, c, W, Th = setupClient()
 	local origErr = W.Error
@@ -112,7 +112,7 @@ test("mutation b7 theme.anim: SlideOut failure hides frame and invokes onDone", 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:397 (drop statement: ZoomOut fallback skips frame:Hide())
+-- guards Rideshard/Theme/Anim.lua:397 (drop statement: ZoomOut fallback skips frame:Hide())
 test("mutation b7 theme.anim: ZoomOut failure hides frame and invokes onDone", function()
 	local w, c, W, Th = setupClient()
 	local origErr = W.Error
@@ -129,7 +129,7 @@ test("mutation b7 theme.anim: ZoomOut failure hides frame and invokes onDone", f
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:443 (drop statement: Pulse:SetColor drops alpha update on self.alpha)
+-- guards Rideshard/Theme/Anim.lua:443 (drop statement: Pulse:SetColor drops alpha update on self.alpha)
 test("mutation b7 theme.anim: Pulse:SetColor updates stored alpha when alpha is provided", function()
 	local w, c, _, Th = setupClient()
 	local host = c.env.CreateFrame("Frame", nil, c.env.UIParent)
@@ -139,9 +139,9 @@ test("mutation b7 theme.anim: Pulse:SetColor updates stored alpha when alpha is 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:538 (drop statement: Stagger drops custom function mode)
--- guards Wuber/Theme/Anim.lua:540 (drop statement: Stagger drops SlideIn mode)
--- guards Wuber/Theme/Anim.lua:542 (drop statement: Stagger drops FadeIn mode)
+-- guards Rideshard/Theme/Anim.lua:538 (drop statement: Stagger drops custom function mode)
+-- guards Rideshard/Theme/Anim.lua:540 (drop statement: Stagger drops SlideIn mode)
+-- guards Rideshard/Theme/Anim.lua:542 (drop statement: Stagger drops FadeIn mode)
 test("mutation b7 theme.anim: Stagger supports custom callback, SlideIn, and FadeIn", function()
 	local w, c, _, Th = setupClient()
 	local f1 = c.env.CreateFrame("Frame", nil, c.env.UIParent)
@@ -163,8 +163,8 @@ test("mutation b7 theme.anim: Stagger supports custom callback, SlideIn, and Fad
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:587 (drop statement: T.Tween error handler fails to clear tweens)
--- guards Wuber/Theme/Anim.lua:589 (drop statement: T.Tween error handler fails to call W.Error)
+-- guards Rideshard/Theme/Anim.lua:587 (drop statement: T.Tween error handler fails to clear tweens)
+-- guards Rideshard/Theme/Anim.lua:589 (drop statement: T.Tween error handler fails to call W.Error)
 test("mutation b7 theme.anim: T.Tween clears broken tweens and reports W.Error", function()
 	local w, _, W, Th = setupClient()
 	local errs = {}
@@ -185,7 +185,7 @@ test("mutation b7 theme.anim: T.Tween clears broken tweens and reports W.Error",
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:645 (drop statement: glideStep crashes when apply throws an error)
+-- guards Rideshard/Theme/Anim.lua:645 (drop statement: glideStep crashes when apply throws an error)
 test("mutation b7 theme.anim: T.Glide finishes cleanly when apply callback throws", function()
 	local w, _, W, Th = setupClient()
 	local errs = {}
@@ -202,8 +202,8 @@ test("mutation b7 theme.anim: T.Glide finishes cleanly when apply callback throw
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:670 (drop statement: T.Glide error handler fails to clear glides)
--- guards Wuber/Theme/Anim.lua:672 (drop statement: T.Glide error handler fails to call W.Error)
+-- guards Rideshard/Theme/Anim.lua:670 (drop statement: T.Glide error handler fails to clear glides)
+-- guards Rideshard/Theme/Anim.lua:672 (drop statement: T.Glide error handler fails to call W.Error)
 test("mutation b7 theme.anim: T.Glide OnUpdate error clears glides and reports W.Error", function()
 	local w, c, W, Th = setupClient()
 	local before = { c.env.UIParent:GetChildren() }
@@ -234,8 +234,8 @@ test("mutation b7 theme.anim: T.Glide OnUpdate error clears glides and reports W
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:895 (drop statement: A.Push fallback skips page:Show())
--- guards Wuber/Theme/Anim.lua:897 (cmp ==->~=: A.Push fallback skips opts.onDone)
+-- guards Rideshard/Theme/Anim.lua:895 (drop statement: A.Push fallback skips page:Show())
+-- guards Rideshard/Theme/Anim.lua:897 (cmp ==->~=: A.Push fallback skips opts.onDone)
 test("mutation b7 theme.anim: A.Push failure shows page, hides old, and calls onDone", function()
 	local w, c, W, Th = setupClient()
 	local origErr = W.Error
@@ -257,7 +257,7 @@ test("mutation b7 theme.anim: A.Push failure shows page, hides old, and calls on
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Anim.lua:910 (drop statement: A.PopPage fallback skips page:Hide())
+-- guards Rideshard/Theme/Anim.lua:910 (drop statement: A.PopPage fallback skips page:Hide())
 test("mutation b7 theme.anim: A.PopPage failure hides page, shows old, and calls onDone", function()
 	local w, c, W, Th = setupClient()
 	local origErr = W.Error

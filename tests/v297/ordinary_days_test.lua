@@ -76,7 +76,7 @@ for _, by in ipairs({ "server", "pc" }) do
 		local usual = moments(ORDINARY, by)
 		for _, day in ipairs(DAYS) do
 			local now, tag = moments(day, by)
-			for i, m in ipairs(now) do eq(m[2], usual[i][2], tag .. ", " .. m[1] .. ": what Wuber shows") end
+			for i, m in ipairs(now) do eq(m[2], usual[i][2], tag .. ", " .. m[1] .. ": what Rideshard shows") end
 		end
 	end)
 end
@@ -84,7 +84,7 @@ end
 test("ordinary days: the look itself sees a frame that hangs in the middle", function()
 	local w, c, theGames = login(ORDINARY, "server")
 	w:advance(20)
-	eq(shown(c, theGames, "as it is"), "", "an ordinary player has nothing of Wuber's open by itself")
+	eq(shown(c, theGames, "as it is"), "", "an ordinary player has nothing of Rideshard's open by itself")
 	local f = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	f:SetSize(46, 46) f:SetScale(0.8) f:SetPoint("BOTTOM", c.env.UIParent, "CENTER", 0, 34)
 	eq((pcall(shown, c, theGames, "with one more")), false, "found")

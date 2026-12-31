@@ -13,7 +13,7 @@ local WHO = { { "Mia", "Undercity", "open" }, { "Bob", "Ratchet", "busy" }, { "N
 local function open(wide)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true, sizeAsked = true, advanced = true, suggestions = false, openMapHint = true, tipsOn = true } } })
+		saved = { Rideshard = { coach = true, sizeAsked = true, advanced = true, suggestions = false, openMapHint = true, tipsOn = true } } })
 	r.wide = wide
 	T.settle(w)
 	w:advance(20)
@@ -41,7 +41,7 @@ local function open(wide)
 	W.Drive.RaidHere = function() return o.raid end
 	W.DriverBeacon = function() return o.own and { place = "Undercity", dest = "Undercity", price = 10000, state = "open", crew = 3, team = 3, queue = 0 } or nil end
 	W.Bounty.Mine = function() return o.bounty and { place = "Everlook", copper = 5000, at = r.env.time() - 240, sends = 1 } or nil end
-	W.RestartWords = function() return o.restart and W.L["Restart the game to finish updating Wuber."] or nil end
+	W.RestartWords = function() return o.restart and W.L["Restart the game to finish updating Rideshard."] or nil end
 	UI.Toggle(true)
 	w:advance(2)
 	function S.row(name) return UI.state.cards[name:lower()] end -- (a driver's row in the list)
@@ -87,7 +87,7 @@ local function words(f, out)
 end
 -- what a text belongs to: "Eats", "Explore", or nil: the rest, which is the summon's
 local function kind(text)
-	if text:find("Wuber Eats", 1, true) or text:find("Mages? ") or text:find("Ida", 1, true) then return "Eats" end
+	if text:find("Rideshard Eats", 1, true) or text:find("Mages? ") or text:find("Ida", 1, true) then return "Eats" end
 	if text:find("Stowaway", 1, true) or text:find("STOWAWAYS", 1, true) or text:find("FLIGHT MAP", 1, true) or text:find("[Ff]light paths?") then return "Explore" end
 end
 -- the page's parts, each with its first words, kind and place: every frame that stands on the page itself, and its own lines
@@ -157,7 +157,7 @@ local LIST = {
 }
 
 for _, wide in ipairs({ false, true }) do
-	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore, and no Wuber Eats without an order", function()
+	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore, and no Rideshard Eats without an order", function()
 		local S = open(wide)
 		for _, simple in ipairs({ false, true }) do
 			for _, it in ipairs(LIST) do
@@ -195,7 +195,7 @@ test("v3 summons first: Where to? has the places, the gold button and See all dr
 	done(S)
 end)
 
-test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have neither Wuber Eats nor Explore", function()
+test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have neither Rideshard Eats nor Explore", function()
 	local R = dofile(T.dir .. "/v3_slots_riding/setup.lua")(T)
 	local S = open()
 	local UI, w = S.W.UI, S.w
@@ -240,7 +240,7 @@ test("v3 summons first: an order on its way keeps its line where it was, also ov
 	local _, foryou, last
 	for name, o in pairs({ ["many drivers"] = { n = 10, order = true }, ["a search"] = { n = 3, find = "Undercity", order = true }, nobody = { order = true } }) do
 		eats, _, foryou, last = at(o)
-		eq(eats, foryou + 1, name .. ": after what Wuber proposes")
+		eq(eats, foryou + 1, name .. ": after what Rideshard proposes")
 		ok(eats < last - 1, name .. ": not at the bottom")
 	end
 	s = S.state({ n = 4, simple = true, view = "where", order = true })

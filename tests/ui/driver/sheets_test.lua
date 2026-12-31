@@ -153,7 +153,7 @@ test("ui.driver.sheets: E3b-08 share pill and Nice never overlap in or out of co
 	w:advance(1)
 	eq(plain(p.label:GetText()), "Share after combat", "in combat label is not cut or shortened")
 	ok(p:GetRight() <= s.done:GetLeft() - 2, "in combat (while open): share pill (" .. tostring(p:GetRight()) .. ") clears Nice (" .. tostring(s.done:GetLeft()) .. ")")
-	ok(not a.env.WuberShareButton:IsShown(), "secure share overlay stays hidden in combat")
+	ok(not a.env.RideshardShareButton:IsShown(), "secure share overlay stays hidden in combat")
 	-- reopen while already in combat
 	s.frame:Close(true)
 	ok(D.ShowSheet("shift"), "the card reopens in combat")

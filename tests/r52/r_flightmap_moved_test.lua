@@ -4,7 +4,7 @@ local T = ...
 local test, ok, H = T.test, T.ok, T.H
 
 -- guard: FlightPins already steps a tag aside within one look (0.25 s) of a Wuber frame (a crew invitation) landing on it
-test("r52 r: a price tag steps aside within 0.5 s of a Wuber frame moving over it (guard for F012)", function()
+test("r52 r: a price tag steps aside within 0.5 s of a Rideshard frame moving over it (guard for F012)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -17,7 +17,7 @@ test("r52 r: a price tag steps aside within 0.5 s of a Wuber frame moving over i
 	ok(pin and pin.tag and H.visible(pin.tag), "control: a price tag shows")
 	local tr = H.rect(pin.tag)
 	local env = r.env
-	local card = env.WuberCrewOffer or env.CreateFrame("Frame", "WuberCrewOffer", env.UIParent)
+	local card = env.RideshardCrewOffer or env.CreateFrame("Frame", "RideshardCrewOffer", env.UIParent)
 	card:SetSize(300, 150)
 	card:ClearAllPoints()
 	card:SetPoint("LEFT", env.UIParent, "BOTTOMLEFT", tr.l + 2, tr.b + tr.h / 2)

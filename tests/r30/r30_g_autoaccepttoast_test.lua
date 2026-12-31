@@ -27,9 +27,9 @@ local function has(seen, text)
 	for _, s in ipairs(seen) do if s:find(text, 1, true) then return s end end
 end
 
-test("r30 G HUNT-11: auto-accept on and Wuber joined the group: no toast says Accept the invite", function()
+test("r30 G HUNT-11: auto-accept on and Rideshard joined the group: no toast says Accept the invite", function()
 	local w, r, seen = run(true)
-	ok(r.W.ride.autoAccepted == true, "control: Wuber accepted the invite")
+	ok(r.W.ride.autoAccepted == true, "control: Rideshard accepted the invite")
 	ok(r.W.InGroup(), "control: the rider is in the group")
 	ok(not has(seen, "Accept the invite"), "toast tells the rider to accept: " .. (has(seen, "Accept the invite") or "none"))
 	T.clean(w)

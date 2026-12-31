@@ -286,7 +286,7 @@ test("back after a login: word from the driver since: nothing is asked again", f
 end)
 
 test("back after a login: nobody answers: over, with the way to another driver", function()
-	for _, how in ipairs({ "no Wuber", "gone" }) do
+	for _, how in ipairs({ "no Rideshard", "gone" }) do
 		local w, d, r = start()
 		d.W.Drive.SetOpt("autoInvite", false)
 		P.request(w, r, P.DRIVER)

@@ -12,7 +12,7 @@ H.ADDONS.WuberLab = LAB_DIR
 
 test("lab checklist 260: rider, driver, team start with the 8-step 2.6.0 check section", function()
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	local L = c.ns.WuberLab

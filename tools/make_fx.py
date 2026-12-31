@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wuber effects: renders every flipbook and sprite in Wuber/Media/fx as 32-bit uncompressed
+"""Wuber effects: renders every flipbook and sprite in Rideshard/Media/fx as 32-bit uncompressed
 TGA, plus previews for people (tools/fx_preview.png, tools/fx_portal_open.gif,
 tools/fx_crown.gif).
 
@@ -52,7 +52,7 @@ from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "Wuber", "Media", "fx")
+OUT = os.path.join(ROOT, "Rideshard", "Media", "fx")
 WORK = "/tmp/fxr"
 GUTTER = 2
 RNG = np.random.default_rng(20261117)
@@ -1328,7 +1328,7 @@ def arcane_gifs(sheets):
 def make_arcane(argv):
     """python3 tools/make_fx.py --arcane [--arcane-dir DIR] [--rerender]:
     renders and packs arcane pack part 1 (dimensional rift, wisp swarm, title emblems, arcane tether,
-    hourglass of stars, portal key) into 6 TGA sheets in Wuber/Media/fx/ plus preview GIFs, leaving
+    hourglass of stars, portal key) into 6 TGA sheets in Rideshard/Media/fx/ plus preview GIFs, leaving
     every other FX sheet untouched. Part 2 is tools/fx_arcane.py (--arcane2)."""
     rerender = "--rerender" in argv
     arcane_dir = os.environ.get("WUBER_ARCANE_DIR") or os.path.join(tempfile.gettempdir(), "fxr_arcane")

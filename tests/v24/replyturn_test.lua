@@ -100,7 +100,7 @@ test("v24 replyturn: both drivers agree whose turn it is", function()
 	T.clean(w)
 end)
 
-test("v24 replyturn: a driver who is closed, elsewhere or on an older Wuber takes no turn", function()
+test("v24 replyturn: a driver who is closed, elsewhere or on an older Rideshard takes no turn", function()
 	-- case 1: second driver closes
 	do
 		local w, a, b, _, bDR, faction = setupTwoDrivers("Orgrimmar", "Orgrimmar")
@@ -139,11 +139,11 @@ test("v24 replyturn: a driver who is closed, elsewhere or on an older Wuber take
 		ok(a.W.drivers[bKey] and a.W.drivers[bKey].state == "open", "Anita sees Bob open on 2.3.4")
 		eq(a.W.drivers[bKey] and a.W.drivers[bKey].ver, "2.3.4", "Anita sees Bob version 2.3.4")
 		for _, name in ipairs(ASKERS_6) do
-			ok(aDR.ReplyTurn(a.W.Key(name), "Orgrimmar") == true, "older Wuber case: Anita takes turn for " .. name)
+			ok(aDR.ReplyTurn(a.W.Key(name), "Orgrimmar") == true, "older Rideshard case: Anita takes turn for " .. name)
 			sayInTrade(w, faction, name, "WTB summon to Orgrimmar")
 			local replies = w:whispersTo(name, "reply")
-			eq(#replies, 1, "older Wuber case: one reply whisper for " .. name)
-			eq(replies[1] and replies[1].from, a.player.name, "older Wuber case: Anita sent the whisper to " .. name)
+			eq(#replies, 1, "older Rideshard case: one reply whisper for " .. name)
+			eq(replies[1] and replies[1].from, a.player.name, "older Rideshard case: Anita sent the whisper to " .. name)
 		end
 		T.clean(w)
 	end

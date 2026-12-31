@@ -26,7 +26,7 @@ local BOTH = { rides = 12, saved = 5400, about = true, topDriver = "Mia", summon
 local LONG = { rides = 148, saved = 98400, about = true, topDriver = "Abcdefghijkl", summons = 1204, riders = 987, gold = 24755067 }
 return {
 	id = "recap_week",
-	title = "Your week on Wuber",
+	title = "Your week on Rideshard",
 	side = "rider",
 	files = { "UI/Weekly.lua", "UI/Rider/Wrapped.lua" },
 	parent = "screen",
@@ -35,13 +35,13 @@ return {
 	frame = function(g) return g.W.Mod(WEEK).Card() end,
 	states = {
 		{ id = "rider", title = "a rider's week with a medal", data = { week = RIDER, medals = { "rides5" } },
-			shows = { "Your week on Wuber", "As a rider", "Time saved", "Got it" } },
-		{ id = "driver", title = "a driver's week", data = { week = DRIVER, rank = true }, shows = { "Your week on Wuber", "As a driver", "Got it" } },
+			shows = { "Your week on Rideshard", "As a rider", "Time saved", "Got it" } },
+		{ id = "driver", title = "a driver's week", data = { week = DRIVER, rank = true }, shows = { "Your week on Rideshard", "As a driver", "Got it" } },
 		{ id = "both", title = "a rider's and a driver's week, three medals", data = { week = BOTH, medals = { "rides5", "explorer", "weekend" }, rank = true },
-			shows = { "Your week on Wuber", "As a rider", "As a driver", "Got it" } },
+			shows = { "Your week on Rideshard", "As a rider", "As a driver", "Got it" } },
 		{ id = "long", title = "the longest words and numbers, six medals", data = { week = LONG, medals = { "rides5", "wuberhour_driver", "weekend", "tier2", "explorer", "first" }, rank = true },
-			shows = { "Your week on Wuber", "As a rider", "As a driver", "+%d more" } },
-		{ id = "medals", title = "only medals", data = { medals = { "explorer", "loyal" } }, shows = { "Your week on Wuber", "Got it" } },
+			shows = { "Your week on Rideshard", "As a rider", "As a driver", "+%d more" } },
+		{ id = "medals", title = "only medals", data = { medals = { "explorer", "loyal" } }, shows = { "Your week on Rideshard", "Got it" } },
 		{ id = "this", title = "this week so far", data = { week = RIDER, this = true }, shows = { "This week so far", "Got it" } },
 		{ id = "empty", title = "nothing yet", data = { this = true }, shows = { "This week so far", "Nothing yet this week. Your rides, summons and medals show up here.", "Got it" } },
 	},

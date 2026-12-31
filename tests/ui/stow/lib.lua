@@ -7,7 +7,7 @@ return function(T)
 	-- a rider at Ratchet with Wuber settled, in a world that draws a frame every 0.02 s
 	function L.load(saved)
 		local w = T.newWorld({ frameStep = 0.02 })
-		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { Wuber = saved } or nil })
+		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { Rideshard = saved } or nil })
 		T.settle(w)
 		return w, c, c.W.Stow
 	end

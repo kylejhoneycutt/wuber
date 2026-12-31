@@ -1,5 +1,5 @@
 -- Tests for 2.6.4 step 00b: Lab pretend confirmed summons count (/lab pioneer <n> | stop, Tools button).
--- Checks: on, off, and gone after a reload, both ways; WuberDB untouched; logout marker skips pretend data.
+-- Checks: on, off, and gone after a reload, both ways; RideshardDB untouched; logout marker skips pretend data.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
@@ -19,7 +19,7 @@ local function makeClient(saved)
 		level = 60,
 		money = 100000,
 		faction = "Horde",
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI,
 		saved = saved,
 	})
@@ -43,7 +43,7 @@ local function findToolButton(panel, startsWith)
 	return nil
 end
 
-test("lab pretend count: /lab pioneer <n> and stop work without touching WuberDB and vanish on reload", function()
+test("lab pretend count: /lab pioneer <n> and stop work without touching RideshardDB and vanish on reload", function()
 	local w, c, L = makeClient()
 	local W = c.W
 	local DR = W.Drive
@@ -66,8 +66,8 @@ test("lab pretend count: /lab pioneer <n> and stop work without touching WuberDB
 	eq(info.title, title, "title matches W.RankOf(417)")
 	eq(info.nextAt, nextAt, "nextAt matches W.RankOf(417)")
 	eq(info.toNext, nextAt - 417, "toNext matches 417")
-	eq(DR.RankCount(), 0, "RankCount in WuberDB is still 0")
-	eq(W.Char().rank, nil, "WuberDB char rank untouched")
+	eq(DR.RankCount(), 0, "RankCount in RideshardDB is still 0")
+	eq(W.Char().rank, nil, "RideshardDB char rank untouched")
 
 	local said = table.concat(chat, "\n")
 	ok(said:find("pretend confirmed summons 417", 1, true), "chat announces 417: " .. said)
@@ -79,7 +79,7 @@ test("lab pretend count: /lab pioneer <n> and stop work without touching WuberDB
 	-- Logout marker must not save pretend data while active
 	local mark = L.RestartMark()
 	ok(mark, "logout marker created")
-	eq(mark.wuber, nil, "logout marker skips WuberDB fingerprint while pretend count is active")
+	eq(mark.wuber, nil, "logout marker skips RideshardDB fingerprint while pretend count is active")
 
 	-- Stop restores real count
 	c.env.SlashCmdList.WUBERLAB("pioneer stop")
@@ -89,7 +89,7 @@ test("lab pretend count: /lab pioneer <n> and stop work without touching WuberDB
 	-- Turn back on and simulate /reload: must be gone after reload
 	c.env.SlashCmdList.WUBERLAB("pioneer 419")
 	eq(DR.RankInfo().n, 419, "RankInfo reports 419 before reload")
-	local saved = { WuberDB = c.env.WuberDB, WuberLabDB = c.env.WuberLabDB }
+	local saved = { RideshardDB = c.env.RideshardDB, WuberLabDB = c.env.WuberLabDB }
 	clean(w)
 
 	local w2, c2, L2 = makeClient(saved)
@@ -119,7 +119,7 @@ test("lab pretend count: Tools button toggles on, off, and is gone after reload"
 	w:advance(0.1)
 
 	eq(DR.RankInfo().n, 417, "Tools button sets pretend count to 417")
-	eq(c.W.Char().rank, nil, "WuberDB untouched by Tools button")
+	eq(c.W.Char().rank, nil, "RideshardDB untouched by Tools button")
 	local label = btn.label and btn.label:GetText() or ""
 	ok(label:find("417", 1, true), "button label shows 417 when active: " .. tostring(label))
 
@@ -132,7 +132,7 @@ test("lab pretend count: Tools button toggles on, off, and is gone after reload"
 	c:clickOn(btn)
 	w:advance(0.1)
 	eq(DR.RankInfo().n, 417, "button turns it back on before reload")
-	local saved = { WuberDB = c.env.WuberDB, WuberLabDB = c.env.WuberLabDB }
+	local saved = { RideshardDB = c.env.RideshardDB, WuberLabDB = c.env.WuberLabDB }
 	clean(w)
 
 	local w2, c2, L2 = makeClient(saved)

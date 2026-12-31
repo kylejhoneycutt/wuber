@@ -37,7 +37,7 @@ test("v300 no coupons: a rider on 2.9 books with a raincheck: the usual fare, to
 		P.knows(w, r, P.DRIVER)
 		P.request(w, r, P.DRIVER)
 		local id = r.W.ride.id
-		eq(r.W.ride.voucher, ID, "control: their Wuber named it")
+		eq(r.W.ride.voucher, ID, "control: their Rideshard named it")
 		local asked = T.fields(X.sent(w, P.RIDER, "WUBER", "R")[1])
 		eq(asked[9], ID, "control: in field 7 of the request")
 		P.reach(w, r, "ingroup")
@@ -110,7 +110,7 @@ test("v300 no coupons: a driver on 2.9 gives this tree's rider a raincheck: no c
 		ok(r.W.CancelRide(), "the rider gives up")
 		w:leave(P.RIDER)
 		w:advance(5)
-		ok(d.W.Drive.GiveRaincheck(id), "control: their Wuber gives one")
+		ok(d.W.Drive.GiveRaincheck(id), "control: their Rideshard gives one")
 		w:advance(5)
 		eq(#X.sent(w, P.DRIVER, "WUBER", "V"), 1, "control: it was sent")
 		eq(#r:findText("raincheck", false, true), 0, "nothing on the rider's screen")

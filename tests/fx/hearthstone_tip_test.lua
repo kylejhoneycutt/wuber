@@ -52,7 +52,7 @@ test("fx.hearthstone_tip: adds driver line on cooldown, once per build, skips no
 	r:setItemCooldown(6948, t0, 1800, 1)
 	addDriver(r, "mia", "Mia", "Orgrimmar", 8000, "open")
 
-	local expected = "Wuber: Mia summons to Orgrimmar \194\183 80s"
+	local expected = "Rideshard: Mia summons to Orgrimmar \194\183 80s"
 	local gt = fireItemTooltip(r, 6948)
 	local hits, lines = hasWuberLine(gt, expected)
 	eq(hits, 1, "adds Hearthstone tooltip line: " .. tostring(lines[#lines]))

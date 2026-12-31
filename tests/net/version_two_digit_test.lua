@@ -213,7 +213,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local m = T.driver(w, BOB, {
 			spot = "Orgrimmar",
 			version = "2.9.9",
-			saved = { Wuber = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
+			saved = { Rideshard = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
 		})
 		T.settle(w)
 		w:advance(120)
@@ -251,13 +251,13 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local leader = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
+			saved = { Rideshard = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
 		})
 		local clicker = w:addClient(clickerName, {
 			spot = "Undercity",
 			class = "WARRIOR",
 			faction = "Horde",
-			saved = { Wuber = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
+			saved = { Rideshard = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
 		})
 		w:group({ ANITA, clickerName })
 		T.settle(w)
@@ -302,7 +302,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local a = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
+			saved = { Rideshard = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
 		})
 		T.driver(w, BOB, { spot = "Orgrimmar", version = "2.9.10" })
 		w:group({ ANITA, BOB })

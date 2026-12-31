@@ -41,7 +41,7 @@ return function(T)
 			for _, n in ipairs({ N.ME, N.TWO, N.THREE }) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = n == N.ME and "lock" or others, app = others == "lock" or nil } end
 			end
-			return { Wuber = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
+			return { Rideshard = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
 				caster = me == lead and (o.caster or N.ME) or nil } } } }
 		end
 		local s = { w = w, o = o, crew = {} }
@@ -112,7 +112,7 @@ return function(T)
 	end
 
 	function N.press(s)
-		local b, w = s.me.env.WuberDriveButton, s.w
+		local b, w = s.me.env.RideshardDriveButton, s.w
 		local e = { t = w.time - (s.t0 or w.time), said = s.DR.Plan().title, sub = s.DR.Plan().sub, ready = N.anyReady(s), own = w.rituals and w.rituals[N.ME] and true or false }
 		local plan
 		local clicked = b:GetScript("PostClick")

@@ -1,7 +1,7 @@
-"""Makes and checks VIG proofs (the maintainer's tool; Wuber/Core/Proof.lua is the side that checks them in the game).
+"""Makes and checks VIG proofs (the maintainer's tool; Rideshard/Core/Proof.lua is the side that checks them in the game).
 
     python tools/vig-issue.py new-key --out <file>
-        makes a private key file and prints only the public number, for Mod.PUBLIC in Wuber/Core/Proof.lua. Never writes over a
+        makes a private key file and prints only the public number, for Mod.PUBLIC in Rideshard/Core/Proof.lua. Never writes over a
         file, and never inside a git work tree. Whoever has this file can make proofs: keep it private, and keep a copy of it.
     python tools/vig-issue.py issue --key <file> --serial N --world EU-PvE --name "First Last"
         prints one proof, for the character with exactly this name in that world (its region and ruleset, as Wuber's settings name
@@ -28,11 +28,11 @@ import sys
 import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROOF_LUA = os.path.join("Wuber", "Core", "Proof.lua")
+PROOF_LUA = os.path.join("Rideshard", "Core", "Proof.lua")
 FIXTURE = os.path.join("tests", "fixtures", "vig-proofs.txt")
 BITS, E = 1024, 3
 MAX_SERIAL = 999999
-# the rulesets of Wuber/Core/Base.lua (W.RulesetOf)
+# the rulesets of Rideshard/Core/Base.lua (W.RulesetOf)
 WORLDS = [region + "-" + rule for region in ("EU", "US") for rule in ("PvE", "PvP", "RP", "RPPvP", "HC")]
 # The start of every public number tests/fixtures/vig-proofs.txt ever had. Their private halves lay in temporary folders: none may be
 # released. tests/tools/vig_vectors.py writes no fixture with a key that is not named here; never take one out.
@@ -48,7 +48,7 @@ def stop(text):
     raise SystemExit(1)
 
 
-# --- the name's key: the same answer as W.Key (Wuber/Core/Runtime.lua), byte by byte: only A-Z change case, accents stay ---
+# --- the name's key: the same answer as W.Key (Rideshard/Core/Runtime.lua), byte by byte: only A-Z change case, accents stay ---
 
 def split_name(name):
     if b"-" not in name:
@@ -237,11 +237,11 @@ def release_problem(root):
     """Why this tree may not be released, or None."""
     have, test = public_of(root), test_public(root)
     if have is None:
-        return "Wuber/Core/Proof.lua has no usable public number"
+        return "Rideshard/Core/Proof.lua has no usable public number"
     if test is None:
         return "tests/fixtures/vig-proofs.txt does not name the test key, so it cannot be ruled out"
     if have == test or have.startswith(TEST_KEYS):
-        return "Wuber/Core/Proof.lua still holds the TEST key: put the maintainer's public number in Mod.PUBLIC"
+        return "Rideshard/Core/Proof.lua still holds the TEST key: put the maintainer's public number in Mod.PUBLIC"
     return None
 
 

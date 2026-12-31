@@ -65,7 +65,7 @@ local function oldDriver(w, name, spot)
 end
 
 local DAY = 86400
-local ADVERT = "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver" -- (a driver's Trade line: the rider asks her by whisper)
+local ADVERT = "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver" -- (a driver's Trade line: the rider asks her by whisper)
 
 local function stats(c) return slots(c).status().stats end
 
@@ -141,7 +141,7 @@ test("network cells 2.6.6: a one-slot rider among 2.6.4 drivers keeps her slot f
 	eq(stats(r).oneSlotSwaps, 0, "no swap" .. diag(r))
 	ok(not onOld, "never on WuberNet (" .. select(2, ours(r)) .. ")")
 	ok(inName(r, chan(r).Name(1)), "still on her faction name (" .. select(2, ours(r)) .. ")")
-	ok(most <= 1, "never two Wuber names in one slot's room (" .. most .. ")")
+	ok(most <= 1, "never two Rideshard names in one slot's room (" .. most .. ")")
 	T.clean(w)
 end)
 
@@ -213,7 +213,7 @@ test("network cells 2.6.6: a leave due in a fight waits for it and goes exactly 
 	eq(#logTimes(r, "leave", "wuberrideh"), 1, "left the moment the fight ended" .. diag(r))
 	w:advance(20)
 	eq(#logTimes(r, "leave", "wuberrideh"), 1, "and only once" .. diag(r))
-	eq((ours(r)), 0, "out of every Wuber name (" .. select(2, ours(r)) .. ")")
+	eq((ours(r)), 0, "out of every Rideshard name (" .. select(2, ours(r)) .. ")")
 	T.clean(w)
 end)
 
@@ -281,7 +281,7 @@ test("network cells 2.6.6: a driver takes no look at WuberNet, also when her wor
 	end
 	eq(stays, 0, "no look at WuberNet" .. diag(d))
 	eq(sentOld, 0, "nothing sent there")
-	ok(most <= 2, "never a third Wuber name (" .. most .. ")")
+	ok(most <= 2, "never a third Rideshard name (" .. most .. ")")
 	eq(slots(d).status().stats.driverLooks, 0, "no look counted")
 	eq(without, 0, "seconds without NEXT after the first 20")
 	ok(not fOn, "nor a driver whose world never heard a 2.6.4 client")
@@ -314,7 +314,7 @@ test("network cells 2.6.6: a rider with no free slot among 14 2.6.4 drivers list
 	end
 	local n = 0
 	for i = 1, #OLD_NAMES do if lists(r, OLD_NAMES[i]) then n = n + 1 end end
-	eq(ours(r), 0, "no Wuber name (no free slot)")
+	eq(ours(r), 0, "no Rideshard name (no free slot)")
 	ok(all ~= nil, "she lists all " .. #OLD_NAMES .. " within 120 s (" .. n .. "; home " .. tostring(r.W.Mod("Net.RingRider").home()) .. ")")
 	T.clean(w)
 end)

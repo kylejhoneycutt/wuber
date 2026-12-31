@@ -21,7 +21,7 @@ end)
 
 T.test("pr-scope small: one file that is not small makes the whole branch not small", function()
 	for _, line in ipairs({
-		"M\tWuber/Core/Base.lua", "M\tWuber/README.md", "M\t.github/workflows/ci.yml", "M\tAGENTS.md", "M\tCONTRIBUTING.md",
+		"M\tRideshard/Core/Base.lua", "M\tRideshard/README.md", "M\t.github/workflows/ci.yml", "M\tAGENTS.md", "M\tCONTRIBUTING.md",
 		"M\tCLAUDE.md", "M\tscrub-patterns.public.txt", "M\ttools/pr-checks.sh", "M\ttools/quick-check.sh", "M\ttools/ci-shard.sh",
 		"M\ttools/suite-par.sh", "M\ttools/check.lua", "M\ttools/pr-scope.lua", "M\ttools/pr-gate-check.py", "M\ttools/arch-guard.lua",
 		"M\ttools/unwrap-check.py", "M\ttools/click-ratchet.lua", "M\ttools/globals-baseline.txt", "M\ttools/i18n/i18n.lua",
@@ -50,7 +50,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wuber-prsmall-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/rideshard-prsmall-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -73,9 +73,9 @@ local function put(path, text)
 	if path:match("%.sh$") then sh('chmod +x "' .. path .. '"') end
 end
 local function tree()
-	local d = tmpbase() .. "/wuber-prsmall-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/Wuber" "' .. d .. '/tests/mutation" "' .. d .. '/tools" "' .. d .. '/docs" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
-	put(d .. "/Wuber/a.lua", "return 1\n")
+	local d = tmpbase() .. "/rideshard-prsmall-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Rideshard" "' .. d .. '/tests/mutation" "' .. d .. '/tools" "' .. d .. '/docs" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
+	put(d .. "/Rideshard/a.lua", "return 1\n")
 	put(d .. "/docs/a.md", "a\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true }\n")
@@ -103,7 +103,7 @@ end)
 
 T.test("pr-checks small: --mode small on an addon change is refused, --plan says small", function()
 	local d = tree()
-	put(d .. "/Wuber/a.lua", "return 2\n")
+	put(d .. "/Rideshard/a.lua", "return 2\n")
 	local out = checks(d, "--mode small")
 	ok(out:find("REFUSED --mode small", 1, true), out)
 	ok(out:find("exit=2", 1, true), out)

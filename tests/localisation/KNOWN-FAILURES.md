@@ -48,16 +48,16 @@ from the language, not the shape. The one enUS failure (money-words) is English-
 
 ## Why each check fails (one line per check; the per-locale "got:" values are in known_failures.lua)
 
-- **advert-general-only** (koKR): W.ChannelBase (Wuber/Net/Outreach.lua:78-84) reads only English channel names, so the local General channel is not an advert channel: the player is told to join General while in it (the German player's report).
-- **driver-adtargets** (esES): DR.AdTargets (Wuber/Drive/Service.lua) picks channels by W.ChannelBase, English names only.
-- **channel-base-general** (koKR): W.ChannelBase (Wuber/Net/Outreach.lua:83) takes the first ASCII word: a local name is not mapped to 'general' (accented or non-Latin letters even cut it short).
-- **channel-base-localdefense** (zhCN, zhTW, ruRU, koKR): W.ChannelBase (Wuber/Net/Outreach.lua:83): the local LocalDefense name is not mapped to 'localdefense'.
-- **channel-base-lookingforgroup** (esES): W.ChannelBase (Wuber/Net/Outreach.lua:83): the local LookingForGroup name is not mapped to 'lookingforgroup'.
-- **channel-base-services** (esES, esMX, ptBR, zhCN, zhTW, ruRU): W.ChannelBase (Wuber/Net/Outreach.lua:82) knows only the English 'Trade (Services)'.
-- **buyer-watch-trade** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Wuber/Drive/Queue.lua:646-656) matches the channel name against the English words of watchChannels (Wuber/Drive/Core.lua:78): a driver hears no buyers in the local Trade channel.
-- **buyer-watch-lfg** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Wuber/Drive/Queue.lua:646-656) matches English words only: a driver hears no buyers in the local LookingForGroup channel.
-- **money-symbols** (frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Wuber/Core/Runtime.lua:320-339) reads only the letters g, s and c, not the client's own coin letters.
-- **money-words** (enUS, deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Wuber/Core/Runtime.lua:320-339) reads only g/s/c letters, not the coin words of GOLD_AMOUNT (in English either).
+- **advert-general-only** (koKR): W.ChannelBase (Rideshard/Net/Outreach.lua:78-84) reads only English channel names, so the local General channel is not an advert channel: the player is told to join General while in it (the German player's report).
+- **driver-adtargets** (esES): DR.AdTargets (Rideshard/Drive/Service.lua) picks channels by W.ChannelBase, English names only.
+- **channel-base-general** (koKR): W.ChannelBase (Rideshard/Net/Outreach.lua:83) takes the first ASCII word: a local name is not mapped to 'general' (accented or non-Latin letters even cut it short).
+- **channel-base-localdefense** (zhCN, zhTW, ruRU, koKR): W.ChannelBase (Rideshard/Net/Outreach.lua:83): the local LocalDefense name is not mapped to 'localdefense'.
+- **channel-base-lookingforgroup** (esES): W.ChannelBase (Rideshard/Net/Outreach.lua:83): the local LookingForGroup name is not mapped to 'lookingforgroup'.
+- **channel-base-services** (esES, esMX, ptBR, zhCN, zhTW, ruRU): W.ChannelBase (Rideshard/Net/Outreach.lua:82) knows only the English 'Trade (Services)'.
+- **buyer-watch-trade** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Rideshard/Drive/Queue.lua:646-656) matches the channel name against the English words of watchChannels (Rideshard/Drive/Core.lua:78): a driver hears no buyers in the local Trade channel.
+- **buyer-watch-lfg** (deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): DR.Market (Rideshard/Drive/Queue.lua:646-656) matches English words only: a driver hears no buyers in the local LookingForGroup channel.
+- **money-symbols** (frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Rideshard/Core/Runtime.lua:320-339) reads only the letters g, s and c, not the client's own coin letters.
+- **money-words** (enUS, deDE, frFR, esES, esMX, ptBR, zhCN, zhTW, ruRU, koKR): W.ParseMoney (Rideshard/Core/Runtime.lua:320-339) reads only g/s/c letters, not the coin words of GOLD_AMOUNT (in English either).
 
 ## Guards (pass on every locale today)
 - **fake-client**: the fake itself plays each client (GetLocale, channel names, class name, globals, zone text).

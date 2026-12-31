@@ -36,7 +36,7 @@ local function scene(opts)
 		local crew = {}
 		for _, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		c[me] = w:addClient(me, { spot = "Undercity", class = "WARLOCK", shards = 10,
-			saved = { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
+			saved = { Rideshard = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
 	end
 	local group = {}
 	for i, n in ipairs(names) do group[i] = n end

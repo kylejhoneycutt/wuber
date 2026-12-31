@@ -243,7 +243,7 @@ local function ridePoll(c)
 	local W = W_()
 	local r = W and W.ride
 	if (type(r) ~= "table" or str(r.id) ~= c.data.id) and now() - (c.data.since or c.at) > C.LET_GO then
-		return "skip", "Wuber let the ride go at " .. tostring(c.data.state) .. " (a /reload?)"
+		return "skip", "Rideshard let the ride go at " .. tostring(c.data.state) .. " (a /reload?)"
 	end
 end
 
@@ -263,7 +263,7 @@ local function rideSeen(r, state)
 	elseif state == "failed" then
 		close(c, "fail", "the ride failed" .. (str(r.reason) and (": " .. r.reason) or ""))
 	elseif RIDE_SKIP[state] then
-		close(c, "skip", RIDE_SKIP[state] .. " (not Wuber's doing)")
+		close(c, "skip", RIDE_SKIP[state] .. " (not Rideshard's doing)")
 	end
 end
 
@@ -362,7 +362,7 @@ local function tradePoll(c)
 	local delta = m - t.money
 	if delta > 0 then
 		for _, p in ipairs(PV.paid) do
-			if p.at >= t.at and p.key == t.key then return "pass", "got " .. money(delta) .. " from " .. t.who .. "; Wuber marked them paid" end
+			if p.at >= t.at and p.key == t.key then return "pass", "got " .. money(delta) .. " from " .. t.who .. "; Rideshard marked them paid" end
 		end
 	elseif delta < 0 and t.ride then
 		local W = W_()
@@ -379,10 +379,10 @@ local function tradeLate(c)
 	local delta = (m and t.money) and (m - t.money) or 0
 	if delta == 0 then return "skip", "no gold changed hands with " .. t.who end
 	if delta > 0 then
-		if t.cust then return "fail", "got " .. money(delta) .. " from " .. t.who .. " (a customer); Wuber didn't mark them paid" end
+		if t.cust then return "fail", "got " .. money(delta) .. " from " .. t.who .. " (a customer); Rideshard didn't mark them paid" end
 		return "skip", "got " .. money(delta) .. " from " .. t.who .. ", not a customer here"
 	end
-	if t.ride then return "fail", "paid " .. money(-delta) .. " to " .. t.who .. "; Wuber's ride doesn't count it" end
+	if t.ride then return "fail", "paid " .. money(-delta) .. " to " .. t.who .. "; Rideshard's ride doesn't count it" end
 	return "skip", "paid " .. money(-delta) .. " to " .. t.who .. ", not this ride's driver"
 end
 
@@ -450,7 +450,7 @@ end
 local hooked = false
 local function hookBig()
 	if hooked or L.InCombat() then return hooked end
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	if type(b) ~= "table" or not fn(b, "HookScript") then return false end
 	hooked = pcall(b.HookScript, b, "PreClick", function(self, button, down)
 		local ok, err = pcall(onBigClick, self, button, down)
@@ -467,11 +467,11 @@ end
 
 local function portalPoll(c)
 	local h = helped()
-	if h then return "pass", "Wuber counted the click for " .. tostring(h.name) end
-	if PV.helpAt and PV.helpAt >= c.at then return "pass", "Wuber counted the click (HELP)" end
+	if h then return "pass", "Rideshard counted the click for " .. tostring(h.name) end
+	if PV.helpAt and PV.helpAt >= c.at then return "pass", "Rideshard counted the click (HELP)" end
 end
 
-local function portalLate(c) return "fail", "this window clicked " .. tostring(c.subject) .. "'s portal (a channel started); Wuber didn't count it" end
+local function portalLate(c) return "fail", "this window clicked " .. tostring(c.subject) .. "'s portal (a channel started); Rideshard didn't count it" end
 
 local function onChannel(unit, _, spellID)
 	if plain(unit) ~= "player" or not active() then return end
@@ -531,12 +531,12 @@ local function crewPoll(c)
 	local DR = DR_()
 	local peer = DR and type(DR.peers) == "table" and DR.peers[c.data.key]
 	if type(peer) == "table" and (num(peer.at) or 0) >= c.at - 5 then
-		return "pass", "heard " .. tostring(c.subject) .. "'s Wuber (" .. tostring(peer.version or "?") .. ")"
+		return "pass", "heard " .. tostring(c.subject) .. "'s Rideshard (" .. tostring(peer.version or "?") .. ")"
 	end
 	if not PV.inGroup[c.data.key] then return "skip", "left the group first" end
 end
 
-local function crewLate(c) return "fail", "no word from " .. tostring(c.subject) .. "'s Wuber in " .. C.CREW_WAIT .. " s (crew sync)" end
+local function crewLate(c) return "fail", "no word from " .. tostring(c.subject) .. "'s Rideshard in " .. C.CREW_WAIT .. " s (crew sync)" end
 
 local function onRoster()
 	local keys = groupKeys()
@@ -578,12 +578,12 @@ local LOG_KINDS = { block = true, werr = true, err = true, laberr = true }
 -- An error's subject and verdict: Wuber's own fails; the lab's and other addons' are only looked at.
 local function errorSubject(text)
 	local name = L.ErrorAddon(text)
-	if name == "Wuber" then return "Wuber", "fail" end
+	if name == "Rideshard" then return "Rideshard", "fail" end
 	if name == "WuberLab" then return "the lab", "look" end
 	if name then return "other addon: " .. name, "look" end
 	-- no path at all: a mention of Wuber (not the lab) still counts as Wuber's
 	local own = (text:match("^(.-) @ ") or text):gsub("WuberLab", "")
-	if own:find("Wuber", 1, true) then return "Wuber", "fail" end
+	if own:find("Rideshard", 1, true) then return "Rideshard", "fail" end
 	return "another addon", "look"
 end
 
@@ -591,9 +591,9 @@ local function onLogLine(kind, text)
 	if not isOn() or not LOG_KINDS[kind] then return end
 	text = tostring(text or "")
 	if kind == "block" then
-		result("blocked", text:match("addon=(%S+)") or "Wuber", "fail", text)
+		result("blocked", text:match("addon=(%S+)") or "Rideshard", "fail", text)
 	elseif kind == "werr" then
-		result("error", "Wuber", "fail", text)
+		result("error", "Rideshard", "fail", text)
 	elseif kind == "err" then
 		local subject, r = errorSubject(text)
 		result("error", subject, r, text)
@@ -707,7 +707,7 @@ local function tourWhyNot(t)
 	if not C.TOUR_ROLES[L.Role and L.Role() or "other"] then return "not on this window (" .. tostring(L.Role and L.Role()) .. "): the rider's window takes it" end
 	local p = pdb()
 	local rec = p and p.tours[L.RunWuberVersion()]
-	if type(rec) == "table" and rec.done then return "already done for Wuber " .. L.RunWuberVersion() end
+	if type(rec) == "table" and rec.done then return "already done for Rideshard " .. L.RunWuberVersion() end
 	if PV.tries >= C.TOUR_TRIES then return "tried " .. PV.tries .. " times this session" end
 	if PV.lastTry and t - PV.lastTry < C.TOUR_GAP then return "tried a moment ago" end
 	if plain(call(rawget(_G, "IsResting"))) ~= true then return "not in a city" end
@@ -736,7 +736,7 @@ local function tourStart(t)
 	p.tours[ver] = rec
 	if not ok then
 		L.PhotoRealEvent = nil
-		return result("tour", "Wuber " .. ver, "fail", "the tour didn't start")
+		return result("tour", "Rideshard " .. ver, "fail", "the tour didn't start")
 	end
 	PV.tourMine = { at = t, ver = ver }
 	L.Log("passive", "photo tour started by itself (idle " .. math.floor(t - PV.lastInput) .. " s in a city)")
@@ -757,13 +757,13 @@ local function tourEnded(t)
 	PV.lastInput = math.max(PV.lastInput, t)
 	if rec.done then
 		local missed = #(lt.missed or {}) + #(lt.skipped or {})
-		return result("tour", "Wuber " .. mine.ver, "pass", shots .. " of " .. planned .. " screenshots" .. (missed > 0 and (", " .. missed .. " screens skipped or missed") or ""))
+		return result("tour", "Rideshard " .. mine.ver, "pass", shots .. " of " .. planned .. " screenshots" .. (missed > 0 and (", " .. missed .. " screens skipped or missed") or ""))
 	end
-	if shots == 0 and not lt.reason then return result("tour", "Wuber " .. mine.ver, "fail", "no screenshots") end
+	if shots == 0 and not lt.reason then return result("tour", "Rideshard " .. mine.ver, "fail", "no screenshots") end
 	if L.PHOTO_CLICK_ONLY and lt.reason == L.PHOTO_CLICK_ONLY then
-		return result("tour", "Wuber " .. mine.ver, "skip", L.PHOTO_CLICK_ONLY .. " (after " .. shots .. " of " .. planned .. " shots): passive play won't try it again; take it by hand with /lab tour")
+		return result("tour", "Rideshard " .. mine.ver, "skip", L.PHOTO_CLICK_ONLY .. " (after " .. shots .. " of " .. planned .. " shots): passive play won't try it again; take it by hand with /lab tour")
 	end
-	result("tour", "Wuber " .. mine.ver, "skip", "stopped (" .. tostring(lt.reason) .. ") after " .. shots .. " of " .. planned .. " shots; it tries again when idle")
+	result("tour", "Rideshard " .. mine.ver, "skip", "stopped (" .. tostring(lt.reason) .. ") after " .. shots .. " of " .. planned .. " shots; it tries again when idle")
 end
 
 local function idleTour(t)
@@ -929,7 +929,7 @@ function L.PassiveStatus()
 	return ("passive play is on. This session: %d passed, %d failed, %d skipped, %d to look at; %d being watched. Idle %d s. Photo tour: %s."):format(
 		s.pass or 0, s.fail or 0, s.skip or 0, s.look or 0, (function() local n = 0 for _ in pairs(PV.open) do n = n + 1 end return n end)(),
 		math.floor(t - PV.lastInput),
-		(type(rec) == "table" and rec.done) and ("done for Wuber " .. L.RunWuberVersion())
+		(type(rec) == "table" and rec.done) and ("done for Rideshard " .. L.RunWuberVersion())
 			or (why and ("waits (" .. why .. ")") or ("after " .. C.IDLE .. " s idle")))
 end
 
@@ -958,7 +958,7 @@ function L.PassiveSlash(rest)
 	local a = (str(rest) or ""):lower()
 	if a == "on" then
 		L.PassiveSet(true)
-		L.Say("passive play on: play as usual; the lab checks what Wuber does and saves it (log out or /reload, then tell the person running the test \"done\")")
+		L.Say("passive play on: play as usual; the lab checks what Rideshard does and saves it (log out or /reload, then tell the person running the test \"done\")")
 	elseif a == "off" then
 		L.PassiveSet(false)
 		L.Say("passive play off")

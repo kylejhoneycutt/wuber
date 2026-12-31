@@ -40,7 +40,7 @@ local function near(a, b, what)
 end
 
 local function windowShown(r)
-	local f = r.env.WuberFrame
+	local f = r.env.RideshardFrame
 	return f ~= nil and f:IsShown() == true
 end
 
@@ -106,7 +106,7 @@ test("ui.map.map: the tag counts one driver to the place and shows the cheapest 
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.map: BookPlace refuses anything that is not a place; a plain name still opens Wuber", function()
+test("ui.map.map: BookPlace refuses anything that is not a place; a plain name still opens Rideshard", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
@@ -117,12 +117,12 @@ test("ui.map.map: BookPlace refuses anything that is not a place; a plain name s
 	ok(not windowShown(r), "nothing opened")
 	eq(M.BookPlace("Orgrimmar"), true, "a place typed as a name")
 	w:advance(2)
-	ok(windowShown(r), "Wuber is open")
+	ok(windowShown(r), "Rideshard is open")
 	T.clean(w)
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.map: BookPlace in combat does nothing (Leave combat first); out of combat it opens Wuber", function()
+test("ui.map.map: BookPlace in combat does nothing (Leave combat first); out of combat it opens Rideshard", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
@@ -130,11 +130,11 @@ test("ui.map.map: BookPlace in combat does nothing (Leave combat first); out of 
 	w:enterCombat(r)
 	eq(M.BookPlace({ name = "Orgrimmar" }), false, "refused in combat")
 	w:advance(1)
-	ok(not windowShown(r), "Wuber stayed shut")
+	ok(not windowShown(r), "Rideshard stayed shut")
 	w:leaveCombat(r)
 	eq(M.BookPlace({ name = "Orgrimmar" }), true, "allowed again")
 	w:advance(2)
-	ok(windowShown(r), "Wuber opened")
+	ok(windowShown(r), "Rideshard opened")
 	T.clean(w)
 end)
 
@@ -157,9 +157,9 @@ test("ui.map.map: no place under the cursor with the map shut, off the map, or p
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.map: Wuber hooks no click on the map: a plain, Ctrl or right click never opens it (Ctrl-click is the game's own pin)", function()
+test("ui.map.map: Rideshard hooks no click on the map: a plain, Ctrl or right click never opens it (Ctrl-click is the game's own pin)", function()
 	local w, r, wm = cityMap()
-	ok(not windowShown(r), "control: Wuber starts shut")
+	ok(not windowShown(r), "control: Rideshard starts shut")
 	local sc = wm.ScrollContainer
 	for _, ctrl in ipairs({ false, true }) do
 		for _, button in ipairs({ "LeftButton", "RightButton" }) do
@@ -170,14 +170,14 @@ test("ui.map.map: Wuber hooks no click on the map: a plain, Ctrl or right click 
 			end
 			r.mods.ctrl = false
 			w:advance(1)
-			ok(not windowShown(r), (ctrl and "Ctrl + " or "") .. button .. " leaves Wuber shut")
+			ok(not windowShown(r), (ctrl and "Ctrl + " or "") .. button .. " leaves Rideshard shut")
 		end
 	end
 	T.clean(w)
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.map.map: the corner Ride here button names the place, stays 2 s after the cursor leaves, then goes; its click opens Wuber", function()
+test("ui.map.map: the corner Ride here button names the place, stays 2 s after the cursor leaves, then goes; its click opens Rideshard", function()
 	local w, r, wm = cityMap()
 	local M = r.W.Map
 	w:advance(1) -- the 10 Hz tick runs UpdateHover
@@ -191,10 +191,10 @@ test("ui.map.map: the corner Ride here button names the place, stays 2 s after t
 	r.mouseOver = wm.ScrollContainer
 	w:advance(0.5)
 	M.UpdateHover()
-	ok(not windowShown(r), "control: Wuber still shut")
+	ok(not windowShown(r), "control: Rideshard still shut")
 	r:clickText("Ride here: Orgrimmar") -- exact text of the button (Map.lua UpdateHover)
 	w:advance(2)
-	ok(windowShown(r), "the button opens Wuber")
+	ok(windowShown(r), "the button opens Rideshard")
 	T.clean(w)
 end)
 
@@ -209,7 +209,7 @@ test("ui.map.map: pins show for an online driver; SetShown(false) clears pins an
 	eq(M.focus, "bob stone", "the driver ShowDriver showed is the focus")
 	ok(shownPins(r) >= 1, "Bob's pin is drawn")
 	eq(r.W.Mod("UI.Map.Base").pins[1].key, r.W.drivers["bob stone"].key, "pin 1 is Bob")
-	ok(M.OnlyPill() and M.OnlyPill():IsShown(), "the Wuber-only pill shows with the pins")
+	ok(M.OnlyPill() and M.OnlyPill():IsShown(), "the Rideshard-only pill shows with the pins")
 	M.SetShown(false)
 	eq(r.W.db.mapPins, false, "saved off")
 	eq(fired, "mapPins", "SETTINGS fired with mapPins")

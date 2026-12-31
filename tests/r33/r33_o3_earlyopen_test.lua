@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 -- must not say "Wuber can't send messages". 2.6.5: a join that keeps failing no longer says so either (whispers still
 -- carry the network: tests/net/network_means_whisper_265_test.lua); only an account that can't send addon messages does.
 
-local LINE = "Wuber can't send messages right now"
+local LINE = "Rideshard can't send messages right now"
 
 local function has(r)
 	for _, s in ipairs(r:visibleTexts()) do
@@ -17,7 +17,7 @@ end
 test("r33 o3: Home opened just after login does not say it cannot reach the network", function()
 	local w = T.newWorld({ joinFails = true })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
-	r:slash("/wuber")
+	r:slash("/rideshard")
 	w:advance(2)
 	ok(not has(r), "no alarm in the first seconds")
 	w:advance(30)

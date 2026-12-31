@@ -101,21 +101,21 @@ function C.analyse(list, helpers)
 		end
 	end
 	if #own == 0 then
-		add(false, "Wuber has no channel of its own joined. Open Wuber's Ride or Drive screen, wait a minute and press this again.")
+		add(false, "Rideshard has no channel of its own joined. Open Rideshard's Ride or Drive screen, wait a minute and press this again.")
 	elseif early then
-		add(false, "Wuber's channel " .. (bare(early.name) or "?") .. " is number " .. early.n .. ", before the game's own (up to " .. top ..
+		add(false, "Rideshard's channel " .. (bare(early.name) or "?") .. " is number " .. early.n .. ", before the game's own (up to " .. top ..
 			"). Log out fully and in again; if it stays first, tell Claude.")
 	else
 		local names = {}
 		for _, e in ipairs(own) do names[#names + 1] = (bare(e.name) or "?") .. " " .. e.n end
-		add(true, "Wuber's own channel is joined, after them: " .. table.concat(names, ", ") .. ".")
+		add(true, "Rideshard's own channel is joined, after them: " .. table.concat(names, ", ") .. ".")
 	end
 
 	-- 3. not on WuberNet
 	if wubernet then
-		add(false, "Wuber is on WuberNet (number " .. wubernet.n .. "), the old channel. This version should be off it. Tell Claude.")
+		add(false, "Rideshard is on WuberNet (number " .. wubernet.n .. "), the old channel. This version should be off it. Tell Claude.")
 	else
-		add(true, "Wuber is not on WuberNet.")
+		add(true, "Rideshard is not on WuberNet.")
 	end
 
 	-- 4. no test channel left joined

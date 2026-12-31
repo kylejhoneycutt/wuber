@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-test("gaps 300: the fee typed into the Wuber Eats console is saved, a word that is no money changes nothing, and a fight refuses it", function()
+test("gaps 300: the fee typed into the Rideshard Eats console is saved, a word that is no money changes nothing, and a fight refuses it", function()
 	local w = T.newWorld()
 	local m = T.rider(w, "Mia Mage", { class = "MAGE" })
 	T.settle(w)

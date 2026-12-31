@@ -44,7 +44,7 @@ local function neverOnOld(w, c, secs, what)
 	local function look()
 		if not bad and c.W.CHANNEL == "WuberNet" then bad = string.format("%s: W.CHANNEL is WuberNet at %.1f s (%s)", what, w.time, describe(c)) end
 		local i, old = c.W.ChannelIndex(), indexIn(c, "WuberNet")
-		if not bad and i and old and i == old then bad = string.format("%s: Wuber's channel number is WuberNet's /%d (%s)", what, old, describe(c)) end
+		if not bad and i and old and i == old then bad = string.format("%s: Rideshard's channel number is WuberNet's /%d (%s)", what, old, describe(c)) end
 	end
 	look()
 	local stop = w.time + secs
@@ -78,7 +78,7 @@ test("faction channel 273: a driver who opens after a /reload speaks on the fact
 	T.goOnline(d2)
 	neverOnOld(w, d2, 60, "open driver after the /reload")
 	ok(d2.W.OnNetwork(), "on the network (" .. describe(d2) .. ")")
-	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number Wuber speaks on is the faction name's")
+	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number Rideshard speaks on is the faction name's")
 	T.clean(w)
 end)
 

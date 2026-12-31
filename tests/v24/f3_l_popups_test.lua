@@ -15,7 +15,7 @@ test("v24 f3l: the crew offer holds a very long service line whole; the card gro
 	local UI = wub.W.UI
 	ok(UI.CrewOffer("Anaid-Realm", SERVICE), "the offer shows")
 	w:advance(2)
-	local f = wub.env.WuberCrewOffer
+	local f = wub.env.RideshardCrewOffer
 	ok(f and f:IsShown(), "the card is up")
 	ok(f.text:GetText():find(SERVICE, 1, true), "the text is whole")
 	local tr = H.truncation(f.text, true)
@@ -35,6 +35,6 @@ test("v24 f3l: a real crew offer keeps its size (168 high)", function()
 	w:advance(5)
 	wub.W.UI.CrewOffer("Anaid-Realm", "Orgrimmar to Stormwind")
 	w:advance(2)
-	eq(wub.env.WuberCrewOffer:GetHeight(), 168, "unchanged height")
+	eq(wub.env.RideshardCrewOffer:GetHeight(), 168, "unchanged height")
 	T.clean(w)
 end)

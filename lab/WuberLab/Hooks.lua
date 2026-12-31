@@ -3,7 +3,7 @@
 --     actions, Wuber's addon messages in and out
 --   * Wuber: every internal event (W.Fire), the rider's ride stage by stage with durations,
 --     errors (W.Error), W.Try results, requests, payments, the window, tooltips, the map
---   * Ritual Rides: the Wuber provider calls, WuberAPI calls, its log calls, customer states
+--   * Ritual Rides: the Wuber provider calls, RideshardAPI calls, its log calls, customer states
 --   * client probes the code review asked for (raw inviter names, UnitName returns, protected
 --     calls and the trade state, the summon box after accepting, channel joins, the font)
 -- Every hook calls the original and returns its results unchanged.
@@ -242,7 +242,7 @@ local scanTruncated
 -- says is truncated ("..."), logged once per text (FontString:IsTruncated, when the client has it).
 local truncSeen, truncCount = {}, 0
 scanTruncated = function()
-	local win = _G.WuberFrame
+	local win = _G.RideshardFrame
 	if not win or truncCount >= 60 then return end
 	local okShown, shown = pcall(win.IsVisible, win)
 	if not okShown or shown ~= true then return end
@@ -510,7 +510,7 @@ local function onFire(name, ...)
 end
 
 ---------------------------------------------------------------------------
--- Ritual Rides' provider (wrapped where Wuber keeps it) and WuberAPI
+-- Ritual Rides' provider (wrapped where Wuber keeps it) and RideshardAPI
 ---------------------------------------------------------------------------
 
 local drvRides = {} -- driver side: [rideId] = { start, at }
@@ -753,7 +753,7 @@ local function wrapWuber(W)
 		end)
 	end
 	wrapUI(W)
-	wrapAPI(rawget(_G, "WuberAPI"))
+	wrapAPI(rawget(_G, "RideshardAPI"))
 end
 
 local function wrapRR(RR)
@@ -835,7 +835,7 @@ end
 function L.RunSelfTest(source)
 	local W = L.W()
 	if not W or type(W.SelfTest) ~= "function" then
-		L.Log("self", "[" .. tostring(source) .. "] Wuber isn't loaded")
+		L.Log("self", "[" .. tostring(source) .. "] Rideshard isn't loaded")
 		return nil
 	end
 	L.inOwnSelfTest = true
@@ -850,7 +850,7 @@ function L.RunSelfTest(source)
 end
 
 ---------------------------------------------------------------------------
--- The big button (WuberDriveButton): every click, what it held and what it noted
+-- The big button (RideshardDriveButton): every click, what it held and what it noted
 ---------------------------------------------------------------------------
 -- (the author 18 Nov: a raid-summon click "did nothing" and the log could not say whether the button
 -- got the click at all.) PreClick (after Wuber's own, so the plan is the one this click runs):
@@ -880,7 +880,7 @@ local function buttonWhere(b)
 	local W = L.W()
 	local B = W and W.Drive and W.Drive.Button
 	local docked = type(B) == "table" and call(B.Docked) == true
-	return (docked and "docked " or "floating ") .. placeOf(b) .. ", window " .. placeOf(rawget(_G, "WuberFrame"))
+	return (docked and "docked " or "floating ") .. placeOf(b) .. ", window " .. placeOf(rawget(_G, "RideshardFrame"))
 end
 
 local clickMarks -- the marks of the click under way (PreClick -> PostClick)
@@ -903,7 +903,7 @@ local bigHooked
 local function hookBigButton()
 	if bigHooked then return true end
 	if L.InCombat() then return false end -- (a secure button: never touched in combat)
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	if type(b) ~= "table" or type(b.HookScript) ~= "function" then return false end
 	local okPre = pcall(b.HookScript, b, "PreClick", function(self, _, down)
 		if down then return end
@@ -929,7 +929,7 @@ local function hookSlot()
 	local slot = type(D) == "table" and type(D.ui) == "table" and type(D.ui.console) == "table" and D.ui.console.slot
 	if type(slot) ~= "table" or type(slot.HookScript) ~= "function" then return false end
 	slotHooked = pcall(slot.HookScript, slot, "OnMouseDown", function()
-		local b = rawget(_G, "WuberDriveButton")
+		local b = rawget(_G, "RideshardDriveButton")
 		L.Log("click", "MISSED: the click fell on the slot under the big button, not on the button (" .. buttonWhere(b) .. ", slot " .. placeOf(slot) .. ")")
 		L.Signal("big_missed")
 	end)
@@ -950,7 +950,7 @@ L.OnLogin(function()
 end)
 
 local function hookMinimap()
-	local b = rawget(_G, "WuberMinimapButton")
+	local b = rawget(_G, "RideshardMinimapButton")
 	if type(b) ~= "table" or b.wuberLabHooked or type(b.HookScript) ~= "function" then return b ~= nil end
 	b.wuberLabHooked = true
 	pcall(b.HookScript, b, "OnClick", function(_, button)
@@ -984,7 +984,7 @@ local function perf()
 		local A = type(C_AddOns) == "table" and C_AddOns or {}
 		call(UpdateAddOnMemoryUsage or A.UpdateAddOnMemoryUsage)
 		local get = GetAddOnMemoryUsage or A.GetAddOnMemoryUsage
-		mem, labMem = num(call(get, "Wuber")), num(call(get, L.ADDON))
+		mem, labMem = num(call(get, "Rideshard")), num(call(get, L.ADDON))
 	end
 	L.Log("perf", ("fps=%s wuberKB=%s labKB=%s"):format(fps and ("%.1f"):format(fps) or "?", mem and ("%.0f"):format(mem) or "?",
 		labMem and ("%.0f"):format(labMem) or "?"))
@@ -1013,7 +1013,7 @@ L.OnLogin(function()
 		L.After(8, function() L.RunSelfTest("login") end)
 		L.After(3, fontProbe)
 	else
-		L.Log("login", "Wuber is not loaded: only game events are logged")
+		L.Log("login", "Rideshard is not loaded: only game events are logged")
 	end
 	noteChannels("login")
 	L.After(12, function() noteChannels("login+12s") end)

@@ -13,11 +13,11 @@
 #      be the tree main gets), no tag v<x.y.z> yet, and the release texts are committed: release/CHANGELOG-<x.y.z>.md and
 #      docs/release-notes-<x.y.z>.md. And nothing open says hold (tools/release-holds.py: a review with "Verdict: hold" for this version
 #      without a "Hold lifted:" line, in WUBER_HOLD_DIR / git config wuber.holdDir or release/, or an open pull request into this
-#      branch). It is asked again just before READY and at the start of --ship. And Wuber/Core/Proof.lua holds the maintainer's public
+#      branch). It is asked again just before READY and at the start of --ship. And Rideshard/Core/Proof.lua holds the maintainer's public
 #      number, not the test key (tools/vig-issue.py release-check).
-#      Then the current Pioneer Drivers (tools/pioneer-list.py: Wuber/Core/PioneerList.lua from the service, every name checked), one
+#      Then the current Pioneer Drivers (tools/pioneer-list.py: Rideshard/Core/PioneerList.lua from the service, every name checked), one
 #      commit when the list changed. No answer, or an odd one: the list of the last release stays, it says so, and the release goes on.
-#   2. the version bump: ## Version in every Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, one commit "Release <x.y.z>: set the
+#   2. the version bump: ## Version in every Rideshard/*.toc and W.VERSION in Rideshard/Core/Base.lua, one commit "Release <x.y.z>: set the
 #      version" (none when they already say it). That commit is the release commit; nothing is committed after it.
 #   3. ONE push of the branch and ONE release pull request into main (opened, or its text updated). Its text carries the line
 #      "release-gate: running on <commit>", which tools/pr-gate-check.py accepts for a release/<x.y.z> branch.
@@ -77,17 +77,17 @@ START_WAIT="${RELEASE_START_WAIT:-900}"
 branch="release/$ver"
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "release: run it inside the repository"; exit 2; }
 cd "$top" || exit 2
-[ -n "$out" ] || out="$(cd .. && pwd)/wuber-release/$ver"
-lock="${WUBER_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/wuber-suite-lock}"
+[ -n "$out" ] || out="$(cd .. && pwd)/rideshard-release/$ver"
+lock="${WUBER_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/rideshard-suite-lock}"
 gate_line="WUBER_SUITE_LOCK=$lock bash tools/pr-checks.sh . --wide${private:+ --private <private list>}"
 [ -n "$RELEASE_GATE" ] && gate_line="$RELEASE_GATE (RELEASE_GATE)"
 
 if [ "$plan" = 1 ]; then
   if [ "$ship" = 0 ]; then
     say "plan prepare $ver on $branch (out: $out)"
-    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Wuber/Core/Proof.lua"
-    say "plan 1b the current Pioneer Drivers into Wuber/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
-    say "plan 2 bump: ## Version $ver in Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
+    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Rideshard/Core/Proof.lua"
+    say "plan 1b the current Pioneer Drivers into Rideshard/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
+    say "plan 2 bump: ## Version $ver in Rideshard/*.toc and W.VERSION in Rideshard/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
     say "plan 3 push $branch once to $remote; open or update the one release pull request into main"
     if [ "$localwide" = 1 ]; then
       say "plan 4 at the same time on that commit: the hosted checks (gh pr checks --watch) and the local gate: $gate_line"
@@ -140,22 +140,22 @@ if [ "$ship" = 0 ]; then
   h=$("$PY" tools/vig-issue.py release-check . 2>&1) || die "$ver may not go out: $(printf '%s\n' "$h" | tail -n 1 | tr -d '\r')"
   no_holds
   # the Pioneer Drivers of today; whatever goes wrong with them, the last release's list stays and the release goes on
-  if [ -f Wuber/Core/PioneerList.lua ]; then
+  if [ -f Rideshard/Core/PioneerList.lua ]; then
     PYTHONIOENCODING=utf-8 bash -c "${RELEASE_PIONEERS:-\"$PY\" tools/pioneer-list.py}" 2>&1 | tr -d '\r' | sed 's/^/release: /'
     if [ "${PIPESTATUS[0]}" != 0 ]; then
-      git checkout -q -- Wuber/Core/PioneerList.lua
+      git checkout -q -- Rideshard/Core/PioneerList.lua
       say "NOTE: this release carries the Pioneer list of the last one (run tools/pioneer-list.py by hand to see why)"
     elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-      git add Wuber/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
+      git add Rideshard/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
     fi
   fi
   # 2. the version bump
   shopt -s nullglob
-  for t in Wuber/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
-  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Wuber/Core/Base.lua
-  grep -q "^W\.VERSION = \"$ver\"" Wuber/Core/Base.lua || die "Wuber/Core/Base.lua has no line W.VERSION = \"...\" to set"
+  for t in Rideshard/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
+  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Rideshard/Core/Base.lua
+  grep -q "^W\.VERSION = \"$ver\"" Rideshard/Core/Base.lua || die "Rideshard/Core/Base.lua has no line W.VERSION = \"...\" to set"
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    git add -u Wuber && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
+    git add -u Rideshard && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
     say "version $ver set and committed"
   else
     say "version already $ver"
@@ -318,7 +318,7 @@ done
 git fetch -q "$remote" main || die "git fetch $remote main failed after the merge"
 git merge-base --is-ancestor "$merged" "$remote/main" || die "the merge commit $merged is not on $remote/main: tag nothing"
 [ "$(git rev-parse "$merged^{tree}")" = "$(git rev-parse "$sha^{tree}")" ] || die "the merged main commit $merged is NOT the tested tree of $sha: nothing tagged, nothing built"
-git tag -a "v$ver" "$merged" -m "Wuber $ver" || die "git tag v$ver failed"
+git tag -a "v$ver" "$merged" -m "Rideshard $ver" || die "git tag v$ver failed"
 git push -q "$remote" "refs/tags/v$ver" || die "git push of the tag v$ver failed"
 say "merged #$n into main as $merged (tree identical to $sha) and tagged v$ver"
 mkdir -p "$out/ship"

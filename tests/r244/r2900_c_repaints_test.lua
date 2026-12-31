@@ -42,7 +42,7 @@ local function console()
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
 	DR.Button.MiniRows = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	H.state[DR.button].shown = true
 	DR.button:SetWidth(300)
 	-- the world's own ticks put the button back as it likes: the stubs are set again before each update

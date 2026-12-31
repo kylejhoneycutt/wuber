@@ -11,7 +11,7 @@ local S = H.state
 local function held(w)
 	local out = {}
 	for line in pairs(w.alphaKept or {}) do
-		if line:find("^Wuber/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end -- known: tests/fixtures/alpha-known.txt
+		if line:find("^Rideshard/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end -- known: tests/fixtures/alpha-known.txt
 	end
 	table.sort(out)
 	return table.concat(out, ", ")
@@ -33,7 +33,7 @@ local function stale(c)
 	return table.concat(out, ", ")
 end
 
-test("ui.alpha: a rider's Home cards and Trips, the window shut and opened again, draw the alpha Wuber asks for", function()
+test("ui.alpha: a rider's Home cards and Trips, the window shut and opened again, draw the alpha Rideshard asks for", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB, { netOnly = true })
 	local r = T.rider(w)

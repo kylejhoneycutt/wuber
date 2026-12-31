@@ -70,7 +70,7 @@ local function scene()
 	local chars = { [key(DRIVER)] = { captain = "", wizard = true,
 		crew = { { name = CLICK1, role = "lock", app = false }, { name = CLICK2, role = "lock", app = false } } } }
 	local d = w:addClient(DRIVER, { spot = "Thunder Bluff", class = "WARLOCK", faction = "Horde", channels = 0, crewRule = true,
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { chars = chars } } })
+		allowMissing = not T.HAVE_UI, saved = { Rideshard = { chars = chars } } })
 	if d.W.Char then d.W.Char().frontDoor = true end
 	d.player.channels = { { index = 7, name = "WuberSlotA" }, { index = 8, name = "WuberProbe8" } }
 	spyLeaves(d, s.leaves)
@@ -170,7 +170,7 @@ end
 
 -- The rider opens Wuber after the driver's /reload and looks at her list every half second for 20 s: from the first
 -- moment, a row that says "Group full" is a driver she is told not to book (that night: every row she was told of).
-test("stream night replay: from the moment the rider opens Wuber, nothing on her list says Group full", function()
+test("stream night replay: from the moment the rider opens Rideshard, nothing on her list says Group full", function()
 	local s = scene()
 	local w, r = s.w, s.r
 	local dk = key(DRIVER)
@@ -238,12 +238,12 @@ test("stream night replay: the rider books the reloaded driver with Request and 
 	ok(r.W.ride ~= nil, "the rider has a ride going (" .. T.list(r:visibleTexts()):sub(1, 300) .. ")")
 	eq(r.W.ride and key(r.W.ride.driver or r.W.ride.key or r.W.ride.driverKey or ""), key(DRIVER), "with the Thunder Bluff driver")
 	local c = d.W.Drive.customers and d.W.Drive.customers[key(RIDER)]
-	ok(c ~= nil, "the driver's Wuber has the rider")
+	ok(c ~= nil, "the driver's Rideshard has the rider")
 	ok(c and c.state ~= "lead" and c.state ~= "done", "and took the ride (state " .. tostring(c and c.state) .. ")")
 	T.clean(w)
 end)
 
-test("stream night replay: after the /reload the driver's Wuber speaks on WuberRideH, never on WuberNet", function()
+test("stream night replay: after the /reload the driver's Rideshard speaks on WuberRideH, never on WuberNet", function()
 	local s = scene()
 	local w, d = s.w, s.d
 	-- (a driver's D goes on the channel every NETK.BEACON_EVERY s, about a minute, and 2.7.3 on waits up to 75 s after a
@@ -255,9 +255,9 @@ test("stream night replay: after the /reload the driver's Wuber speaks on WuberR
 		end
 	end
 	eq(faction(d), "WuberRideH", "control: the Horde faction's first name")
-	ok(s.onOld == nil, "Wuber's channel was WuberNet after the /reload: " .. tostring(s.onOld) .. " (before: " .. s.before .. ")")
-	eq(d.W.CHANNEL, "WuberRideH", "Wuber's channel at the end (" .. describe(d) .. ")")
-	eq(d.W.ChannelIndex(), indexIn(d, "WuberRideH"), "the number Wuber speaks on is WuberRideH's (" .. describe(d) .. ")")
+	ok(s.onOld == nil, "Rideshard's channel was WuberNet after the /reload: " .. tostring(s.onOld) .. " (before: " .. s.before .. ")")
+	eq(d.W.CHANNEL, "WuberRideH", "Rideshard's channel at the end (" .. describe(d) .. ")")
+	eq(d.W.ChannelIndex(), indexIn(d, "WuberRideH"), "the number Rideshard speaks on is WuberRideH's (" .. describe(d) .. ")")
 	local onFaction, onOld, sends = 0, {}, {}
 	for _, e in ipairs(w.addonLog) do
 		if e.from == DRIVER and e.chatType == "CHANNEL" and e.at >= s.reloadAt then
@@ -282,18 +282,18 @@ test("stream night replay: General, Trade and Services get /1, /2 and /3 back on
 	for i, g in ipairs(GAME) do
 		eq(indexIn(d, g), i, g .. " holds /" .. i .. " (offered at /" .. tostring(s.offered[g]) .. "; list: " .. describe(d) .. ")")
 	end
-	ok((d.W.ChannelIndex() or 0) > 3, "Wuber's channel is after them (" .. describe(d) .. ")")
+	ok((d.W.ChannelIndex() or 0) > 3, "Rideshard's channel is after them (" .. describe(d) .. ")")
 	ok(d.W.OnNetwork(), "the driver is on the network (" .. describe(d) .. ")")
 	T.clean(s.w)
 end)
 
-test("stream night replay: no Wuber window leaves a channel that is not Wuber's own", function()
+test("stream night replay: no Rideshard window leaves a channel that is not Rideshard's own", function()
 	local s = scene()
 	local bad = {}
 	for _, l in ipairs(s.leaves) do
 		if not l.owned then bad[#bad + 1] = l.who .. " left " .. l.name end
 	end
-	eq(table.concat(bad, " | "), "", "leaves of channels Wuber does not own")
+	eq(table.concat(bad, " | "), "", "leaves of channels Rideshard does not own")
 	-- the player's own old channels are still there
 	for _, n in ipairs({ "WuberSlotA", "WuberProbe8" }) do
 		ok(indexIn(s.d, n) ~= nil, n .. " (the player's own old channel) is still in the list (" .. describe(s.d) .. ")")

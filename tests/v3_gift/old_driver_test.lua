@@ -5,7 +5,7 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local test, ok, eq = T.test, T.ok, T.eq
 
 for _, side in ipairs({ "old", "new" }) do
-	test("v3 gift: a version 3 rider and a driver with a rule for regulars, " .. side .. " Wuber: the fare the driver tells is the fare", function()
+	test("v3 gift: a version 3 rider and a driver with a rule for regulars, " .. side .. " Rideshard: the fare the driver tells is the fare", function()
 		X.withOld(function()
 			local w = X.world({ [P.DRIVER] = side, [P.RIDER] = "new" }, { version = { old = "own", new = "3.0.0-rc1" } })
 			local d, r = P.driver(w), P.rider(w)

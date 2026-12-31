@@ -69,7 +69,7 @@ local function describe(f)
 		if pn then return ("an unnamed %s inside %s"):format(kind, pn) end
 		p, d = callm(p, "GetParent"), d + 1
 	end
-	return "an unnamed Wuber " .. kind
+	return "an unnamed Rideshard " .. kind
 end
 
 -- every visible Wuber frame (the window and the frames named Wuber...) that takes keys and does not pass them on
@@ -84,7 +84,7 @@ local function swallowers(W)
 			if p == win then return true end
 			local nm = str(callm(p, "GetName"))
 			if nm and nm:find("^WuberLab") then return false end
-			if nm and nm:find("^Wuber") then return true end
+			if nm and nm:find("^Rideshard") then return true end
 			p, d = callm(p, "GetParent"), d + 1
 		end
 		return false
@@ -216,19 +216,19 @@ L.AUTO_SCREENS[#L.AUTO_SCREENS + 1] = { id = "a_keys_settings", side = "settings
 			if r.broke then add("look", "the check itself broke: " .. r.broke)
 			elseif r.combat then add("skip", "in combat: nothing was changed")
 			elseif #(r.pageSwallowers or {}) > 0 then
-				add("look", ("Settings is open on the %s page and no key is being set, yet a visible Wuber frame takes keys and does not pass them on (the player cannot move or jump): %s"):format(
+				add("look", ("Settings is open on the %s page and no key is being set, yet a visible Rideshard frame takes keys and does not pass them on (the player cannot move or jump): %s"):format(
 					tostring(r.page or "?"), table.concat(r.pageSwallowers, ", ")))
 			elseif origin == "Drive" and r.page ~= nil and r.page ~= "driving" then
 				add("skip", "the Drive cog did not open the driving page here (it shows " .. tostring(r.page) .. "), so its keys were not looked at")
-			elseif r.none then add("skip", "this Wuber has no Settings search box the check knows")
+			elseif r.none then add("skip", "this Rideshard has no Settings search box the check knows")
 			elseif r.hidden then add("skip", "the search box is not shown on this page")
 			elseif r.nofn then add("skip", "this game has no GetCurrentKeyBoardFocus")
 			elseif r.mouseOver then add("skip", "the mouse is over the search box: a press there is the player typing; move it away and run again")
 			elseif not r.control then add("skip", "a press on the pill did not put the keyboard in the box, so there is nothing to give back")
 			elseif r.focus ~= nil and (r.regHidden or 0) > 0 then
-				add("skip", "the game hides from the Lab whether Wuber's frames listen for a press elsewhere (secret answers), so that press could not be made")
+				add("skip", "the game hides from the Lab whether Rideshard's frames listen for a press elsewhere (secret answers), so that press could not be made")
 			elseif r.focus ~= nil then add("look", "after a press on the Settings background the keyboard is still in a box: every key goes to it, none to the game")
-			elseif #(r.swallowers or {}) > 0 then add("look", "a visible Wuber frame takes keys and does not pass them on: " .. table.concat(r.swallowers, ", "))
+			elseif #(r.swallowers or {}) > 0 then add("look", "a visible Rideshard frame takes keys and does not pass them on: " .. table.concat(r.swallowers, ", "))
 			else add("pass", "after a press on the pill and one on the Settings background the keys go to the game (no box focus, no frame holding the keyboard)") end
 		end
 		return out

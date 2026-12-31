@@ -199,6 +199,6 @@ return {
 		{ id = "simple_empty", title = "Simple, nothing logged", data = { simple = true }, views = NARROW, shows = with("Open for a while to see what you make an hour.", "Tonight's goal") },
 	},
 	allow = {
-		{ kind = "covered", state = "split_long", locale = "zhCN", key = "^Earnings%.lua:%d+ Button covered by WuberMinimapButton", reason = "the largest window reaches the minimap: one square of the week lies under the minimap's button at this place of the page, which scrolls" },
+		{ kind = "covered", state = "split_long", locale = "zhCN", key = "^Earnings%.lua:%d+ Button covered by RideshardMinimapButton", reason = "the largest window reaches the minimap: one square of the week lies under the minimap's button at this place of the page, which scrolls" },
 	},
 }

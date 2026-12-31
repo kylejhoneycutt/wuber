@@ -75,10 +75,10 @@ local function paid(w, c, name) return (row(c, name) or {}).state end
 for _, k in ipairs({
 	{ "trial accounts whose messages never arrive", "mute", "MAGE" },
 	{ "a trial account that is a Warlock", "mute", "WARLOCK" },
-	{ "helpers who have Wuber", "yes", "MAGE" },
-	{ "a Warlock of the crew who has Wuber", "yes", "WARLOCK" },
-	{ "helpers without Wuber", "plain", "MAGE" },
-	{ "a Warlock without Wuber", "plain", "WARLOCK" },
+	{ "helpers who have Rideshard", "yes", "MAGE" },
+	{ "a Warlock of the crew who has Rideshard", "yes", "WARLOCK" },
+	{ "helpers without Rideshard", "plain", "MAGE" },
+	{ "a Warlock without Rideshard", "plain", "WARLOCK" },
 }) do
 	for _, sender in ipairs({ "space", "realm" }) do
 		test("crew clicks: " .. k[1] .. (sender == "realm" and ", names with their world" or "") .. ": both who clicked are counted, once each", function()
@@ -193,7 +193,7 @@ test("crew clicks: a summon by another Warlock of the crew: their window names w
 	T.clean(w)
 end)
 
-test("crew clicks: a summon by a Warlock without Wuber: the driver's window names who helped, itself too", function()
+test("crew clicks: a summon by a Warlock without Rideshard: the driver's window names who helped, itself too", function()
 	local w, ana = world({ crew = { { WES, "WARLOCK", "plain" }, { BOB, "MAGE", "plain" } } })
 	w:botCast(WES, DAN)
 	w:advance(4)

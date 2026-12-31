@@ -30,7 +30,7 @@ local TMP = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
 local seq = 0
 local function sh(cmd)
 	seq = seq + 1
-	local path = TMP .. "/wuber-qc-plan-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = TMP .. "/rideshard-qc-plan-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -157,7 +157,7 @@ end)
 
 T.test("quick-check.sh: a chunk killed by its time limit says TIMED OUT, names the test, and is not a test failure", function()
 	local d = newdir("qc-timeout")
-	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Wuber"')
+	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Rideshard"')
 	sh('cp "' .. root() .. '/tools/quick-check.sh" "' .. d .. '/tools/quick-check.sh"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { tools = true }\n")
 	put(d .. "/tools/tests-for.lua", "-- the fake Lua answers for it\n")
@@ -169,9 +169,9 @@ case "$*" in
   *) echo "1 passed, 0 failed, 0 pending, 0 skipped"; exit 0 ;;
 esac
 ]])
-	put(d .. "/Wuber/Foo.lua", "local x = 1\n")
+	put(d .. "/Rideshard/Foo.lua", "local x = 1\n")
 	sh('chmod +x "' .. d .. '/fakelua.sh" && cd "' .. d .. '" && git init -q . && git add -A && git -c user.name=t -c user.email=t@t commit -qm base')
-	put(d .. "/Wuber/Foo.lua", "local x = 2\n")
+	put(d .. "/Rideshard/Foo.lua", "local x = 2\n")
 	local out = sh('cd "' .. d .. '" && WUBER_QUICK_PART_TIMEOUT=2 QC_JOBS=2 WUBER_LUA="' .. d
 		.. '/fakelua.sh" bash tools/quick-check.sh . --since HEAD --no-ratchet --no-surface; echo "exit=$?"')
 	ok(out:find("chunk p TIMED OUT after 2 s (no failing test); it was running: the slow test", 1, true), out)

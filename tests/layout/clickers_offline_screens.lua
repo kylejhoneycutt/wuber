@@ -57,14 +57,14 @@ function X.install(L, W)
 		local v = type(d.ui) == "table" and d.ui.console
 		local tip = type(v) == "table" and v.closeTip
 		if not (tip and tip:IsShown()) then return "the console shows no close-window line" end
-		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Wuber."]
+		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Rideshard."]
 			or w.L["You can close this window. The big button stays on screen and keeps hosting."]
 		if tip:GetText() ~= want then return "the close-window line reads: " .. tostring(tip:GetText()) end
 		return true
 	end
 	-- (the second is added first, so the two end up in this order after console_closed)
 	for _, s in ipairs({
-		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Wuber (keep this window open); a clicker relogs" },
+		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Rideshard (keep this window open); a clicker relogs" },
 		{ "console_close_line", false, "Driver console: open, nobody waiting (you can close this window); clickers offline, whom to log in" } }) do
 		addAfter("console_closed", { id = s[1], side = "driver", unfold = true, title = s[3],
 			run = function(w)

@@ -101,8 +101,8 @@ class MakeReleaseZipVersions(unittest.TestCase):
         toc = "## Interface: 16001\n## Version: 2.9.9-dev\nCore\\Base.lua\n"
         base = 'W.VERSION = "2.9.9-dev"\n'
         for v in ("2.9.10", "2.10.0", "3.0.0"):
-            self.assertIn("## Version: %s\n" % v, MRZ.stamp_text("Wuber/Wuber.toc", toc, v))
-            self.assertIn('W.VERSION = "%s"\n' % v, MRZ.stamp_text("Wuber/Core/Base.lua", base, v))
+            self.assertIn("## Version: %s\n" % v, MRZ.stamp_text("Rideshard/Rideshard.toc", toc, v))
+            self.assertIn('W.VERSION = "%s"\n' % v, MRZ.stamp_text("Rideshard/Core/Base.lua", base, v))
 
 
 class UploadHostsVersions(unittest.TestCase):
@@ -124,9 +124,9 @@ class UploadHostsVersions(unittest.TestCase):
             with self.subTest(v=v), tempfile.TemporaryDirectory() as d:
                 zp = os.path.join(d, "Wuber-%s.zip" % v)
                 with zipfile.ZipFile(zp, "w") as z:
-                    z.writestr("Wuber/Wuber.toc", "## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
-                    z.writestr("Wuber/Core/Base.lua", 'W.VERSION = "%s"\n' % v)
-                    z.writestr("Wuber/LICENSE", "GPL\n")
+                    z.writestr("Rideshard/Rideshard.toc", "## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
+                    z.writestr("Rideshard/Core/Base.lua", 'W.VERSION = "%s"\n' % v)
+                    z.writestr("Rideshard/LICENSE", "GPL\n")
                 toc = UH.check_zip(zp, v)
                 rj = UH.release_json(toc, os.path.basename(zp))
                 self.assertEqual(rj["releases"][0]["version"], v)
@@ -288,9 +288,9 @@ class ZipSmokeVersions(unittest.TestCase):
             self.skipTest("lua5.1 not available")
         for v in ("2.9.10", "2.10.0", "3.0.0", "2.9.10-rc1"):
             with self.subTest(v=v), tempfile.TemporaryDirectory() as d:
-                w = os.path.join(d, "Wuber")
+                w = os.path.join(d, "Rideshard")
                 os.makedirs(os.path.join(w, "Core"))
-                with open(os.path.join(w, "Wuber.toc"), "w", encoding="utf-8") as f:
+                with open(os.path.join(w, "Rideshard.toc"), "w", encoding="utf-8") as f:
                     f.write("## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
                 with open(os.path.join(w, "Core", "Base.lua"), "w", encoding="utf-8") as f:
                     f.write('W.VERSION = "%s"\n' % v)

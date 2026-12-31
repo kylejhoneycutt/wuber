@@ -1,5 +1,5 @@
 -- p242 round 2, group E, DS24-04: the words on "Invite public chat riders" (the settings row, its tooltip and the
--- /wuber drive market line) said "Trade and LookingForGroup only", but an auto-invite comes from any channel in
+-- /rideshard drive market line) said "Trade and LookingForGroup only", but an auto-invite comes from any channel in
 -- the player's watchChannels list (default: services, trade, lookingforgroup, world, general; Drive/Queue.lua market()).
 -- Promise: the words say it is the public chat channels you read (the "Chat channels" list), and name no fixed pair.
 local T = ...
@@ -37,9 +37,9 @@ test("DS24-04: the invite-public-buyers words match the channels the code really
 	end
 	ok(desc:find("channels you read", 1, true), "the line points at the channels you read: " .. desc)
 	ok(tip:find("channels you read", 1, true), "so does the tooltip: " .. tip)
-	-- the /wuber drive market line
+	-- the /rideshard drive market line
 	local seen = {}
-	for _, c in ipairs({ "market" }) do d:slash("/wuber drive " .. c) end
+	for _, c in ipairs({ "market" }) do d:slash("/rideshard drive " .. c) end
 	w:advance(1)
 	local blob = table.concat(d.chatLines or {}, "\n")
 	ok(not blob:find("Inviting Trade and LookingForGroup", 1, true), "the command line names no fixed pair: " .. blob)

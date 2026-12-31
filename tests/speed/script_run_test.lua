@@ -99,7 +99,7 @@ test("script runs: a hidden window's text refresh sets its strings again a few e
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
 	UI.Toggle(false) w:advance(3)
-	local win = c.env.WuberFrame
+	local win = c.env.RideshardFrame
 	ok(not win:IsShown(), "the window is shut")
 	eq(Th.RefreshWaiting(), 0, "nothing waits before the refresh")
 	local want, n = stringsUnder(Th, win)
@@ -131,7 +131,7 @@ test("script runs: a shown window's text refresh sets the strings on screen agai
 	local w, c = Scenes.world(H, {})
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
-	local win = c.env.WuberFrame
+	local win = c.env.RideshardFrame
 	local want = stringsUnder(Th, win)
 	local shown, hidden = 0, 0
 	for fs in pairs(want) do if fs:IsVisible() then shown = shown + 1 else hidden = hidden + 1 end end
@@ -157,7 +157,7 @@ test("script runs: a shown window's text refresh sets the strings on screen agai
 	T.clean(w)
 end)
 
-test("script runs: one small frame's text refresh does not walk all of Wuber's text", function()
+test("script runs: one small frame's text refresh does not walk all of Rideshard's text", function()
 	local w, c = Scenes.world(H, {})
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
@@ -188,7 +188,7 @@ end)
 local function heldAlpha(w)
 	local out = {}
 	for line in pairs(w.alphaKept or {}) do
-		if line:find("^Wuber/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end
+		if line:find("^Rideshard/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end
 	end
 	table.sort(out)
 	return table.concat(out, ", ")
@@ -216,7 +216,7 @@ test("script runs: the window's first open does not build Settings in the same s
 	sess:close()
 	ok(st.panel ~= nil, "Settings is built a moment after the first open")
 	for _, ag in pairs(anims or {}) do ok(not ag:IsPlaying(), "the opening animation has ended by then") end
-	eq(heldAlpha(w), "", "Wuber lines whose alpha change the game would not draw, the late build included")
+	eq(heldAlpha(w), "", "Rideshard lines whose alpha change the game would not draw, the late build included")
 	local panel = st.panel
 	UI.OpenSettings()
 	ok(UI.SettingsShown(), "Settings opens")
@@ -232,7 +232,7 @@ test("script runs: the window's first open does not build Settings in the same s
 	UI2.OpenSettings()
 	ok(st2.panel ~= nil and UI2.SettingsShown(), "Settings asked for in the same frame as the first open shows")
 	-- that build runs under the opening animation: every texture's alpha is set once, so none is dropped
-	eq(heldAlpha(w2), "", "Wuber lines whose alpha change the game would not draw, Settings built while the window opens")
+	eq(heldAlpha(w2), "", "Rideshard lines whose alpha change the game would not draw, Settings built while the window opens")
 	local panel2 = st2.panel
 	w2:advance(1)
 	ok(st2.panel == panel2, "the frame after does not build it a second time")
@@ -241,7 +241,7 @@ test("script runs: the window's first open does not build Settings in the same s
 end)
 
 -- UI.ClearOfHud as it was before (every left/right edge x every top/bottom edge x every box), from the same boxes:
--- the chat with a gap of 14, the bars with 10, the avoid boxes with 8 (Wuber/UI/Toasts.lua: HUD.chat, HUD.gap)
+-- the chat with a gap of 14, the bars with 10, the avoid boxes with 8 (Rideshard/UI/Toasts.lua: HUD.chat, HUD.gap)
 local function clearOfHudBefore(UI, sw, sh, l, b, w, h, avoid)
 	local list = {}
 	local c = UI.ChatBox(nil)

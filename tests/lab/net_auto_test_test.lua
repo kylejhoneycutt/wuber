@@ -11,7 +11,7 @@ if not H.exists(BAR_DIR .. "/NetFull.lua") then
 end
 
 H.ADDONS.WuberLabBar = BAR_DIR
-local ADDONS = { "Wuber", "WuberLabBar" }
+local ADDONS = { "Rideshard", "WuberLabBar" }
 
 -- the Auto round is Wuber Lab's own (tested there): here it starts, runs a minute and finds nothing
 local function stubLab(c)
@@ -32,7 +32,7 @@ end
 local function guard(c)
 	local chunk = assert(loadfile(H.root .. "/lab/WuberLab/ChanGuard.lua"))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", { W = function() return rawget(c.env, "Wuber") end })
+	chunk("WuberLab", { W = function() return rawget(c.env, "Rideshard") end })
 	c.env.WuberLabDB = c.env.WuberLabDB or {}
 	c.env.WuberLabDB.chanTests = true
 end
@@ -54,7 +54,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	T.settle(w)
 	-- the real game's crew rule (the fake keeps it off for older tests), on a test install: the run waives it for A
 	-- (only once this build has the waiver: it comes in on its own pull request)
-	local svc = assert(io.open(H.root .. "/Wuber/Drive/Service.lua", "rb"))
+	local svc = assert(io.open(H.root .. "/Rideshard/Drive/Service.lua", "rb"))
 	local hasWaiver = svc:read("*a"):find("LabCrewWaiver", 1, true) ~= nil
 	svc:close()
 	if hasWaiver then a.crewRule, a.testBuild, b.testBuild = true, true, true end
@@ -62,8 +62,8 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	stubLab(b)
 	guard(a)
 	guard(b)
-	b.env.WuberDB.favs = b.env.WuberDB.favs or {}
-	b.env.WuberDB.favs["old friend"] = true
+	b.env.RideshardDB.favs = b.env.RideshardDB.favs or {}
+	b.env.RideshardDB.favs["old friend"] = true
 	local nudges, asked = {}, {}
 	local function listen(c, who)
 		local print0 = c.env.print
@@ -107,7 +107,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	eq(reloads, 2, "the rider is asked to reload twice")
 	local sa, sb = a.env.WuberLabBarDB.auto, b.env.WuberLabBarDB.auto
 	ok(sa.done, "A finished")
-	eq(a.env.Wuber.LabCrewWaiver, nil, "the crew waiver is taken back")
+	eq(a.env.Rideshard.LabCrewWaiver, nil, "the crew waiver is taken back")
 	ok(sb.done, "B finished")
 	-- the rider with no names to whisper is answered when the driver's rider gap ends, so her case passes too
 	local noSeed
@@ -117,7 +117,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	ok(noSeed, "the no-names rider case ran")
 	io.write(("no-names rider: %s %s\n"):format(noSeed.result, noSeed.detail))
 	eq(noSeed.result, "PASS", "no-names rider: " .. noSeed.detail)
-	ok(#b.env.Wuber.SeedList() > 0 and #b.env.Wuber.SEED_FOUNDERS > 0, "the built-in names are back")
+	ok(#b.env.Rideshard.SeedList() > 0 and #b.env.Rideshard.SEED_FOUNDERS > 0, "the built-in names are back")
 	local fails, passes = {}, 0
 	for _, s in ipairs({ sa, sb }) do
 		for _, c in ipairs(s.checks) do
@@ -127,7 +127,7 @@ test("lab auto test: one press on each account runs every check to PASS", functi
 	end
 	eq(table.concat(fails, "; "), "", "no check fails")
 	ok(passes >= 30, "checks passed: " .. passes)
-	ok(b.env.WuberDB.favs["old friend"], "what the rider had saved comes back")
+	ok(b.env.RideshardDB.favs["old friend"], "what the rider had saved comes back")
 	local save = b.env.WuberLabAutoReload
 	ok(not (save and save:IsShown()), "no save button at the end")
 	eq(b.env.WuberLabBarReload:GetAttribute("useOnKeyDown"), false, "More > Reload acts on the mouse coming up too")

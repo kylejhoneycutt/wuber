@@ -30,8 +30,8 @@ end
 local function page(text)
 	local lines = {}
 	for line in (text .. "\n"):gmatch("([^\n]*)\n") do lines[#lines + 1] = line end
-	if lines[1] ~= "Wuber bug report" then return nil, "title: " .. tostring(lines[1]) end
-	local version = lines[2]:match("^Wuber v?(%d+%.%d+[%w%.%-]*)$")
+	if lines[1] ~= "Rideshard bug report" then return nil, "title: " .. tostring(lines[1]) end
+	local version = lines[2]:match("^Rideshard v?(%d+%.%d+[%w%.%-]*)$")
 	if not version then return nil, "version: " .. lines[2] end
 	if lines[3] ~= "Verdict:" then return nil, "verdict: " .. lines[3] end
 	local out = {}
@@ -114,7 +114,7 @@ test("bug text: the first 1,900 characters are enough by themselves: verdicts, r
 	local w = T.newWorld()
 	local crew = {}
 	for _, n in ipairs({ BEA, DEE, "Fay Storm", "Gus Hill" }) do crew[#crew + 1] = { name = n, role = "lock", app = true } end
-	local c = T.driver(w, ANA, { saved = { Wuber = { chars = { [key(ANA)] = { crew = crew, captain = BEA, wizard = true } } } } })
+	local c = T.driver(w, ANA, { saved = { Rideshard = { chars = { [key(ANA)] = { crew = crew, captain = BEA, wizard = true } } } } })
 	T.settle(w)
 	local W = c.W
 	W.db.blockedBuild = { [W.Build()] = { chat = true, invite = true } }
@@ -168,9 +168,9 @@ test("bug text: every kind of call the game refuses: named, while it ran, or a g
 		-- the game says no while the call runs
 		local w, c, W, UI = rider()
 		if cap == "comm" then -- (never saved: from the third refusal on the crew's messages rest for five minutes)
-			for _, secs in ipairs({ 6, 31 }) do W.Try(cap, function() c:fire("ADDON_ACTION_BLOCKED", "Wuber", func) end) w:advance(secs) end
+			for _, secs in ipairs({ 6, 31 }) do W.Try(cap, function() c:fire("ADDON_ACTION_BLOCKED", "Rideshard", func) end) w:advance(secs) end
 		end
-		W.Try(cap, function() c:fire("ADDON_ACTION_BLOCKED", "Wuber", func) end)
+		W.Try(cap, function() c:fire("ADDON_ACTION_BLOCKED", "Rideshard", func) end)
 		ok(W.IsBlocked(cap), "control: " .. cap)
 		w:advance(30)
 		for _ = 1, 3 do eq(W.Try(cap, function() end), false, "not called any more") end
@@ -191,7 +191,7 @@ test("bug text: every kind of call the game refuses: named, while it ran, or a g
 		-- named by itself, after the call
 		if func ~= "UNKNOWN()" then
 			w, c, W, UI = rider()
-			c:fire("ADDON_ACTION_FORBIDDEN", "Wuber", func)
+			c:fire("ADDON_ACTION_FORBIDDEN", "Rideshard", func)
 			ok(UI.Bug.Report():find("refused.now " .. cap .. " named " .. func, 1, true), cap .. ": named")
 			T.clean(w)
 		end
@@ -202,7 +202,7 @@ end)
 test("bug text: a refusal that names nothing is said to be a guess; one of another addon is none of ours; one that is cleared is gone", function()
 	local w, c, W, UI = rider()
 	W.Try("chat", function() end)
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	c:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	local v = headIs(W, UI.Bug.Report(), "a guess")[1]
 	ok(v:find("chat lines and whispers by itself are ", 1, true) and v:find("it is a guess that it was these: the game did not name what it refused", 1, true), v)
 	W.RetryBlocked()
@@ -279,7 +279,7 @@ test("bug text: no player's name, no word anybody wrote, no guild, no code: with
 	T.clean(w, { violations = true })
 end)
 
-test("bug text: what Wuber thinks of a player is never said: a driver it does not show is \"not-shown-here\", without a name or a reason", function()
+test("bug text: what Rideshard thinks of a player is never said: a driver it does not show is \"not-shown-here\", without a name or a reason", function()
 	local w, _, W, UI = rider()
 	local real = W.IsHidden
 	W.IsHidden = function(k) return k == "gus hill" or real(k) end
@@ -301,7 +301,7 @@ test("bug text: the windows of one crew give the crew the same numbers, whoever 
 	for _, n in ipairs(names) do
 		local mates = {}
 		for _, m in ipairs(names) do if m ~= n then mates[#mates + 1] = { name = m, role = "lock", app = true } end end
-		cl[n] = T.driver(w, n, { saved = { Wuber = { chars = { [key(n)] = { crew = mates, captain = n ~= BEA and BEA or "", wizard = true } } } } })
+		cl[n] = T.driver(w, n, { saved = { Rideshard = { chars = { [key(n)] = { crew = mates, captain = n ~= BEA and BEA or "", wizard = true } } } } })
 	end
 	w:group({ BEA, ANA, DEE })
 	w:advance(30)
@@ -369,7 +369,7 @@ test("bug text: one way in: the first row of Settings, in sight without a scroll
 				open()
 				w:advance(1)
 				if not H.visible(bug) then
-					for _, words in ipairs({ "ug report", "Report a bug", "netreport", "etwork report", "Copy the log", "/wuber improve" }) do
+					for _, words in ipairs({ "ug report", "Report a bug", "netreport", "etwork report", "Copy the log", "/rideshard improve" }) do
 						for _, obj in ipairs(c:findText(words, false, true)) do ok(false, what .. ": page " .. i .. " says: " .. obj:GetText()) end
 					end
 				end
@@ -403,14 +403,14 @@ test("bug text: the row and the sheet in all nine languages: the row first and w
 	end
 end)
 
-test("bug text: the typed commands of before open the same sheet; /wuber drive log says the earnings too", function()
+test("bug text: the typed commands of before open the same sheet; /rideshard drive log says the earnings too", function()
 	for _, cmd in ipairs({ "bug", "netreport", "improve", "drive log" }) do
 		local w, c, W, UI = driver()
 		W.db.coach = true
-		c:slash("/wuber " .. cmd)
+		c:slash("/rideshard " .. cmd)
 		w:advance(2)
-		ok(UI.Bug.Shown() and H.visible(UI.Bug.frame.copy), "/wuber " .. cmd)
-		headIs(W, UI.Bug.frame.copy:Text(), "/wuber " .. cmd)
+		ok(UI.Bug.Shown() and H.visible(UI.Bug.frame.copy), "/rideshard " .. cmd)
+		headIs(W, UI.Bug.frame.copy:Text(), "/rideshard " .. cmd)
 		T.clean(w)
 	end
 end)
@@ -477,27 +477,27 @@ test("bug text: a damaged saved entry never kills the report: each of the lists 
 	end
 	-- a damaged mark in the saved file: the game's next refusal is taken as ever
 	log.marks.invite = true
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
+	c:fire("ADDON_ACTION_BLOCKED", "Rideshard", "InviteUnit()")
 	W.Fire("BLOCKED", "invite", "InviteUnit()")
 	ok(type(log.marks.invite) == "table" and log.marks.invite.at, "a whole mark again")
 	W.lastError = nil
 	T.clean(w)
 end)
 
-test("bug text: an error's words lose names cut in two, names Wuber does not hold, folders of the PC, codes and addresses; Wuber's own line of code stays", function()
+test("bug text: an error's words lose names cut in two, names Rideshard does not hold, folders of the PC, codes and addresses; Rideshard's own line of code stays", function()
 	local w, _, W, UI = rider()
 	W.Log("ride.queued", "whisper", "Zandrilla Quartzworth", 5)
 	local DISK = "C" .. ":" -- (made-up folders and ids, in pieces: the check of the public files looks for whole ones)
 	-- wherever the cut of a long text falls
 	for n = 40, 92 do W.Error("part " .. n, string.rep("y", n) .. (n % 2 == 0 and " Zandrilla Quartzworth said no" or " zandrilla quartzworth said no")) if n % 8 == 0 then w:advance(61) end end
 	for _, e in ipairs({ "no answer from Zed Quartz", "x Zed-Quartz y", "name=zed quartz", "attempt to index field 'zed quartz' (a nil value)",
-		'Interface/AddOns/Wuber/Net/Rides.lua:12: attempt to index field "Zed Quartz" (a nil value)', "Interface\\AddOns\\Wuber\\Net\\Rides.lua:13: attempt to call a nil value",
-		DISK .. "\\Use" .. "rs\\zedq\\Desktop\\x.lua:3: boom", DISK .. "\\Games of Zedq\\World of Warcraft\\Interface\\AddOns\\Wuber\\Drive\\Cast.lua:44: bad argument", "/Use" .. "rs/zedq/Library/x.lua:9: boom",
+		'Interface/AddOns/Rideshard/Net/Rides.lua:12: attempt to index field "Zed Quartz" (a nil value)', "Interface\\AddOns\\Rideshard\\Net\\Rides.lua:13: attempt to call a nil value",
+		DISK .. "\\Use" .. "rs\\zedq\\Desktop\\x.lua:3: boom", DISK .. "\\Games of Zedq\\World of Warcraft\\Interface\\AddOns\\Rideshard\\Drive\\Cast.lua:44: bad argument", "/Use" .. "rs/zedq/Library/x.lua:9: boom",
 		-- (folders with a space in them, with either stroke, and codes in small letters)
 		DISK .. "/Use" .. "rs/Zedq Bramblewick/Desktop/y.lua:4: boom", DISK .. "\\Use" .. "rs\\zedq van bramblewick\\y.lua:5: boom", "can't open " .. DISK .. "/Games/Zedq Bramblewick/x y/save.lua", "/Use" .. "rs/zedq bramblewick/Library/x.lua:9: boom",
-		"code abcd-1234-efgh is wrong", "code abcd-efgh-ijkl", "code abcd-1234", "/wuber vig wxyz-1234-abcd",
+		"code abcd-1234-efgh is wrong", "code abcd-efgh-ijkl", "code abcd-1234", "/rideshard vig wxyz-1234-abcd",
 		"|cff00ff00/wuber vig ABCD-1234-EFGH|r", "the code ABCD-1234-EFGH is wrong", "key 8f3a99c04be17d2265aa was not taken", "see https://example.com/zedq now", "mail zedq@example.com", "unit Player" .. "-5807-0A1B2C3D is gone",
-		"Interface/AddOns/Wuber/Net/Reach.lua:7: no way to Thunder Bluff" }) do
+		"Interface/AddOns/Rideshard/Net/Reach.lua:7: no way to Thunder Bluff" }) do
 		W.Error("test", e) w:advance(61)
 	end
 	local text = UI.Bug.Report()

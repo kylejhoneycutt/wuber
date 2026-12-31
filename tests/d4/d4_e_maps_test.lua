@@ -151,7 +151,7 @@ test("d4 e: the you-are-here dot is a flat dot with flat rings (no glow or blurr
 	-- (3.0.0: Home has a map only beside its list, in the wide window, and makes it when that first opens: so it is opened wide here, and
 	-- the dot is looked at where it stands on the map of here. Until then the narrow window had the map too.)
 	w = T.newWorld()
-	r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", faction = "Horde", screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true } } })
+	r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", faction = "Horde", screenW = 1920, screenH = 1080, saved = { Rideshard = { coach = true } } })
 	r.wide = true -- (the harness has no room for the wide window unless a test asks for it)
 	T.settle(w)
 	r.W.db.mapView = "here"

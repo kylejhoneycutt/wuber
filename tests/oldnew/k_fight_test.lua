@@ -82,7 +82,7 @@ X.same("the driver's big button in a fight: three clicks do nothing, after it th
 	local before = done()
 	w:enterCombat(d)
 	for _ = 1, 3 do
-		d:clickOn(d.env.WuberDriveButton)
+		d:clickOn(d.env.RideshardDriveButton)
 		w:advance(1)
 	end
 	eq(done(), before, "nothing cast, whispered or targeted in the fight")
@@ -96,7 +96,7 @@ X.same("the driver's big button in a fight: three clicks do nothing, after it th
 	w:tradeAccept(r)
 	w:enterCombat(d)
 	w:advance(0.5)
-	d:clickOn(d.env.WuberDriveButton)
+	d:clickOn(d.env.RideshardDriveButton)
 	w:advance(1)
 	ok(r.player.trade, "the button accepts nothing in a fight")
 	w:leaveCombat(d)

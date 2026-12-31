@@ -13,7 +13,7 @@ Sweeps: `lua5.1 tests/hunt-w4/run_sweep.lua --mode pairs --seed <1|2> --promise 
 --total-seconds 330 --deadline-seconds 420 --out tests/out/hunt-w4/s<seed> --repro-dir tests/out/hunt-w4/s<seed>/repro`,
 two shards per seed (4 processes, below-normal priority), then `--join 2` on each.
 
-## Row menu (`Wuber/UI/Driver/Sheets.lua` D.screens.menu)
+## Row menu (`Rideshard/UI/Driver/Sheets.lua` D.screens.menu)
 | Promise | Text |
 |---|---|
 | `w4menu.dots_open_menu` | Clicking the ... on a rider's queue row opens the row menu with that rider's name at its top. |
@@ -28,7 +28,7 @@ two shards per seed (4 processes, below-normal priority), then `--join 2` on eac
 | `w4menu.lead_offers_invite` | The row menu of someone in your group who has not asked for a ride (a grey row) offers Invite and never Summon next. |
 | `w4menu.items_tipped_and_inside` | Every item in the row menu has a tooltip and sits inside the menu, none on top of another. |
 
-## End-of-shift card (`Wuber/UI/Driver/Sheets.lua` D.screens.shift, `State.lua` D.ShiftEnded)
+## End-of-shift card (`Rideshard/UI/Driver/Sheets.lua` D.screens.shift, `State.lua` D.ShiftEnded)
 | Promise | Text |
 |---|---|
 | `w4shift.close_shows_card` | Closing on the Drive tab after a shift with a paid ride shows the Shift complete card. |
@@ -38,12 +38,12 @@ two shards per seed (4 processes, below-normal priority), then `--join 2` on eac
 | `w4shift.nice_closes` | Nice on the shift card closes it and leaves you on your console, closed. |
 | `w4shift.no_rides_no_card` | Closing after a shift with no paid ride shows no shift card. |
 | `w4shift.riders_listed_asks` | Stop with a rider still with you closes at once, without a question, and the rider stays on your list. |
-| `w4shift.slash_close_summary` | Closing with /wuber drive off after a shift with a paid ride also gives the shift summary (the card, or a Shift closed toast). |
+| `w4shift.slash_close_summary` | Closing with /rideshard drive off after a shift with a paid ride also gives the shift summary (the card, or a Shift closed toast). |
 | `w4shift.advanced_tiles` | The shift card shows its Best hour and Open tiles in Advanced mode only, also when you switch with the card open. |
 | `w4shift.new_shift_no_card` | Opening again after the shift card and closing with no new ride shows no second shift card. |
 | `w4shift.card_fits` | The shift card and its Nice button sit inside the Wuber window. |
 
-## Live portal tracker (`Wuber/UI/Rider/Ride.lua` UI.RitualText, `Net/Portal.lua` kind G)
+## Live portal tracker (`Rideshard/UI/Rider/Ride.lua` UI.RitualText, `Net/Portal.lua` kind G)
 | Promise | Text |
 |---|---|
 | `w4track.quiet_before_news` | Before your driver's Wuber says anything about the summon, the ride screen shows no tracker card. |
@@ -67,8 +67,8 @@ two shards per seed (4 processes, below-normal priority), then `--join 2` on eac
 No always-promise of the main hunt failed after these checks. Each failure group, judged:
 | Promise | Seen | Verdict | Repro |
 |---|---|---|---|
-| `w4track.pill_agrees_when_sent` | The tracker says "Summon sent - accept it!" while the status pill says "Portal opening 0 of 2". | Real bug: `Wuber/UI/Phone.lua:430` (pillWords) counts the G's clickers even for a sent summon ("s"), when the driver's window counted fewer than needed | `tests/hunt-w4/repro_tracker_pill_says_opening.lua` |
-| `w4shift.slash_close_summary` | You close with /wuber drive off after a paid ride and no shift summary shows. | Real bug: `Wuber/Drive/Commands.lua:128` closes through DR.SetOpen, so `UI/Driver/State.lua:422` (D.ShiftEnded) never runs | `tests/hunt-w4/repro_slash_close_no_shift_card.lua` |
+| `w4track.pill_agrees_when_sent` | The tracker says "Summon sent - accept it!" while the status pill says "Portal opening 0 of 2". | Real bug: `Rideshard/UI/Phone.lua:430` (pillWords) counts the G's clickers even for a sent summon ("s"), when the driver's window counted fewer than needed | `tests/hunt-w4/repro_tracker_pill_says_opening.lua` |
+| `w4shift.slash_close_summary` | You close with /rideshard drive off after a paid ride and no shift summary shows. | Real bug: `Rideshard/Drive/Commands.lua:128` closes through DR.SetOpen, so `UI/Driver/State.lua:422` (D.ShiftEnded) never runs | `tests/hunt-w4/repro_slash_close_no_shift_card.lua` |
 | `w4menu.lead_offers_invite` | You click the ... on Kim Ford's row and no menu opens. | Bad promise: the check clicked a row scrolled below the queue list's clip, so the click landed on the tab bar. The check now uses only a "..." that is on top | none |
 | `w4menu.lead_offers_invite` (first text, before the sweeps) | The grey row's menu offers Mark as paid. | Bad promise: Ctrl-click marks any row paid, and the menu offers the same on purpose. The promise now says "never Summon next" | none |
 

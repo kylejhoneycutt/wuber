@@ -13,7 +13,7 @@ end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function client(w, locale)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= nil,
 		prepare = locale and function(env) env.GetLocale = function() return locale end end or nil })
 	settle(w)
@@ -27,7 +27,7 @@ local function reloadKeep(w, c, locale)
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(c.allAddons or c.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Rideshard" and "RideshardDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = v
@@ -213,13 +213,13 @@ test("lab language run: /lab round full and /lab round lang pass the mode", func
 	eq(got[5].words and got[5].words[1], "home_search", "round <id>: the id")
 end)
 
-test("lab language run: LNG-0 needs a look after a Lua error in Wuber's folder", function()
+test("lab language run: LNG-0 needs a look after a Lua error in Rideshard's folder", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, "deDE")
 	local L = c.ns.WuberLab
 	eq(L.LangLoadCheck(c.W), "pass", "no error yet")
-	L.LuaError("Interface/AddOns/Wuber/UI/X.lua:1: boom", "handler")
+	L.LuaError("Interface/AddOns/Rideshard/UI/X.lua:1: boom", "handler")
 	local st, det = L.LangLoadCheck(c.W)
 	eq(st, "look", "after the error")
 	ok(tostring(det):find("boom", 1, true), "the detail names it: " .. tostring(det))

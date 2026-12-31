@@ -164,7 +164,7 @@ local function ride(o)
 	local dir, why = release(OLD)
 	if (o.driver == "old" or o.rider == "old") and not dir then print("SKIP 297 places, beside 2.9.6: " .. tostring(why)) return end
 	local w, d1 = T.newWorld(), at(o.place)
-	local function side(who) if o[who] == "old" then return { Wuber = dir } end end
+	local function side(who) if o[who] == "old" then return { Rideshard = dir } end end
 	local d = T.driver(w, ANITA, { spot = spot(d1), addonDirs = side("driver"), version = o.driver ~= "old" and VER or nil })
 	local r = T.rider(w, RIDER, { spot = "Ratchet", addonDirs = side("rider"), version = o.rider ~= "old" and VER or nil })
 	T.settle(w)
@@ -222,7 +222,7 @@ local function crew(anaSpot, beaSpot, bea)
 	for _, me in ipairs({ ANITA, BEA }) do
 		local old = me == BEA and bea == "old"
 		c[me] = w:addClient(me, { spot = me == BEA and beaSpot or anaSpot, class = "WARLOCK", shards = 10, version = not old and VER or nil,
-			addonDirs = old and { Wuber = dir } or nil, saved = { Wuber = { chars = { [me:lower()] = { wizard = true, price = 50000,
+			addonDirs = old and { Rideshard = dir } or nil, saved = { Rideshard = { chars = { [me:lower()] = { wizard = true, price = 50000,
 				crew = { { name = me == ANITA and BEA or ANITA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } }, captain = me == BEA and ANITA or "" } } } } })
 	end
 	w:group({ ANITA, BEA, CAL })

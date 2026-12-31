@@ -21,7 +21,7 @@ local function scene()
 	local w = H.NewWorld({})
 	local names, cs = { ANA, BEA, CAL }, {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -35,7 +35,7 @@ local function book_ride(s)
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	s.w:advance(9)
 	local c = s.DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the Wuber ride")
+	ok(c and c.wuberRide, "Ana took the Rideshard ride")
 	return c
 end
 
@@ -92,9 +92,9 @@ test("v300 row: a repeat rider's row starts clean; the second paid ride counts t
 	for k in pairs(stale) do
 		if k ~= "payeeBlind" then eq(c[k], nil, "cleared: " .. k) end
 	end
-	eq(c.wuberRide, nil, "no Wuber ride on a whispered ride")
-	eq(c.wuberBuyer, nil, "no Wuber buyer")
-	eq(c.wuberPrice, nil, "no Wuber price")
+	eq(c.wuberRide, nil, "no Rideshard ride on a whispered ride")
+	eq(c.wuberBuyer, nil, "no Rideshard buyer")
+	eq(c.wuberPrice, nil, "no Rideshard price")
 	ok(c.payeeBlind ~= true or DR.PayeeBlind(c), "payeeBlind worked out again for this ride")
 	s.w:advance(3)
 	eq(c.state, "arrived", "still standing here: arrived")

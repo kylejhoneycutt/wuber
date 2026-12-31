@@ -16,7 +16,7 @@ local root = here .. "/../.."
 local PL = dofile(root .. "/tests/lib/probe_learn.lua")
 local M = {}
 
-local WUBER_FONTS = "Interface\\AddOns\\Wuber\\Media\\fonts\\"
+local WUBER_FONTS = "Interface\\AddOns\\Rideshard\\Media\\fonts\\"
 function M.fontPath(base)
 	base = tostring(base):lower()
 	if base:find("^inter") then return WUBER_FONTS .. base:gsub("^inter", "Inter") end

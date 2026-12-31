@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test audit (job G): pick candidate mutation sites in Wuber/ and write candidates.json.
+"""Test audit (job G): pick candidate mutation sites in Rideshard/ and write candidates.json.
 Usage: python tools/audit/gen_candidates.py <repo> <out.json> [count] [seed]
 One mutation per site: flip a comparison, return nil, drop a statement, swap and/or.
 Only single-line, bracket-balanced statements that start a statement are picked, so

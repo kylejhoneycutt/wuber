@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "Text is cut off: Wizard.lua:117(Tokens.lua) sub \"not heard lately · not in y~\".",
 	situation = { phone = "drive_crew", role = "warlock" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

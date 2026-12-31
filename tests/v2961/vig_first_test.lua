@@ -153,7 +153,7 @@ for _, home in ipairs({ false, true }) do
 		local button = home and s.home.where.go or s.confirm.request
 		local text = home and button.sub:GetText() or button.label:GetText()
 		ok(text:find("1g", 1, true) and not text:find("80s", 1, true), "the button says the lowest fare: " .. text)
-		eq(r:topAt(button), r.env.WuberRequestButton, "setup: the secure button takes the click")
+		eq(r:topAt(button), r.env.RideshardRequestButton, "setup: the secure button takes the click")
 		all(true) -- (a second VIG and somebody else, both dearer than the button said, just before the click)
 		r:clickOn(button)
 		w:advance(1)
@@ -225,7 +225,7 @@ test("298 vig first: with riders waiting or ahead, no seat, or free: a VIG goes 
 		eq(W.UI.Drivers()[4].name, VIG, what .. ": last in the driver list")
 		eq(W.UI.Drivers(nil, "price")[4].name, VIG, what .. ": and in the list by the price")
 		-- (3.0.0: "best" is whom Wuber picks by itself, no longer the list)
-		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Wuber itself picks who is asked first")
+		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Rideshard itself picks who is asked first")
 		eq(W.DriverList.Sorted("ready")[4].name, VIG, what .. ": and in Ready now")
 		vig(w, r, VIG, 18000, { f = { [9] = "" } })
 		eq(names(W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG, what .. ": free again: still by the price")
@@ -314,7 +314,7 @@ test("298 vig first: a VIG above 10 gold is not asked and not named", function()
 	T.clean(w)
 end)
 
-test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price", function()
+test("298 vig first: RIDESHARD HOUR: the hour's drivers come first, a VIG goes by the price", function()
 	local w, r = rider(9)
 	local clock = { 16, 30 }
 	r.env.GetGameTime = function() return clock[1], clock[2] end
@@ -368,7 +368,7 @@ test("298 vig first: the small card at a flight master and the minimap button ta
 	local lines
 	local real = W.Theme.TipShow
 	W.Theme.TipShow = function(_, _, l) lines = l end
-	local b = r.env.WuberMinimapButton
+	local b = r.env.RideshardMinimapButton
 	b:GetScript("OnEnter")(b)
 	W.Theme.TipShow = real
 	local text = {}

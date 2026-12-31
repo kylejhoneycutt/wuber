@@ -78,7 +78,7 @@ test("ui.rider.wrapped: round 9 C9 - reaching the summary docks the secure share
 	W.InGroup = function() return true end
 	ok(Mod.Open(2026, 10), "opens")
 	local st = Mod.Story()
-	local b = r.env.WuberShareButton
+	local b = r.env.RideshardShareButton
 	for _ = 1, #st.slides - 1 do Mod.Next() end
 	ok(st.slides[st.index].summary, "on the summary")
 	ok(H.visible(st.share), "the Share pill")
@@ -119,12 +119,12 @@ test("ui.rider.wrapped: the story (slides, tap, 6 s, paused on hover, no scale) 
 	end
 	-- the share line
 	local line = Mod.ShareText(W.Mod("Core.Wrapped").Month(2026, 10))
-	eq(line, "My October on Wuber: 5 summons, about 50 min saved, favourite driver Mia.", "share text")
+	eq(line, "My October on Rideshard: 5 summons, about 50 min saved, favourite driver Mia.", "share text")
 	ok(#line <= 240, "<= 240")
 	eq(W.SpamReason(line), nil, "passes SpamReason")
 	-- (round 9, C1) hours: "3 h 20 min" has short words on purpose; the line is still shared
 	local long = Mod.ShareText({ name = "October", rides = 5, saved = 12000, topDriver = "Mia" })
-	eq(long, "My October on Wuber: 5 summons, 3 h 20 min saved, favourite driver Mia.", "hours: still a share line")
+	eq(long, "My October on Rideshard: 5 summons, 3 h 20 min saved, favourite driver Mia.", "hours: still a share line")
 	eq(Mod.ShareText({ name = "October", rides = 5, saved = 480, topDriver = "Cheap Gold" }), nil, "a spam word in a name: no line")
 	-- a driving month adds the driver's slide
 	W.db.drive = W.db.drive or {}
@@ -252,7 +252,7 @@ test("ui.rider.wrapped: R5/R6 Russian plural for new places and translated Share
 	local line = Mod.ShareText({ name = "Октябрь", rides = 5, saved = 3000, about = true, topDriver = "Mia" })
 	ok(type(line) == "string" and line ~= "", "ShareText returns a string")
 	ok(not line:find("My ", 1, true), "R6: ShareText is translated (no 'My '): " .. tostring(line))
-	ok(not line:find(" on Wuber: ", 1, true), "R6: ShareText is translated (no ' on Wuber: '): " .. tostring(line))
+	ok(not line:find(" on Rideshard: ", 1, true), "R6: ShareText is translated (no ' on Rideshard: '): " .. tostring(line))
 	ok(not line:find(" summons", 1, true), "R6: ShareText is translated (no ' summons'): " .. tostring(line))
 	T.clean(w)
 end)

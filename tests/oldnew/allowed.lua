@@ -46,21 +46,21 @@ local allowed = {
 		why = "gold paid early counts for the next ride, so whoever hands it back tells the crew" },
 	{ script = "a raider asks for a summon and takes it back by the buttons of Ride home", side = "old", road = "addon messages",
 		words = "CFG~1~0~5000~", to = "CFG~1~0~10000~", why = "1g is the lowest fare: a raid's settings carry the price a new driver starts with" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "Ride home does not ask when a Mage was heard first; the press on Order asks at once (the script counts it)" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Bea Jones, addon messages",
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "the ask of the press, left out on both sides" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "~5350x1~", to = "~5350x2~", why = "an order starts with one stack, so the script's one press on + makes two" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*WHISPER | to Ana Smith |.*Q~1~1~.*$", why = "main asks a Mage it heard whether whispers reach her before its card comes up by itself; there is no such card here" },
-	{ script = "Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Rideshard Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "a Mage was listed before the ask found its quiet moment, so it had no purpose; the order still goes out in the same second" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
-		words = "^.*WHISPER | to Bea Jones |.*E~1~e1~1~H~.*$", why = "a buyer who opens Wuber Eats also asks the Mages she knows by whisper, and the Mage answers her that way" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
+		words = "^.*WHISPER | to Bea Jones |.*E~1~e1~1~H~.*$", why = "a buyer who opens Rideshard Eats also asks the Mages she knows by whisper, and the Mage answers her that way" },
+	{ script = "Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
 		words = "^(.*CHANNEL | .*E~1~e1~1~H~.*)~%-$", to = "%1", why = "a Mage says on which type of realm she is (E field 12; \"-\": her game has not told yet), so that nobody of another type orders from her" },
-	{ script = "Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "new", road = "Ana Smith, addon messages",
+	{ script = "Rideshard Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "new", road = "Ana Smith, addon messages",
 		words = "^(.*CHANNEL | .*E~1~e1~%d~H~.*)~%-$", to = "%1", why = "the same news of the Mage as with the buttons" },
 	{ script = "free rides: a crew member's, a guild ride on the house", side = "old", road = "Anita Lift, addon messages",
 		words = "ASK~1~Dan Miller~(%l+)~Ratchet~10000", to = "ASK~1~Dan Miller~%1~Ratchet~0", why = "a guild ride is free from the moment it is taken, so the crew hears no fare" },
@@ -88,7 +88,7 @@ local allowed = {
 	rated("three riders ask at once and are served one after another; the second leaves the queue and asks again"),
 	rated("two riders in the group at once, the next one taken while one is on the way, then the last ride: busy"),
 	rated("a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock"),
-	rated("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride"),
+	rated("a crew in RIDESHARD HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride"),
 	rated("a ride made a gift on the way, and one made a gift after landing"),
 	rated("a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it"),
 	rated("a fare in two parts, then too much, then BALLER"),
@@ -96,7 +96,7 @@ local allowed = {
 	rated("a bounty pinned until a driver serves the place, booked, and one taken back"),
 	rated("Where to?: a driver known only from another driver's list is asked, then booked by Summon me"),
 	rated("Where to?: the same, and the driver's first answer is lost: the page asks again"),
-	rated("a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew"),
+	rated("a crew whose Warlock has no Rideshard: the leader's button asks, the cast and its end are told to the crew"),
 	rated("the rider reloads just after asking, in the group and with the portal up"),
 	rated("the driver reloads with a rider in the group and one in the queue, and again before the fare"),
 	rated("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, the stars, Close"),
@@ -115,19 +115,19 @@ for _, side in ipairs({ "old", "new" }) do
 	atBox(allowed, side, "Anita Lift", "^.*CHANNEL .*~open~3~[67]~.*~%d%d%d+~1$", "the driver's rows after it, a second sooner as well: one place free, then the next")
 end
 atBox(allowed, "old", "Anita Lift", "^.*ST~1~Wuber TestCharacter~waiting~anita lift~0~~%a-x%a*~.*$", "called off with the box up: here the no takes the rider off the lists instead (DROP)")
-crewed(allowed, "a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", "Anita Lift", "Anita Lift")
-crewed(allowed, "a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew", "Mia Stone", "Pat Lock~Pat Lock")
+crewed(allowed, "a crew in RIDESHARD HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", "Anita Lift", "Anita Lift")
+crewed(allowed, "a crew whose Warlock has no Rideshard: the leader's button asks, the cast and its end are told to the crew", "Mia Stone", "Pat Lock~Pat Lock")
 crewed(allowed, early.script, "Anita Lift", "Anita Lift")
-crewed(allowed, "captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber", "Bob Stone", "Anita Lift~Anita Lift")
+crewed(allowed, "captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Rideshard", "Bob Stone", "Anita Lift~Anita Lift")
 crewed(allowed, "captain elsewhere: two crews in two towns, the captain at one of them", "Bob Stone", "Anita Lift~Anita Lift,Bea Jones")
 crewed(allowed, PAID_EARLY, "Anita Lift", "Anita Lift")
 -- (3.0.0) in a crew with another Warlock's window the settings end with whose they are and when Open or Close and the price were last
 -- clicked (CFG fields 18 to 20: tests/crew/one_sign_300_test.lua). An older window reads fields 1 to 17, and those are the same bytes
 for _, script in ipairs({
 	"a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock",
-	"a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
+	"a crew in RIDESHARD HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
 	"raid summons: asked in chat and by the click, moved to the top, two Warlocks cast, cancelled, paused, ended",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Rideshard",
 	"captain elsewhere: two crews in two towns, the captain at one of them",
 }) do
 	allowed[#allowed + 1] = { script = script, side = "new", road = "addon messages", words = "(CFG~1~.-)~*1?~%d+~%d+$", to = "%1",
@@ -148,7 +148,7 @@ for _, script in ipairs({
 	"30s of a 1g fare in the trade: the driver's button does not take it; with 1g in it does",
 	"a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it",
 	"a fare in two parts, then too much, then BALLER",
-	"a rider who shuts the trade window without paying: the driver's Wuber opens it again by itself, then the fare",
+	"a rider who shuts the trade window without paying: the driver's Rideshard opens it again by itself, then the fare",
 	"a bounty pinned until a driver serves the place, booked, and one taken back",
 	"Where to?: a driver known only from another driver's list is asked, then booked by Summon me",
 	"Where to?: the same, and the driver's first answer is lost: the page asks again",
@@ -165,7 +165,7 @@ for _, script in ipairs({
 	"both windows shut from the request to the fare",
 	"the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab",
 	"a driver who only uses the button's key",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Rideshard",
 }) do
 	allowed[#allowed + 1] = { script = script, side = "old", road = "addon messages", words = "^.*HELP~1~.*$", why = "no other window of the crew is there to hear who helped" }
 end
@@ -211,7 +211,7 @@ end
 -- In these scripts the riders click in the game's box
 for _, script in ipairs({
 	"a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock",
-	"a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
+	"a crew in RIDESHARD HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
 	"30s of a 1g fare in the trade: the driver's button does not take it; with 1g in it does",
 	"a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it",
 	"the driver reloads with a rider in the group and one in the queue, and again before the fare",
@@ -222,7 +222,7 @@ for _, script in ipairs({
 	"a driver who only uses the button's key",
 	"a fare in two parts, then too much, then BALLER",
 	"paid early to a crew member in town, the summon never came, the rider gave up and has the gold back; the next ride is paid for itself",
-	"a rider who shuts the trade window without paying: the driver's Wuber opens it again by itself, then the fare",
+	"a rider who shuts the trade window without paying: the driver's Rideshard opens it again by itself, then the fare",
 	"Where to?: a driver known only from another driver's list is asked, then booked by Summon me",
 	"Where to?: the same, and the driver's first answer is lost: the page asks again",
 	"the driver's big button in a fight: three clicks do nothing, after it the ride goes on",
@@ -233,10 +233,10 @@ for _, script in ipairs({
 	"a ride made a gift on the way, and one made a gift after landing",
 	"a bounty pinned until a driver serves the place, booked, and one taken back",
 	"a driver's own hand: a rider dropped from the queue, one marked as paid, the queue place and the yes said again",
-	"a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew",
+	"a crew whose Warlock has no Rideshard: the leader's button asks, the cast and its end are told to the crew",
 	"a reload in a summon that still runs",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Rideshard",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Rideshard",
 	"captain elsewhere: two crews in two towns, the captain at one of them",
 	PAID_EARLY,
 }) do

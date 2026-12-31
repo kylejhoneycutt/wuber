@@ -277,7 +277,7 @@ test("rec: safety: every event in R.EVENTS has a line in R.POLICY, with known le
 	ok(R.POLICY.CHAT_MSG_WHISPER:sub(1, 1) == "x" and R.POLICY.CHAT_MSG_SYSTEM == "s", "chat as length, system lines as game strings")
 end)
 
-test("rec: safety: the TOC: Interface 16001, never ship, optional Wuber and WuberLab, WuberRecDB, exactly its three files", function()
+test("rec: safety: the TOC: Interface 16001, never ship, optional Rideshard and WuberLab, WuberRecDB, exactly its three files", function()
 	local toc = read("WuberRec.toc")
 	local fields, files = {}, {}
 	for line in (toc .. "\n"):gmatch("([^\n]*)\n") do
@@ -294,7 +294,7 @@ test("rec: safety: the TOC: Interface 16001, never ship, optional Wuber and Wube
 	local deps = {}
 	for d in (fields.OptionalDeps or ""):gmatch("[^,%s]+") do deps[#deps + 1] = d end
 	table.sort(deps)
-	eq(table.concat(deps, ","), "Wuber,WuberLab", "OptionalDeps")
+	eq(table.concat(deps, ","), "Rideshard,WuberLab", "OptionalDeps")
 	eq(fields.SavedVariables, "WuberRecDB")
 	eq(fields.SavedVariablesPerCharacter, nil)
 	eq(table.concat(files, ","), "Data.lua,Rec.lua,Snaps.lua", "the files, in order")

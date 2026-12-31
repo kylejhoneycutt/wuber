@@ -1,5 +1,5 @@
 -- The offer card beside the flight map (UI.Bird) keeps clear of what lies over it: it moves clear of the driver's big round button
--- (WuberDriveButton) and its console (WuberDriveMini) wherever the driver dragged them, and a Wuber toast (UI.Toast, FULLSCREEN_DIALOG, it
+-- (RideshardDriveButton) and its console (RideshardDriveMini) wherever the driver dragged them, and a Wuber toast (UI.Toast, FULLSCREEN_DIALOG, it
 -- takes clicks) never lies over its x or button: the card is drawn above it.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "cards clear"
 local T = ...
@@ -20,7 +20,7 @@ end
 -- a Warlock driver gone online, with one open driver to Tarren Mill; settle: seconds after going online
 local function driver(sw, settle)
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Rideshard = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)
@@ -34,7 +34,7 @@ end
 
 -- the driver Shift-drags the big button so its top is 'down' below the screen's top, x from the middle
 local function dragButton(d, x, down)
-	local btn = d.env.WuberDriveButton
+	local btn = d.env.RideshardDriveButton
 	local shift = d.env.IsShiftKeyDown
 	d.env.IsShiftKeyDown = function() return true end
 	local st = H.state[btn]
@@ -60,7 +60,7 @@ end
 
 local function clearOfBig(d, c, sw, what)
 	local cr = H.rect(c)
-	for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini" }) do
+	for _, name in ipairs({ "RideshardDriveButton", "RideshardDriveMini" }) do
 		local f = d.env[name]
 		if f and H.visible(f) then
 			local fr = H.rect(f)

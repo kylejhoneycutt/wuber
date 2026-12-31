@@ -10,7 +10,7 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab auto coverage: Wuber Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab auto coverage: Rideshard Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -23,7 +23,7 @@ local function views(s)
 	return s.unfold and "folded+unfolded" or "folded"
 end
 
--- WuberDB as text, keys sorted: the same text means the same saved file
+-- RideshardDB as text, keys sorted: the same text means the same saved file
 local function serialize(v, out)
 	local ty = type(v)
 	if ty == "string" then
@@ -52,7 +52,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 -- everything this window sent into the world so far (addon messages, whispers, chat lines, invites)
@@ -100,7 +100,7 @@ local function sentList(w, name, marks, endAt)
 end
 
 local function client(w, name)
-	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -317,7 +317,7 @@ for part = 1, AUTO_PARTS do
 		-- nothing sent, nothing saved, every stub put back
 		eq(sentDuring(w, "Anita Lift", sentAt, endAt), 0, "messages, whispers, chat lines or invites sent during the Auto check: " .. sentList(w, "Anita Lift", sentAt, endAt))
 		noClock()
-		eq(dbText(c), before, "WuberDB after the Auto check")
+		eq(dbText(c), before, "RideshardDB after the Auto check")
 		ok(W.drivers == drivers and W.ride == ride and W.db == db, "W.drivers, W.ride and W.db are the same tables as before")
 		ok(W.SendTo == sendTo and W.Invite == invite and W.UI.Toast == toast and W.Drive.Plan == drivePlan, "the stubbed functions are back")
 		clean(w)

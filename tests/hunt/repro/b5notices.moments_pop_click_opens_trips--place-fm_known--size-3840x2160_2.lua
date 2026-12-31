@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "b5notices.moments_pop_click_opens_trips--place-fm_known--size-3840x2160_2",
 	promise = "b5notices.moments_pop_click_opens_trips",
 	seed = 1894583191,
-	seen = "Clicking a milestone pop card did not open Wuber on the Trips tab.",
+	seen = "Clicking a milestone pop card did not open Rideshard on the Trips tab.",
 	situation = { place = "fm_known", size = "3840x2160@2.2" },
-	text = "Clicking a milestone pop card opens Wuber on the Trips tab and closes Settings if open.",
+	text = "Clicking a milestone pop card opens Rideshard on the Trips tab and closes Settings if open.",
 }))

@@ -65,7 +65,7 @@ local function pass(part, defaults, only)
 	-- what has gone wrong since the last look, under the screen it happened on
 	local function look()
 		local function add(e)
-			e = "a Lua error: " .. (tostring(e):match("[^\n]*"):gsub("%S*/Wuber/", ""))
+			e = "a Lua error: " .. (tostring(e):match("[^\n]*"):gsub("%S*/Rideshard/", ""))
 			p.errors[#p.errors + 1] = { screen = at, id = on, text = e }
 		end
 		for _, c in ipairs(ctx.w.clients) do
@@ -178,10 +178,10 @@ local function strange(p)
 end
 
 function Clicks.walk(version, part, dir)
-	local dirs = dir and { Wuber = dir } or nil
+	local dirs = dir and { Rideshard = dir } or nil
 	lacks = {}
 	for _, file in ipairs(Old.missing(version, dir)) do lacks[file] = true end
-	local p = pass(part, { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs })
+	local p = pass(part, { knownFiles = { Rideshard = Old.get(version).known }, addonDirs = dirs })
 	if not p.good then return { "the walk stopped: " .. tostring(p.r) } end
 	local r, bad = p.r, {}
 	local want, got = table.concat(Old.missing(version, dir), ", "), table.concat(p.ctx.c.notLoaded, ", ")
@@ -190,7 +190,7 @@ function Clicks.walk(version, part, dir)
 	-- (some screens of the tour need more than this world has, or are not shown again after an earlier screen's click: tried again on their
 	-- own, and what does not come up then must fail to come up in a whole Wuber as well)
 	if next(r.skippedScreens) then
-		local alone = pass(part, { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs }, { screens = r.skippedScreens })
+		local alone = pass(part, { knownFiles = { Rideshard = Old.get(version).known }, addonDirs = dirs }, { screens = r.skippedScreens })
 		if not alone.good then return { "the walk stopped: " .. tostring(alone.r) } end
 		r.skippedScreens, r.screens = alone.r.skippedScreens, r.screens + alone.r.screens
 		for _, e in ipairs(alone.errors) do p.errors[#p.errors + 1] = e end
@@ -202,7 +202,7 @@ function Clicks.walk(version, part, dir)
 		H.clientDefaults = nil
 		for _, s in ipairs(p.screens(whole)) do
 			if r.skippedScreens[s.id] and p.Lib.show(whole, s) then
-				bad[#bad + 1] = "screen " .. s.id .. " came up in a whole Wuber and not here: " .. r.skippedScreens[s.id]
+				bad[#bad + 1] = "screen " .. s.id .. " came up in a whole Rideshard and not here: " .. r.skippedScreens[s.id]
 			end
 		end
 	end
@@ -217,7 +217,7 @@ function Clicks.walk(version, part, dir)
 	-- click is played in a whole Wuber, on its own screen without the other clicks. What a click does can hang on the screens and clicks
 	-- before it, so one that differs is played again in both windows, once like that and once with every click of these screens, and then
 	-- the whole part is: it stands only if the half-new Wuber and the whole one never did the same under the same conditions.
-	local half, full = { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs }, dirs and { addonDirs = dirs } or nil
+	local half, full = { knownFiles = { Rideshard = Old.get(version).known }, addonDirs = dirs }, dirs and { addonDirs = dirs } or nil
 	local odd = strange(p)
 	for step = 1, 4 do
 		if #p.errors == 0 and not next(odd) then break end
@@ -236,7 +236,7 @@ function Clicks.walk(version, part, dir)
 			for _, e in ipairs(again.errors) do p.errors[#p.errors + 1] = e end
 		end
 		local whole = pass(part, full, step < 4 and only or nil)
-		if not whole.good then return { "the walk of a whole Wuber stopped: " .. tostring(whole.r) } end
+		if not whole.good then return { "the walk of a whole Rideshard stopped: " .. tostring(whole.r) } end
 		local too, same, left = {}, strange(whole), {}
 		for _, e in ipairs(whole.errors) do too[e.text] = true end
 		for _, e in ipairs(p.errors) do if not too[e.text] then left[#left + 1] = e end end
@@ -259,7 +259,7 @@ function Clicks.walk(version, part, dir)
 		if TRACE then for id, x in pairs(odd) do print(("odd after look %d: %s, %s %s"):format(step, tostring(x.screen), id, x.what)) end end
 	end
 	for _, e in ipairs(p.errors) do bad[#bad + 1] = e.screen .. ": " .. e.text end
-	for id, x in pairs(odd) do bad[#bad + 1] = ("%s: %s %s; in a whole Wuber it is otherwise"):format(tostring(x.screen), id, x.what) end
+	for id, x in pairs(odd) do bad[#bad + 1] = ("%s: %s %s; in a whole Rideshard it is otherwise"):format(tostring(x.screen), id, x.what) end
 	table.sort(bad)
 	return bad, r, n, p
 end

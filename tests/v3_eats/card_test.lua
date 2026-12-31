@@ -33,7 +33,7 @@ test("v3 eats card: the gnome is 48, as tall as the three lines beside him, over
 	local card = E.card(b, 324)
 	w:advance(0.5)
 	eq(box(card.pic).w, 48) eq(box(card.pic).h, 48)
-	eq(E.text(card.heroName), "Wuber Eats")
+	eq(E.text(card.heroName), "Rideshard Eats")
 	local up, down = top(card.heroName), box(card.heroCount).b
 	ok(math.abs((up - down) - 48) <= 10, "the three lines are about as tall: " .. (up - down))
 	ok(box(card.heroName).l > box(card.pic).l + 48, "beside him")
@@ -76,7 +76,7 @@ test("v3 eats card: in a fight a press does nothing, the button says so and is i
 	done(w)
 end)
 
-test("v3 eats card: an error in a click counts for Wuber Eats' own switch-off and does not break the page", function()
+test("v3 eats card: an error in a click counts for Rideshard Eats' own switch-off and does not break the page", function()
 	local w, b = world()
 	local card = E.card(b, 324)
 	b.W.Mod("UI.Eats.Shop").listed = function() error("made up") end

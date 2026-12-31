@@ -21,7 +21,7 @@ local function team(extra, ver)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 		cs[i].W.VERSION = ver or "2.3.0" -- (the shift log is dormant before the release's version bump)
 	end
 	local all = { ANA, BEA, CAL }
@@ -224,7 +224,7 @@ test("drive.cut: HELP outside a summon, twice in one summon, or from the caster 
 	T.clean(w)
 end)
 
-test("drive.cut: a helper without Wuber: the caster's window names them (HELP field 2), every window counts them", function()
+test("drive.cut: a helper without Rideshard: the caster's window names them (HELP field 2), every window counts them", function()
 	local w, ana, bea, cal = team({ "Dan Miller", "Bob Helper" })
 	local dr = ana.W.Drive
 	-- a rider in the group is summoned: Ana's own click casts

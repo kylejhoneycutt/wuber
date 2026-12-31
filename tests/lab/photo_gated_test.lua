@@ -9,7 +9,7 @@ if not H.exists(LAB_DIR .. "/PhotoShots.lua") then
 end
 H.ADDONS.WuberLab = LAB_DIR
 
--- WuberDB as text, keys sorted
+-- RideshardDB as text, keys sorted
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then out[#out + 1] = string.format("%q", v)
@@ -34,7 +34,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -45,7 +45,7 @@ local function labOf(c) return c.ns.WuberLab end
 local function client(w, opts)
 	opts = opts or {}
 	local c = w:addClient(opts.name or "Anita Lift", { spot = opts.spot or "Orgrimmar", class = opts.class or "WARLOCK", money = 100000,
-		addons = { "Wuber", "WuberLab" }, screenW = SW, screenH = SH, openMap = opts.openMap,
+		addons = { "Rideshard", "WuberLab" }, screenW = SW, screenH = SH, openMap = opts.openMap,
 		rewrite = function(_, _, text) return text end }) -- (no change to the source: it only takes this test's OpenMap fake out of the taint guard, which judges Wuber's own writes)
 	w:advance(15)
 	return c
@@ -189,7 +189,7 @@ test("lab gated: /lab tour openmap fits OpenMap's window on the screen, collapse
 	eq(o.toggles, 4, "collapsed and opened once per shot")
 	eq(wm:IsShown(), false, "the map closed again (the tour opened it)")
 	eq(chat:GetAlpha(), 1, "the chat back")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "RideshardDB unchanged")
 end)
 
 test("lab gated: the chat is back straight after the shot is saved (and after 1.5 s if the game never says)", function()
@@ -352,7 +352,7 @@ test("lab gated: /lab tour bird with FlightMapFrame open: Mia summons to the lon
 	ok(shots[1].card and shots[1].card:find("Summon", 1, true) and shots[1].card:find("Fly about 7 min", 1, true), "the card: " .. tostring(shots[1].card))
 	ok(has(lines, "bird: the flight map is FlightMapFrame; from Orgrimmar"), "which frame, logged: " .. table.concat(lines, "\n"))
 	eq(env.FlightMapFrame:IsShown(), true, "the map stays open (nothing follows the shot)")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "RideshardDB unchanged")
 end)
 
 test("lab gated: the bird with TaxiFrame; a flight master whose flights are all short says so", function()
@@ -403,7 +403,7 @@ test("lab gated: the flight master's events say open but no known frame shows: t
 	eq(#shots, 0, "no shot")
 	local lines = logSince(c, n0)
 	ok(has(lines, "bird: the flight master's map is open (TAXIMAP_OPENED) but not in"), "logged: " .. table.concat(lines, "\n"))
-	ok(has(lines, "the flight map isn't in a frame Wuber's card can stand beside"), "skip says why: " .. table.concat(res.skipped, ","))
+	ok(has(lines, "the flight map isn't in a frame Rideshard's card can stand beside"), "skip says why: " .. table.concat(res.skipped, ","))
 end)
 
 test("lab gated: the full video tour at a flight master: the bird first, the flight map closed after it, every other shot taken", function()
@@ -422,7 +422,7 @@ test("lab gated: the full video tour at a flight master: the bird first, the fli
 	eq(shots[1].map, true, "the flight map open at the bird's shot")
 	for i = 2, #shots do eq(shots[i].map, false, "the flight map closed at shot " .. i) end
 	ok(has(lines, "bird: the flight map closed for the rest of the tour"), "logged")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "RideshardDB unchanged")
 end)
 
 test("lab gated: /lab tour openmap without OpenMap says nothing to shoot; the openmap group resolves both shots", function()

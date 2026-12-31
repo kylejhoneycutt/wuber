@@ -15,7 +15,7 @@ test("c2807 #150 the warning names every default watched channel", function()
 		ok(DR.PUBLIC_WARNING:lower():find(ch:lower(), 1, true), "the warning does not name the watched channel '" .. ch .. "': " .. DR.PUBLIC_WARNING)
 	end
 	ok(n >= 5, "control: the defaults list " .. n .. " channels")
-	ok(DR.PUBLIC_WARNING:find("^Wuber reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%. It can misread"), DR.PUBLIC_WARNING)
+	ok(DR.PUBLIC_WARNING:find("^Rideshard reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%. It can misread"), DR.PUBLIC_WARNING)
 	ok(not DR.PUBLIC_WARNING:find("Trade chat", 1, true), "the old words are gone")
 	T.clean(w)
 end)
@@ -25,9 +25,9 @@ test("c2807 #150 the warning's text and its buttons fit inside the popup and the
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
 	local env, DR = a.env, a.W.Drive
-	a:slash("/wuber")
+	a:slash("/rideshard")
 	w:advance(2)
-	local phone = env.WuberFrame
+	local phone = env.RideshardFrame
 	ok(phone and phone:IsShown(), "the phone is open")
 	for _, scale in ipairs({ 0.71, 1, 1.5 }) do
 		env.UIParent:SetScale(scale)

@@ -70,7 +70,7 @@ local function finiteNum(v, lo, hi)
 end
 
 local function whereFields(mapId, x, y)
-	local W = rawget(_G, "Wuber")
+	local W = rawget(_G, "Rideshard")
 	local myMap = "none"
 	if type(W) == "table" and type(W.MyPosition) == "function" then
 		local mr = call(W.MyPosition)

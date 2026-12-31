@@ -46,7 +46,7 @@ local function bobMap()
 end
 
 local function windowShown(r)
-	local f = r.env.WuberFrame
+	local f = r.env.RideshardFrame
 	return f ~= nil and f:IsShown() == true
 end
 
@@ -272,7 +272,7 @@ test("ui.map.pins: an online driver's pin grows under the cursor, tells the driv
 	near(pin:GetScale(), before, "leave: back to size")
 	w:advance(1)
 	eq(#r:findText("Click to request", false, true), 0, "the tip is gone")
-	ok(not r.env.WuberTip:IsShown(), "and its card")
+	ok(not r.env.RideshardTip:IsShown(), "and its card")
 	T.clean(w)
 end)
 
@@ -293,10 +293,10 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.map.pins: clicking an open driver's pin opens Confirm on that driver", function()
 	local w, r, pin = bobMap()
-	ok(not windowShown(r), "control: Wuber starts shut")
+	ok(not windowShown(r), "control: Rideshard starts shut")
 	r:clickOn(pin)
 	w:advance(3) -- the first open plays a splash (tests/run.lua openConfirm)
-	ok(windowShown(r), "Wuber opened")
+	ok(windowShown(r), "Rideshard opened")
 	ok(#r:findText("^Summon me") > 0, "on the Confirm screen (its Request pill)") -- run.lua clickRequest
 	T.clean(w)
 end)

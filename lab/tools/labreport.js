@@ -534,7 +534,7 @@ function passiveText(data) {
 // Blocked actions: the game's own Logs\taint.log (read only; turn it on in game with /console taintLog 1,
 // then /reload). A block looks like:
 //   11/19 10:12:03.957  An action was blocked because of taint from Wuber -
-//   11/19 10:12:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()
+//   11/19 10:12:03.957      Interface/AddOns/Rideshard/Drive/Danger.lua:165 listen()
 // Listed per addon file and line (the first frame of the addon's own files), newest last, with a count.
 // ---------------------------------------------------------------------------
 

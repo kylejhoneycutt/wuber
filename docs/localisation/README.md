@@ -11,8 +11,8 @@ Traditional Chinese (zhTW). English clients (enUS, enGB) read the English. Anoth
 
 All nine are switched on for players in `W.Locale.ON` (Core/Locale.lua), one line per language: deleting a line
 takes that one language off (its clients read English again, with no Settings row). A player who prefers English
-turns on "Show Wuber in English" in Settings (This window) or types `/wuber language off`, then reloads; it is saved
-as `WuberDB.showEnglish` and read at ADDON_LOADED. On a Russian, Korean or Chinese client that English is drawn in
+turns on "Show Wuber in English" in Settings (This window) or types `/rideshard language off`, then reloads; it is saved
+as `RideshardDB.showEnglish` and read at ADDON_LOADED. On a Russian, Korean or Chinese client that English is drawn in
 the client's own font, chosen while the files load, not in Inter.
 
 Every language is **machine translated, corrections welcome**: the translations were written by Claude (an AI)
@@ -40,11 +40,11 @@ player of that language: see "Translations" in CONTRIBUTING.md.
 - Fonts: Wuber's Inter is Latin-only. On a Russian, Korean or Chinese client Core/Locale.lua names the client's own
   font (`W.Locale.font`) and Theme/Tokens.lua draws with it, Inter off. Chinese or Korean text on a Latin client
   (a player's name) can take `W.Locale.ScriptFont(text)`.
-- New files in Wuber.toc (the language files, Core/Locale.lua) need a full game restart, not a /reload.
+- New files in Rideshard.toc (the language files, Core/Locale.lua) need a full game restart, not a /reload.
 
 ## The files
 
-`Wuber/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
+`Rideshard/Locales/<locale>.lua`, written by `lua5.1 tools/i18n/i18n.lua sync` (Polestar's layout):
 
     local _, W = ...
     local Mod = W.Module("Locales.deDE", {})

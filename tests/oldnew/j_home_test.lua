@@ -16,7 +16,7 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	local LEAD, RAY = "Lea Dorn", "Ray Ash"
 	w:addBot(LEAD, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	local cal = w:addClient(T.CAL, { spot = "Blackrock Mountain", class = "WARLOCK", shards = 20 })
-	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Wuber = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
+	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Rideshard = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
 	local names = { LEAD, T.CAL, RAY }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -53,10 +53,10 @@ end, "WUBERT.HI, WUBERT.RQ 2, WUBERT.RA", nil, {
 })
 
 local cardAfter -- seconds until main's card came
-X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
+X.same("Rideshard Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
-	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Wuber = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
+	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Rideshard = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
 	T.settle(w)
 	m:setBag(WATER, 80)
 	m:setBag(BREAD, 40)
@@ -68,7 +68,7 @@ X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted
 	b.W.UI.Toggle(false)
 	-- main's card comes by itself and its Order button leads to Wuber Eats; this tree brings no card (3.0.0): its buyer presses the mark
 	-- on the minimap button at that moment
-	local mark = b.W.MIN_PRICE_HEARD and b.env.WuberEatsMinimapMark
+	local mark = b.W.MIN_PRICE_HEARD and b.env.RideshardEatsMinimapMark
 	if b.W.MIN_PRICE_HEARD then
 		w:advance(assert(cardAfter, "main's run is the first"))
 		eq(P.sees(b, "Order"), nil, "no card by itself")

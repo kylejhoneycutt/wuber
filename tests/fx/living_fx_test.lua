@@ -294,8 +294,8 @@ test("LivingFX.Motion: all 8 effects, hidden/combat/ReduceMotion stops, burst po
 	eq(fs:GetText(), "250", "CountUp snapped to target under Reduce Motion")
 
 	-- Source audit: no CreateAnimation("Scale") in Motion.lua or Particles.lua
-	local mSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Motion.lua") or ""
-	local pSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Particles.lua") or ""
+	local mSrc = T.readFile(T.dir .. "/../Rideshard/FX/Living/Motion.lua") or ""
+	local pSrc = T.readFile(T.dir .. "/../Rideshard/FX/Living/Particles.lua") or ""
 	eq(mSrc:find('CreateAnimation%s*%(%s*"Scale"'), nil, "Motion.lua has zero Scale animations")
 	eq(pSrc:find('CreateAnimation%s*%(%s*"Scale"'), nil, "Particles.lua has zero Scale animations")
 
@@ -339,8 +339,8 @@ test("LivingFX.Motion: all 8 effects, hidden/combat/ReduceMotion stops, burst po
 end)
 
 test("LivingFX.Readability: liquid strip <= 4px, Big Moments <= 1.5s, particles BACKGROUND layer", function()
-	local mSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Motion.lua") or ""
-	local pSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Particles.lua") or ""
+	local mSrc = T.readFile(T.dir .. "/../Rideshard/FX/Living/Motion.lua") or ""
+	local pSrc = T.readFile(T.dir .. "/../Rideshard/FX/Living/Particles.lua") or ""
 	local strip = tonumber(mSrc:match("MAX_LIQUID_STRIP%s*=%s*(%d+)"))
 	ok(strip ~= nil and strip <= 4, "MAX_LIQUID_STRIP <= 4 px (got " .. tostring(strip) .. ")")
 	local moment = tonumber(mSrc:match("MAX_MOMENT_SEC%s*=%s*([%d%.]+)"))
@@ -484,7 +484,7 @@ test("LivingFX.LazyLoad: zero skin textures bound at login; activating one skin 
 	local boundAtLogin = collectBoundSkinTextures(host)
 	local countAtLogin = 0
 	for _ in pairs(boundAtLogin) do countAtLogin = countAtLogin + 1 end
-	eq(countAtLogin, 0, "zero skin textures bound when default Wuber theme is active")
+	eq(countAtLogin, 0, "zero skin textures bound when default Rideshard theme is active")
 
 	-- Particle layer with intensity off also binds zero textures until active
 	local pl = LP.Attach(host, { maxCount = 8 })

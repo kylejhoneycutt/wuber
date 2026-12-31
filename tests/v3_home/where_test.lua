@@ -23,7 +23,7 @@ local function open(o)
 	H.textMetrics = METRICS
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1365, screenH = 768, locale = o.locale, languageOn = o.locale ~= nil,
-		saved = { Wuber = { coach = true, sizeAsked = true, advanced = false, groupFinder = false, heardSellers = false, tipsOn = false, flightMapCard = false, stowOff = true } } })
+		saved = { Rideshard = { coach = true, sizeAsked = true, advanced = false, groupFinder = false, heardSellers = false, tipsOn = false, flightMapCard = false, stowOff = true } } })
 	T.settle(w)
 	w:advance(20)
 	local W = r.W
@@ -118,7 +118,7 @@ end)
 
 test("v3 home where: the safe button lies on the gold one, and in a fight both stay where they are while the page changes", function()
 	local w, r, W, s = open({ mages = 1 })
-	local go, safe = s.where.go, r.env.WuberRequestButton
+	local go, safe = s.where.go, r.env.RideshardRequestButton
 	local function same(why)
 		ok(safe and safe:IsShown(), why .. ": the safe button is there")
 		local a, b = H.rect(go), H.rect(safe)

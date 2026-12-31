@@ -34,7 +34,7 @@ for _, loc in ipairs({ "zhTW", "zhCN", "koKR", "deDE" }) do
 			w:advance(1)
 			W.UI.SelectTab("Drive")
 			w:advance(1.5)
-			local big, plan, lines = d.env.WuberDriveButton, W.Drive.Plan, 1
+			local big, plan, lines = d.env.RideshardDriveButton, W.Drive.Plan, 1
 			ok(W.Drive.Button.Docked(), "control: on the Drive tab")
 			local price = W.Money(1254567)
 			local two = "Stranglethorn Vale, Stranglethorn Vale, Orgrimmar"
@@ -85,7 +85,7 @@ for _, loc in ipairs({ "enUS", "deDE", "ruRU", "zhTW" }) do
 			w:advance(1)
 			W.UI.SelectTab("Drive")
 			w:advance(1.5)
-			local big, plan, two = d.env.WuberDriveButton, W.Drive.Plan, 0
+			local big, plan, two = d.env.RideshardDriveButton, W.Drive.Plan, 0
 			local function air(what, least)
 				w:advance(0.1)
 				W.Drive.Button.Refresh()
@@ -140,7 +140,7 @@ test("button words: dark words of a light theme have no shadow, light words keep
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
 	local W = d.W
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	local function shadow(theme, want)
 		W.Theme.SetTheme(theme)
 		w:advance(1.5)

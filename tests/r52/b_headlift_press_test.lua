@@ -92,7 +92,7 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 			if from == "shut" then UI.Toggle(false) w:advance(1) end
 			if from == "settings" then UI.OpenSettings() w:advance(1) UI.Bug.Open()
 			elseif from == "feedback" then UI.Bug.OpenFeedback() f = UI.Bug.feedbackFrame
-			else c:slash("/wuber netreport") end
+			else c:slash("/rideshard netreport") end
 			f = f or UI.Bug.frame
 			w:advance(1)
 			assert(f and f.open, what .. ": control: the sheet is up")
@@ -103,8 +103,8 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 				c.env.CloseSpecialWindows()
 			else c:clickOn(f.close) end
 			w:advance(2)
-			assert(ui.win:GetFrameLevel() > level, what .. ": control: the click raised Wuber")
-			assert(not f:IsShown() and ui.win:IsShown(), what .. ": control: the sheet is shut, Wuber is up")
+			assert(ui.win:GetFrameLevel() > level, what .. ": control: the click raised Rideshard")
+			assert(not f:IsShown() and ui.win:IsShown(), what .. ": control: the sheet is shut, Rideshard is up")
 			local list = { x = ui.close, ["fold button"] = ui.phone.fold }
 			if from == "settings" then list["back arrow"] = W.Mod("UI.Settings.Rows").st.back else list.cog = ui.gear end
 			for name, b in pairs(list) do
@@ -116,8 +116,8 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 end)
 -- a sheet over the whole window that is not in the test above must be put there
 test("r52 B2 guard: the sheets over the whole window are the ones that are looked at", function()
-	local dir, found = T.H.ADDONS.Wuber, {}
-	for file in io.lines(dir .. "/Wuber.toc") do
+	local dir, found = T.H.ADDONS.Rideshard, {}
+	for file in io.lines(dir .. "/Rideshard.toc") do
 		file = file:gsub("%s+$", ""):gsub("\\", "/")
 		local fh = file:find("^[^#].*%.lua$") and io.open(dir .. "/" .. file)
 		if fh then

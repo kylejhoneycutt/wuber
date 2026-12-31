@@ -282,7 +282,7 @@ L.On("CHAT_MSG_CHANNEL_NOTICE_USER", onNotice)
 L.On("CHAT_MSG_CHANNEL_LIST", onList)
 
 L.OnLogin(function()
-	if type(L.KINDS) == "table" then L.KINDS.chan = L.KINDS.chan or "Wuber channel state and rejoin" end
+	if type(L.KINDS) == "table" then L.KINDS.chan = L.KINDS.chan or "Rideshard channel state and rejoin" end
 	local add = gfn("ChatFrame_AddMessageEventFilter")
 	for _, event in ipairs({ "CHAT_MSG_CHANNEL_NOTICE", "CHAT_MSG_CHANNEL_NOTICE_USER", "CHAT_MSG_CHANNEL_LIST" }) do
 		L.call(add, event, hide)

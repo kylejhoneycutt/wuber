@@ -39,7 +39,7 @@ return function(T)
 	X.allowed = dofile(T.dir .. "/oldnew/allowed.lua")
 
 	-- what every window of a "same bytes" run says it is
-	X.OWN = (T.readFile(H.ADDONS.Wuber .. "/Core/Base.lua") or ""):match('\nW%.VERSION = "(%d+%.%d+%.%d+)') or error("no W.VERSION in this tree", 0)
+	X.OWN = (T.readFile(H.ADDONS.Rideshard .. "/Core/Base.lua") or ""):match('\nW%.VERSION = "(%d+%.%d+%.%d+)') or error("no W.VERSION in this tree", 0)
 	do
 		local major = tonumber(X.OWN:match("^%d+"))
 		X.NEXT = major >= 3 and X.OWN or "3.0.0"
@@ -75,7 +75,8 @@ return function(T)
 				local info = debug.getinfo(level, "S")
 				if not info then break end
 				local file = info.source:gsub("\\", "/")
-				part = file:match("/Wuber/(Net/ChannelScale)%.lua") or file:match("/Wuber/([%w_]+)/")
+				part = file:match("/Rideshard/(Net/ChannelScale)%.lua") or file:match("/Rideshard/([%w_]+)/")
+					or file:match("/Wuber/(Net/ChannelScale)%.lua") or file:match("/Wuber/([%w_]+)/")
 				if part then break end
 			end
 			part = part or "?"
@@ -100,9 +101,9 @@ return function(T)
 		{ "UI", "SyncSecure" }, { "Eats", "PlaceOrder" } }
 	local function proveSide(c, side, oldDir)
 		local who = c.player.name .. " (" .. side .. ")"
-		if not c.W then error(who .. ": no Wuber loaded", 0) end
+		if not c.W then error(who .. ": no Rideshard loaded", 0) end
 		if c.skipped and #c.skipped > 0 then error(who .. ": files left out while loading: " .. table.concat(c.skipped, ", "), 0) end
-		local want = (side == "old" and oldDir or H.ADDONS.Wuber):gsub("\\", "/") .. "/"
+		local want = (side == "old" and oldDir or H.ADDONS.Rideshard):gsub("\\", "/") .. "/"
 		for _, path in ipairs(PROBES) do
 			local v = c.W
 			for _, k in ipairs(path) do v = type(v) == "table" and v[k] or nil end
@@ -155,8 +156,8 @@ return function(T)
 			local own = {}
 			for k, v in pairs(o or {}) do own[k] = v end
 			local side = sides[name] or sides.all
-			if side ~= "old" and side ~= "new" then error("X.world: which Wuber does " .. name .. " run?", 2) end
-			own.addonDirs = side == "old" and { Wuber = oldDir } or nil
+			if side ~= "old" and side ~= "new" then error("X.world: which Rideshard does " .. name .. " run?", 2) end
+			own.addonDirs = side == "old" and { Rideshard = oldDir } or nil
 			own.version = versionOf(side)
 			own.allowMissing = false
 			own.simple = not opts.advanced
@@ -188,7 +189,7 @@ return function(T)
 		local oldDir = Base.dir()
 		H.ADDONS.WuberBefore = oldDir
 		H.checkFile = function(client, ...)
-			if client.addonDirs and client.addonDirs.Wuber == oldDir then return true end
+			if client.addonDirs and client.addonDirs.Rideshard == oldDir then return true end
 			return check(client, ...)
 		end
 		local good, err = xpcall(fn, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
@@ -317,7 +318,7 @@ return function(T)
 	function X.act(w, script, who)
 		local good, err = xpcall(function() script(w, X) end, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)
 		if good then return end
-		error(("%s Wuber, at %.2f s: %s\nwhat was sent last:\n%s"):format(who, w.time, tostring(err), X.tell(X.record(w), 25)), 0)
+		error(("%s Rideshard, at %.2f s: %s\nwhat was sent last:\n%s"):format(who, w.time, tostring(err), X.tell(X.record(w), 25)), 0)
 	end
 
 	-- What this tree has and main has not yet, kept quiet while the messages are compared: it would add its own questions to every
@@ -361,7 +362,7 @@ return function(T)
 	local function quietLater(before)
 		return function(addon, name, text)
 			if before then text = before(addon, name, text) end
-			for _, l in ipairs(addon == "Wuber" and X.LATER or {}) do
+			for _, l in ipairs(addon == "Rideshard" and X.LATER or {}) do
 				if name:gsub("\\", "/") == l[1] then
 					local a, z = text:find(l[2], 1, true)
 					if not a then error(l[1] .. ": the text that keeps it quiet is not there any more: " .. l[2], 0) end
@@ -395,6 +396,16 @@ return function(T)
 				for k, m in pairs(got) do all[#all + 1] = k .. " " .. m end
 				table.sort(all)
 				return ("%d of %s, the script wants %d (it sent: %s)"):format(got[kind] or 0, kind, need, table.concat(all, ", "))
+			end
+		end
+	end
+
+	-- Main's addon may still be called Wuber where this tree's is Rideshard. In chat lines that is a word for people, so the new side is
+	-- read with the old name. What one addon tells another ("addon messages") is never read so: a name changed there is a real difference.
+	function X.oldName(rec)
+		for id, rows in pairs(rec.rows) do
+			if id:find("chat lines", 1, true) or id:find("clicked macros", 1, true) then
+				for _, r in ipairs(rows) do r.words = r.words:gsub("Rideshard", "Wuber"):gsub("RIDESHARD HOUR", "WUBER HOUR") end
 			end
 		end
 	end
@@ -438,7 +449,7 @@ return function(T)
 		local what, file, was, now = unpack(b)
 		times = b.times or 1
 		return function(addon, name, text)
-			if addon ~= "Wuber" or name:gsub("\\", "/") ~= file then return text end
+			if addon ~= "Rideshard" or name:gsub("\\", "/") ~= file then return text end
 			local parts, at = {}, 1
 			while true do
 				local a, z = text:find(was, at, true)
@@ -465,18 +476,19 @@ return function(T)
 				for _, side in ipairs({ "old", "new" }) do
 					local w = X.play(side, script, opts)
 					local no = lacks(w, want)
-					if no then error(("the %s Wuber sent %s"):format(side, no), 0) end
+					if no then error(("the %s Rideshard sent %s"):format(side, no), 0) end
 					rec[side] = X.record(w)
 					if side == "old" then whole = X.record(w) end
-					if os.getenv("WUBER_TWIN_SHOW") then print(("==== %s, %s Wuber\n%s"):format(name, side, X.tell(rec[side]))) end
+					if os.getenv("WUBER_TWIN_SHOW") then print(("==== %s, %s Rideshard\n%s"):format(name, side, X.tell(rec[side]))) end
 				end
 				X.allow(name, rec)
+				X.oldName(rec.new)
 				local d = X.differ(rec.old, rec.new)
 				if d then error("this tree does not send what main (" .. Base.sha:sub(1, 7) .. ") sends: " .. d, 0) end
 			end)
 		end)
 		for _, b in ipairs(broken or {}) do
-			T.test("same messages, a broken Wuber is seen: " .. b[1], function()
+			T.test("same messages, a broken Rideshard is seen: " .. b[1], function()
 				withOld(function()
 					local own = {}
 					for k, v in pairs(opts or {}) do own[k] = v end

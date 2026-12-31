@@ -49,7 +49,7 @@ function J.rideRank(state)
 end
 
 function J.plan()
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	return type(b) == "table" and type(b.plan) == "table" and b.plan or nil
 end
 
@@ -102,17 +102,17 @@ function J.strata(f) return type(f) == "table" and str(call(f.GetFrameStrata, f)
 -- The big button: shown, visible, and (docked in the console) a strata above Wuber's window.
 -- ok, why
 function J.button()
-	local b = rawget(_G, "WuberDriveButton")
-	if type(b) ~= "table" then return false, "there is no big button (WuberDriveButton)" end
+	local b = rawget(_G, "RideshardDriveButton")
+	if type(b) ~= "table" then return false, "there is no big button (RideshardDriveButton)" end
 	if call(b.IsVisible, b) ~= true then return false, "the big button is hidden" end
 	local W = L.W()
 	local B = W and W.Drive and W.Drive.Button
-	local win = rawget(_G, "WuberFrame")
+	local win = rawget(_G, "RideshardFrame")
 	local docked = type(B) == "table" and J.call(B, "Docked") == true
 	if docked and type(win) == "table" and call(win.IsVisible, win) == true then
 		local bs, ws = J.strata(b), J.strata(win)
 		if (STRATA[bs] or 0) <= (STRATA[ws] or 0) then
-			return false, "docked but under Wuber's window (" .. bs .. " vs " .. ws .. ")"
+			return false, "docked but under Rideshard's window (" .. bs .. " vs " .. ws .. ")"
 		end
 		return true, "docked on top (" .. bs .. " over " .. ws .. ")"
 	end
@@ -121,7 +121,7 @@ end
 
 -- A visible text in Wuber's window that contains `part` (plain, any case).
 function J.textShown(part)
-	local win = rawget(_G, "WuberFrame")
+	local win = rawget(_G, "RideshardFrame")
 	if type(win) ~= "table" or call(win.IsVisible, win) ~= true then return nil end
 	part = part:lower()
 	local found, visited
@@ -199,8 +199,8 @@ local function helperPoll(ctx)
 		if name then return "pass", "clicked the portal (the game says it " .. (fn == "UnitChannelInfo" and "channels " or "casts ") .. name .. ")" end
 	end
 	local c = J.helpedBy(L.myKey)
-	if c then return "pass", "clicked the portal (Wuber counted the click for " .. tostring(c.name) .. ")" end
-	ctx.data.waitWhy = "no spell, channel or Wuber click seen on this window"
+	if c then return "pass", "clicked the portal (Rideshard counted the click for " .. tostring(c.name) .. ")" end
+	ctx.data.waitWhy = "no spell, channel or Rideshard click seen on this window"
 end
 
 -- Anita's window (the caster's): Wuber heard this helper's click (HELP from their window, or
@@ -209,7 +209,7 @@ local function helperObserve(o)
 	if o.sim then return true end -- (test mode: the step is skipped)
 	local c = J.helpedBy(J.key(o.check.who))
 	if c then
-		o.Tell("Anita's Wuber counted " .. L.RunShort(o.check.who) .. "'s click for " .. tostring(c.name))
+		o.Tell("Anita's Rideshard counted " .. L.RunShort(o.check.who) .. "'s click for " .. tostring(c.name))
 		return true
 	end
 end
@@ -230,7 +230,7 @@ L.AddScene({ id = "ride", title = "A full ride: Wuber Rocks to Anita's crew", pr
 	end })
 
 L.AddCheck({ id = "ride_open", title = "Anita open", scene = "ride", who = "driver", secs = 20, timeout = 90,
-	click = "open Wuber (/wuber), Drive tab, choose Sell summons and press Open",
+	click = "open Rideshard (/rideshard), Drive tab, choose Sell summons and press Open",
 	begin = function(ctx) if J.selling() then return "pass", "already open, selling" end end,
 	poll = function(ctx)
 		local DR = ctx.DR
@@ -239,18 +239,18 @@ L.AddCheck({ id = "ride_open", title = "Anita open", scene = "ride", who = "driv
 	end })
 
 L.AddCheck({ id = "ride_beacon", title = "Beacon open", scene = "ride", who = "driver", secs = 5, timeout = 20,
-	say = "Wuber tells riders Anita is open",
+	say = "Rideshard tells riders Anita is open",
 	poll = function(ctx)
 		local W = ctx.W
 		local b = J.call(ctx.DR, "NetBeacon")
 		if type(b) ~= "table" then ctx.data.waitWhy = "no beacon (not open, or another crew window beacons)" return end
 		if b.state == "paused" then ctx.data.waitWhy = "the beacon says paused: nobody here can invite" return end
-		if W.engine == nil then ctx.data.waitWhy = "Wuber's driver isn't on the network" return end
+		if W.engine == nil then ctx.data.waitWhy = "Rideshard's driver isn't on the network" return end
 		return "pass", ("beacon %s: %s to %s"):format(tostring(b.state), J.money(b.price), tostring(b.dest))
 	end })
 
 L.AddCheck({ id = "ride_seen", title = "Anita on Home", scene = "ride", who = "rider", secs = 15, timeout = 60,
-	click = "type /wuber: Anita's card is on Home",
+	click = "type /rideshard: Anita's card is on Home",
 	poll = function(ctx)
 		local W = ctx.W
 		local d = W and type(W.drivers) == "table" and W.drivers[J.key("driver")]
@@ -279,7 +279,7 @@ L.AddCheck({ id = "ride_request", title = "Request", scene = "ride", who = "ride
 	end })
 
 L.AddCheck({ id = "ride_taken", title = "Request reaches Anita", scene = "ride", who = "driver", secs = 5, timeout = 20,
-	say = "Anita's Wuber takes the request",
+	say = "Anita's Rideshard takes the request",
 	poll = function()
 		local c = J.cust("rider")
 		if c and c.wuberRide then return "pass", "Wuber Rocks is in Anita's queue (" .. tostring(c.state) .. ")" end
@@ -326,7 +326,7 @@ portalCheck("ride_portal1", "Farra clicks", "ride", "crew1")
 portalCheck("ride_portal2", "Hayley clicks", "ride", "crew2")
 
 L.AddCheck({ id = "ride_arrive", title = "Summon accepted", scene = "ride", who = "rider", secs = 20, timeout = 90,
-	click = function(ctx) return ctx.sim and "click Accept on the TEST MODE summon card" or "accept the summon (Wuber's Accept summon, or the game's box)" end,
+	click = function(ctx) return ctx.sim and "click Accept on the TEST MODE summon card" or "accept the summon (Rideshard's Accept summon, or the game's box)" end,
 	watch = { "CONFIRM_SUMMON" },
 	test = function(ctx) ctx.data.box = true end,
 	poll = function(ctx)
@@ -337,14 +337,14 @@ L.AddCheck({ id = "ride_arrive", title = "Summon accepted", scene = "ride", who 
 	end })
 
 L.AddCheck({ id = "ride_landed", title = "Anita sees the arrival", scene = "ride", who = "driver", secs = 5, timeout = 25,
-	say = "Anita's Wuber sees Wuber Rocks arrive",
+	say = "Anita's Rideshard sees Wuber Rocks arrive",
 	poll = function()
 		local c = J.cust("rider")
 		if c and J.rank(c.state) >= J.rank("arrived") then return "pass", "Wuber Rocks counts as here (" .. c.state .. ")" end
 	end })
 
 L.AddCheck({ id = "ride_trade", title = "Rider pays", scene = "ride", who = "rider", secs = 40, timeout = 150,
-	click = function(ctx) return (ctx.sim and "stand next to Anita, " or "") .. "open a trade with Anita, type the fare Wuber shows, click Trade" end,
+	click = function(ctx) return (ctx.sim and "stand next to Anita, " or "") .. "open a trade with Anita, type the fare Rideshard shows, click Trade" end,
 	watch = { "TRADE_ACCEPT_UPDATE" },
 	test = function(ctx, _, me)
 		if num(plain(me)) ~= 1 then return end
@@ -364,7 +364,7 @@ local function partPaid(ctx)
 end
 
 L.AddCheck({ id = "ride_paid", title = "Anita takes the fare", scene = "ride", who = "driver", secs = 15, timeout = 60,
-	click = "click the big button (it says {button})", buttonText = "Accept ... from Wuber", watch = { "wuber:DRIVE_PAID" },
+	click = "click the big button (it says {button})", buttonText = "Accept ... from Rideshard", watch = { "wuber:DRIVE_PAID" },
 	-- DRIVE_PAID: name, copper, tip, cashierKey, mine, how, price (the fare)
 	test = function(ctx, _, name, copper, _, _, _, _, price)
 		if L.Key(str(name) or "") ~= J.key("rider") then return end
@@ -388,12 +388,12 @@ L.AddCheck({ id = "ride_paid", title = "Anita takes the fare", scene = "ride", w
 		if J.rank(c.state) >= J.rank("paid") then
 			if fare <= 0 then return "pass", "paid " .. J.money(paid) .. " (no fare known)" end
 			local v, why = partPaid(ctx)
-			return v, why .. " (Wuber took it as paid)"
+			return v, why .. " (Rideshard took it as paid)"
 		end
 	end })
 
 L.AddCheck({ id = "ride_done", title = "Rider's ride paid", scene = "ride", who = "rider", secs = 5, timeout = 25,
-	say = "Wuber Rocks' Wuber marks the ride paid",
+	say = "Wuber Rocks' Rideshard marks the ride paid",
 	poll = function()
 		local r = J.ride()
 		if r and r.state == "done" and (num(r.paid) or r.payClicked) then return "pass", "done, paid " .. J.money(num(r.paid) or 0) end
@@ -412,7 +412,7 @@ L.AddCheck({ id = "ride_rate", title = "Rating", scene = "ride", who = "rider", 
 	end })
 
 L.AddCheck({ id = "ride_thanks", title = "Thank-you whisper", scene = "ride", who = "driver", secs = 15, timeout = 60,
-	click = "click the big button (it says {button})", buttonText = "Thank Wuber", watch = { "CHAT_MSG_WHISPER_INFORM" },
+	click = "click the big button (it says {button})", buttonText = "Thank Rideshard", watch = { "CHAT_MSG_WHISPER_INFORM" },
 	test = function(_, _, _, target)
 		if L.Key(str(target) or "") == J.key("rider") then return "pass", "thank-you whisper sent to Wuber Rocks" end
 	end,
@@ -433,8 +433,8 @@ L.AddCheck({ id = "ride_earnings", title = "Earnings (look)", scene = "ride", wh
 -- Scene: raid summons with Wuber's window open (outstanding)
 ---------------------------------------------------------------------------
 
-L.AddScene({ id = "raid", title = "Raid summons with Wuber's window open", prio = 1, after = "ride",
-	intro = "raid summons with Wuber's window open: Wuber Rocks asks, Anita's big button summons, Farra and Hayley keep off" })
+L.AddScene({ id = "raid", title = "Raid summons with Rideshard's window open", prio = 1, after = "ride",
+	intro = "raid summons with Rideshard's window open: Wuber Rocks asks, Anita's big button summons, Farra and Hayley keep off" })
 
 L.AddCheck({ id = "raid_invite", title = "Invite the rider", scene = "raid", who = "driver", judge = "rider", secs = 20, timeout = 60,
 	click = "type /invite Wuber Rocks", watch = { "PARTY_INVITE_REQUEST" },
@@ -462,9 +462,9 @@ L.AddCheck({ id = "raid_start", title = "Raid summons on", scene = "raid", who =
 	end })
 
 L.AddCheck({ id = "raid_window", title = "Window open, button on top", scene = "raid", who = "driver", secs = 10, timeout = 60,
-	click = "keep Wuber's window open on the Drive tab (open it if it closed)",
+	click = "keep Rideshard's window open on the Drive tab (open it if it closed)",
 	poll = function(ctx)
-		if not J.onDrive() then ctx.data.waitWhy = "Wuber's window isn't open on the Drive tab" return end
+		if not J.onDrive() then ctx.data.waitWhy = "Rideshard's window isn't open on the Drive tab" return end
 		local ok, why = J.button()
 		if ok then return "pass", "window open, big button " .. why end
 		ctx.data.waitWhy = why
@@ -485,7 +485,7 @@ function L.RaidAwayVerdict(ctx)
 end
 
 L.AddCheck({ id = "raid_tap", title = "Request from the app", scene = "raid", who = "rider", judge = "driver", secs = 20, timeout = 60,
-	click = "type /wuber and click Summon me",
+	click = "type /rideshard and click Summon me",
 	poll = function(ctx)
 		local rows = ctx.DR and ctx.DR.raidRows
 		if type(rows) == "table" and rows[J.key("rider")] then return "pass", "queued from the app (Summon me)" end
@@ -569,7 +569,7 @@ L.AddCheck({ id = "raid_arrive", title = "Raider summoned", scene = "raid", who 
 	end })
 
 L.AddCheck({ id = "raid_one", title = "Nobody else took the raider", scene = "raid", who = "driver", secs = 3, timeout = 15,
-	say = "Farra's and Hayley's Wuber left Wuber Rocks to Anita", also = { "crew1", "crew2" },
+	say = "Farra's and Hayley's Rideshard left Wuber Rocks to Anita", also = { "crew1", "crew2" },
 	observe = function(o)
 		if watch.clash then o.Tell("clash: " .. watch.clash)
 		elseif watch.seen then o.Tell("clear")
@@ -589,7 +589,7 @@ L.AddCheck({ id = "raid_one", title = "Nobody else took the raider", scene = "ra
 		end
 		if n < 2 then return end
 		table.sort(unseen)
-		if #unseen == 2 then return "fail", "neither crew window saw Anita's claim (their Wuber missed the raid row)" end
+		if #unseen == 2 then return "fail", "neither crew window saw Anita's claim (their Rideshard missed the raid row)" end
 		return "pass", "Farra's and Hayley's buttons and rituals left Wuber Rocks alone" .. (#unseen == 1 and (" (" .. unseen[1] .. " never saw the claim)") or "")
 	end,
 	onTimeout = function(ctx)
@@ -632,13 +632,13 @@ L.AddCheck({ id = "photo_tour", title = "Photo tour", scene = "end", who = "driv
 L.AddCheck({ id = "login_wuber", login = true, who = "any", timeout = 10,
 	poll = function()
 		local W = L.W()
-		if not W then return "fail", "Wuber isn't loaded" end
-		return "pass", "Wuber " .. tostring(W.VERSION) .. ", lab " .. L.VERSION
+		if not W then return "fail", "Rideshard isn't loaded" end
+		return "pass", "Rideshard " .. tostring(W.VERSION) .. ", lab " .. L.VERSION
 	end })
 
 L.AddCheck({ id = "login_old_addon", login = true, who = "cast", timeout = 5,
 	poll = function()
-		if (L.AddonInfo("RitualRides")) then return "fail", "the old summoning addon is still on: it locks Wuber's driving" end
+		if (L.AddonInfo("RitualRides")) then return "fail", "the old summoning addon is still on: it locks Rideshard's driving" end
 		return "pass", "the old summoning addon is off"
 	end })
 
@@ -659,9 +659,9 @@ L.AddCheck({ id = "login_channel", login = true, who = "cast", timeout = 60,
 	poll = function()
 		local W = L.W()
 		local idx = W and J.call(W, "ChannelIndex")
-		if idx then return "pass", "on Wuber's channel (/" .. tostring(idx) .. ")" end
+		if idx then return "pass", "on Rideshard's channel (/" .. tostring(idx) .. ")" end
 	end,
-	onTimeout = function() return "fail", "not on Wuber's channel after 60 s" end })
+	onTimeout = function() return "fail", "not on Rideshard's channel after 60 s" end })
 
 L.AddCheck({ id = "login_flights", login = true, who = "cast", timeout = 10,
 	poll = function()
@@ -676,7 +676,7 @@ L.AddCheck({ id = "login_flights", login = true, who = "cast", timeout = 10,
 
 L.AddCheck({ id = "login_button", login = true, who = "cast", timeout = 20,
 	poll = function(ctx)
-		local b = rawget(_G, "WuberDriveButton")
+		local b = rawget(_G, "RideshardDriveButton")
 		if ctx.t < 5 then return end
 		if type(b) ~= "table" then return "pass", "no big button here (not driving)" end
 		if call(b.IsShown, b) ~= true then return "pass", "the big button is hidden (closed)" end
@@ -687,7 +687,7 @@ L.AddCheck({ id = "login_button", login = true, who = "cast", timeout = 20,
 L.AddCheck({ id = "login_settings", login = true, who = "cast", timeout = 10,
 	poll = function()
 		local W = L.W()
-		if not (W and type(W.db) == "table") then return "fail", "WuberDB isn't loaded" end
+		if not (W and type(W.db) == "table") then return "fail", "RideshardDB isn't loaded" end
 		local bad = {}
 		local ch = J.call(W, "Char")
 		local price = type(ch) == "table" and num(ch.price)
@@ -708,7 +708,7 @@ L.AddCheck({ id = "login_settings", login = true, who = "cast", timeout = 10,
 -- Wuber's self-test runs 8 s after login, often before Wuber has joined its network channel
 -- (the tester's test, 18 Nov: "Wuber channel (optional)" failed on every window). A fail of a LATE item
 -- runs the self-test again about 60 s after login before it counts.
-local SELFTEST_LATE = { ["Wuber channel (optional)"] = true }
+local SELFTEST_LATE = { ["Rideshard channel (optional)"] = true }
 local SELFTEST_AGAIN = 60 -- seconds after login
 
 L.AddCheck({ id = "login_selftest", login = true, who = "cast", timeout = 90,
@@ -736,7 +736,7 @@ L.AddCheck({ id = "login_selftest", login = true, who = "cast", timeout = 90,
 		end
 		local note = ctx.data.again and (" (again " .. SELFTEST_AGAIN .. " s after login)") or ""
 		if #failed > 0 then return "fail", #failed .. " of " .. #st.list .. " failed: " .. table.concat(failed, ", ") .. note end
-		return "pass", "Wuber's self-test: all " .. #st.list .. " passed" .. note
+		return "pass", "Rideshard's self-test: all " .. #st.list .. " passed" .. note
 	end })
 
 L.AddCheck({ id = "login_versions", login = true, who = "cast", timeout = 40, watch = { "version" },
@@ -767,7 +767,7 @@ L.AddCheck({ id = "login_errors", login = true, who = "cast", timeout = 30,
 			if (kind == "err" or kind == "werr") and (tonumber(at) or 0) >= (L.loginAt or 0) then
 				-- another addon's error (its file path names it) is said, not failed
 				local from = kind == "err" and L.ErrorAddon(text) or nil
-				if from and from ~= "Wuber" and from ~= "WuberLab" then
+				if from and from ~= "Rideshard" and from ~= "WuberLab" then
 					if not others[from] then others[#others + 1], others[from] = from, true end
 				else
 					n = n + 1
@@ -776,14 +776,14 @@ L.AddCheck({ id = "login_errors", login = true, who = "cast", timeout = 30,
 			end
 		end
 		if n == 0 then
-			if #others > 0 then return "pass", "no Wuber Lua errors since login (other addon: " .. table.concat(others, ", ") .. ")" end
+			if #others > 0 then return "pass", "no Rideshard Lua errors since login (other addon: " .. table.concat(others, ", ") .. ")" end
 			return "pass", "no Lua errors since login"
 		end
 		return "fail", n .. " Lua error" .. (n == 1 and "" or "s") .. ": " .. tostring(first):sub(1, 90)
 	end })
 
 -- Saved settings survived a restart: at logout (or /reload) the lab writes a marker and a
--- fingerprint of WuberDB into WuberLabDB; at the next login both must come back as written.
+-- fingerprint of RideshardDB into WuberLabDB; at the next login both must come back as written.
 -- (Another Forever addon reports the client sometimes doesn't load saved variables back.)
 local function wuberPrint(db)
 	if type(db) ~= "table" then return nil end
@@ -798,17 +798,17 @@ local PRINT_WORDS = { rides = "trips", total = "lifetime rides", chars = "charac
 
 L.On("ADDON_LOADED", function(name)
 	if plain(name) ~= L.ADDON or L.wuberAtLoad ~= nil then return end
-	L.wuberAtLoad = wuberPrint(rawget(_G, "WuberDB")) or false
+	L.wuberAtLoad = wuberPrint(rawget(_G, "RideshardDB")) or false
 end)
 
--- At logout: the marker (not while the photo tour or the pretend rider hold demo data in WuberDB).
+-- At logout: the marker (not while the photo tour or the pretend rider hold demo data in RideshardDB).
 function L.RestartMark()
 	local d, me = L.db, L.me
 	if not (d and me) then return nil end
 	if type(d.restart) ~= "table" then d.restart = {} end
 	local busy = L.photo or L.pretend or L.pretendCount
 	local m = { token = ("%x%04d"):format(math.floor(L.Epoch()), math.random(0, 9999)), at = L.Epoch(),
-		wuber = not busy and wuberPrint(rawget(_G, "WuberDB")) or nil }
+		wuber = not busy and wuberPrint(rawget(_G, "RideshardDB")) or nil }
 	d.restart[me] = m
 	return m
 end
@@ -832,16 +832,16 @@ function L.RestartVerdict(ctx)
 		return "skip", "no marker from a logout yet: it is written at logout or /reload, checked at the next login"
 	end
 	local when = date and ("logout at " .. date("%H:%M", math.floor(num(m.at) or 0))) or "the last logout"
-	if type(m.wuber) ~= "table" then return "pass", "the lab's marker from " .. when .. " came back (Wuber's was not taken: tour or pretend ride at logout)" end
-	if not now then return "fail", "WuberDB wasn't there when the lab loaded (Wuber's saved variables didn't load)" end
+	if type(m.wuber) ~= "table" then return "pass", "the lab's marker from " .. when .. " came back (Rideshard's was not taken: tour or pretend ride at logout)" end
+	if not now then return "fail", "RideshardDB wasn't there when the lab loaded (Rideshard's saved variables didn't load)" end
 	local diff = {}
 	for _, k in ipairs({ "rides", "total", "chars", "time", "fx", "ready" }) do
 		if tostring(m.wuber[k]) ~= tostring(now[k]) then
 			diff[#diff + 1] = PRINT_WORDS[k] .. " " .. tostring(m.wuber[k]) .. " -> " .. tostring(now[k])
 		end
 	end
-	if #diff > 0 then return "fail", "the game didn't load Wuber's saved settings back: " .. table.concat(diff, ", ") end
-	return "pass", "the marker from " .. when .. " came back, and Wuber's settings (" .. now.rides .. " trips, " .. now.chars .. " characters)"
+	if #diff > 0 then return "fail", "the game didn't load Rideshard's saved settings back: " .. table.concat(diff, ", ") end
+	return "pass", "the marker from " .. when .. " came back, and Rideshard's settings (" .. now.rides .. " trips, " .. now.chars .. " characters)"
 end
 
 L.AddCheck({ id = "login_saved", login = true, who = "cast", timeout = 30, poll = function(ctx) return L.RestartVerdict(ctx) end })

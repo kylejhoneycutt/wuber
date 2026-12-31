@@ -163,7 +163,7 @@ test("ui.settings.panel: round 9 - every text box shows its whole default text (
 		local text = f:Text()
 		if text ~= "" then
 			seen = seen + 1
-			local room = R(f.edit).w / (R(d.env.WuberFrame).w / d.env.WuberFrame:GetWidth())
+			local room = R(f.edit).w / (R(d.env.RideshardFrame).w / d.env.RideshardFrame:GetWidth())
 			local need = Th.MeasureText(text, 11, "medium")
 			ok(need <= room, "fits: \"" .. text .. "\" needs " .. need .. ", has " .. room)
 		end
@@ -180,7 +180,7 @@ test("ui.settings.panel: S11 unfolded - a narrow section list, the rows right of
 	d.W.db.fold = { v = 1, pages = {}, narrow = false }
 	local st = open(d, w)
 	ok(d.W.UI.Fold.IsUnfolded(), "unfolded")
-	local win = R(d.env.WuberFrame)
+	local win = R(d.env.RideshardFrame)
 	local nav = R(st.nav.rows[1])
 	ok(nav.w <= win.w * 0.35, "the list is narrow: " .. nav.w .. " of " .. win.w)
 	local clip = R(st.clip)
@@ -273,7 +273,7 @@ test("ui.settings.panel: B9 - Bug report is the first row of the home, seen with
 	for _, b in ipairs(st.find.cards) do if b.key == "bug" then bug = b end end
 	ok(bug and H.visible(bug), "Bug report on the home")
 	eq(st.find.home.offset, 0, "control: nobody scrolled")
-	local win = R(c.env.WuberFrame)
+	local win = R(c.env.RideshardFrame)
 	local r = R(bug)
 	ok(r.b >= win.b + 20, "inside the window: card bottom " .. r.b .. ", window bottom " .. win.b)
 	for _, b in ipairs(st.find.cards) do
@@ -338,7 +338,7 @@ test("ui.settings.panel: E3b-06 - wide Help has no contents list, reads like fol
 	w:advance(1)
 	ok(help.wide, "Help is in wide mode")
 	eq(help.nav, nil, "wide Help has no contents list")
-	local win, clip = R(c.env.WuberFrame), R(help.clip)
+	local win, clip = R(c.env.RideshardFrame), R(help.clip)
 	-- (H24-07: Help unfolded takes the whole unfolded pane, twice the folded page; this line used to pin the empty right half)
 	eq(math.floor(clip.w + 0.5), math.floor(foldedW * 2 + 0.5), "wide Help clip is the whole unfolded pane, twice the folded width")
 	ok(clip.l >= win.l - 0.5 and clip.l + clip.w <= win.l + win.w + 0.5, "wide Help clip is inside the window")

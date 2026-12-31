@@ -40,7 +40,7 @@ local function addBotRider(w, d, name)
 end
 
 local function castOnly(w, d, name)
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(b and H.visible(b), "big button shown")
 	d:clickOn(b)
 	w:advance(1)
@@ -156,7 +156,7 @@ test("b8-e: rider leaves at waiting AFTER 30s unaccepted -> no owing card", func
 	T.clean(w)
 end)
 
-test("b8-e: Wuber rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
+test("b8-e: Rideshard rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot("Bob Helper", { spot = SPOT })
@@ -175,7 +175,7 @@ test("b8-e: Wuber rider with summonAccepted=true leaves before arrival -> non-pa
 	if r.W.ride and r.W.ride.state == "invited" then r:clickText("Accept invite") end
 	w:advance(1)
 
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	d:clickOn(b)
 	w:advance(2)
 	w:clickPortal("Bob Helper")

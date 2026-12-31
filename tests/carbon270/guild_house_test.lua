@@ -36,7 +36,7 @@ local function request(s)
 	ok(s.r.W.RequestRide(key(DRIVER)), "requested")
 	s.w:advance(9)
 	s.c = s.DR.customers[key(RIDER)]
-	ok(s.c and s.c.wuberRide, "the driver took the Wuber ride")
+	ok(s.c and s.c.wuberRide, "the driver took the Rideshard ride")
 	return s.c
 end
 
@@ -105,7 +105,7 @@ test("guild house: on, a rider of the driver's own guild rides on the house and 
 	eq(DR.GuildHouseLabel(RIDER), "Guildie: on the house", "the driver's words for the row")
 	w:advance(3)
 	local ride = r.W.ride
-	eq(ride.gifted, true, "the rider's Wuber got the gift")
+	eq(ride.gifted, true, "the rider's Rideshard got the gift")
 	eq(ride.guildRide, true, "with the guild note")
 	eq(ride.price, 0, "nothing to pay")
 	ok(toasted(s, "Ana's guild ride: on the house"), "the rider is told it is a guild ride")
@@ -175,7 +175,7 @@ test("guild house: an old rider who never hears the gift is still on the house o
 	-- stub: the gift is counted but never sent, as a rider before 2.7.0 drops S "gift" (the fake game's riders are all 2.8.2)
 	s.d.W.SendGift = function() sent = sent + 1 return true end
 	local c = request(s)
-	ok(sent > 0, "the driver's Wuber tells it as a gift")
+	ok(sent > 0, "the driver's Rideshard tells it as a gift")
 	eq(c.guildHouse, true, "a guild ride")
 	summonAndLand(s)
 	s.w:advance(40)

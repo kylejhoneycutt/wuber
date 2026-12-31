@@ -451,7 +451,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 527,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[2] = {
@@ -463,7 +463,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 519,
 			["savedValue"] = 11500,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[3] = {
@@ -473,7 +473,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -484,7 +484,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -495,7 +495,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[6] = {
@@ -505,7 +505,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 		},
 		[7] = {
 			["at"] = 1794963619,
@@ -516,7 +516,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[8] = {
@@ -526,7 +526,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[9] = {
@@ -536,7 +536,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[10] = {
@@ -546,7 +546,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[11] = {
@@ -560,7 +560,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[12] = {
@@ -574,7 +574,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[13] = {
@@ -588,7 +588,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[14] = {
@@ -600,7 +600,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 305,
 			["savedValue"] = 6778,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 		},
 		[15] = {
 			["at"] = 1795138103,
@@ -613,7 +613,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 162,
 			["savedValue"] = 3600,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 		[16] = {
@@ -627,7 +627,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[17] = {
@@ -637,7 +637,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 		},
 		[18] = {
 			["at"] = 1795182285,
@@ -646,7 +646,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[19] = {
@@ -660,7 +660,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["stars"] = 5,
 		},
 		[20] = {
@@ -674,7 +674,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 285,
 			["savedValue"] = 6333,
-			["service"] = "Wuber",
+			["service"] = "Rideshard",
 			["unpaid"] = true,
 		},
 	},

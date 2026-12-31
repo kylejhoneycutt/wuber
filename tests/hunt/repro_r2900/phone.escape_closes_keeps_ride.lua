@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "phone.escape_closes_keeps_ride",
 	promise = "phone.escape_closes_keeps_ride",
 	seed = 154040798,
-	seen = "You press Escape with Wuber open and it stays open.",
+	seen = "You press Escape with Rideshard open and it stays open.",
 	situation = {},
-	text = "Escape closes Wuber, and a ride you have going carries on.",
+	text = "Escape closes Rideshard, and a ride you have going carries on.",
 }))

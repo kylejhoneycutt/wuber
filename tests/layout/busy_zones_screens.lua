@@ -47,7 +47,7 @@ function X.install(L, W)
 				if type(d.RefreshNow) == "function" then d.RefreshNow() elseif type(d.Refresh) == "function" then d.Refresh(true) end
 				local v = type(d.ui) == "table" and d.ui.console
 				if type(v) ~= "table" then return "no console" end
-				local checked = w.Plural(demo.checking, "%d Wuber player checked for drivers", "%d Wuber players checked for drivers")
+				local checked = w.Plural(demo.checking, "%d Rideshard player checked for drivers", "%d Rideshard players checked for drivers")
 				local line, head, asked = v.busy, v.openHeader, v.askedNote
 				if demo.asking > 0 then
 					local want = w.Plural(demo.asking, "%d rider asked for a ride in the last 10 minutes", "%d riders asked for a ride in the last 10 minutes")

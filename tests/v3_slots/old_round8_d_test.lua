@@ -121,7 +121,7 @@ local function crewWorld(shards)
 	local cs = {}
 	for i, name in ipairs(names) do
 		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", shards = shards[i],
-			saved = { Wuber = crewSaved(name, names, ANA) } })
+			saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	r.W.VERSION = "2.3.0"

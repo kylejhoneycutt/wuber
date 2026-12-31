@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 165309998,
 	seen = "Text is cut off: Panel.lua:280(Tokens.lua) FontString \"100g / hour\".",
 	situation = { phone = "settings", timeValue = "high" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

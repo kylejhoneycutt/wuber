@@ -46,14 +46,14 @@ function X.install(L, W)
 	if not (base and type(base.run) == "function" and okr and type(Rows) == "table") then return added end
 	if type(Rows.sendingRow) == "function" then
 		L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "settings_sending", side = "settings", unfold = true,
-			title = "Settings: Riding, the row \"What Wuber sends\" (found by the search, opened)",
+			title = "Settings: Riding, the row \"What Rideshard sends\" (found by the search, opened)",
 			run = function(w)
 				stage(w)
 				local r = base.run(w)
 				if r ~= true then return r end
 				local Find, Panel = w.Mod("UI.Settings.Find"), w.Mod("UI.Settings.Panel")
 				local hit
-				for _, m in ipairs(Find.match(w.L["What Wuber sends"]:lower())) do if m.label == w.L["What Wuber sends"] then hit = m end end
+				for _, m in ipairs(Find.match(w.L["What Rideshard sends"]:lower())) do if m.label == w.L["What Rideshard sends"] then hit = m end end
 				if not hit then return "the search does not find the row" end
 				Panel.openResult(hit)
 				local st = w.UI.settings

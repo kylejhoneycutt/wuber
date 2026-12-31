@@ -43,7 +43,7 @@ local function booked(o)
 	if o.shut then
 		r.W.UI.Show("confirm", P.key(P.DRIVER))
 		w:advance(3)
-		P.clickWords(r, P.REQUEST, "WuberRequestButton")
+		P.clickWords(r, P.REQUEST, "RideshardRequestButton")
 		r.W.UI.Toggle(false)
 	else P.request(w, r, P.DRIVER) end
 	P.reach(w, r, "ingroup")
@@ -60,7 +60,7 @@ local function over(s)
 	T.clean(s.w)
 end
 
-test("v300 one word each: a rider with Wuber open: accept the summon, trade the fare, nothing else", function()
+test("v300 one word each: a rider with Rideshard open: accept the summon, trade the fare, nothing else", function()
 	local s = booked()
 	land(s)
 	P.pay(s.w, s.d, s.r, FARE)
@@ -71,10 +71,10 @@ test("v300 one word each: a rider with Wuber open: accept the summon, trade the 
 	over(s)
 end)
 
-test("v300 one word each: with Wuber shut the rider also hears whose group it is, and the window opens on the pay page", function()
+test("v300 one word each: with Rideshard shut the rider also hears whose group it is, and the window opens on the pay page", function()
 	local s = booked({ shut = true })
 	s.w:advance(1)
-	eq(s.r.W.UI.IsShown(), false, "control: Wuber is shut")
+	eq(s.r.W.UI.IsShown(), false, "control: Rideshard is shut")
 	land(s)
 	ok(s.r.W.UI.IsShown(), "landed with the fare due: the window opened by itself")
 	eq(#s.r.W.UI.ToastFrames(), 0, "and 'Accept the summon' is gone")
@@ -83,7 +83,7 @@ test("v300 one word each: with Wuber shut the rider also hears whose group it is
 	over(s)
 end)
 
-test("v300 one word each: landed in a fight with Wuber shut: the trade still says the sum, and the window comes after the fight", function()
+test("v300 one word each: landed in a fight with Rideshard shut: the trade still says the sum, and the window comes after the fight", function()
 	local s = booked({ shut = true })
 	P.cast(s.w, s.d, P.RIDER)
 	P.portal(s.w, P.CLICK1, P.CLICK2)

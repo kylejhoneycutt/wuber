@@ -1,4 +1,4 @@
--- "Places right now", "What riders want" and what the Drive tab says of places, as they are drawn (Wuber/UI/Driver/Demand.lua,
+-- "Places right now", "What riders want" and what the Drive tab says of places, as they are drawn (Rideshard/UI/Driver/Demand.lua,
 -- [draw]): the words are the data's, a click acts on the place its button showed, and what did not change is not written again.
 -- The data itself: tests/v3_places/data_test.lua.
 local T = ...
@@ -176,7 +176,7 @@ test("v3 places drawn: a double click on Go there says it once and leaves the pa
 	a:clickOn(row.serve)
 	w:advance(0.5)
 	eq(page.travelNote:IsVisible(), true)
-	eq(page.travelNote.text.wuberText, "Travel to Thunder Bluff first. Wuber summons riders to where you stand.")
+	eq(page.travelNote.text.wuberText, "Travel to Thunder Bluff first. Rideshard summons riders to where you stand.")
 	eq(row.wuberShown.picked, true, "its row stands out")
 	eq(W.Driver.CurrentScreen(), "places")
 	-- the note stands in the page's foot: it covers no row and pushes none away

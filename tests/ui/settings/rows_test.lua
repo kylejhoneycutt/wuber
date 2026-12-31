@@ -97,7 +97,7 @@ test("ui.settings.rows 2.3.2 S7: a toggle row is as tall as its own lines (wrapp
 	ok(a and b, "rows")
 	-- (3.0.0) the first has no second line any more: a row of one line and one of two, each at its own height
 	eq(a:GetHeight(), 44, "one line")
-	eq(b:GetHeight(), 56, "with its second line")
+	eq(b:GetHeight(), 66.5, "with its second line, which wraps once (\"Rideshard\" is longer than \"Wuber\" was)")
 	T.clean(w)
 end)
 
@@ -116,13 +116,13 @@ test("ui.settings.rows: BRIEF18 00:55 the two invite switches say what each cove
 	end
 	local l1, d1, t1 = texts("drive.autoInvite")
 	eq(l1, "Invite riders who whisper me")
-	eq(d1, "Whispers and Wuber app requests.")
+	eq(d1, "Whispers and Rideshard app requests.")
 	ok(t1:find("app requests", 1, true), "its tooltip names the other way in (the 20 rewrites, W-7): " .. t1)
 	ok(t1:find("A place you don't summon to waits in your list", 1, true), "and says who is never invited: " .. t1)
 	local l2, d2, t2 = texts("drive.autoPublic")
 	eq(l2, "Invite public chat riders")
 	ok(d2:find("chat channels you read", 1, true), "the line names the channels: " .. d2)
-	ok(t2:find("Wuber can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
+	ok(t2:find("Rideshard can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
 		"its tooltip keeps the safety fact and the off case (the 20 rewrites, W-5): " .. t2)
 	T.clean(w)
 end)
@@ -145,7 +145,7 @@ test("ui.settings.rows: BRIEF19 R4 Invite public chat riders: off by default, sa
 	local function answer(yes)
 		ok(shown(), "the warning is on screen")
 		local dlg = d.env.StaticPopupDialogs[which]
-		ok(dlg.text:find("^Wuber reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
+		ok(dlg.text:find("^Rideshard reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
 		d.env.StaticPopup_Hide(which)
 		if yes then dlg.OnAccept() else dlg.OnCancel() end
 		w:advance(0.5)
@@ -198,7 +198,7 @@ test("ui.settings.rows: R4 review #6 the warning can't be shown: the switch stay
 end)
 
 -- summons are paid: the footer never calls Wuber free
-test("ui.settings.rows: BRIEF22 T1 the footer does not call Wuber free", function()
+test("ui.settings.rows: BRIEF22 T1 the footer does not call Rideshard free", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
@@ -346,7 +346,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	local st = openRidingMode(r, w, false)
 	ok(not H.visible(st.controls.groupShare), "Simple: Share drivers is hidden")
 	ok(not H.visible(st.controls.heardSellers), "Simple: Show sellers heard in chat is hidden (3.0.0)")
-	ok(H.visible(st.controls.eatsOff), "Simple: Wuber Eats: on/off stays visible")
+	ok(H.visible(st.controls.eatsOff), "Simple: Rideshard Eats: on/off stays visible")
 	ok(H.visible(st.controls.flightOffers), "Simple: Flight offers stays visible")
 	eq(st.controls.bookMaxGold, nil, "3.0.0: no limit to set: every place says its price")
 
@@ -354,7 +354,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	ok(H.visible(st.controls.groupShare), "Advanced: Share drivers is shown")
 	eq(st.controls.clickersBoard, nil, "no switch for a board of clickers (24 Dec)")
 	ok(H.visible(st.controls.heardSellers), "Advanced: Show sellers heard in chat is shown")
-	ok(H.visible(st.controls.eatsOff), "Advanced: Wuber Eats: on/off is shown")
+	ok(H.visible(st.controls.eatsOff), "Advanced: Rideshard Eats: on/off is shown")
 
 	local gsRow = st.controls.groupShare.row or st.controls.groupShare:GetParent()
 	local aaRow = st.controls.autoAccept.row or st.controls.autoAccept:GetParent()
@@ -413,9 +413,9 @@ end)
 test("11c simple settings riding: saved OFF and ON values for groupShare are preserved, and the board's of 2.9 is no matter across Simple and Advanced", function()
 	local w = T.newWorld()
 	local rOff = w:addClient("Off Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { advanced = false, groupShare = false, clickersBoard = false } } })
+		saved = { Rideshard = { advanced = false, groupShare = false, clickersBoard = false } } })
 	local rOn = w:addClient("On Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { advanced = false, groupShare = true, clickersBoard = true } } })
+		saved = { Rideshard = { advanced = false, groupShare = true, clickersBoard = true } } })
 	T.settle(w)
 
 	eq(rOff.W.db.groupShare, false, "OFF saved: groupShare stays false in Simple")
@@ -484,10 +484,10 @@ test("11c simple settings riding: Settings search flags moved rows as Advanced i
 	local mShareS = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
 	eq(findSettingMatch(r.W, "Clickers board", "Show the Clickers tab"), nil, "the board of 2.9 is not found")
 	local mHeardS = findSettingMatch(r.W, "sellers heard", "Show sellers heard in chat")
-	local mEatsS = findSettingMatch(r.W, "Wuber Eats", "Wuber Eats: on/off")
+	local mEatsS = findSettingMatch(r.W, "Rideshard Eats", "Rideshard Eats: on/off")
 	ok(mShareS and mShareS.key == "riding" and mShareS.adv == true, "Simple search: Share drivers found under riding with adv=true")
 	ok(mHeardS and mHeardS.key == "riding" and mHeardS.adv == true, "Simple search: heardSellers found under riding with adv=true (3.0.0)")
-	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Wuber Eats stays adv=false")
+	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Rideshard Eats stays adv=false")
 
 	openRidingMode(r, w, true)
 	local mShareA = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")

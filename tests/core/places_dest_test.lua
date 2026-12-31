@@ -95,7 +95,7 @@ end)
 
 test("Core.Places: a French driver at Light's Hope Chapel who chose it gets no 'go there' warning", function()
 	local w = T.newWorld()
-	local d = T.driver(w, "Anita-Wuber", { spot = "Ratchet" })
+	local d = T.driver(w, "Anita-Rideshard", { spot = "Ratchet" })
 	T.settle(w)
 	d.W.Char().dest = "Light's Hope Chapel"
 	eq(d.W.Drive.ChosenMismatch(), "Light's Hope Chapel", "standing in Ratchet: the warning shows")

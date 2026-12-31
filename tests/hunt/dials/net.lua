@@ -48,7 +48,7 @@ local function addDrivers(ctx, list)
 	for i, d in ipairs(list) do
 		local o = { spot = d.spot, class = "WARLOCK", shards = 10, money = 100000 }
 		if d.copy then o.channelCopy, o.realm = d.copy, OTHER_REALM end
-		if d.old then o.addonDirs = { Wuber = ctx.H.ADDONS.Wuber1 } end
+		if d.old then o.addonDirs = { Rideshard = ctx.H.ADDONS.Wuber1 } end
 		ctx.w:addClient(names[i], o)
 		ctx.facts.drivers[i] = { name = names[i], dest = d.spot, price = d.price, copy = d.copy, version = d.old and "1.0.0" or nil,
 			advert = d.advert }
@@ -125,7 +125,7 @@ end
 
 Hunt.dial{
 	name = "net",
-	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old Wuber",
+	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old Rideshard",
 	phase = 50,
 	default = "one",
 	values = {
@@ -157,7 +157,7 @@ Hunt.dial{
 				addDrivers(ctx, { { spot = "Ratchet", price = 5000 } })
 			end,
 			apply = openDrivers },
-		{ id = "oldpeer", about = "one driver on the round-one Wuber (1.0.0)",
+		{ id = "oldpeer", about = "one driver on the round-one Rideshard (1.0.0)",
 			world = function(ctx) addDrivers(ctx, { { spot = "Ratchet", price = 5000, old = true } }) end,
 			apply = openDrivers },
 	},

@@ -55,7 +55,7 @@ local function owesNothing(DR, what)
 	local c = DR.customers[KEY]
 	eq(c and DR.Due(c) or 0, 0, what .. ": nothing due")
 end
-local function button(d) return tostring(d.env.WuberDriveButton.title:GetText()) end
+local function button(d) return tostring(d.env.RideshardDriveButton.title:GetText()) end
 
 for _, event in ipairs({ false, true }) do
 	local tag = event and " (the game says CANCEL_SUMMON too)" or ""

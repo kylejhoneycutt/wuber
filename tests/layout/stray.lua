@@ -49,7 +49,7 @@ function Stray.drawn(c)
 	for _, obj in ipairs(c.widgets) do
 		local s = S[obj]
 		local ot = s.otype
-		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Wuber" then
+		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Rideshard" then
 			local a = s.ignoreParentAlpha and (s.alpha or 1) or (s.alpha or 1) * alphaOf(s.parent)
 			local there
 			if ot == "Texture" then a = a * E.texAlpha(s) there = s.texture or s.color or s.atlas
@@ -144,7 +144,7 @@ function Stray.judge(c, drawn)
 		-- past its window
 		local r = rects[d.root]
 		if r == nil then
-			-- (Wuber's window ends where its handset ends: the status line and the home strip stand outside WuberFrame itself)
+			-- (Wuber's window ends where its handset ends: the status line and the home strip stand outside RideshardFrame itself)
 			r = H.rect(d.root == ui.win and ui.phone or d.root)
 			r = r and r.w > 1 and r.h > 1 and E.box(r) or false
 			rects[d.root] = r
@@ -198,7 +198,7 @@ function Stray.judge(c, drawn)
 	local function sheetOf(f)
 		if sheets[f] == nil then
 			local o = f
-			while o and not tostring(S[o].name or ""):find("^WuberSheet") do o = S[o].parent end
+			while o and not tostring(S[o].name or ""):find("^RideshardSheet") do o = S[o].parent end
 			sheets[f] = o or false
 		end
 		return sheets[f]
@@ -237,7 +237,7 @@ function Stray.judge(c, drawn)
 			while S[f].parent and S[f].parent ~= c.env.UIParent and rank(S[f].parent) == rank(f) do f = S[f].parent end
 			if not seen[f] then
 				seen[f] = true
-				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Wuber's window"):format(f:GetFrameStrata()))
+				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Rideshard's window"):format(f:GetFrameStrata()))
 			end
 		end
 	end

@@ -92,7 +92,7 @@ function Top.hits(H, E, c)
 	for i, f in ipairs(c.frames) do
 		local s = S[f]
 		local ot = s and s.otype
-		if (ot == "Button" or ot == "CheckButton") and E.tagOf(f) == "Wuber" and f:IsMouseEnabled() == true
+		if (ot == "Button" or ot == "CheckButton") and E.tagOf(f) == "Rideshard" and f:IsMouseEnabled() == true
 			and H.visible(f) and (f:GetEffectiveAlpha() or 0) > MIN_ALPHA then
 			local r = H.rect(f)
 			local sw, sh = c.env.UIParent:GetWidth(), c.env.UIParent:GetHeight()

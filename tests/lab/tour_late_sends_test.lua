@@ -9,7 +9,7 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab tour late: Wuber Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab tour late: Rideshard Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -18,7 +18,7 @@ local ME, SOMEONE = "Anita Lift", "Bob Stone"
 local JOINS = { "JoinTemporaryChannel", "JoinChannelByName", "JoinPermanentChannel" }
 
 local function client(w, spot)
-	local c = w:addClient(ME, { spot = spot or "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(ME, { spot = spot or "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	c.joins = {}
 	for _, n in ipairs(JOINS) do
@@ -88,17 +88,17 @@ test("lab tour late: a timer born while the Auto check runs sends nothing after 
 	local ticker = W.Every(4, function() tick = tick + 1 if tick <= 3 then speak(c, "LATE tick") end end)
 	L.AutoStop("the test")
 	ok(not L.AutoRunning(), "the Auto check stopped")
-	for _, n in ipairs(names) do ok(W[n] == before[n], "W." .. n .. " is Wuber's own again") end
+	for _, n in ipairs(names) do ok(W[n] == before[n], "W." .. n .. " is Rideshard's own again") end
 	w:advance(20)
 	ok(ran.old and ran.first and ran.second and tick >= 3, "every timer ran")
-	for _, n in ipairs(names) do ok(W[n] == before[n], "W." .. n .. " is Wuber's own after the late timers too") end
+	for _, n in ipairs(names) do ok(W[n] == before[n], "W." .. n .. " is Rideshard's own after the late timers too") end
 	ok(W.Drive.Whisper == whisper and W.Drive.TryLine == tryLine, "the driver's senders are back too")
 	eq(table.concat(sent(w, m), " | "), "", "what the check left behind sent")
 	ticker:Cancel()
 	clean(w)
 end)
 
-test("lab tour late: what Wuber starts after the check is sent, and so is a timer from before it", function()
+test("lab tour late: what Rideshard starts after the check is sent, and so is a timer from before it", function()
 	local w = newWorld()
 	local c = client(w)
 	local W = c.W
@@ -126,13 +126,13 @@ test("lab tour late: a late timer that breaks is reported once, and the senders 
 	W.Error = function(where, e) said = (said or "") .. tostring(e) end
 	w:advance(5)
 	W.Error = err
-	ok(said and said:find("LATE broke", 1, true), "Wuber heard of the error: " .. tostring(said))
-	ok(W.SendTo == send, "W.SendTo is Wuber's own")
+	ok(said and said:find("LATE broke", 1, true), "Rideshard heard of the error: " .. tostring(said))
+	ok(W.SendTo == send, "W.SendTo is Rideshard's own")
 	clean(w)
 end)
 
 -- a rider whose window is open and who hears nobody looks for drivers on more of Wuber's channels: real joins
-test("lab tour late: Wuber joins no channel because the Auto check has its window open", function()
+test("lab tour late: Rideshard joins no channel because the Auto check has its window open", function()
 	local function world()
 		local w = newWorld({ seed = 7 })
 		w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20

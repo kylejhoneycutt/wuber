@@ -40,7 +40,7 @@ test("rec: real: mapBlank: C_Map.GetBestMapForUnit and GetPlayerMapPosition give
 end)
 
 -- What Wuber shows then: its self-test fails the same two items as in the game, and passes again when C_Map answers.
-test("rec: real: while C_Map is blank Wuber's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
+test("rec: real: while C_Map is blank Rideshard's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
 	local w = T.newWorld()
 	local r = make(w, 10)
 	w:advance(5)

@@ -3,7 +3,7 @@
 # Usage: bash tools/quick-check.sh [repo or worktree] [--since <ref>] [--layout] [--build-map] [--list] [--no-ratchet] [--no-map]
 #   --no-map       leave the coverage map out (the light gate of tools/pr-checks.sh; the hosted suite runs the rest): the changed test
 #                  files, the test files written for or naming a changed file, and (17 Dec 2026, after 6 of 17 pull requests passed
-#                  here and failed the hosted suite) in seconds more: the cheap whole-repo tests in one process when Wuber/ changed,
+#                  here and failed the hosted suite) in seconds more: the cheap whole-repo tests in one process when Rideshard/ changed,
 #                  the light bookkeeping gates (tools/gates.lua --light), and the older tests a changed function, saved key or Lab
 #                  file reaches (tools/reach-tests.lua; QC_REACH_SECS = its budget of recorded test time, default 120, 0 = off).
 #   --since <ref>  the diff base (default QC_BASE, else HEAD~1: after a merge, everything the merge brought in);
@@ -14,7 +14,7 @@
 #                  cache it; a round does this once on its base. Cache: tests/out/coverage-map.txt here and a shared copy
 #                  in QC_CACHE (optional).
 #   --list         print what would run (the selected test names and parts, "chunk <i>: <n> tests, about <s> s, limit <l> s"), run nothing
-#   --surface / --no-surface   the "surface" group (below) on / off; QC_SURFACE=0|1|auto does the same (auto = on when a Wuber/ Lua file changed)
+#   --surface / --no-surface   the "surface" group (below) on / off; QC_SURFACE=0|1|auto does the same (auto = on when a Rideshard/ Lua file changed)
 #   --all-gates    run the bookkeeping gates (tools/gates.lua) even when nothing they watch changed; QC_GATES=all does the same.
 #                  The default is QC_GATES=scoped on this PC and all on a hosted runner (GITHUB_ACTIONS=true): a gate whose watched
 #                  files did not change is left out of the selection here; the hosted suite, rounds and releases run every gate.
@@ -23,12 +23,12 @@
 #                  hosted quick-changed job and tools/pr-checks.sh outside --suite/--wide: the hosted suite jobs run every test plain
 #                  on the same commit, so the plain run was the same work twice. The checks (check.lua, arch-guard, unwrap-check,
 #                  ratchet) still run. Without a coverage map the cheap whole-repo tests are left to the hosted suite too.
-# A changed Wuber/ Lua file is also read by tools/unwrap-check.py --lost-only (Python: python, or PYTHON): a text origin/main shows
+# A changed Rideshard/ Lua file is also read by tools/unwrap-check.py --lost-only (Python: python, or PYTHON): a text origin/main shows
 #   through W.L["..."] that the branch writes as a plain string again fails (a merge that took an older copy of a file).
 # What runs (at most QC_JOBS = 8 processes at once; Lua 5.1 only, never LuaJIT: the maintainer has not approved a LuaJIT trial):
 #   1. tools/check.lua and the cheap whole-repo tests (TOC files, HAVE_UI, TOC order, headers, Media, metadata ...), as before;
-#   Wuber/Locales/*.lua is data: it picks the locale and text fit test files, never the coverage map's tests.
-#   2. every test the coverage map says ran code of a changed Wuber/ file (tests/run.lua --names=<file>, in balanced chunks of at most
+#   Rideshard/Locales/*.lua is data: it picks the locale and text fit test files, never the coverage map's tests.
+#   2. every test the coverage map says ran code of a changed Rideshard/ file (tests/run.lua --names=<file>, in balanced chunks of at most
 #      about QC_CHUNK_SECS (default 240) estimated seconds each, so a version bump (Core/Base.lua or the TOC: every test, about
 #      4,400 s) is about 20 chunks the queue spreads over QC_JOBS processes. Each chunk's time limit fits its own estimate:
 #      300 s + 4 x the estimate (a small chunk keeps the old 300 s; job 4696: one chunk of the whole selection hit 300 s and
@@ -68,7 +68,7 @@ LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
 export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WuberLab}"
 JOBS="${QC_JOBS:-8}"
 [ "$JOBS" -gt 8 ] && JOBS=8
-CACHE="${QC_CACHE:-${TMPDIR:-/tmp}/wuber-qc-cache}"
+CACHE="${QC_CACHE:-${TMPDIR:-/tmp}/rideshard-qc-cache}"
 cd "$dir" || { echo "quick-check: FAIL: no such directory $dir"; exit 1; }
 tmp="tests/out/quick-check"
 mkdir -p "$tmp"   # a folder every run reuses (no folder deletes); only its own files are removed below
@@ -94,11 +94,11 @@ if [ -z "$since" ]; then git rev-parse --verify -q HEAD~1 >/dev/null && since="H
 diffbase=$(git merge-base "$since" HEAD 2>/dev/null) || diffbase="$since"
 changed=$( { git diff --name-only "$diffbase" 2>/dev/null; git ls-files --others --exclude-standard 2>/dev/null; } | sort -u )
 nchanged=$(printf '%s\n' "$changed" | grep -c .)
-wfiles=$(printf '%s\n' "$changed" | grep -E '^Wuber/.*\.lua$')
+wfiles=$(printf '%s\n' "$changed" | grep -E '^Rideshard/.*\.lua$')
 # a locale file is data (words, no logic): it picks the locale and text fit tests (below), not every test that loaded it
-locfiles=$(printf '%s\n' "$wfiles" | grep -E '^Wuber/Locales/')
-codefiles=$(printf '%s\n' "$wfiles" | grep -vE '^Wuber/Locales/')
-otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Wuber/.*\.(toc|xml)$|Wuber/Media/)')
+locfiles=$(printf '%s\n' "$wfiles" | grep -E '^Rideshard/Locales/')
+codefiles=$(printf '%s\n' "$wfiles" | grep -vE '^Rideshard/Locales/')
+otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Rideshard/.*\.(toc|xml)$|Rideshard/Media/)')
 
 # the bookkeeping gates nothing they watch changed (tools/gates.lua --skip): their test-name starts and test parts are left out
 gateskip=""; gateparts=""; gatenames=""
@@ -150,7 +150,7 @@ if [ -n "$MAP" ]; then
 elif [ "$usemap" = 0 ]; then
   notes+=("--no-map: only the tests of the changed files and what they reach; the hosted suite runs the rest")
   # the cheap whole-repo tests, by exact name in ONE process (about 5 s): tools/check.lua runs below anyway, the gates come as parts
-  if printf '%s\n' "$changed" | grep -q '^Wuber/' && [ -f tests/fixtures/test-times.txt ]; then
+  if printf '%s\n' "$changed" | grep -q '^Rideshard/' && [ -f tests/fixtures/test-times.txt ]; then
     for a in "${ALWAYS[@]}"; do
       case "$a" in "tools/check.lua passes:"|"b4 api gate"|"guess ratchet") continue ;; esac
       cut -f2- tests/fixtures/test-times.txt | tr -d '\r' | grep -F -- "$a"
@@ -201,7 +201,7 @@ done
 if [ -n "$locfiles" ]; then
   nloc=0
   for h in $( { ls tests/locale/*_test.lua tests/localisation/*_test.lua tests/*/*{locale,fit,glyph,font}*_test.lua 2>/dev/null
-      grep -lE 'Wuber/Locales|LocalePacks' tests/*/*_test.lua 2>/dev/null; } | sort -u ); do
+      grep -lE 'Rideshard/Locales|LocalePacks' tests/*/*_test.lua 2>/dev/null; } | sort -u ); do
     if [[ "$h" =~ ^tests/([A-Za-z0-9_]+)/([A-Za-z0-9_]+_test)\.lua$ ]] && folder_part "${BASH_REMATCH[1]}"; then
       parts="${parts:+$parts,}${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"; nloc=$((nloc + 1))
     fi
@@ -217,12 +217,12 @@ parts=$(printf '%s' "$parts" | tr ',' '\n' | grep . | sort -u | paste -sd, -)
 # the older tests a changed function, saved key or Lab file reaches (tools/reach-tests.lua): the file-name map above cannot see them
 REACH_SECS="${QC_REACH_SECS:-120}"
 case "$REACH_SECS" in ''|*[!0-9]*) REACH_SECS=120 ;; esac
-if [ "$usemap" = 0 ] && [ "$REACH_SECS" -gt 0 ] && [ -f tools/reach-tests.lua ] && printf '%s\n' "$changed" | grep -qE '^(Wuber|lab)/.*\.lua$'; then
-  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Wuber lab ':!Wuber/Locales'
-    for f in $(git ls-files --others --exclude-standard -- Wuber lab | grep '\.lua$'); do
+if [ "$usemap" = 0 ] && [ "$REACH_SECS" -gt 0 ] && [ -f tools/reach-tests.lua ] && printf '%s\n' "$changed" | grep -qE '^(Rideshard|lab)/.*\.lua$'; then
+  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Rideshard lab ':!Rideshard/Locales'
+    for f in $(git ls-files --others --exclude-standard -- Rideshard lab | grep '\.lua$'); do
       echo "+++ b/$f"; echo "@@ -0,0 +1,$(wc -l < "$f" | tr -d ' ') @@"; sed 's/^/+/' "$f"; echo
     done; } > "$tmp/reach-diff.txt" 2>/dev/null
-  git ls-files -co --exclude-standard -- Wuber lab tests > "$tmp/reach-tree.txt"
+  git ls-files -co --exclude-standard -- Rideshard lab tests > "$tmp/reach-tree.txt"
   "$LUA" tools/reach-tests.lua --diff="$tmp/reach-diff.txt" --tree="$tmp/reach-tree.txt" --budget="$REACH_SECS" --have="$parts" 2>&1 | tr -d '\r' > "$tmp/reach.txt"
   rp=$(sed -n 's/^reach: \([^[:space:]]*\).*/\1/p' "$tmp/reach.txt" | paste -sd, -)
   if grep -q '^reached: ' "$tmp/reach.txt"; then notes+=("older tests the change reaches: $(sed -n 's/^reached: //p' "$tmp/reach.txt") (why: $tmp/reach.txt)")

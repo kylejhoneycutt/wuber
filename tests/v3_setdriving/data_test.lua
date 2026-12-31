@@ -168,9 +168,9 @@ test("setdriving data: the lowest price is one box: empty skips lower offers, a 
 	local o = W.Drive.opts()
 	local function put(v) return UI.Act(Pages, "set", { id = "drive.lowestPrice", value = v }) end
 	local r = rowsOf(Pages)["drive.lowestPrice"]
-	ok(not r.locked, "it can be used as Wuber comes")
+	ok(not r.locked, "it can be used as Rideshard comes")
 	eq(r.sub, "Empty: lower offers are skipped.", "and says what empty does")
-	eq(r.note, "Wuber's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during WUBER HOUR.", "the lowest fare stands under the box")
+	eq(r.note, "Rideshard's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during RIDESHARD HOUR.", "the lowest fare stands under the box")
 	eq(o.skipLowOffers, true)
 	put("1g 50s") eq(W.Char().lowestPrice, 15000) eq(o.skipLowOffers, false, "a price is taken down to")
 	eq(rowsOf(Pages)["drive.skipLowOffers"].hidden, true, "no second row for it")

@@ -180,7 +180,7 @@ local function exists(path)
 end
 
 -- The Core and Net folders and the TOC of the release tagged tag (a light client loads nothing else), from the clone at
--- repo. They are extracted once into <temporary folder>/wuber-release-<tag>-<commit> and used again by every later run; the
+-- repo. They are extracted once into <temporary folder>/rideshard-release-<tag>-<commit> and used again by every later run; the
 -- folder is never changed after its "complete" mark is written. Returns the folder that holds Wuber.toc, or nil and why (no
 -- git, or a clone without the tags, as the shallow checkouts of the hosted suite). must = true: a tag that is not here is fetched,
 -- and it errors instead (tests/lib/oldcommit.lua): what a safety test asks for.
@@ -192,7 +192,7 @@ function RL.release(repo, tag, must)
 	if not rev then return nil, "no " .. tag .. " in this clone (no git, or a shallow checkout without tags)" end
 	local tmp = os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
 	tmp = tmp:gsub("\\", "/"):gsub("/+$", "")
-	local dir = tmp .. "/wuber-release-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+	local dir = tmp .. "/rideshard-release-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 	local mark = dir .. "/complete"
 	if not exists(mark) then
 		-- (Windows' own mkdir takes no -p and makes the folders on the way by itself)
@@ -347,11 +347,11 @@ function RL.run(o)
 	end
 
 	-- the characters on the code under test
-	local testDirs = p.testDir and { Wuber = p.testDir } or nil
+	local testDirs = p.testDir and { Rideshard = p.testDir } or nil
 	-- (p.fullDriver: the whole addon, window and Drive mode too, as the game loads it; the figures above were calibrated
 	-- with the light one, and tools/flood-cost.lua measures the whole one)
 	local driverDirs = testDirs
-	if p.driverVer then driverDirs = { Wuber = dirOf(p.driverVer) } end
+	if p.driverVer then driverDirs = { Rideshard = dirOf(p.driverVer) } end
 	local driver = p.fullDriver and Swarm.addClient(w, RL.DRIVER, { class = "WARLOCK", spot = "Ratchet", addonDirs = driverDirs })
 		or Swarm.addClient(w, RL.DRIVER, { light = true, driver = true, addonDirs = driverDirs })
 	driver.swarmRole, driver.rlVersion = "driver", p.driverVer or "new"
@@ -376,7 +376,7 @@ function RL.run(o)
 	-- the other drivers, each on its released version
 	local drivers, versions = { driver }, {}
 	for i, ver in ipairs(p.drivers or {}) do
-		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Wuber = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
+		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Rideshard = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
 		c.swarmRole, c.rlVersion = "driver", ver
 		drivers[#drivers + 1] = c
 	end
@@ -384,7 +384,7 @@ function RL.run(o)
 	-- (speed scene) more open drivers on the code under test, and one who opens later
 	local function addDriver(ver)
 		local i = #drivers
-		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Wuber = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
+		local c = Swarm.addClient(w, newName(), { light = true, driver = true, addonDirs = { Rideshard = dirOf(ver) }, spot = p.driverPlaces[(i - 1) % #p.driverPlaces + 1] })
 		c.swarmRole, c.rlVersion = "driver", ver
 		drivers[#drivers + 1] = c
 		return c
@@ -450,7 +450,7 @@ function RL.run(o)
 	end
 	local function addOld(want)
 		local ver = want or pickVersion()
-		local c = Swarm.addClient(w, newName(), { light = true, addonDirs = { Wuber = dirOf(ver) } })
+		local c = Swarm.addClient(w, newName(), { light = true, addonDirs = { Rideshard = dirOf(ver) } })
 		c.swarmRole, c.rlVersion = "closed", ver
 		versions[tostring(c.W.VERSION)] = (versions[tostring(c.W.VERSION)] or 0) + 1
 		if rnd() < p.noChannel then w:splitChannel(c, "alone " .. nameN) end
@@ -1059,7 +1059,7 @@ end
 function RL.stepsScene(o)
 	local w = H.NewWorld({ realm = H.FOUNDER_REALM, seed = o.seed or 1 })
 	Swarm.fastClock(w)
-	local dirs = o.testDir and { Wuber = o.testDir } or nil
+	local dirs = o.testDir and { Rideshard = o.testDir } or nil
 	local function add(name, extra)
 		local c = Swarm.addClient(w, name, extra)
 		if not o.channel then w:splitChannel(c, "alone " .. name) end
@@ -1071,7 +1071,7 @@ function RL.stepsScene(o)
 	add("Hayley Cab", { light = true, addonDirs = dirs })
 	for i, ver in ipairs({ "2.6.3", "2.6.3", "2.6.3", "2.6.3", "2.6.1", "2.5.3" }) do
 		local old = o.oldDirs and o.oldDirs[ver]
-		add(FIRST[i] .. " " .. SUR[i], { light = true, addonDirs = old and { Wuber = old } or dirs })
+		add(FIRST[i] .. " " .. SUR[i], { light = true, addonDirs = old and { Rideshard = old } or dirs })
 	end
 	local answered
 	local realSend = w.sendAddon

@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "home.search_by_driver_name--net-many",
 	promise = "home.search_by_driver_name",
 	seed = 919538401,
-	seen = "You type Kit Lowe's name in Where to? and press Enter: the driver is listed but Wuber says \"No place called Kit Lowe\".",
+	seen = "You type Kit Lowe's name in Where to? and press Enter: the driver is listed but Rideshard says \"No place called Kit Lowe\".",
 	situation = { net = "many" },
-	text = "Typing a driver's name in Where to? finds that driver, and Wuber does not tell you there is no such place.",
+	text = "Typing a driver's name in Where to? finds that driver, and Rideshard does not tell you there is no such place.",
 }))

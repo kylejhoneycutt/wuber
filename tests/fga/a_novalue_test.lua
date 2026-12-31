@@ -12,7 +12,7 @@
 --   (all as https://github.com/Gethe/wow-ui-source/blob/734f065/Interface/AddOns/Blizzard_APIDocumentationGenerated/<file>#L<n>)
 -- In game: 21 Nov 2026, "bad argument #1 to 'tonumber' (value expected)" at every login, 41 times: tonumber(t:GetLeft()) on a label
 -- the game had not placed yet. The fake returned one nil there, so every offline test passed (w1-ingame-failures.md row 1;
--- Wuber/Drive/Button.lua:64-66 carries the fix).
+-- Rideshard/Drive/Button.lua:64-66 carries the fix).
 -- Fake: Region:GetLeft/Right/Top/Bottom "return r and r.l" (tests/harness.lua:959-962: one nil), GetCenter 954-958, GetRect and
 -- GetScaledRect "return nil" (963-972), GetPoint "return nil" (852-856), env.UnitClass "return nil" (5422-5424),
 -- C_Spell.GetSpellInfo "return nil" (5538-5542), GetSpellCooldown ignores its argument and always answers a table (5544-5548),
@@ -176,7 +176,7 @@ test("fga a guard: with the sweep's wrapper tonumber(unplacedFrame:GetLeft()) ra
 end)
 
 -- guard: today Wuber is clean (the 21 Nov bug is fixed in code); this keeps it so, and finds the next unguarded call at once
-test("fga a sweep: Wuber's login, every tab, Settings and one ride raise no Lua error while every position getter answers nothing when unplaced", function()
+test("fga a sweep: Rideshard's login, every tab, Settings and one ride raise no Lua error while every position getter answers nothing when unplaced", function()
 	local fired = {}
 	local restore = installNoValue(fired)
 	local good, err = pcall(function()

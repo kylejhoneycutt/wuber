@@ -4,7 +4,7 @@
 -- (tests/harness.lua), and what Wuber shows is compared with what it showed when it was recorded.
 --
 --   local RP = dofile(T.dir .. "/lib/rec_replay.lua")
---   local rep = RP.replay(T, fx, opts)     -- opts: saved (WuberDB to start with), lead (seconds from
+--   local rep = RP.replay(T, fx, opts)     -- opts: saved (RideshardDB to start with), lead (seconds from
 --                                          -- login to the session's start), extra = "deliver", name
 --   rep.ok, rep.total, rep.matched, rep.mismatches, rep.unknownEvents, rep.cannot, rep.names, RP.lines(rep)
 --   rep.kind ("on", "login", "reload", "boot"), rep.channels (RP.channelPlan), rep.settings (RP.applySettings),
@@ -38,7 +38,7 @@
 --     loginDelay s later, the delay the recording shows); a /rec on session sinceLoad s after a
 --     login (with the channels at once when the recording had them sooner than the fake would).
 --   * Wuber's settings: the switches of the "settings" snapshot (booleans and short lower-case
---     choices of WuberDB that Wuber already has, of the same type) are put into W.db once Wuber's
+--     choices of RideshardDB that Wuber already has, of the same type) are put into W.db once Wuber's
 --     own login has run (RP.applySettings; numbers, tables and long strings are left alone).
 --   * The player's own clicks are not in the recording: when a "wuber" snapshot shows the phone
 --     opened or closed, another tab, Settings or Help, or a ride begun (RP.INPUTS), the replay does
@@ -49,7 +49,7 @@
 --   * A recording made in the fake game ("sim") gives the fake's clock (its id or epoch is
 --     H.EPOCH + w.time), so it replays at the very same times. RP.replayChain(T, list) replays
 --     sessions of one character in a row: a boot session right after another starts with that
---     replay's saved variables, ride ids and clock (a real /reload keeps WuberDB; the recording
+--     replay's saved variables, ride ids and clock (a real /reload keeps RideshardDB; the recording
 --     does not carry it).
 --   * The recorder's own rows (REC_MARK) are listed in rep.marks, not fired.
 --   * Every "wuber" snapshot is an expectation: RP.FIELDS are read from the fake client at the same
@@ -146,7 +146,7 @@ function RP.record(T, story, source)
 	local w = T.newWorld()
 	local function add(name, opts)
 		opts = copy(opts or {})
-		opts.addons = opts.addons or { "Wuber", "WuberRec" }
+		opts.addons = opts.addons or { "Rideshard", "WuberRec" }
 		if opts.allowMissing == nil then opts.allowMissing = not T.HAVE_UI end
 		return w:addClient(name, opts)
 	end
@@ -768,7 +768,7 @@ RP.FIELDS = {
 	{ "coach", function(d) return yes(d.coach) end, function(cx) return cx.UI.state and cx.UI.state.coaching and true or false end },
 	{ "frames", recordedFrames, shownFrames },
 	{ "tip", function(d) return d.cards ~= nil and d.cards.tip ~= nil end, function(cx)
-		local f = rawget(cx.c.env, "WuberTipCard")
+		local f = rawget(cx.c.env, "RideshardTipCard")
 		return type(f) == "table" and f:IsVisible() == true
 	end },
 	{ "bird", function(d) return d.cards ~= nil and d.cards.bird ~= nil end, function(cx)
@@ -1015,7 +1015,7 @@ function RP.applySettings(cx)
 	if rep.settings then return end
 	local s = firstSnap(cx.fx, "settings", function(d) return type(d.db) == "table" end)
 	if not s then
-		cx:cannot("settings", "no settings snapshot: Wuber starts from its own defaults")
+		cx:cannot("settings", "no settings snapshot: Rideshard starts from its own defaults")
 		rep.settings = { set = {}, same = 0, skipped = 0 }
 		return
 	end
@@ -1078,8 +1078,8 @@ function RP.replay(T, fx, opts)
 	if not clock and fx.source == "sim" and RP.epochOf(fx) then clock = RP.epochOf(fx) - H.EPOCH end
 	if clock and fx.why == "boot" and clock > w.time then w.time, w.lastFrame = clock, clock end
 	local me = fx.char or T.TESTCHAR
-	local copts = { addons = { "Wuber" }, class = fx.class or "MAGE", faction = fx.faction, allowMissing = not T.HAVE_UI,
-		saved = opts.saved and { Wuber = copy(opts.saved) } or nil, money = opts.money }
+	local copts = { addons = { "Rideshard" }, class = fx.class or "MAGE", faction = fx.faction, allowMissing = not T.HAVE_UI,
+		saved = opts.saved and { Rideshard = copy(opts.saved) } or nil, money = opts.money }
 	local scr = firstSnap(fx, "screen", function(d) return num(d.sw) ~= nil end)
 	if scr then
 		copts.screenW, copts.screenH, copts.physW, copts.physH = scr.d.sw, scr.d.sh, num(scr.d.pw), num(scr.d.ph)
@@ -1192,7 +1192,7 @@ function RP.replay(T, fx, opts)
 	end
 	cx.c, cx.p = c, c.player
 	if boot and not opts.saved then
-		cx:cannot("saved variables", "a boot session starts from saved data the recording does not carry: empty WuberDB (RP.replayChain carries it from the session before)")
+		cx:cannot("saved variables", "a boot session starts from saved data the recording does not carry: empty RideshardDB (RP.replayChain carries it from the session before)")
 	end
 	cx.UI = c.W and c.W.UI or {}
 	cx.D = c.W and c.W.Driver or nil
@@ -1282,7 +1282,7 @@ function RP.replayChain(T, list, opts)
 		o.name = (opts.names and opts.names[i]) or o.name
 		local linked, gap = RP.chained(prevFx, fx)
 		if linked and prevRep and prevRep.client then
-			o.saved = copy(rawget(prevRep.client.env, "WuberDB"))
+			o.saved = copy(rawget(prevRep.client.env, "RideshardDB"))
 			o.ids = copy(prevRep.ids)
 			if fx.source ~= "sim" then o.clock = prevRep.world.time + math.max(0, gap) end
 		end

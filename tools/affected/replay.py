@@ -51,7 +51,7 @@ def checkout(tree, commit):
 def part_file(p):
     """a test file's path from the root (tools/affected/chunks.lua, C.partFile)"""
     bits = p.split("/", 2)
-    return "Wuber/Features/%s/tests/%s.lua" % (bits[1], bits[2]) if len(bits) == 3 and bits[0] == "features" else "tests/%s.lua" % p
+    return "Rideshard/Features/%s/tests/%s.lua" % (bits[1], bits[2]) if len(bits) == 3 and bits[0] == "features" else "tests/%s.lua" % p
 
 
 def parts_of(tree, names):

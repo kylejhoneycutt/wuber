@@ -1,5 +1,5 @@
 -- What a word stands on, as the game draws it: every texture below the text in draw order that covers the sample point, back to front - colour
--- fills, the real art (Wuber/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
+-- fills, the real art (Rideshard/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
 -- Each text is sampled at five points of its ink; the worst one counts. A text's own alpha mixes it into what is under it.
 --   local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 --   Drawn.behind(1)                          what lies behind a see-through window from now on: 0 night (at first), 1 snow
@@ -64,9 +64,9 @@ end
 -- else a point outside 0..1 takes the edge texel (clamped)
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
+	local i = p:lower():find("addons/rideshard/", 1, true)
 	if not i then return nil end
-	local rel = "Wuber/" .. p:sub(i + 13)
+	local rel = "Rideshard/" .. p:sub(i + 17)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -88,8 +88,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
-	local img = i and (readTga("Wuber/" .. p:sub(i + 13)) or readTga("Wuber/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/rideshard/", 1, true)
+	local img = i and (readTga("Rideshard/" .. p:sub(i + 17)) or readTga("Rideshard/" .. p:sub(i + 17) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba

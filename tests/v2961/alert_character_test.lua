@@ -22,7 +22,7 @@ local function press(c, how)
 	if how == true then dlg.OnAccept() elseif how == false then dlg.OnCancel(nil, nil, "clicked") else dlg.OnCancel(nil, nil, how) end
 end
 local function banner(c)
-	local f = c.env.WuberBell
+	local f = c.env.RideshardBell
 	return f and f:IsShown() and f.lastText or nil
 end
 local function hello(c, from, names, service) c:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~" .. (service or "Taxi") .. "~" .. (names or key(from)) .. "~Swap Here~2.9.6", "WHISPER", from) end
@@ -32,7 +32,7 @@ local function alert(c, from, text) c:fire("CHAT_MSG_ADDON", "WUBERT", "BE~1~Swa
 local function window(saved, opts)
 	local w = T.newWorld()
 	local c = T.rider(w, WUB, { spot = "Orgrimmar", class = "MAGE", locale = opts and opts.locale, languageOn = opts and opts.locale and true or nil,
-		saved = saved and { Wuber = { drive = { bell = saved } } } or nil })
+		saved = saved and { Rideshard = { drive = { bell = saved } } } or nil })
 	c.answersAlert = false -- (these tests press Yes and No themselves)
 	T.settle(w)
 	return w, c

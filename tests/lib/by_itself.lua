@@ -10,7 +10,7 @@ local S = H.state
 local E = assert(loadfile(T.dir .. "/layout/engine.lua"))(H)
 local M = {}
 
-function M.begin() return E.tag({ Wuber = H.ADDONS.Wuber }) end
+function M.begin() return E.tag({ Rideshard = H.ADDONS.Rideshard }) end
 
 local function drawn(c, f)
 	for _, o in ipairs(c.frames) do
@@ -28,7 +28,7 @@ function M.up(c)
 	local out = {}
 	for _, f in ipairs(c.frames) do
 		local s = S[f]
-		if (s.parent == nil or s.parent == c.env.UIParent) and E.tagOf(f) == "Wuber" and H.visible(f) and drawn(c, f) then
+		if (s.parent == nil or s.parent == c.env.UIParent) and E.tagOf(f) == "Rideshard" and H.visible(f) and drawn(c, f) then
 			out[E.nameOf(f)] = true
 		end
 	end

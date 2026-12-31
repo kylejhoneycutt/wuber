@@ -83,9 +83,9 @@ end)
 test("v249 e2e: a crew window on 2.4.8 joins and leaves the group mid-ride with a 2.4.9 driver; the ride still ends paid", function()
 	local w = T.newWorld()
 	local chars = { [key(ANITA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "helper", app = true } } } }
-	local d = driverOn(w, "2.4.9", { Wuber = { chars = chars } })
+	local d = driverOn(w, "2.4.9", { Rideshard = { chars = chars } })
 	local crew = w:addClient(BEA, { spot = "Ratchet", class = "WARLOCK", version = "2.4.8",
-		saved = { Wuber = { chars = { [key(BEA)] = { captain = ANITA, wizard = true } } } } })
+		saved = { Rideshard = { chars = { [key(BEA)] = { captain = ANITA, wizard = true } } } } })
 	local r = T.rider(w, TESTCHAR, { version = "2.4.8" })
 	start(w, d, r)
 	-- the crew member joins the driver's group while the rider is in it

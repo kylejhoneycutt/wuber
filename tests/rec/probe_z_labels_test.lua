@@ -14,14 +14,14 @@ if not T.probePlayAuto then
 end
 
 -- guard: infra (a test of tests/lib/probe_learn.lua, tools and the fake game; proved with failing-first --base-tools)
-test("labels run: /probe run auto records Wuber's strings at 2-3 scales with each method under pcall, and the importer replays them", function()
+test("labels run: /probe run auto records Rideshard's strings at 2-3 scales with each method under pcall, and the importer replays them", function()
 	local w = T.newWorld()
 	local c, run = T.probePlayAuto(w)
 	local d = run.p.labels
 	ok(d, "the labels probe ran: " .. tostring(run.ran and run.ran.labels and run.ran.labels.err))
 	ok(not d.err, "no error: " .. tostring(d.err))
 	ok(#d.scales >= 2 and #d.scales <= 3, "2-3 scales")
-	ok(d.hash:match("^%x%x%x%x%x%x%x%x$"), "a hash of Wuber's words")
+	ok(d.hash:match("^%x%x%x%x%x%x%x%x$"), "a hash of Rideshard's words")
 	for _, m in ipairs({ "GetStringWidth", "GetUnboundedStringWidth", "IsTruncated", "GetNumLines" }) do eq(type(d.caps[m]), "boolean", m .. " is recorded as there or not") end
 	ok(#d.rows > 0, "rows")
 	for i = 1, math.min(#d.rows, 50) do

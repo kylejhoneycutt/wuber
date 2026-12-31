@@ -8,9 +8,9 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local ANITA, TESTCHAR = T.ANITA or "Anita Lift", T.TESTCHAR or "Wuber TestCharacter"
-local OLD_DIR = (os.getenv("WUBER_232_DIR") or "rel232/Wuber"):gsub("\\", "/"):gsub("/$", "")
-local HAVE_OLD = H.exists(OLD_DIR .. "/Wuber.toc")
-local OLD = { Wuber = OLD_DIR }
+local OLD_DIR = (os.getenv("WUBER_232_DIR") or "rel232/Rideshard"):gsub("\\", "/"):gsub("/$", "")
+local HAVE_OLD = H.exists(OLD_DIR .. "/Rideshard.toc")
+local OLD = { Rideshard = OLD_DIR }
 
 local function stages(w, from)
 	local out = {}
@@ -20,9 +20,9 @@ end
 
 -- one client's version, and nothing skipped while it loaded
 local function loaded(c, want)
-	ok(c.W, c.player.name .. ": Wuber loaded")
+	ok(c.W, c.player.name .. ": Rideshard loaded")
 	ok(not c.skipped or #c.skipped == 0, c.player.name .. ": files skipped while loading: " .. table.concat(c.skipped or {}, ", "))
-	if want then eq(c.W.VERSION, want, c.player.name .. "'s Wuber version") end
+	if want then eq(c.W.VERSION, want, c.player.name .. "'s Rideshard version") end
 end
 
 -- a whole ride: book, invite, summon, land, trade the fare; the rider ends done and the driver sends S paid
@@ -67,9 +67,9 @@ end
 
 if not HAVE_OLD then
 	T.pending("r51 n: a 2.3.2 rider books a 2.4.2 driver through to paid",
-		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Wuber 2.3.2 folder)")
+		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Rideshard 2.3.2 folder)")
 	T.pending("r51 n: a 2.4.2 rider books a 2.3.2 driver through to paid",
-		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Wuber 2.3.2 folder)")
+		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Rideshard 2.3.2 folder)")
 else
 	-- guard: release path, 2.3.2 riders meet 2.4.2 drivers from the first hour
 	test("r51 n: a 2.3.2 rider books a 2.4.2 driver through to paid", function()

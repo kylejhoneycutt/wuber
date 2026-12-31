@@ -48,7 +48,7 @@ test("r33 b LRN-01: after such a landing the next, normal flight is stored too",
 	T.clean(w)
 end)
 
-test("r33 b LRN-01: the flag never drops: Wuber gives up after the longest flight plus a margin and stores nothing", function()
+test("r33 b LRN-01: the flag never drops: Rideshard gives up after the longest flight plus a margin and stores nothing", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
 	T.settle(w)

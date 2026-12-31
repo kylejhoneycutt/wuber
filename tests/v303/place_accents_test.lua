@@ -37,7 +37,7 @@ local function words(W, text, whole)
 end
 local WAYS = {
 	box = function(W, text) return words(W, text, true) end,
-	["/wuber"] = function(W, text) return words(W, text) end,
+	["/rideshard"] = function(W, text) return words(W, text) end,
 	find = function(W, text) local p = W.FindPlace(text) return p and p.name end,
 	list = function(W, text) local p = W.SearchPlaces(text, 8, "")[1] return p and p.name end,
 }
@@ -72,7 +72,7 @@ test("303 accents: bahia del botin is Booty Bay on a Spanish client, half typed 
 			if text ~= "bahia del bot" then eq(ask(E, text), "Booty Bay", "English client, " .. way .. ": " .. text) end
 		end
 	end
-	eq(WAYS["/wuber"](W, "summon me to bahia del botin"), "Booty Bay", "with words before it")
+	eq(WAYS["/rideshard"](W, "summon me to bahia del botin"), "Booty Bay", "with words before it")
 	eq(W.PlaceLabel("Booty Bay"), "Booty Bay", "what is shown stays as it was")
 	T.clean(g.w)
 end)

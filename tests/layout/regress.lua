@@ -3,7 +3,7 @@
 -- known problem, and today's code (this checkout) must not show it. Needs git and tar on the PATH.
 --   lua tools/layout-check.lua --regress [--screen <case id>] [--verbose] [--jobs N]
 --   lua tools/layout-check.lua --regress --clean     deletes the cache of old trees, runs nothing
--- Each old Wuber folder is unpacked once into %TEMP%/wuber-layout-old/<commit> and stays there for the next run
+-- Each old Wuber folder is unpacked once into %TEMP%/rideshard-layout-old/<commit> and stays there for the next run
 -- (a few MB each; --clean removes them). Each run is a whole layout-check, at most 4 at once (--jobs).
 -- Exit 0: every case behaves; 1: a case does not; 2: could not run (a run that did not end with its
 -- "layout-check: result" line, or ended "result 2", is never read as a verdict).
@@ -52,7 +52,7 @@ end
 
 local function tmpdir()
 	local t = os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
-	return (t:gsub("\\", "/")) .. "/wuber-layout-old"
+	return (t:gsub("\\", "/")) .. "/rideshard-layout-old"
 end
 
 local function rmdir(dir)

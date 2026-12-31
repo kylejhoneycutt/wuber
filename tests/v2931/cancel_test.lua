@@ -176,7 +176,7 @@ test("cancel 2931: invited by hand after the cancel is a rider, as before", func
 	w:advance(2)
 	eq(P.rowState(d, P.RIDER), "joined")
 	w:advance(20)
-	eq(grouped(r), true, "and Wuber does not take them out again")
+	eq(grouped(r), true, "and Rideshard does not take them out again")
 	T.clean(w)
 end)
 
@@ -505,7 +505,7 @@ local function old(ver)
 	if dirs[ver] == nil then
 		local dir, no = release("v" .. ver)
 		if not dir then print("SKIP cancel 2931 with " .. ver .. ": " .. tostring(no)) end
-		dirs[ver] = dir and { Wuber = dir } or false
+		dirs[ver] = dir and { Rideshard = dir } or false
 	end
 	return dirs[ver] or nil
 end
@@ -521,7 +521,7 @@ local function oldBox(ver)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
 	w:advance(3)
-	eq(r.W.VERSION, ver, "control: the rider's Wuber")
+	eq(r.W.VERSION, ver, "control: the rider's Rideshard")
 	cast(w, d, d)
 	P.portal(w, P.CLICK1, P.CLICK2)
 	P.wait(w, 10, "the summon box", function() return box(r) end)

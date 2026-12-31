@@ -22,7 +22,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 		seen[row.name] = true
 
 		ok(type(row.calls) == "number" and row.calls >= 1, tag .. " has calls >= 1")
-		ok(type(row.first) == "string" and row.first:find("^Wuber/.+:%d+$") ~= nil, tag .. " has valid first path:line")
+		ok(type(row.first) == "string" and row.first:find("^Rideshard/.+:%d+$") ~= nil, tag .. " has valid first path:line")
 		ok(type(row.fake) == "string" and row.fake ~= "", tag .. " has fake description")
 		ok(VALID_EVIDENCE[row.evidence], tag .. " has valid evidence word (never measured): " .. tostring(row.evidence))
 		ok(type(row.source) == "string" and row.source ~= "", tag .. " has source")
@@ -45,7 +45,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 	local wc = T.newWorld({ clubs = true })
 	wc:addClub({
 		id = 1001,
-		name = "Wuber",
+		name = "Rideshard",
 		streams = { { streamId = 1, name = "General", streamType = 0 } },
 		members = { ["anita lift"] = 4 },
 	})

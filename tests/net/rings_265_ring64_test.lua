@@ -221,7 +221,7 @@ test("rings 2.6.5 ring64: drivers the second holds at her own place, or as hears
 end)
 
 for _, reach in ipairs({ false, true }) do
-test("rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked" .. (reach and ", also while Wuber still asks whether a whisper gets to them (2.9.15)" or ""), function()
+test("rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked" .. (reach and ", also while Rideshard still asks whether a whisper gets to them (2.9.15)" or ""), function()
 	local w, r = riderWorld(63, reach)
 	local Mod, TR = r.W.Mod("Net.RingRider"), r.W.Mod("Net.RingTrust")
 	local lhKey = r.W.Key(LH)

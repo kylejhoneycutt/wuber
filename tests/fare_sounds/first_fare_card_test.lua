@@ -69,8 +69,8 @@ test("first fare card: first paid ride ever waits in the window, a click shows t
 	shownTexts(d, "First fare!", "50s from Dan", "Learner \194\183 1 of 10 to Cabbie", "Tell the guild")
 	eq(d.W.Char().firstFareSeen, true, "firstFareSeen saved")
 	eq(#(w.guildPosts or {}), 0, "no guild post without clicking Tell the guild")
-	local b = d.env.WuberShareButton
-	ok(b and b:IsVisible(), "real WuberShareButton overlay is visible over Tell the guild")
+	local b = d.env.RideshardShareButton
+	ok(b and b:IsVisible(), "real RideshardShareButton overlay is visible over Tell the guild")
 	d:clickOn(b)
 	eq(#(w.guildPosts or {}), 1, "one guild post after clicking Tell the guild")
 	ok(w.guildPosts[1].text:find("%[Wuber%] Anita"), "guild post names Anita")
@@ -123,7 +123,7 @@ test("first fare card: Tell the guild pill tooltip describes the first fare and 
 	local pill = pillOf(d):GetParent()
 	local firstTip = pill.wuberTip and pill.wuberTip.text or ""
 	ok(not firstTip:find("new title", 1, true), "first fare pill tooltip must not say new title (got: " .. firstTip .. ")")
-	ok(firstTip:find("first Wuber fare", 1, true) ~= nil, "first fare pill tooltip describes first Wuber fare (got: " .. firstTip .. ")")
+	ok(firstTip:find("first Rideshard fare", 1, true) ~= nil, "first fare pill tooltip describes first Rideshard fare (got: " .. firstTip .. ")")
 	local rankCard = cardOf(pill)
 	ok(rankCard ~= nil, "found rankCard")
 	rankCard:Close(true)

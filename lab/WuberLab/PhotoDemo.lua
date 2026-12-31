@@ -3,7 +3,7 @@
 --
 --   L.PhotoDemoLog(t) -> log, info: a whole W.db.drive.log (Wuber's own line formats, Drive.Log's
 --     header) for "now" = t: six evenings in the last week and a shift that ended five minutes ago.
---     The tour puts it in place of the real log (put back afterwards with WuberDB), so Wuber's own
+--     The tour puts it in place of the real log (put back afterwards with RideshardDB), so Wuber's own
 --     functions work out Earnings (summary, bars, heatmap, best and missed hours), Customers, the
 --     queue's "11th ride with you", today's takings and the shift card from the same rides.
 --     info = { shift = { start, stop }, casts = { [key] = n }, clicks = { [key] = n }, crew = { [key] = name } }

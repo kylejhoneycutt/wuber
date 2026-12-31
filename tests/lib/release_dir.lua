@@ -12,7 +12,7 @@ return function(T)
 		rev = rev:match("^(%x%x%x%x%x%x%x+)%s*$")
 		if not rev then return nil, "no " .. tag .. " in this clone" end
 		local tmp = (os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
-		local dir = tmp .. "/wuber-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+		local dir = tmp .. "/rideshard-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 		if not T.H.exists(dir .. "/complete") then
 			-- into a folder of this program's own, then renamed: another test program never reads a half written file
 			local part = dir .. "-part" .. tostring({}):gsub("%W", "") .. os.time()

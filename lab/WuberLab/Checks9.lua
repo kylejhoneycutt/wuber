@@ -68,7 +68,7 @@ end
 local function hookClicks()
 	if F9.hooked then return true end
 	if L.InCombat() then return false end -- (a secure button: never touched in combat)
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	if type(b) ~= "table" or type(b.HookScript) ~= "function" then return false end
 	F9.hooked = pcall(b.HookScript, b, "PreClick", function(_, _, down)
 		if down then return end
@@ -97,7 +97,7 @@ function L.Fix9Whisper(text, target)
 	if not ((head and low:find(head, 1, true)) or (low:find("wuber", 1, true) and low:find("curseforge", 1, true))) then return end
 	local t = L.Now()
 	F9.getapp = { at = t, clickAge = F9.clickAt and (t - F9.clickAt) or nil, clicks = F9.clicks, text = text }
-	L.Log("run", ("Get Wuber whisper to %s, %s"):format(target, F9.getapp.clickAge and ("%.1f s after a big-button click"):format(F9.getapp.clickAge) or "with no big-button click"))
+	L.Log("run", ("Get Rideshard whisper to %s, %s"):format(target, F9.getapp.clickAge and ("%.1f s after a big-button click"):format(F9.getapp.clickAge) or "with no big-button click"))
 end
 
 L.On("CHAT_MSG_WHISPER_INFORM", function(text, target) pcall(L.Fix9Whisper, text, target) end)
@@ -113,7 +113,7 @@ local CLICK_SLACK = 3
 L.AddScene({ id = "fix9home", title = "2.3.0 fix round: empty Home", linked = false, prio = 0 })
 
 local EMPTY_TITLES = { "No drivers online", "No drivers to ", "Nobody summons to ", "Ask for a summon ", "No drivers match that" } -- "No drivers online" also matches the older "No drivers online right now" (2.4 shortened the title)
-local EMPTY_SUBS = { "usually around", "last saw a driver", "show up here", "Ask for a summon", "Nobody goes there yet", "Drivers see you want it", "Wuber can't send messages" }
+local EMPTY_SUBS = { "usually around", "last saw a driver", "show up here", "Ask for a summon", "Nobody goes there yet", "Drivers see you want it", "Rideshard can't send messages" }
 
 local function shownAny(list)
 	for _, part in ipairs(list) do
@@ -124,9 +124,9 @@ local function shownAny(list)
 end
 
 L.AddCheck({ id = "f9_home_empty", title = "Empty Home wording", scene = "fix9home", who = "rider", secs = 30, timeout = 180,
-	click = "Anita: Stop driving (Drive tab) if open. Wuber Rocks: /wuber, Home with no driver open: read it, then answer",
+	click = "Anita: Stop driving (Drive tab) if open. Wuber Rocks: /rideshard, Home with no driver open: read it, then answer",
 	poll = function(ctx)
-		if not J.appOpen() then ctx.data.waitWhy = "Wuber's window isn't open on Wuber Rocks" return end
+		if not J.appOpen() then ctx.data.waitWhy = "Rideshard's window isn't open on Wuber Rocks" return end
 		local title = shownAny(EMPTY_TITLES)
 		if not title then ctx.data.waitWhy = "Home isn't empty (a driver is open?)" return end
 		local sub = shownAny(EMPTY_SUBS)
@@ -144,14 +144,14 @@ L.AddCheck({ id = "f9_home_empty", title = "Empty Home wording", scene = "fix9ho
 -- 2. The customer book and "Get Wuber" (whole, in order)
 ---------------------------------------------------------------------------
 
-L.AddScene({ id = "fix9book", title = "2.3.0 fix round: notes, Gifted, Get Wuber", prio = 0, after = "fix9home",
-	intro = "customer notes between Anita and Farra, Gifted, and \"Get Wuber\" for a rider who whispers by hand" })
+L.AddScene({ id = "fix9book", title = "2.3.0 fix round: notes, Gifted, Get Rideshard", prio = 0, after = "fix9home",
+	intro = "customer notes between Anita and Farra, Gifted, and \"Get Rideshard\" for a rider who whispers by hand" })
 
 local function ownCheck(id, title, who, other)
 	L.AddCheck({ id = id, title = title, scene = "fix9book", who = who, secs = 20, timeout = 120,
 		click = "Drive tab > Crew: on " .. L.RunShort(other) .. "'s card switch on \"my account\"",
 		begin = function(ctx)
-			if not fn(DRx(), "BookOwn") then return "skip", "DR.BookOwn is missing (an older Wuber)" end
+			if not fn(DRx(), "BookOwn") then return "skip", "DR.BookOwn is missing (an older Rideshard)" end
 			if J.call(DRx(), "BookOwn", J.key(other)) == true then return "pass", L.RunShort(other) .. " is marked \"My own account\" already" end
 		end,
 		poll = function(ctx)
@@ -171,7 +171,7 @@ L.AddCheck({ id = "f9_open", title = "Anita open", scene = "fix9book", who = "dr
 	end })
 
 L.AddCheck({ id = "f9_coins", title = "Coin icons line up", scene = "fix9book", who = "rider", secs = 30, timeout = 180,
-	click = "/wuber, tap Anita's card (Confirm, don't Request): the coins (also on the pay card and Done in a ride); answer",
+	click = "/rideshard, tap Anita's card (Confirm, don't Request): the coins (also on the pay card and Done in a ride); answer",
 	poll = function(ctx)
 		local s = ctx.UI and ctx.UI.state
 		if type(s) == "table" and s.manual == "confirm" then ctx.data.auto = "the Confirm screen" return end
@@ -180,21 +180,21 @@ L.AddCheck({ id = "f9_coins", title = "Coin icons line up", scene = "fix9book", 
 	ask = function(ctx) return ctx.data.auto and "Coin icons in line with their numbers?" or nil end })
 
 L.AddCheck({ id = "f9_whisper", title = "A rider by whisper", scene = "fix9book", who = "rider", judge = "driver", secs = 20, timeout = 90,
-	click = "type /w Anita Lift WTB summon (by hand, not Wuber's Request)",
+	click = "type /w Anita Lift WTB summon (by hand, not Rideshard's Request)",
 	poll = function(ctx)
 		local c = J.cust("rider")
 		if not c then ctx.data.waitWhy = "Wuber Rocks isn't in Anita's queue" return end
 		local state = str(J.call(ctx.DR, "GetAppState", c)) or "?"
 		if state == "app" then return "fail", "Wuber Rocks came through the app: cancel it and whisper by hand" end
-		return "pass", "Wuber Rocks is in Anita's queue by whisper (" .. tostring(c.state) .. ", Get Wuber: " .. state .. ")"
+		return "pass", "Wuber Rocks is in Anita's queue by whisper (" .. tostring(c.state) .. ", Get Rideshard: " .. state .. ")"
 	end })
 
-local GETAPP_WHY = { sent = "\"Get Wuber\" already went to Wuber Rocks today (once a day): try tomorrow",
-	off = "whispers are off (or the Get Wuber message is empty): Messages", raid = "raid summons are on", app = "Wuber Rocks came through the app",
+local GETAPP_WHY = { sent = "\"Get Rideshard\" already went to Wuber Rocks today (once a day): try tomorrow",
+	off = "whispers are off (or the Get Rideshard message is empty): Messages", raid = "raid summons are on", app = "Wuber Rocks came through the app",
 	none = "Wuber Rocks isn't a rider in Anita's queue" }
 
-L.AddCheck({ id = "f9_getapp_pick", title = "Send \"Get Wuber\" picked", scene = "fix9book", who = "driver", secs = 20, timeout = 90,
-	click = "open Wuber Rocks' row menu (... on his row), pick Send \"Get Wuber\" (don't click the big button yet)",
+L.AddCheck({ id = "f9_getapp_pick", title = "Send \"Get Rideshard\" picked", scene = "fix9book", who = "driver", secs = 20, timeout = 90,
+	click = "open Wuber Rocks' row menu (... on his row), pick Send \"Get Rideshard\" (don't click the big button yet)",
 	when = function(ctx)
 		F9.queuedAt, F9.queuedClicks = nil, nil
 		local c = J.cust("rider")
@@ -205,7 +205,7 @@ L.AddCheck({ id = "f9_getapp_pick", title = "Send \"Get Wuber\" picked", scene =
 	poll = function(ctx)
 		local g = F9.getapp
 		if g and g.at >= ctx.started and not (g.clickAge and g.clickAge <= CLICK_SLACK) then
-			return "fail", "\"Get Wuber\" went out with no big-button click"
+			return "fail", "\"Get Rideshard\" went out with no big-button click"
 		end
 		local c = J.cust("rider")
 		local state = c and str(J.call(ctx.DR, "GetAppState", c)) or "none"
@@ -213,16 +213,16 @@ L.AddCheck({ id = "f9_getapp_pick", title = "Send \"Get Wuber\" picked", scene =
 			F9.queuedAt, F9.queuedClicks = L.Now(), F9.clicks
 			return "pass", "queued: it waits for the next big-button click"
 		end
-		ctx.data.waitWhy = GETAPP_WHY[state] or ("not picked (Get Wuber: " .. state .. ")")
+		ctx.data.waitWhy = GETAPP_WHY[state] or ("not picked (Get Rideshard: " .. state .. ")")
 	end })
 
-L.AddCheck({ id = "f9_getapp_click", title = "\"Get Wuber\" on the click", scene = "fix9book", who = "driver", secs = 15, timeout = 90,
+L.AddCheck({ id = "f9_getapp_click", title = "\"Get Rideshard\" on the click", scene = "fix9book", who = "driver", secs = 15, timeout = 90,
 	click = "click the big button (it says {button})", buttonText = "Invite Wuber Rocks",
-	when = function() if not F9.queuedAt then return "skip", "\"Get Wuber\" wasn't queued (the step before)" end return true end,
+	when = function() if not F9.queuedAt then return "skip", "\"Get Rideshard\" wasn't queued (the step before)" end return true end,
 	poll = function(ctx)
 		local g = F9.getapp
 		if g and g.at >= F9.queuedAt then
-			if not (g.clickAge and g.clickAge <= CLICK_SLACK) then return "fail", "\"Get Wuber\" went out with no big-button click" end
+			if not (g.clickAge and g.clickAge <= CLICK_SLACK) then return "fail", "\"Get Rideshard\" went out with no big-button click" end
 			local n = g.clicks - (F9.queuedClicks or 0)
 			return "pass", "whispered on big-button click " .. n .. " after picking it: '" .. short(g.text, 50) .. "'"
 		end
@@ -231,7 +231,7 @@ L.AddCheck({ id = "f9_getapp_click", title = "\"Get Wuber\" on the click", scene
 		local state = c and str(J.call(ctx.DR, "GetAppState", c)) or "none"
 		local n = F9.clicks - (F9.queuedClicks or 0)
 		if state == "sent" and n > 0 then return "pass", "sent with big-button click " .. n .. " (stamped for today)" end
-		ctx.data.waitWhy = n > 0 and ("not sent after " .. n .. " big-button click" .. (n == 1 and "" or "s") .. " (Get Wuber: " .. state .. ")")
+		ctx.data.waitWhy = n > 0 and ("not sent after " .. n .. " big-button click" .. (n == 1 and "" or "s") .. " (Get Rideshard: " .. state .. ")")
 			or "no big-button click yet"
 	end })
 
@@ -281,7 +281,7 @@ L.AddCheck({ id = "f9_gift", title = "Gifted", scene = "fix9book", who = "driver
 
 -- the queue row showing customer c (Wuber's row frames keep it as .c), visible
 local function rowOf(c)
-	local win = rawget(_G, "WuberFrame")
+	local win = rawget(_G, "RideshardFrame")
 	if type(win) ~= "table" or call(win.IsVisible, win) ~= true then return nil end
 	local found, n = nil, 0
 	local function walk(f, depth)
@@ -343,7 +343,7 @@ L.AddCheck({ id = "f9_customers", title = "Customers folded and unfolded", scene
 	click = "Drive tab: Customers (link at the bottom); look, press the fold button (unfold), look again, then answer",
 	poll = function(ctx)
 		local D, F = Dx(), fold()
-		if not fn(D, "CurrentScreen") then return "skip", "W.Driver.CurrentScreen is missing (an older Wuber)" end
+		if not fn(D, "CurrentScreen") then return "skip", "W.Driver.CurrentScreen is missing (an older Rideshard)" end
 		if not (J.appOpen() and call(D.CurrentScreen) == "customers") then ctx.data.waitWhy = "the Customers page isn't open" return end
 		local d = ctx.data
 		local unfolded = fn(F, "IsUnfolded") and call(F.IsUnfolded) == true
@@ -374,7 +374,7 @@ L.AddCheck({ id = "f9_raid_ready", title = "Raid summons outside a raid", scene 
 -- (a look: Wuber's window must be open before the question comes; once seen, it stays asked)
 local function appShown(ctx)
 	if ctx.data.auto or J.appOpen() then return true end
-	ctx.data.waitWhy = "Wuber's window isn't open"
+	ctx.data.waitWhy = "Rideshard's window isn't open"
 	return nil
 end
 
@@ -402,7 +402,7 @@ L.AddScene({ id = "fix9set", title = "2.3.0 fix round: Settings search", linked 
 -- Settings' search state (UI.Settings.Rows' st: st.find, st.query), or nil and why
 local function findState()
 	local U = UIx()
-	if not fn(U, "SettingsShown") then return nil, "UI.SettingsShown is missing (an older Wuber)" end
+	if not fn(U, "SettingsShown") then return nil, "UI.SettingsShown is missing (an older Rideshard)" end
 	local R = mod("UI.Settings.Rows")
 	local st = R and type(R.st) == "table" and R.st or nil
 	if not (st and type(st.find) == "table") then return nil, "Settings' search isn't built yet: open Settings" end
@@ -472,8 +472,8 @@ L.AddCheck({ id = "f9_find_esc", title = "Esc clears the search", scene = "fix9s
 		if not d.escAt and d.word and F9.escAt and F9.escAt >= ctx.started then d.escAt = F9.escAt end
 		if d.escAt then
 			if L.Now() - d.escAt < 0.6 then return end
-			local win = rawget(_G, "WuberFrame")
-			if not (type(win) == "table" and call(win.IsVisible, win) == true) then return "fail", "Esc in the search box closed Wuber's window" end
+			local win = rawget(_G, "RideshardFrame")
+			if not (type(win) == "table" and call(win.IsVisible, win) == true) then return "fail", "Esc in the search box closed Rideshard's window" end
 			if not (fn(U, "SettingsShown") and call(U.SettingsShown) == true) then return "fail", "Esc in the search box closed Settings" end
 			local R = mod("UI.Settings.Rows")
 			local q = R and type(R.st) == "table" and tostring(R.st.query or "") or "?"
@@ -510,7 +510,7 @@ L.AddCheck({ id = "f9_pass_default", title = "Passphrase off by default", scene 
 	say = "the ride passphrase is off unless turned on",
 	begin = function(ctx)
 		local on = passOn()
-		if on == nil then return "skip", "W.PassphraseOn is missing (an older Wuber)" end
+		if on == nil then return "skip", "W.PassphraseOn is missing (an older Rideshard)" end
 		local opts = J.call(ctx.DR, "opts")
 		local saved = type(opts) == "table" and opts.showPass or nil
 		if on then return "skip", "it is on here already (turned on before): the default can't be seen" end
@@ -520,12 +520,12 @@ L.AddCheck({ id = "f9_pass_default", title = "Passphrase off by default", scene 
 L.AddCheck({ id = "f9_pass_on", title = "Show ride passphrase on", scene = "fix9pass", who = "driver", secs = 20, timeout = 90,
 	click = "Settings > Driving: turn on \"Show ride passphrase\"",
 	poll = function(ctx)
-		if passOn() then return "pass", "on: riders who book through Wuber see the two words" end
+		if passOn() then return "pass", "on: riders who book through Rideshard see the two words" end
 		ctx.data.waitWhy = "\"Show ride passphrase\" is still off"
 	end })
 
-L.AddCheck({ id = "f9_pass_rider", title = "Rider's Wuber hears it", scene = "fix9pass", who = "rider", secs = 10, timeout = 120,
-	say = "Anita's beacon tells Wuber Rocks' Wuber she shows the passphrase",
+L.AddCheck({ id = "f9_pass_rider", title = "Rider's Rideshard hears it", scene = "fix9pass", who = "rider", secs = 10, timeout = 120,
+	say = "Anita's beacon tells Wuber Rocks' Rideshard she shows the passphrase",
 	poll = function(ctx)
 		local W = ctx.W
 		local d = W and type(W.drivers) == "table" and W.drivers[J.key("driver")]

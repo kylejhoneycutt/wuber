@@ -54,7 +54,7 @@ local function opts() return lang[2] and C.language(lang[2]) or {} end
 test("clicks scroll: " .. lang[1] .. ": every notch of the sellers' list, once it rests: no invisible button is left behind, and each pill wholly in view whispers its own seller", function()
 	local w, c, s = six(lang)
 	local ui = c.W.UI.state
-	local b = c.env.WuberHeardButton
+	local b = c.env.RideshardHeardButton
 	local seen, last, way, cut = {}, nil, -1, 0
 	c:wheelOn(s.clip, 1) c:wheelOn(s.clip, 1)
 	for _ = 1, 24 do
@@ -110,7 +110,7 @@ end)
 
 test("clicks scroll: " .. lang[1] .. ": the Mage's advert pill wholly in the list: the invisible button lies on it at every notch", function()
 	local w, m, pill, clip = mage(opts())
-	local b = m.env.WuberEatsAdvertButton
+	local b = m.env.RideshardEatsAdvertButton
 	local whole = 0
 	for _ = 1, 10 do
 		w:advance(1.5)
@@ -182,7 +182,7 @@ test("clicks scroll: " .. lang[1] .. ": a Whisper pill half outside the sellers'
 	ok(cut, "control: the list's edge cuts a pill")
 	c:moveMouse(x, on) -- (the invisible button comes to the pill under the mouse)
 	w:advance(0.5)
-	eq(c:frameAt(x, on), c.env.WuberHeardButton, "the part in the list is the button")
+	eq(c:frameAt(x, on), c.env.RideshardHeardButton, "the part in the list is the button")
 	c:clickAt(x, y)
 	w:advance(0.5)
 	eq(#w.whispers, 0, "a click outside the list whispered to a seller; whispers")

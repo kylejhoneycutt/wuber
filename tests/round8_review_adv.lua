@@ -16,7 +16,7 @@ local function crewScene()
 			if n ~= name then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 		end
 		local saved = { chars = { [key(name)] = { crew = crew, captain = (name == ANA) and "" or ANA, wizard = true } } }
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = saved } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = saved } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	r.W.VERSION = "2.3.0"
@@ -44,7 +44,7 @@ local function book(opts)
 	local w, ana, bea, cal, r = crewScene()
 	local s = { w = w, ana = ana, bea = bea, cal = cal, r = r, DR = ana.W.Drive }
 	s.ride = r.W.RequestRide(key(ANA))
-	ok(s.ride, "Wuber books Ana")
+	ok(s.ride, "Rideshard books Ana")
 	w:advance(9)
 	s.c = s.DR.customers[key(TESTCHAR)]
 	ok(s.c and s.c.wuberRide == s.ride.id, "Ana's engine took the ride")

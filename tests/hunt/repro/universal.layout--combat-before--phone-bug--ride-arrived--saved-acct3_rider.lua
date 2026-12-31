@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "Text is cut off: Ride.lua:444(Tokens.lua) label \"Share after combat\".",
 	situation = { combat = "before", phone = "bug", ride = "arrived", saved = "acct3_rider" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

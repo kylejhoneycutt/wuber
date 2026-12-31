@@ -36,7 +36,7 @@ local function statusLine(grow, swap, first)
 	local S = C.booked(SCREENS.confirm)
 	C.accepted(S)
 	if first then first(S) end
-	C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WuberCancelButton, "stuck", grow, function()
+	C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.RideshardCancelButton, "stuck", grow, function()
 		return #C.sent(S).cancels == 1 and not S.r.W.RideActive()
 	end, swap)
 end
@@ -72,7 +72,7 @@ for _, what in ipairs({ "sheet", "card" }) do
 			local w = T.newWorld()
 			local d = T.driver(w, T.ANITA)
 			T.settle(w)
-			local W, b = d.W, d.env.WuberDriveButton
+			local W, b = d.W, d.env.RideshardDriveButton
 			W.db.coach, W.Char().wizard = true, true
 			W.Driver.SetOnline(true)
 			w:advance(2)
@@ -107,7 +107,7 @@ for _, map in ipairs({ "shut", "open" }) do
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANITA)
 		T.settle(w)
-		local W, b = d.W, d.env.WuberDriveButton
+		local W, b = d.W, d.env.RideshardDriveButton
 		W.db.coach, W.Char().wizard = true, true
 		W.Driver.SetOnline(true)
 		w:advance(2)

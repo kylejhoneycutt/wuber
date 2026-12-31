@@ -15,7 +15,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 -- chat riders), o.reply = false (Whisper back off), o.hour
 local function driver(o)
 	local w = T.newWorld()
-	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wuber = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
+	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Rideshard = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
 	if o.hour then
 		a.env.GetGameTime = function() return 16, 30 end
 		a.env.GetServerTime = function() return HOUR end
@@ -80,7 +80,7 @@ for _, how in ipairs({ "chat", "whisper" }) do
 		T.clean(w)
 	end)
 
-	test("price offer: in WUBER HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
+	test("price offer: in RIDESHARD HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
 		for _, o in ipairs({ { skip = true }, { skip = false, lowest = 7000 }, { skip = true, price = 20000 } }) do
 			o.hour = true
 			local w, a, DR = driver(o)
@@ -102,7 +102,7 @@ test("price offer: a lowest price under 1g is kept as 1g, and the driver reads w
 	local news = {}
 	a.W.Listen("DRIVE_ALERT", function(text) news[#news + 1] = text end)
 	eq(DR.SetLowestPrice(7000), 10000, "1g")
-	eq(news[1], a.W.Lf("The lowest fare on Wuber is %s. A driver's time is worth it.", a.W.Money(10000)), "told")
+	eq(news[1], a.W.Lf("The lowest fare on Rideshard is %s. A driver's time is worth it.", a.W.Money(10000)), "told")
 	eq(DR.SetLowestPrice(15000), 15000, "1g 50s as it is")
 	eq(#news, 1, "nothing to tell")
 	T.clean(w)

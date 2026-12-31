@@ -6,7 +6,7 @@ local parts = assert(loadfile(H.root .. "/tests/v3_home/parts.lua"))(H) -- (3.0.
 
 local function setup5(pinned)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Rideshard = { coach = false } } })
 	w:advance(15)
 	local mine = pinned and { place = "Gadgetzan", copper = 6000, at = r.env.time() } or nil
 	r.W.Bounty = { Mine = function() return mine end, Cancel = function() mine = nil return true end, Demand = function() return {} end,
@@ -49,7 +49,7 @@ local function home4(bobOpen)
 	local bob = T.driver(w, T.BOB, { spot = "Undercity" })
 	if bobOpen then T.goOnline(bob) end
 	w:advance(5)
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768, saved = { Rideshard = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	-- the usual driver is Anita, who is not online
@@ -83,7 +83,7 @@ test("dec f: audit C27r-4: another driver is open at the usual place: Home does 
 end)
 test("dec f: the empty screen's button reads 'Tell me when one opens', as on the Ride screen", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Rideshard = { coach = false } } })
 	w:advance(15)
 	r.W.UI.Toggle(true)
 	w:advance(3)

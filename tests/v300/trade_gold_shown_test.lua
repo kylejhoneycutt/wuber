@@ -25,8 +25,8 @@ local function landed()
 	w:advance(1)
 	w:typeTradeMoney(r.player, 1, 0, 0)
 	w:advance(0.5)
-	ok(plain(d.env.WuberDriveButton.title):find("^Accept 1g from "), "control: the card: " .. tostring(plain(d.env.WuberDriveButton.title)))
-	return w, d, r, d.env.WuberDriveButton
+	ok(plain(d.env.RideshardDriveButton.title):find("^Accept 1g from "), "control: the card: " .. tostring(plain(d.env.RideshardDriveButton.title)))
+	return w, d, r, d.env.RideshardDriveButton
 end
 
 for _, late in ipairs({ 0, 0.1, 0.3 }) do

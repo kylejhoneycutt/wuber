@@ -130,13 +130,13 @@ test("v3 decide draw: beside the window where there is room, whole over the phon
 	T.openDrive(p.a)
 	p.D.ShowSetup("again")
 	p.w:advance(1)
-	ok(apart(box(p.Mod.card()), box(p.a.env.WuberFrame)), "1920x1080: beside it")
+	ok(apart(box(p.Mod.card()), box(p.a.env.RideshardFrame)), "1920x1080: beside it")
 	T.clean(p.w)
 	p = C.driver({ screen = { 1024, 768 } })
 	T.openDrive(p.a)
 	p.Mod.tourShow(0)
 	p.w:advance(1)
-	local c, s = box(p.Mod.card()), box(p.a.env.WuberFrame)
+	local c, s = box(p.Mod.card()), box(p.a.env.RideshardFrame)
 	ok(apart(c, s) or (c.l >= s.l and c.r <= s.r and c.b >= s.b and c.t <= s.t), "1024x768: whole over the screen, or beside it")
 	p.Mod.tourHide()
 	T.clean(p.w)
@@ -228,7 +228,7 @@ test("v3 decide draw: it goes along with the window, and finds its place again w
 	T.openDrive(p.a)
 	p.D.ShowSetup("again")
 	p.w:advance(1)
-	local c, win = p.Mod.card(), p.a.env.WuberFrame
+	local c, win = p.Mod.card(), p.a.env.RideshardFrame
 	p.a:clickOn(c.rows[1].seg.buttons[2])
 	p.a:moveMouse(1, 1)
 	p.w:advance(2)
@@ -249,7 +249,7 @@ test("v3 decide draw: it goes along with the window, and finds its place again w
 		p.a:moveMouse(1, 1)
 		T.openDrive(p.a)
 		p.w:advance(3)
-		local b, s = box(p.Mod.card()), box(p.a.env.WuberFrame)
+		local b, s = box(p.Mod.card()), box(p.a.env.RideshardFrame)
 		ok(apart(b, s) or (b.l >= s.l and b.r <= s.r and b.b >= s.b and b.t <= s.t), screen[1] .. ": whole over the screen, or beside it")
 		T.clean(p.w)
 	end
@@ -264,7 +264,7 @@ test("v3 decide draw: a big button that comes under it after it opened gets its 
 	p.a:clickOn(c.rows[1].seg.buttons[2])
 	p.a:moveMouse(1, 1)
 	p.w:advance(1.5)
-	local b, btn = box(c), p.a.env.WuberDriveButton
+	local b, btn = box(c), p.a.env.RideshardDriveButton
 	btn:SetParent(p.a.env.UIParent)
 	btn:ClearAllPoints()
 	btn:SetPoint("BOTTOMLEFT", p.a.env.UIParent, "BOTTOMLEFT", b.l + 40, b.b + 40)

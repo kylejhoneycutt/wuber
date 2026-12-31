@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 1. Wuber/UI/Settings/Find.lua
+-- 1. Rideshard/UI/Settings/Find.lua
 ---------------------------------------------------------------------------
 
 local function openSettingsFolded(ctx)

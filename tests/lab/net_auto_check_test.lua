@@ -24,7 +24,7 @@ end
 local function guard(c)
 	local chunk = assert(loadfile(H.root .. "/lab/WuberLab/ChanGuard.lua"))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", { W = function() return rawget(c.env, "Wuber") end })
+	chunk("WuberLab", { W = function() return rawget(c.env, "Rideshard") end })
 	c.env.WuberLabDB = c.env.WuberLabDB or {}
 	c.env.WuberLabDB.chanTests = true
 end

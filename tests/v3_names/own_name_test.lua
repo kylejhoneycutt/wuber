@@ -80,8 +80,8 @@ test("v3 own name: the driver's D is 2.9.12's; 2.9.12 and this copy each show wh
 		local w = T.newWorld()
 		local d = T.driver(w, p[1])
 		local r = T.rider(w, T.TESTCHAR)
-		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wuber = dir } })
-		local od = dir and Swarm.addClient(w, "Ördög Olda", { light = true, driver = true, addonDirs = { Wuber = dir } })
+		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Rideshard = dir } })
+		local od = dir and Swarm.addClient(w, "Ördög Olda", { light = true, driver = true, addonDirs = { Rideshard = dir } })
 		T.settle(w)
 		T.goOnline(d)
 		local f = { d.W.Mod("Net.Beacons").beaconArgs(d.W.DriverBeacon()) }

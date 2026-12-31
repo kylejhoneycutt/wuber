@@ -54,7 +54,7 @@ test("allowed changes: a change on the allowed list, and only that change, is le
 	X.withOld(function()
 		local function run(more)
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
+				if addon ~= "Rideshard" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
 				local n, m
 				text, n = text:gsub('W%.SendTo%(r%.addr, "T", r%.id, stars%)', 'W.SendTo(r.addr, "T", r.id, stars, "x")')
 				eq(n, 1, "the stars' message is there")

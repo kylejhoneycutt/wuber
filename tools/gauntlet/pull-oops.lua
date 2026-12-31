@@ -129,7 +129,7 @@ local function loadSaved(path)
 		io.stderr:write("pull-oops: error in " .. tostring(path) .. ": " .. tostring(runErr) .. "\n")
 		os.exit(1)
 	end
-	return env.WuberDB
+	return env.RideshardDB
 end
 
 local function main(args)
@@ -151,7 +151,7 @@ local function main(args)
 		i = i + 1
 	end
 	if #inputs == 0 then
-		io.stderr:write("Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Wuber.lua file>... [--out tools/gauntlet/oops-lines.jsonl]\n")
+		io.stderr:write("Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Rideshard.lua file>... [--out tools/gauntlet/oops-lines.jsonl]\n")
 		os.exit(1)
 	end
 

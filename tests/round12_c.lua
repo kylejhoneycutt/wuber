@@ -123,7 +123,7 @@ test("r12 c: fold on a 4K-like screen - the window has its scale from login; ope
 	T.settle(w)
 	local W, UI = r.W, r.W.UI
 	W.db.coach = true
-	local win = r.env.WuberFrame
+	local win = r.env.RideshardFrame
 	ok(win, "the window is built at login")
 	local want = UI.WantedScale()
 	ok(math.abs(want - UI.DEFAULT_SCALE) < 0.001, "room for the usual 1.15 here: " .. tostring(want))

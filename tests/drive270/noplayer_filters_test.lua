@@ -34,7 +34,7 @@ local function crewGone()
 	local w = T.newWorld()
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(15)

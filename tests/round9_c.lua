@@ -23,7 +23,7 @@ local function crewScene()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -50,9 +50,9 @@ test("r9 c: C4 a crew window shows the rider's passphrase when the setting is on
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local ca = s.DR.customers[key(TESTCHAR)]
-	ok(ca and ca.wuberRide, "Ana took the Wuber ride")
+	ok(ca and ca.wuberRide, "Ana took the Rideshard ride")
 	local cb = s.bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb, "Bea's window lists Wuber")
+	ok(cb, "Bea's window lists Rideshard")
 	ok(cb and cb.rideId == ca.wuberRide and not cb.wuberRide, "Bea knows the ride only from ST field 9")
 	-- the setting on (Agent D's W.PassphraseOn, following the captain)
 	s.bea.W.PassphraseOn = function() return true end
@@ -116,7 +116,7 @@ test("r9 c: C2 the shift card opens with Post to party beside Nice and the share
 	-- (#16) the share button may not sit below the window while the card rises (the pill is under the window's foot
 	-- then): it docks over the pill as soon as the pill lies inside the window, so it is checked after the rise (0.32 s)
 	w:advance(0.4)
-	local sb = a.env.WuberShareButton
+	local sb = a.env.RideshardShareButton
 	ok(sb and sb:IsShown(), "the share button is docked once the card has risen")
 	local br, pr = H.rect(sb), H.rect(p.post)
 	ok(math.abs(br.l - pr.l) < 1 and math.abs(br.b - pr.b) < 1, "over the pill")
@@ -595,7 +595,7 @@ test("r9 c review: a summoner chip's count is spelled the same folded and unfold
 	local w, a, W = raidConsole(false)
 	local D = W.Driver
 	ok(type(D.ChipCount) == "function", "one place for the words")
-	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no Wuber", "no app")
+	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no Rideshard", "no app")
 	eq((D.ChipCount({ role = "lock", shards = 10 })), "10 shards", "shards")
 	eq(select(2, D.ChipCount({ role = "lock", shards = 0 })), "red", "none left: red")
 	eq((D.ChipCount({ role = "ride" })), "", "a clicker: nothing")

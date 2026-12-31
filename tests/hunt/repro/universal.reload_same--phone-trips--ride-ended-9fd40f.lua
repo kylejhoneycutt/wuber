@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 809515039,
 	seen = "You /reload on the trips screen and this appears that was not there before: \"Not now\".",
 	situation = { phone = "trips", ride = "ended" },
-	text = "After a /reload Wuber shows you the same things as before: the same ride, the same drivers, the same settings.",
+	text = "After a /reload Rideshard shows you the same things as before: the same ride, the same drivers, the same settings.",
 }))

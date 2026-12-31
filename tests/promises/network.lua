@@ -1,9 +1,9 @@
 -- Promises about the NETWORK (owner NET): who the rider hears and sees, how fast the list changes, older and newer Wuber
 -- versions, the "A newer Wuber is out" notice, the public API for other driver addons, the message budget.
 -- Written from what the player was told (Help: finding drivers, the Ride tab's list, Settings > This window > Tell me
--- about updates, the CurseForge page, BRIEF11 / BRIEF15 / BRIEF25, the file headers of Wuber/Net) and never from the
+-- about updates, the CurseForge page, BRIEF11 / BRIEF15 / BRIEF25, the file headers of Rideshard/Net) and never from the
 -- code's own early returns. Where a promise needs a second player, it is another game window (ctx.w:addClient) and
--- it acts the way a player does: /wuber drive on, /wuber drive price 75s, /wuber drive off, a log off.
+-- it acts the way a player does: /rideshard drive on, /rideshard drive price 75s, /rideshard drive off, a log off.
 return function(Hunt)
 	local function is(sit, dial, want)
 		local v = sit[dial]
@@ -40,7 +40,7 @@ return function(Hunt)
 
 	local function goOnline(ctx, d, name)
 		if d.W.Driver.SetOnline(true) == false then ctx:cannot(name .. " could not go online") end
-		ctx:note(name .. " goes online (/wuber drive on)")
+		ctx:note(name .. " goes online (/rideshard drive on)")
 	end
 
 	local function riderOnly(ctx)
@@ -129,7 +129,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.driver_appears",
 		area = "Network",
-		text = "A Warlock who goes online as a Wuber driver shows in your driver list within 20 seconds, with his name and place.",
+		text = "A Warlock who goes online as a Rideshard driver shows in your driver list within 20 seconds, with his name and place.",
 		source = "Help: finding drivers (the Ride tab lists open drivers); Net.Beacons header",
 		kind = "scenario",
 		when = function(sit) return is(sit, "role", "rider") and is(sit, "phone", LISTY) and is(sit, "ride", "none") end,
@@ -139,7 +139,7 @@ return function(Hunt)
 			ctx.peers.newDriver = d
 			goOnline(ctx, d, name)
 			if not waitFor(ctx, function() return heard(ctx, name) end, 20) then
-				ctx:fail(("%s goes online as a Wuber driver at Crossroads and 20 seconds later you still do not hear him: he is not in your list."):format(name),
+				ctx:fail(("%s goes online as a Rideshard driver at Crossroads and 20 seconds later you still do not hear him: he is not in your list."):format(name),
 					listText(ctx))
 			end
 			showRideTab(ctx)
@@ -166,7 +166,7 @@ return function(Hunt)
 			ctx:advance(4) -- he has been open for a few seconds: a real shift, not a flicker
 			if not nameShown(ctx, name) then ctx:na("he is not on the visible part of the list") end
 			d.W.Driver.SetOnline(false)
-			ctx:note(name .. " stops driving (/wuber drive off)")
+			ctx:note(name .. " stops driving (/rideshard drive off)")
 			ctx:advance(5)
 			if heard(ctx, name) and ctx.W.drivers[key(name)].state ~= "off" then
 				ctx:fail(("%s stops driving and five seconds later he is still in your driver list."):format(name), listText(ctx))
@@ -217,8 +217,8 @@ return function(Hunt)
 			goOnline(ctx, d, name)
 			if not waitFor(ctx, function() return heard(ctx, name) end, 20) then ctx:cannot("his beacon never reached me") end
 			ctx:advance(2)
-			d:slash("/wuber drive price 90s")
-			ctx:note(name .. " sets his price to 90 silver (/wuber drive price 90s)")
+			d:slash("/rideshard drive price 90s")
+			ctx:note(name .. " sets his price to 90 silver (/rideshard drive price 90s)")
 			local e
 			local ok = waitFor(ctx, function() e = ctx.W.drivers[key(name)] return e and e.price == 9000 end, 10)
 			if not ok then
@@ -234,7 +234,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.all_open_listed",
 		area = "Network",
-		text = "Every open Wuber driver you can hear is in your list, and the line at the top counts them.",
+		text = "Every open Rideshard driver you can hear is in your list, and the line at the top counts them.",
 		source = "Ride tab: 'Drivers online ... N open · N online'",
 		kind = "scenario",
 		needs = { role = "rider" },
@@ -314,8 +314,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.old_peer_listed",
 		area = "Network",
-		text = "A driver still on an older Wuber is listed like any other and you can book him.",
-		source = "inferred (nothing breaks with older Wuber versions); Net headers (proto field)",
+		text = "A driver still on an older Rideshard is listed like any other and you can book him.",
+		source = "inferred (nothing breaks with older Rideshard versions); Net headers (proto field)",
 		kind = "scenario",
 		needs = { role = "rider", net = "oldpeer" },
 		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "group", "solo") and is(sit, "ride", "none") end,
@@ -325,14 +325,14 @@ return function(Hunt)
 			showRideTab(ctx)
 			ctx:advance(2)
 			if not nameShown(ctx, d.name) then
-				ctx:fail(("%s drives on the first Wuber (version %s) and is not on your Ride tab."):format(d.name, tostring(d.version)), listText(ctx))
+				ctx:fail(("%s drives on the first Rideshard (version %s) and is not on your Ride tab."):format(d.name, tostring(d.version)), listText(ctx))
 			end
 			local card = ctx.W.UI.state and ctx.W.UI.state.cards and ctx.W.UI.state.cards[key(d.name)]
 			if not card then ctx:cannot("no card object to click") end
 			tapCard(ctx, card, d.name)
 			local okr = pcall(ctx.me.clickText, ctx.me, "^Summon me", { pattern = true })
 			if not okr then
-				ctx:fail(("You tap %s's card (he is on the first Wuber) and the booking screen has no Summon me button."):format(d.name), listText(ctx))
+				ctx:fail(("You tap %s's card (he is on the first Rideshard) and the booking screen has no Summon me button."):format(d.name), listText(ctx))
 			end
 			ctx:advance(3)
 			local got
@@ -341,7 +341,7 @@ return function(Hunt)
 			end
 			for _, e in ipairs(ctx.w.whispers or {}) do if e.from == ctx.name then got = true end end
 			if not (ctx.W.ride and ctx.W.ride.state) and not got then
-				ctx:fail(("You pick %s (on the first Wuber) and click Request: nothing happens, no request reaches him."):format(d.name), listText(ctx))
+				ctx:fail(("You pick %s (on the first Rideshard) and click Request: nothing happens, no request reaches him."):format(d.name), listText(ctx))
 			end
 		end,
 	}
@@ -354,10 +354,10 @@ return function(Hunt)
 	-- a released build's number (a test build says "-dev" and, as designed, never shows the notice)
 	local function asReleased(ctx)
 		ctx.W.VERSION = OLDER
-		ctx:note("my Wuber is " .. OLDER)
+		ctx:note("my Rideshard is " .. OLDER)
 	end
 
-	local NOTE_PAT = "Wuber %d+%.%d+%.%d+ is out"
+	local NOTE_PAT = "Rideshard %d+%.%d+%.%d+ is out"
 
 	-- every line about a newer Wuber the own chat window gets from now on (2.9.19: a line there, no pop-up); returns the list it fills.
 	-- A pop-up about it is a break of the promise in itself.
@@ -403,7 +403,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.newer_notice",
 		area = "Network",
-		text = "When two other players are on a newer Wuber, you get one line in your own chat a few seconds later that it is out on CurseForge, and no pop-up.",
+		text = "When two other players are on a newer Rideshard, you get one line in your own chat a few seconds later that it is out on CurseForge, and no pop-up.",
 		source = "BRIEF11; Settings > This window > Tell me about updates; CHANGELOG 2.3.3",
 		kind = "scenario",
 		needs = { role = "rider" },
@@ -418,19 +418,19 @@ return function(Hunt)
 			local seen
 			local ok = waitFor(ctx, function() seen = notes[1] return seen ~= nil end, 25)
 			if not ok then
-				ctx:fail("Two players you can hear run Wuber " .. NEWER .. ", yours is older, and half a minute later no note says a newer Wuber is out.", listText(ctx))
+				ctx:fail("Two players you can hear run Rideshard " .. NEWER .. ", yours is older, and half a minute later no note says a newer Rideshard is out.", listText(ctx))
 			end
 			if not seen:find(NEWER, 1, true) then
-				ctx:fail("The note about the newer Wuber does not say which version is out (" .. NEWER .. ").", seen)
+				ctx:fail("The note about the newer Rideshard does not say which version is out (" .. NEWER .. ").", seen)
 			end
-			if notes.popup then ctx:fail("The newer Wuber comes as a pop-up, not only as a line in your chat.", notes.popup) end
+			if notes.popup then ctx:fail("The newer Rideshard comes as a pop-up, not only as a line in your chat.", notes.popup) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "net.newer_one_stranger",
 		area = "Network",
-		text = "One stranger claiming a newer Wuber is not enough to make Wuber tell you an update is out.",
+		text = "One stranger claiming a newer Rideshard is not enough to make Rideshard tell you an update is out.",
 		source = "Net.Update header (two different players, or the founder, so a forged claim does nothing)",
 		kind = "scenario",
 		needs = { role = "rider" },
@@ -443,7 +443,7 @@ return function(Hunt)
 			ctx:advance(30)
 			local seen = notes[1]
 			if seen then
-				ctx:fail("Only one player claims a newer Wuber and you are told one is out anyway.", seen)
+				ctx:fail("Only one player claims a newer Rideshard and you are told one is out anyway.", seen)
 			end
 		end,
 	}
@@ -451,7 +451,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.newer_off_silent",
 		area = "Network",
-		text = "With Tell me about updates off, Wuber never tells you a newer Wuber is out.",
+		text = "With Tell me about updates off, Rideshard never tells you a newer Rideshard is out.",
 		source = "Settings > This window > Tell me about updates",
 		kind = "scenario",
 		needs = { role = "rider", updateNotes = "off" },
@@ -465,14 +465,14 @@ return function(Hunt)
 			ctx:advance(30)
 			local seen = notes[1]
 			seen = seen or notes.popup
-			if seen then ctx:fail("You switched Tell me about updates off and Wuber still says a newer Wuber is out.", seen) end
+			if seen then ctx:fail("You switched Tell me about updates off and Rideshard still says a newer Rideshard is out.", seen) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "net.newer_once",
 		area = "Network",
-		text = "You are told about a newer Wuber once per play session, not again and again.",
+		text = "You are told about a newer Rideshard once per play session, not again and again.",
 		source = "Net.Update header (one line per session)",
 		kind = "scenario",
 		needs = { role = "rider" },
@@ -488,7 +488,7 @@ return function(Hunt)
 			if #list == 0 then ctx:na("no notice came, net.newer_notice says why") end
 			ctx:advance(300)
 			if #list > 1 then
-				ctx:fail(("You are told a newer Wuber is out %d times in one session."):format(#list))
+				ctx:fail(("You are told a newer Rideshard is out %d times in one session."):format(#list))
 			end
 		end,
 	}
@@ -560,7 +560,7 @@ return function(Hunt)
 			local crowned = e.creator == true or W.IsFounder(name) == true
 			ctx.me.realm = oldRealm
 			if crowned then
-				ctx:fail("You play on a PvP realm of another region and a player called Anita Lift is shown as a Wuber founder.", listText(ctx))
+				ctx:fail("You play on a PvP realm of another region and a player called Anita Lift is shown as a Rideshard founder.", listText(ctx))
 			end
 		end,
 	}
@@ -597,8 +597,8 @@ return function(Hunt)
 		check = function(ctx)
 			local d, name = newDriver(ctx, { spot = "Orgrimmar" })
 			goOnline(ctx, d, name)
-			d:slash("/wuber drive price 1s")
-			ctx:note(name .. " tries /wuber drive price 1s")
+			d:slash("/rideshard drive price 1s")
+			ctx:note(name .. " tries /rideshard drive price 1s")
 			ctx:advance(12)
 			local e = ctx.W.drivers[key(name)]
 			if e and (e.price or 0) < 5000 then
@@ -633,25 +633,25 @@ return function(Hunt)
 		end,
 	}
 	---------------------------------------------------------------------------------------------------------------
-	-- 4. The public API for driver addons (WuberAPI), no word of a community
+	-- 4. The public API for driver addons (RideshardAPI), no word of a community
 	---------------------------------------------------------------------------------------------------------------
 	local function otherAddon(ctx, name, price, seats)
 		local nm = freeName(ctx)
 		local d = ctx.w:addClient(nm, { spot = "Ratchet", class = "WARLOCK", shards = 10 })
-		local API = d.env.WuberAPI
-		if type(API) ~= "table" then ctx:cannot("no WuberAPI on the other window") end
+		local API = d.env.RideshardAPI
+		if type(API) ~= "table" then ctx:cannot("no RideshardAPI on the other window") end
 		local requests = {}
 		API.SetDriver({ name = name, beacon = function() return { dest = "Ratchet", price = price, state = "open", seats = seats } end,
 			onRequest = function(ride) requests[#requests + 1] = ride end, onCancel = function() end, onRating = function() end })
-		ctx:note(nm .. " runs the driver addon '" .. name .. "' (WuberAPI.SetDriver)")
+		ctx:note(nm .. " runs the driver addon '" .. name .. "' (RideshardAPI.SetDriver)")
 		return d, nm, requests, API
 	end
 
 	Hunt.promise{
 		id = "net.api_driver_listed",
 		area = "Network",
-		text = "A driver using another driver addon (through WuberAPI) is listed for riders like any Wuber driver, with the price his addon gives.",
-		source = "WuberAPI (Net.Provider header: the public API for driver addons)",
+		text = "A driver using another driver addon (through RideshardAPI) is listed for riders like any Rideshard driver, with the price his addon gives.",
+		source = "RideshardAPI (Net.Provider header: the public API for driver addons)",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "ride", "none") end,
@@ -659,7 +659,7 @@ return function(Hunt)
 			local d, nm, _, API = otherAddon(ctx, "Other Rides", 7000)
 			API.Beacon()
 			if not waitFor(ctx, function() return heard(ctx, nm) end, 25) then
-				ctx:fail(nm .. " drives with another driver addon that follows the Wuber API and never shows in your list.", listText(ctx))
+				ctx:fail(nm .. " drives with another driver addon that follows the Rideshard API and never shows in your list.", listText(ctx))
 			end
 			local e = ctx.W.drivers[key(nm)]
 			if e.price ~= 7000 then
@@ -675,7 +675,7 @@ return function(Hunt)
 		id = "net.api_request_reaches_addon",
 		area = "Network",
 		text = "When you book a driver who uses another driver addon, that addon is told about your request.",
-		source = "WuberAPI (onRequest); Net.Provider header",
+		source = "RideshardAPI (onRequest); Net.Provider header",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "group", "solo") and is(sit, "ride", "none") and is(sit, "ride", "none") and is(sit, "net", "none") end,
@@ -700,12 +700,12 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.api_never_breaks_addons",
 		area = "Network",
-		text = "A driver addon that calls Wuber's public API with wrong or missing values never gets a Lua error back.",
-		source = "WuberAPI (Net.Provider: calls from another addon never raise)",
+		text = "A driver addon that calls Rideshard's public API with wrong or missing values never gets a Lua error back.",
+		source = "RideshardAPI (Net.Provider: calls from another addon never raise)",
 		kind = "scenario",
 		check = function(ctx)
-			local API = ctx.env and ctx.env.WuberAPI or ctx.me.env.WuberAPI
-			if type(API) ~= "table" then ctx:cannot("no WuberAPI") end
+			local API = ctx.env and ctx.env.RideshardAPI or ctx.me.env.RideshardAPI
+			if type(API) ~= "table" then ctx:cannot("no RideshardAPI") end
 			local junk = { nil, false, 0, -1, "", "x", {}, function() end, 1e300, "\0" }
 			for _, fname in ipairs({ "Accept", "Decline", "Status", "Beacon", "Drivers", "IsOnNetwork", "Queue", "Driving" }) do
 				local f = API[fname]
@@ -713,37 +713,37 @@ return function(Hunt)
 					for i = 1, 10 do
 						local ok, err = pcall(f, junk[i], junk[(i % 10) + 1], junk[((i + 3) % 10) + 1], junk[((i + 5) % 10) + 1])
 						if not ok then
-							ctx:fail(("A driver addon calls WuberAPI.%s with odd values and gets a Lua error back."):format(fname), tostring(err))
+							ctx:fail(("A driver addon calls RideshardAPI.%s with odd values and gets a Lua error back."):format(fname), tostring(err))
 						end
 					end
 				end
 			end
 			local ok, err = pcall(API.SetDriver, 5)
-			if not ok then ctx:fail("A driver addon calls WuberAPI.SetDriver with something that is not a table and gets a Lua error back.", tostring(err)) end
+			if not ok then ctx:fail("A driver addon calls RideshardAPI.SetDriver with something that is not a table and gets a Lua error back.", tostring(err)) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "net.api_stops_own_driving",
 		area = "Network",
-		text = "While another driver addon is in charge, Wuber's own driver mode stays off, so you never drive twice.",
-		source = "WuberAPI (Net.Provider header: while a provider is set Wuber's own driver mode stays off)",
+		text = "While another driver addon is in charge, Rideshard's own driver mode stays off, so you never drive twice.",
+		source = "RideshardAPI (Net.Provider header: while a provider is set Rideshard's own driver mode stays off)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local W = ctx.W
-			local API = ctx.me.env.WuberAPI
-			if type(API) ~= "table" then ctx:cannot("no WuberAPI") end
+			local API = ctx.me.env.RideshardAPI
+			if type(API) ~= "table" then ctx:cannot("no RideshardAPI") end
 			API.SetDriver({ name = "Other Rides", beacon = function() return nil end, onRequest = function() end })
 			ctx:advance(3)
 			ctx:note("another driver addon takes charge")
 			if type(W.engine) == "table" then
-				ctx:fail("Another driver addon takes charge and Wuber's own driver mode is still driving as well.")
+				ctx:fail("Another driver addon takes charge and Rideshard's own driver mode is still driving as well.")
 			end
 			local DRm = ctx:mod("Drive.Core")
 			local DR = W.Drive
 			if DR and type(DR.Lock) == "function" and DR.Lock() ~= "provider" then
-				ctx:fail("Another driver addon takes charge and Wuber does not say so on the Drive tab (it is not locked to the other addon).")
+				ctx:fail("Another driver addon takes charge and Rideshard does not say so on the Drive tab (it is not locked to the other addon).")
 			end
 		end,
 	}
@@ -751,7 +751,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "net.no_community",
 		area = "Network",
-		text = "Nothing on the Drive tab speaks of a WoW community, also not to a Warlock who holds an invitation to one, and Wuber never takes that invitation.",
+		text = "Nothing on the Drive tab speaks of a WoW community, also not to a Warlock who holds an invitation to one, and Rideshard never takes that invitation.",
 		source = "2.9.22: the Join card and the tip are gone; Net.Community header",
 		kind = "scenario",
 		needs = { role = "warlock", session = "login" },
@@ -767,14 +767,14 @@ return function(Hunt)
 				{ streamId = 2, name = "Wuber", streamType = 3, leadersAndModeratorsOnly = true }, { streamId = 1, name = "General", streamType = 0 } } })
 			w:clubInvite(club, inviter, ctx.name)
 			ctx:advance(2)
-			ctx:note("a club named Wuber invites me")
+			ctx:note("a club named Rideshard invites me")
 			W.UI.Toggle(true) ctx:advance(3)
 			W.UI.SelectTab("Drive") ctx:advance(1)
 			for _, t in ipairs(ctx:texts()) do
 				if tostring(t):lower():find("communit", 1, true) then ctx:fail("The Drive tab speaks of a community: " .. tostring(t), listText(ctx)) end
 			end
 			if (ctx.me.acceptInvitationCalls or 0) > 0 or club.members[key(ctx.name)] ~= nil then
-				ctx:fail("Wuber took the invitation to the community by itself.")
+				ctx:fail("Rideshard took the invitation to the community by itself.")
 			end
 		end,
 	}
@@ -791,8 +791,8 @@ return function(Hunt)
 			goOnline(ctx, d, name)
 			if not waitFor(ctx, function() return heard(ctx, name) end, 20) then ctx:cannot("his beacon never reached me") end
 			ctx:advance(2)
-			d:slash("/wuber drive dest Undercity")
-			ctx:note(name .. " sets his place to Undercity (/wuber drive dest Undercity)")
+			d:slash("/rideshard drive dest Undercity")
+			ctx:note(name .. " sets his place to Undercity (/rideshard drive dest Undercity)")
 			local e
 			if not waitFor(ctx, function() e = ctx.W.drivers[key(name)] return e and tostring(e.dest):lower() == "undercity" end, 10) then
 				ctx:fail(("%s changes his place to Undercity and ten seconds later your list still says %s."):format(name, e and tostring(e.dest) or "nothing"), listText(ctx))
@@ -813,13 +813,13 @@ return function(Hunt)
 			goOnline(ctx, d, name)
 			if not waitFor(ctx, function() return heard(ctx, name) end, 20) then ctx:cannot("his beacon never reached me") end
 			ctx:advance(2)
-			d:slash("/wuber drive pause")
-			ctx:note(name .. " pauses (/wuber drive pause)")
+			d:slash("/rideshard drive pause")
+			ctx:note(name .. " pauses (/rideshard drive pause)")
 			local e
 			if not waitFor(ctx, function() e = ctx.W.drivers[key(name)] return e == nil or e.state ~= "open" end, 10) then
 				ctx:fail(name .. " pauses and ten seconds later you still see him as open.", listText(ctx))
 			end
-			d:slash("/wuber drive resume")
+			d:slash("/rideshard drive resume")
 			ctx:note(name .. " resumes")
 			if not waitFor(ctx, function() e = ctx.W.drivers[key(name)] return e ~= nil and e.state == "open" end, 10) then
 				ctx:fail(name .. " resumes and ten seconds later you do not see him as open.", listText(ctx))
@@ -834,7 +834,7 @@ return function(Hunt)
 		-- (judge4, F016: the first wording, "says nothing about seats", was the hunt's own inference. SPEC.md:287 says "seats = free group
 		-- slots only (0 = Full)" and Net/Beacons.lua defaults a missing seats to 0, so a beacon with no seats reads as Full by design.
 		-- SPEC.md:85 says the opposite: "seats: 0 if the rider must bring 2 clickers". The two lines contradict each other.)
-		source = "WuberAPI beacon seats (SPEC.md:287: seats = free group slots; 0 = Full)",
+		source = "RideshardAPI beacon seats (SPEC.md:287: seats = free group slots; 0 = Full)",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return is(sit, "phone", LISTY) and is(sit, "ride", "none") end,

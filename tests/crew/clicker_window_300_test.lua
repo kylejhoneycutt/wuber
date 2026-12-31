@@ -57,7 +57,7 @@ local function open(w, ana)
 	w:advance(10)
 end
 local function texts(c)
-	local b, m = c.env.WuberDriveButton, c.env.WuberDriveMini
+	local b, m = c.env.RideshardDriveButton, c.env.RideshardDriveMini
 	if not (b and b:IsVisible()) then return nil, nil, "" end
 	local out = {}
 	for _, k in ipairs({ "pause", "close", "skip", "gift", "stop", "main" }) do
@@ -119,10 +119,10 @@ local function reload(w, c)
 	c.crewRule, w:player(n).knowsRitual = true, false
 	return c
 end
-local function cards(c) return c.env.WuberCrewOffer and c.env.WuberCrewOffer:IsVisible() and 1 or 0 end
+local function cards(c) return c.env.RideshardCrewOffer and c.env.RideshardCrewOffer:IsVisible() and 1 or 0 end
 
 for _, app in ipairs({ true, false }) do
-	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own Wuber): asked once by itself, one Yes, and they click", function()
+	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own Rideshard): asked once by itself, one Yes, and they click", function()
 		local w, ana, bob, cam = world({ old = true, app = app })
 		local D = ana.W.Drive
 		local said = #ana.chat

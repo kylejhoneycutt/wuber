@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/Commands.lua, Wuber/UI/Kit.lua, and Wuber/UI/InFlight.lua.
+-- Mutation run guards for Rideshard/UI/Commands.lua, Rideshard/UI/Kit.lua, and Rideshard/UI/InFlight.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -27,12 +27,12 @@ local function hasLine(lines, pat)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Commands.lua guards
+-- Rideshard/UI/Commands.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Commands.lua:90 (if cond negated: drive on/off misreports when DriverBeacon is false)
--- guards Wuber/UI/Commands.lua:93 (drop statement: drive on omits online price message when DriverBeacon is true)
-test("mutation b5 ui commands: /wuber drive on reports unloaded beacon or online price", function()
+-- guards Rideshard/UI/Commands.lua:90 (if cond negated: drive on/off misreports when DriverBeacon is false)
+-- guards Rideshard/UI/Commands.lua:93 (drop statement: drive on omits online price message when DriverBeacon is true)
+test("mutation b5 ui commands: /rideshard drive on reports unloaded beacon or online price", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar", price = 50000 })
 	T.settle(w)
@@ -50,13 +50,13 @@ test("mutation b5 ui commands: /wuber drive on reports unloaded beacon or online
 
 	-- 1) DriverBeacon() == false -> "Driver mode isn't loaded"
 	c.W.DriverBeacon = function() return false end
-	c:slash("/wuber drive on")
+	c:slash("/rideshard drive on")
 	ok(hasLine(lines, "Driver mode isn't loaded"), "warns when DriverBeacon is false")
 
 	-- 2) DriverBeacon() == true -> "You're online as a driver at ..."
 	for i = 1, #lines do lines[i] = nil end
 	c.W.DriverBeacon = function() return true end
-	c:slash("/wuber drive on")
+	c:slash("/rideshard drive on")
 	ok(hasLine(lines, "You're online as a driver at"), "reports online price when DriverBeacon is true")
 
 	restore()
@@ -68,15 +68,15 @@ test("mutation b5 ui commands: /wuber drive on reports unloaded beacon or online
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Commands.lua:140 (drop statement: /wuber price omits provider message)
--- guards Wuber/UI/Commands.lua:145 (drop statement: /wuber price with no arg omits current price)
--- guards Wuber/UI/Commands.lua:150 (drop statement: /wuber price with invalid arg omits error hint)
--- guards Wuber/UI/Commands.lua:162 (cmp ==->~=: /wuber price skips DR.SetPrice when engine is on)
--- guards Wuber/UI/Commands.lua:163 (drop statement: /wuber price does not update c.price)
--- guards Wuber/UI/Commands.lua:164 (drop statement: /wuber price does not fire SETTINGS price)
--- guards Wuber/UI/Commands.lua:165 (drop statement: /wuber price does not call W.SendBeacon)
--- guards Wuber/UI/Commands.lua:166 (drop statement: /wuber price does not confirm new price)
-test("mutation b5 ui commands: /wuber price handles provider, query, invalid input, and full update", function()
+-- guards Rideshard/UI/Commands.lua:140 (drop statement: /rideshard price omits provider message)
+-- guards Rideshard/UI/Commands.lua:145 (drop statement: /rideshard price with no arg omits current price)
+-- guards Rideshard/UI/Commands.lua:150 (drop statement: /rideshard price with invalid arg omits error hint)
+-- guards Rideshard/UI/Commands.lua:162 (cmp ==->~=: /rideshard price skips DR.SetPrice when engine is on)
+-- guards Rideshard/UI/Commands.lua:163 (drop statement: /rideshard price does not update c.price)
+-- guards Rideshard/UI/Commands.lua:164 (drop statement: /rideshard price does not fire SETTINGS price)
+-- guards Rideshard/UI/Commands.lua:165 (drop statement: /rideshard price does not call W.SendBeacon)
+-- guards Rideshard/UI/Commands.lua:166 (drop statement: /rideshard price does not confirm new price)
+test("mutation b5 ui commands: /rideshard price handles provider, query, invalid input, and full update", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar", price = 50000 })
 	T.settle(w)
@@ -85,18 +85,18 @@ test("mutation b5 ui commands: /wuber price handles provider, query, invalid inp
 
 	-- 1) Provider set
 	c.W.Provider = function() return "Ritual Rides" end
-	c:slash("/wuber price 1g")
+	c:slash("/rideshard price 1g")
 	ok(hasLine(lines, "Ritual Rides sets your price."), "provider message printed")
 
 	-- 2) No arg query
 	for i = 1, #lines do lines[i] = nil end
 	c.W.Provider = function() return nil end
-	c:slash("/wuber price")
+	c:slash("/rideshard price")
 	ok(hasLine(lines, "Your price is"), "current price printed on empty arg")
 
 	-- 3) Invalid arg
 	for i = 1, #lines do lines[i] = nil end
-	c:slash("/wuber price notaprice")
+	c:slash("/rideshard price notaprice")
 	ok(hasLine(lines, "That isn't a price."), "invalid price hint printed")
 
 	-- 4) Valid price update with engine on
@@ -116,7 +116,7 @@ test("mutation b5 ui commands: /wuber price handles provider, query, invalid inp
 		sentBeacon = true
 		return origSend()
 	end
-	c:slash("/wuber price 5g")
+	c:slash("/rideshard price 5g")
 	eq(drSetPrice, 50000, "DR.SetPrice called with 50000 copper")
 	eq(c.W.Char().price, 50000, "c.price updated")
 	eq(firedPrice, true, "SETTINGS price event fired")
@@ -132,9 +132,9 @@ test("mutation b5 ui commands: /wuber price handles provider, query, invalid inp
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Commands.lua:263 (if cond negated: /wuber status mishandles nil ChannelIndex)
--- guards Wuber/UI/Commands.lua:266 (drop statement: /wuber status omits not-joined line)
-test("mutation b5 ui commands: /wuber status reports not joined when NetStatusLines absent and ChannelIndex nil", function()
+-- guards Rideshard/UI/Commands.lua:263 (if cond negated: /rideshard status mishandles nil ChannelIndex)
+-- guards Rideshard/UI/Commands.lua:266 (drop statement: /rideshard status omits not-joined line)
+test("mutation b5 ui commands: /rideshard status reports not joined when NetStatusLines absent and ChannelIndex nil", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.rider(w, T.DAN, { spot = "Durotar" })
 	T.settle(w)
@@ -143,7 +143,7 @@ test("mutation b5 ui commands: /wuber status reports not joined when NetStatusLi
 	local origChanIdx = c.W.ChannelIndex
 	c.W.NetStatusLines = nil
 	c.W.ChannelIndex = function() return nil end
-	c:slash("/wuber status")
+	c:slash("/rideshard status")
 	ok(hasLine(lines, "Network: not joined. Requests still work by whisper."), "not-joined message printed")
 
 	restore()
@@ -153,10 +153,10 @@ test("mutation b5 ui commands: /wuber status reports not joined when NetStatusLi
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Kit.lua guards
+-- Rideshard/UI/Kit.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Kit.lua:97 (return -> nil: inCombat returns nil when W.InCombat absent)
+-- guards Rideshard/UI/Kit.lua:97 (return -> nil: inCombat returns nil when W.InCombat absent)
 test("mutation b5 ui kit: Kit.inCombat falls back to InCombatLockdown when W.InCombat is absent", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.rider(w, T.DAN, { spot = "Durotar" })
@@ -175,10 +175,10 @@ test("mutation b5 ui kit: Kit.inCombat falls back to InCombatLockdown when W.InC
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Kit.lua:237 (cmp ~=->==: Prominence gives non-open driver non-zero glow)
--- guards Wuber/UI/Kit.lua:242 (cmp <->>=: Prominence miscounts cheaper open drivers)
--- guards Wuber/UI/Kit.lua:245 (cmp <=->>: Prominence divides by zero when n == 1)
--- guards Wuber/UI/Kit.lua:246 (return -> nil: Prominence returns nil for n >= 2)
+-- guards Rideshard/UI/Kit.lua:237 (cmp ~=->==: Prominence gives non-open driver non-zero glow)
+-- guards Rideshard/UI/Kit.lua:242 (cmp <->>=: Prominence miscounts cheaper open drivers)
+-- guards Rideshard/UI/Kit.lua:245 (cmp <=->>: Prominence divides by zero when n == 1)
+-- guards Rideshard/UI/Kit.lua:246 (return -> nil: Prominence returns nil for n >= 2)
 test("mutation b5 ui kit: Prominence handles non-open, single open, and multi-open price ranking", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.rider(w, T.DAN, { spot = "Durotar" })
@@ -208,7 +208,7 @@ test("mutation b5 ui kit: Prominence handles non-open, single open, and multi-op
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Kit.lua:259 (cmp <->>=: sortDrivers reverses key tie-breaker)
+-- guards Rideshard/UI/Kit.lua:259 (cmp <->>=: sortDrivers reverses key tie-breaker)
 test("mutation b5 ui kit: UI.Drivers sorts same-name same-price drivers by key ascending", function()
 	local w = T.newWorld({ clubs = true })
 	local c = T.rider(w, T.DAN, { spot = "Durotar" })

@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 -- one Auto check of one screen: the stand-in lies over the phone's Settings cog, and leaves after `leaves` seconds (nil: never)
 local function run(leaves, hold)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	local L, W, env = c.ns.WuberLab, c.W, c.env
@@ -27,7 +27,7 @@ local function run(leaves, hold)
 	L.AUTO_SCREENS[#L.AUTO_SCREENS + 1] = { id = "zz_big", side = "rider", auto = true, title = "big button stand-in",
 		run = function(Wu)
 			Wu.UI.Show()
-			big = big or env.CreateFrame("Button", "WuberDriveButton", env.UIParent)
+			big = big or env.CreateFrame("Button", "RideshardDriveButton", env.UIParent)
 			big:SetSize(340, 100)
 			big:SetFrameStrata("MEDIUM")
 			big:ClearAllPoints()

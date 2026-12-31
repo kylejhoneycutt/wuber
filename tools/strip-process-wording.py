@@ -261,7 +261,7 @@ def count(root):
             for name, rx in COUNT_RULES:
                 if rx.search(line):
                     res[name][0] += 1
-                    if rel.startswith("Wuber/"):
+                    if rel.startswith("Rideshard/"):
                         res[name][1] += 1
     return res
 
@@ -273,14 +273,14 @@ def main(argv=None):
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true", help="list every change, write nothing")
     g.add_argument("--apply", action="store_true", help="make the changes")
-    g.add_argument("--count", action="store_true", help="count the wording still present, by kind (lines; and inside Wuber/)")
+    g.add_argument("--count", action="store_true", help="count the wording still present, by kind (lines; and inside Rideshard/)")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     root = os.path.abspath(a.root)
     if a.count:
         for name, (all_, addon) in count(root).items():
-            print("%-34s %5d lines (%d inside Wuber/)" % (name, all_, addon))
+            print("%-34s %5d lines (%d inside Rideshard/)" % (name, all_, addon))
         return 0
     changes = plan(root)
     for kind, rel, n, old, new in changes:

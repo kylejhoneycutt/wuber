@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Cut.lua, Danger.lua, Rank.lua, Kitchen.lua,
+-- Mutation run guards for Rideshard/Drive/Cut.lua, Danger.lua, Rank.lua, Kitchen.lua,
 -- Careful.lua, AutoLines.lua, and Places.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -23,9 +23,9 @@ local function setupTwoStations(spot1, spot2)
 	local w = T.newWorld()
 	local names = { "Ana Smith", "Bea Jones" }
 	local c1 = w:addClient("Ana Smith", { spot = spot1, class = "WARLOCK", faction = "Horde",
-		saved = { Wuber = crewSaved("Ana Smith", names, "Ana Smith") } })
+		saved = { Rideshard = crewSaved("Ana Smith", names, "Ana Smith") } })
 	local c2 = w:addClient("Bea Jones", { spot = spot2, class = "WARLOCK", faction = "Horde",
-		saved = { Wuber = crewSaved("Bea Jones", names, "Ana Smith") } })
+		saved = { Rideshard = crewSaved("Bea Jones", names, "Ana Smith") } })
 	w:group(names)
 	w:advance(1)
 	c1.W.Drive.SetOpen(true)
@@ -35,11 +35,11 @@ end
 
 -- Drive.Places
 
--- guards Wuber/Drive/Places.lua:990 (local value -> nil: StationList names table nil)
--- guards Wuber/Drive/Places.lua:992 (return -> nil: StationList returns nil)
--- guards Wuber/Drive/Places.lua:1030 (swap or->and: ForMyStation ignores single-station or missing station)
--- guards Wuber/Drive/Places.lua:1031 (local value -> nil: ForMyStation mine nil)
--- guards Wuber/Drive/Places.lua:1033 (return -> nil: ForMyStation returns nil instead of boolean)
+-- guards Rideshard/Drive/Places.lua:990 (local value -> nil: StationList names table nil)
+-- guards Rideshard/Drive/Places.lua:992 (return -> nil: StationList returns nil)
+-- guards Rideshard/Drive/Places.lua:1030 (swap or->and: ForMyStation ignores single-station or missing station)
+-- guards Rideshard/Drive/Places.lua:1031 (local value -> nil: ForMyStation mine nil)
+-- guards Rideshard/Drive/Places.lua:1033 (return -> nil: ForMyStation returns nil instead of boolean)
 test("mutation b6 drive: StationList and ForMyStation respect multi-station assignments", function()
 	local w, c1, _, _, DR = setupTwoStations("Orgrimmar", "Undercity")
 	ok(DR.MultiStation(), "multi-station active")
@@ -52,10 +52,10 @@ test("mutation b6 drive: StationList and ForMyStation respect multi-station assi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Places.lua:1068 (return -> nil: Route returns nil when relayStation is set)
--- guards Wuber/Drive/Places.lua:1082 (return -> nil: Route returns nil for unserved destination)
--- guards Wuber/Drive/Places.lua:1087 (swap and->or: Route crashes when c.station is nil)
--- guards Wuber/Drive/Places.lua:1091 (return -> nil: Route returns nil when asking where)
+-- guards Rideshard/Drive/Places.lua:1068 (return -> nil: Route returns nil when relayStation is set)
+-- guards Rideshard/Drive/Places.lua:1082 (return -> nil: Route returns nil for unserved destination)
+-- guards Rideshard/Drive/Places.lua:1087 (swap and->or: Route crashes when c.station is nil)
+-- guards Rideshard/Drive/Places.lua:1091 (return -> nil: Route returns nil when asking where)
 test("mutation b6 drive: Route handles relayStation, elsewhere destination, and closed prior station", function()
 	local w, c1, _, _, DR = setupTwoStations("Orgrimmar", "Undercity")
 	DR.relayStation = "Ratchet"
@@ -75,19 +75,19 @@ test("mutation b6 drive: Route handles relayStation, elsewhere destination, and 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Places.lua:803 (local value -> nil: placeOfMap CM nil)
--- guards Wuber/Drive/Places.lua:806 (swap and->or: placeOfMap skips Plain)
--- guards Wuber/Drive/Places.lua:807 (cmp ==->~=: placeOfMap ignores table info)
--- guards Wuber/Drive/Places.lua:810 (return -> nil: placeOfMap returns nil)
--- guards Wuber/Drive/Places.lua:1107 (if cond negated: ArrivedAt skips remote station)
--- guards Wuber/Drive/Places.lua:1108 (local value -> nil: ArrivedAt mapOf nil)
--- guards Wuber/Drive/Places.lua:1109 (if cond negated: ArrivedAt skips when mapOf is nil)
--- guards Wuber/Drive/Places.lua:1110 (cmp ~=->==: ArrivedAt accepts wrong map)
--- guards Wuber/Drive/Places.lua:1111 (local value -> nil: ArrivedAt zone nil)
--- guards Wuber/Drive/Places.lua:1112 (swap and->or: ArrivedAt matches zone incorrectly)
--- guards Wuber/Drive/Places.lua:1113 (local value -> nil: ArrivedAt town nil)
--- guards Wuber/Drive/Places.lua:1114 (cmp ==->~=: ArrivedAt rejects unknown position on town map)
--- guards Wuber/Drive/Places.lua:1115 (swap and->or: ArrivedAt accepts wrong town)
+-- guards Rideshard/Drive/Places.lua:803 (local value -> nil: placeOfMap CM nil)
+-- guards Rideshard/Drive/Places.lua:806 (swap and->or: placeOfMap skips Plain)
+-- guards Rideshard/Drive/Places.lua:807 (cmp ==->~=: placeOfMap ignores table info)
+-- guards Rideshard/Drive/Places.lua:810 (return -> nil: placeOfMap returns nil)
+-- guards Rideshard/Drive/Places.lua:1107 (if cond negated: ArrivedAt skips remote station)
+-- guards Rideshard/Drive/Places.lua:1108 (local value -> nil: ArrivedAt mapOf nil)
+-- guards Rideshard/Drive/Places.lua:1109 (if cond negated: ArrivedAt skips when mapOf is nil)
+-- guards Rideshard/Drive/Places.lua:1110 (cmp ~=->==: ArrivedAt accepts wrong map)
+-- guards Rideshard/Drive/Places.lua:1111 (local value -> nil: ArrivedAt zone nil)
+-- guards Rideshard/Drive/Places.lua:1112 (swap and->or: ArrivedAt matches zone incorrectly)
+-- guards Rideshard/Drive/Places.lua:1113 (local value -> nil: ArrivedAt town nil)
+-- guards Rideshard/Drive/Places.lua:1114 (cmp ==->~=: ArrivedAt rejects unknown position on town map)
+-- guards Rideshard/Drive/Places.lua:1115 (swap and->or: ArrivedAt accepts wrong town)
 test("mutation b6 drive: ArrivedAt checks remote zone and town stations by map and position", function()
 	local w, c1, c2, _, DR = setupTwoStations("Orgrimmar", "Ratchet")
 	w:addBot("Dan Miller", { spot = "Ratchet", class = "WARRIOR", faction = "Horde" })
@@ -137,9 +137,9 @@ end)
 
 -- Drive.Cut
 
--- guards Wuber/Drive/Cut.lua:71 (swap and->or: nameOf skips DR.units lookup)
--- guards Wuber/Drive/Cut.lua:72 (swap and->or: nameOf fails when unit is nil)
--- guards Wuber/Drive/Cut.lua:131 (swap or->and: sync loses saved unlogged shift cut gold)
+-- guards Rideshard/Drive/Cut.lua:71 (swap and->or: nameOf skips DR.units lookup)
+-- guards Rideshard/Drive/Cut.lua:72 (swap and->or: nameOf fails when unit is nil)
+-- guards Rideshard/Drive/Cut.lua:131 (swap or->and: sync loses saved unlogged shift cut gold)
 test("mutation b6 drive: Cut sync logs saved unlogged shift with unit name fallback", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	w:addBot("Bea Jones", { spot = "Orgrimmar", class = "MAGE", faction = "Horde" })
@@ -186,8 +186,8 @@ end)
 
 -- Drive.AutoLines
 
--- guards Wuber/Drive/AutoLines.lua:191 (return -> nil: CanLine returns nil when rider not in group)
--- guards Wuber/Drive/AutoLines.lua:213 (return -> nil: CanLine returns nil when rider already greeted)
+-- guards Rideshard/Drive/AutoLines.lua:191 (return -> nil: CanLine returns nil when rider not in group)
+-- guards Rideshard/Drive/AutoLines.lua:213 (return -> nil: CanLine returns nil when rider already greeted)
 test("mutation b6 drive: AutoLines CanLine refuses rider not in group or already greeted", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	DR.SetOpen(true)
@@ -211,8 +211,8 @@ end)
 
 -- Drive.Kitchen
 
--- guards Wuber/Drive/Kitchen.lua:72 (swap and->or: Kitchen nameOf skips DR.units)
--- guards Wuber/Drive/Kitchen.lua:73 (return -> nil: Kitchen nameOf returns nil)
+-- guards Rideshard/Drive/Kitchen.lua:72 (swap and->or: Kitchen nameOf skips DR.units)
+-- guards Rideshard/Drive/Kitchen.lua:73 (return -> nil: Kitchen nameOf returns nil)
 test("mutation b6 drive: Kitchen resolves helper name from DR.units when NameOf is absent", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	w:addBot("Bea Jones", { spot = "Orgrimmar", class = "MAGE", faction = "Horde" })
@@ -232,7 +232,7 @@ end)
 
 -- Drive.Rank
 
--- guards Wuber/Drive/Rank.lua:66 (drop statement: countedIds evicts oldest id past MAX_IDS)
+-- guards Rideshard/Drive/Rank.lua:66 (drop statement: countedIds evicts oldest id past MAX_IDS)
 test("mutation b6 drive: Rank evicts oldest ride id after 100 distinct rides", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	W.InitDB()

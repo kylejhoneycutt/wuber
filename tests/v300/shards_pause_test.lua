@@ -73,7 +73,7 @@ test("v300 shards: another summoner's shards count; a count nobody can tell neve
 	DR.peers["bea lock"].shards = -1
 	eq(DR.ShardsShort(), false, "not told")
 	DR.SummonerHasApp = function(k) return k == me end
-	eq(DR.ShardsShort(), false, "without Wuber: cannot be told")
+	eq(DR.ShardsShort(), false, "without Rideshard: cannot be told")
 	DR.CastOrder, DR.SummonerHasApp, DR.peers["bea lock"] = order, has, nil
 end)
 

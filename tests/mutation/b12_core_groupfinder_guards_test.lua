@@ -15,7 +15,7 @@ end
 -- Core.Registry
 ---------------------------------------------------------------------------
 
--- guards Wuber/Core/Registry.lua:66 (drop statement: W.CheckModules sorts problems alphabetically)
+-- guards Rideshard/Core/Registry.lua:66 (drop statement: W.CheckModules sorts problems alphabetically)
 test("mutation b12 core registry: CheckModules returns problems in sorted order", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -47,8 +47,8 @@ local function gfWorld(on)
 	return w, d, r
 end
 
--- guards Wuber/Net/GroupFinder.lua:106 (cmp <->>=: negative category cache lasts 5s)
--- guards Wuber/Net/GroupFinder.lua:109 (catNoneUntil = now() + 5)
+-- guards Rideshard/Net/GroupFinder.lua:106 (cmp <->>=: negative category cache lasts 5s)
+-- guards Rideshard/Net/GroupFinder.lua:109 (catNoneUntil = now() + 5)
 test("mutation b12 core gf: SearchCategory caches a nil category for 5 seconds then re-queries", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -71,8 +71,8 @@ test("mutation b12 core gf: SearchCategory caches a nil category for 5 seconds t
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:131 (resolveCategory iterates past an activity with no category)
--- guards Wuber/Net/GroupFinder.lua:132 (local cat = categoryOf(api, acts[i]))
+-- guards Rideshard/Net/GroupFinder.lua:131 (resolveCategory iterates past an activity with no category)
+-- guards Rideshard/Net/GroupFinder.lua:132 (local cat = categoryOf(api, acts[i]))
 test("mutation b12 core gf: SearchCategory skips an activity with no category and uses the next one", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -86,7 +86,7 @@ test("mutation b12 core gf: SearchCategory skips an activity with no category an
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:145 (swap or->and: Search returns false, nolfg when C_LFGList is missing)
+-- guards Rideshard/Net/GroupFinder.lua:145 (swap or->and: Search returns false, nolfg when C_LFGList is missing)
 test("mutation b12 core gf: Search returns nolfg when C_LFGList is unavailable", function()
 	local w, _, r = gfWorld(true)
 	local orig = r.env.C_LFGList
@@ -98,9 +98,9 @@ test("mutation b12 core gf: Search returns nolfg when C_LFGList is unavailable",
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:155 (swap and->or: old search timeout does not cancel a newer search)
--- guards Wuber/Net/GroupFinder.lua:172 (return -> nil: Pending is true while searching and false after)
--- guards Wuber/Net/GroupFinder.lua:30833/151 (pendingToken increments per search)
+-- guards Rideshard/Net/GroupFinder.lua:155 (swap and->or: old search timeout does not cancel a newer search)
+-- guards Rideshard/Net/GroupFinder.lua:172 (return -> nil: Pending is true while searching and false after)
+-- guards Rideshard/Net/GroupFinder.lua:30833/151 (pendingToken increments per search)
 test("mutation b12 core gf: an earlier search timeout does not clear a newer pending search", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -120,9 +120,9 @@ test("mutation b12 core gf: an earlier search timeout does not clear a newer pen
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:161 (local ok = pcall(api.Search, cat))
--- guards Wuber/Net/GroupFinder.lua:163 (pending = false when api.Search errors)
--- guards Wuber/Net/GroupFinder.lua:164 (return false, nolfg when api.Search errors)
+-- guards Rideshard/Net/GroupFinder.lua:161 (local ok = pcall(api.Search, cat))
+-- guards Rideshard/Net/GroupFinder.lua:163 (pending = false when api.Search errors)
+-- guards Rideshard/Net/GroupFinder.lua:164 (return false, nolfg when api.Search errors)
 test("mutation b12 core gf: Search resets pending and returns nolfg if C_LFGList.Search errors", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -134,8 +134,8 @@ test("mutation b12 core gf: Search resets pending and returns nolfg if C_LFGList
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:183 (cmp ==->~=: zoneOf picks leader's zone over member 1)
--- guards Wuber/Net/GroupFinder.lua:184 (cmp ==->~=: zoneOf falls back to member 1's zone if leader absent)
+-- guards Rideshard/Net/GroupFinder.lua:183 (cmp ==->~=: zoneOf picks leader's zone over member 1)
+-- guards Rideshard/Net/GroupFinder.lua:184 (cmp ==->~=: zoneOf falls back to member 1's zone if leader absent)
 test("mutation b12 core gf: ListedZone uses leader's own zone among members and falls back to member 1", function()
 	local w, d, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -165,7 +165,7 @@ test("mutation b12 core gf: ListedZone uses leader's own zone among members and 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:206 (cmp ==->~=: own listing is ignored in search results)
+-- guards Rideshard/Net/GroupFinder.lua:206 (cmp ==->~=: own listing is ignored in search results)
 test("mutation b12 core gf: rider's own listing in search results is ignored", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -177,7 +177,7 @@ test("mutation b12 core gf: rider's own listing in search results is ignored", f
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:243 (cmp ==->~=: SETTINGS groupFinder drops cached category)
+-- guards Rideshard/Net/GroupFinder.lua:243 (cmp ==->~=: SETTINGS groupFinder drops cached category)
 test("mutation b12 core gf: changing groupFinder setting drops the cached search category", function()
 	local w, _, r = gfWorld(true)
 	local GF = r.W.GroupFinder
@@ -197,7 +197,7 @@ test("mutation b12 core gf: changing groupFinder setting drops the cached search
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:260 (swap or->and: ExtraCount expires after 10 minutes)
+-- guards Rideshard/Net/GroupFinder.lua:260 (swap or->and: ExtraCount expires after 10 minutes)
 test("mutation b12 core gf: ExtraCount expires after 10 minutes", function()
 	local w, _, r = gfWorld(true)
 	local bob = T.rider(w, T.BOB)
@@ -211,7 +211,7 @@ test("mutation b12 core gf: ExtraCount expires after 10 minutes", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/GroupFinder.lua:288 (swap and->or: StillListed checks W.Char().drive when Drive.IsOpen is absent)
+-- guards Rideshard/Net/GroupFinder.lua:288 (swap and->or: StillListed checks W.Char().drive when Drive.IsOpen is absent)
 test("mutation b12 core gf: StillListed uses W.Char().drive when W.Drive.IsOpen is unavailable", function()
 	local w, d, _ = gfWorld(true)
 	d.W.db.groupFinder = true
@@ -231,8 +231,8 @@ end)
 -- Core.Runtime
 ---------------------------------------------------------------------------
 
--- guards Wuber/Core/Runtime.lua:39 (swap and->or: remember coalesces identical consecutive errors)
--- guards Wuber/Core/Runtime.lua:44 (remember caps W.errorLog at 10)
+-- guards Rideshard/Core/Runtime.lua:39 (swap and->or: remember coalesces identical consecutive errors)
+-- guards Rideshard/Core/Runtime.lua:44 (remember caps W.errorLog at 10)
 test("mutation b12 core runtime: errorLog coalesces repeated errors and caps at 10 entries", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -254,7 +254,7 @@ test("mutation b12 core runtime: errorLog coalesces repeated errors and caps at 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:63 (return -> nil: W.Safe returns ok and results)
+-- guards Rideshard/Core/Runtime.lua:63 (return -> nil: W.Safe returns ok and results)
 test("mutation b12 core runtime: W.Safe returns ok and values on success, false on error", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -271,8 +271,8 @@ test("mutation b12 core runtime: W.Safe returns ok and values on success, false 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:71 (cmp ==->~=: W.Debug records timestamp when GetTime is a function)
--- guards Wuber/Core/Runtime.lua:72 (W.Debug caps W.debugLog at 40)
+-- guards Rideshard/Core/Runtime.lua:71 (cmp ==->~=: W.Debug records timestamp when GetTime is a function)
+-- guards Rideshard/Core/Runtime.lua:72 (W.Debug caps W.debugLog at 40)
 test("mutation b12 core runtime: W.Debug records entries with GetTime and caps debugLog at 40", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -290,7 +290,7 @@ test("mutation b12 core runtime: W.Debug records entries with GetTime and caps d
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:97 (if cond negated: W.Every routes through W.Perf.Run when Perf is on)
+-- guards Rideshard/Core/Runtime.lua:97 (if cond negated: W.Every routes through W.Perf.Run when Perf is on)
 test("mutation b12 core runtime: W.Every repeats until cancelled, catches errors, and uses Perf.Run when on", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -316,8 +316,8 @@ test("mutation b12 core runtime: W.Every repeats until cancelled, catches errors
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:159 (swap and->or: W.Fire coalesces consecutive same-name events)
--- guards Wuber/Core/Runtime.lua:162 (remember logs new event names up to 20)
+-- guards Rideshard/Core/Runtime.lua:159 (swap and->or: W.Fire coalesces consecutive same-name events)
+-- guards Rideshard/Core/Runtime.lua:162 (remember logs new event names up to 20)
 test("mutation b12 core runtime: W.Fire coalesces consecutive events and caps eventLog at 20", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -336,9 +336,9 @@ test("mutation b12 core runtime: W.Fire coalesces consecutive events and caps ev
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:177 (swap and->or: W.Sep reads Constants separator)
--- guards Wuber/Core/Runtime.lua:179 (cmp ==->~=: W.Sep uses non-empty string separator)
--- guards Wuber/Core/Runtime.lua:180 (return -> nil: W.Sep falls back to space)
+-- guards Rideshard/Core/Runtime.lua:177 (swap and->or: W.Sep reads Constants separator)
+-- guards Rideshard/Core/Runtime.lua:179 (cmp ==->~=: W.Sep uses non-empty string separator)
+-- guards Rideshard/Core/Runtime.lua:180 (return -> nil: W.Sep falls back to space)
 test("mutation b12 core runtime: W.Sep uses Constants separator when non-empty else space", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -354,11 +354,11 @@ test("mutation b12 core runtime: W.Sep uses Constants separator when non-empty e
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:186 (cmp ==->~=: ownRealm uses GetNormalizedRealmName)
--- guards Wuber/Core/Runtime.lua:187 (swap and->or: ownRealm falls back to GetRealmName)
--- guards Wuber/Core/Runtime.lua:196 (swap or->and: IsRealmTail false for empty/nil)
--- guards Wuber/Core/Runtime.lua:199 (cmp ==->~=: IsRealmTail matches own realm)
--- guards Wuber/Core/Runtime.lua:200 (cmp ~=->==: IsRealmTail matches digits or camwow)
+-- guards Rideshard/Core/Runtime.lua:186 (cmp ==->~=: ownRealm uses GetNormalizedRealmName)
+-- guards Rideshard/Core/Runtime.lua:187 (swap and->or: ownRealm falls back to GetRealmName)
+-- guards Rideshard/Core/Runtime.lua:196 (swap or->and: IsRealmTail false for empty/nil)
+-- guards Rideshard/Core/Runtime.lua:199 (cmp ==->~=: IsRealmTail matches own realm)
+-- guards Rideshard/Core/Runtime.lua:200 (cmp ~=->==: IsRealmTail matches digits or camwow)
 test("mutation b12 core runtime: IsRealmTail detects own realm, digits, and camwow, and rejects surnames", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -378,11 +378,11 @@ test("mutation b12 core runtime: IsRealmTail detects own realm, digits, and camw
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:209 (SplitName strips realm from First Surname-Realm)
--- guards Wuber/Core/Runtime.lua:213 (SplitName splits hyphenated name without spaces)
--- guards Wuber/Core/Runtime.lua:215 (swap and->or: SplitName joins first and last)
--- guards Wuber/Core/Runtime.lua:230 (return -> nil: W.Key returns normalized key)
--- guards Wuber/Core/Runtime.lua:236 (swap or->and: W.Tell formats whisper target)
+-- guards Rideshard/Core/Runtime.lua:209 (SplitName strips realm from First Surname-Realm)
+-- guards Rideshard/Core/Runtime.lua:213 (SplitName splits hyphenated name without spaces)
+-- guards Rideshard/Core/Runtime.lua:215 (swap and->or: SplitName joins first and last)
+-- guards Rideshard/Core/Runtime.lua:230 (return -> nil: W.Key returns normalized key)
+-- guards Rideshard/Core/Runtime.lua:236 (swap or->and: W.Tell formats whisper target)
 test("mutation b12 core runtime: SplitName, Key, and Tell normalize player names", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -399,11 +399,11 @@ test("mutation b12 core runtime: SplitName, Key, and Tell normalize player names
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:241 (cmp ~=->==: W.Short returns ? for non-string)
--- guards Wuber/Core/Runtime.lua:243 (return -> nil: W.Short returns first word)
--- guards Wuber/Core/Runtime.lua:249 (cmp ~=->==: W.UnitName returns nil for nil unit)
--- guards Wuber/Core/Runtime.lua:254 (cmp ==->~=: W.UnitName filters Unknown)
--- guards Wuber/Core/Runtime.lua:256 (return -> nil: W.UnitName returns single-part name)
+-- guards Rideshard/Core/Runtime.lua:241 (cmp ~=->==: W.Short returns ? for non-string)
+-- guards Rideshard/Core/Runtime.lua:243 (return -> nil: W.Short returns first word)
+-- guards Rideshard/Core/Runtime.lua:249 (cmp ~=->==: W.UnitName returns nil for nil unit)
+-- guards Rideshard/Core/Runtime.lua:254 (cmp ==->~=: W.UnitName filters Unknown)
+-- guards Rideshard/Core/Runtime.lua:256 (return -> nil: W.UnitName returns single-part name)
 test("mutation b12 core runtime: W.Short and W.UnitName handle edge cases", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -423,11 +423,11 @@ test("mutation b12 core runtime: W.Short and W.UnitName handle edge cases", func
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:268 (W.Int number branch)
--- guards Wuber/Core/Runtime.lua:269 (cmp ~=->==: W.Int rejects NaN, negative, >999999999, fractional)
--- guards Wuber/Core/Runtime.lua:270 (return -> nil: W.Int returns valid number)
--- guards Wuber/Core/Runtime.lua:272 (cmp ~=->==: W.Int rejects >9-digit or non-digit string)
--- guards Wuber/Core/Runtime.lua:273 (return -> nil: W.Int parses valid digit string)
+-- guards Rideshard/Core/Runtime.lua:268 (W.Int number branch)
+-- guards Rideshard/Core/Runtime.lua:269 (cmp ~=->==: W.Int rejects NaN, negative, >999999999, fractional)
+-- guards Rideshard/Core/Runtime.lua:270 (return -> nil: W.Int returns valid number)
+-- guards Rideshard/Core/Runtime.lua:272 (cmp ~=->==: W.Int rejects >9-digit or non-digit string)
+-- guards Rideshard/Core/Runtime.lua:273 (return -> nil: W.Int parses valid digit string)
 test("mutation b12 core runtime: W.Int validates numbers and digit strings", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -445,10 +445,10 @@ test("mutation b12 core runtime: W.Int validates numbers and digit strings", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:281 (return -> nil: W.Split preserves empty fields)
--- guards Wuber/Core/Runtime.lua:287 (cmp <=->>: W.Money returns free for <= 0)
--- guards Wuber/Core/Runtime.lua:293-295 (W.Money formats g, s, c)
--- guards Wuber/Core/Runtime.lua:308,314-316 (W.MoneyIcons formats icons and 0)
+-- guards Rideshard/Core/Runtime.lua:281 (return -> nil: W.Split preserves empty fields)
+-- guards Rideshard/Core/Runtime.lua:287 (cmp <=->>: W.Money returns free for <= 0)
+-- guards Rideshard/Core/Runtime.lua:293-295 (W.Money formats g, s, c)
+-- guards Rideshard/Core/Runtime.lua:308,314-316 (W.MoneyIcons formats icons and 0)
 test("mutation b12 core runtime: W.Split, W.Money, and W.MoneyIcons format values", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -465,7 +465,7 @@ test("mutation b12 core runtime: W.Split, W.Money, and W.MoneyIcons format value
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:321,323,326,327,329,334,337,338 (W.ParseMoney)
+-- guards Rideshard/Core/Runtime.lua:321,323,326,327,329,334,337,338 (W.ParseMoney)
 test("mutation b12 core runtime: W.ParseMoney parses bare gold, g/s/c, and rejects invalid inputs", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -480,9 +480,9 @@ test("mutation b12 core runtime: W.ParseMoney parses bare gold, g/s/c, and rejec
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:361 (cmp <->>=: W.Ago < 45 is just now)
--- guards Wuber/Core/Runtime.lua:363 (cmp <->>=: W.Ago < 60m is min ago)
--- guards Wuber/Core/Runtime.lua:364 (return -> nil: W.Ago >= 60m is h ago)
+-- guards Rideshard/Core/Runtime.lua:361 (cmp <->>=: W.Ago < 45 is just now)
+-- guards Rideshard/Core/Runtime.lua:363 (cmp <->>=: W.Ago < 60m is min ago)
+-- guards Rideshard/Core/Runtime.lua:364 (return -> nil: W.Ago >= 60m is h ago)
 test("mutation b12 core runtime: W.Ago formats seconds, minutes, and hours", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -493,9 +493,9 @@ test("mutation b12 core runtime: W.Ago formats seconds, minutes, and hours", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:376 (swap and->or: W.Sound respects W.db.sound)
--- guards Wuber/Core/Runtime.lua:377 (swap or->and: W.Sound maps named sounds)
--- guards Wuber/Core/Runtime.lua:378 (drop statement: W.Sound calls PlaySound)
+-- guards Rideshard/Core/Runtime.lua:376 (swap and->or: W.Sound respects W.db.sound)
+-- guards Rideshard/Core/Runtime.lua:377 (swap or->and: W.Sound maps named sounds)
+-- guards Rideshard/Core/Runtime.lua:378 (drop statement: W.Sound calls PlaySound)
 test("mutation b12 core runtime: W.Sound plays mapped sound only when enabled", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -515,9 +515,9 @@ test("mutation b12 core runtime: W.Sound plays mapped sound only when enabled", 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:390-391 (W.InGroup fallback to GetNumGroupMembers)
--- guards Wuber/Core/Runtime.lua:397,405 (W.AfterCombat queues in combat and clears on PLAYER_REGEN_ENABLED)
--- guards Wuber/Core/Runtime.lua:410,412 (W.InInstance)
+-- guards Rideshard/Core/Runtime.lua:390-391 (W.InGroup fallback to GetNumGroupMembers)
+-- guards Rideshard/Core/Runtime.lua:397,405 (W.AfterCombat queues in combat and clears on PLAYER_REGEN_ENABLED)
+-- guards Rideshard/Core/Runtime.lua:410,412 (W.InInstance)
 test("mutation b12 core runtime: InGroup, AfterCombat, and InInstance work across states", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -553,7 +553,7 @@ test("mutation b12 core runtime: InGroup, AfterCombat, and InInstance work acros
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:434,436,437 (W.Build returns build when GetBuildInfo exists, ? when missing)
+-- guards Rideshard/Core/Runtime.lua:434,436,437 (W.Build returns build when GetBuildInfo exists, ? when missing)
 test("mutation b12 core runtime: W.Build returns build when GetBuildInfo exists and ? when missing", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -566,8 +566,8 @@ test("mutation b12 core runtime: W.Build returns build when GetBuildInfo exists 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:525,530 (W.Crumb coalesces and caps at 5)
--- guards Wuber/Core/Runtime.lua:538-547 (W.blockedAt uses recent crumb when stack has no Wuber frame, caps at 5)
+-- guards Rideshard/Core/Runtime.lua:525,530 (W.Crumb coalesces and caps at 5)
+-- guards Rideshard/Core/Runtime.lua:538-547 (W.blockedAt uses recent crumb when stack has no Wuber frame, caps at 5)
 test("mutation b12 core runtime: W.Crumb and W.blockedAt coalesce, guess from crumb, and cap at 5", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -576,7 +576,7 @@ test("mutation b12 core runtime: W.Crumb and W.blockedAt coalesce, guess from cr
 	W.crumbs = {}
 	W.blockedAt = {}
 	local origStack = r.env.debugstack
-	r.env.debugstack = function() return "Wuber/UI/Fake.lua:42" end
+	r.env.debugstack = function() return "Rideshard/UI/Fake.lua:42" end
 	W.Crumb("tagA")
 	W.Crumb("tagA")
 	eq(#W.crumbs, 1, "consecutive identical crumbs coalesced")
@@ -586,24 +586,24 @@ test("mutation b12 core runtime: W.Crumb and W.blockedAt coalesce, guess from cr
 
 	-- now debugstack has no Wuber frame: noteBlocked guesses from latest crumb
 	r.env.debugstack = function() return "Blizzard_UI/Main.lua:10" end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "InviteUnit()")
 	eq(#W.blockedAt, 1)
 	eq(W.blockedAt[1].where, "UI/Fake.lua:42")
 	eq(W.blockedAt[1].guess, true)
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "InviteUnit()")
 	eq(#W.blockedAt, 1, "identical blockedAt entry coalesced")
 	eq(W.blockedAt[1].n, 2)
 	for i = 1, 6 do
-		r:fire("ADDON_ACTION_BLOCKED", "Wuber", "Func" .. i .. "()")
+		r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "Func" .. i .. "()")
 	end
 	eq(#W.blockedAt, 5, "blockedAt capped at 5")
 	r.env.debugstack = origStack
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Runtime.lua:559 (cmp ~=->==: onBlocked ignores other addons)
--- guards Wuber/Core/Runtime.lua:568 (CAP_OF maps AcceptGroup to quiet accept)
--- guards Wuber/Core/Runtime.lua:575 (swap and->or: quiet cap does not print)
+-- guards Rideshard/Core/Runtime.lua:559 (cmp ~=->==: onBlocked ignores other addons)
+-- guards Rideshard/Core/Runtime.lua:568 (CAP_OF maps AcceptGroup to quiet accept)
+-- guards Rideshard/Core/Runtime.lua:575 (swap and->or: quiet cap does not print)
 test("mutation b12 core runtime: onBlocked ignores other addons and keeps quiet caps out of chat", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -611,10 +611,10 @@ test("mutation b12 core runtime: onBlocked ignores other addons and keeps quiet 
 	r:fire("ADDON_ACTION_BLOCKED", "OtherAddon", "InviteUnit()")
 	eq(r.W.blocked["InviteUnit()"], nil, "other addon ignored")
 	eq(r:said("InviteUnit"), false)
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "AcceptGroup()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "AcceptGroup()")
 	eq(r.W.blocked["AcceptGroup()"], true, "AcceptGroup recorded")
 	eq(r:said("AcceptGroup"), false, "quiet cap not printed")
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "InviteUnit()")
 	ok(r:said("the game blocked InviteUnit%(%)"), "non-quiet cap printed")
 	T.clean(w)
 end)

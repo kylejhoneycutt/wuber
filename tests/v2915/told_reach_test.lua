@@ -117,7 +117,7 @@ for _, road in ipairs({
 	end)
 end
 
-test("told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Wuber keeps), whatever their Wuber answers, with one question each", function()
+test("told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Rideshard keeps), whatever their Rideshard answers, with one question each", function()
 	for _, n in ipairs({ 15, 40, 60 }) do
 		local w, r = rider({ wait = 4 }) -- (2.9.17: the rider listens a second before the first question, so the room it took is back a second later)
 		local near = names("Near", n)
@@ -270,7 +270,7 @@ test("told 2915: whoever is heard first-hand is asked as if there were no told o
 	T.clean(w)
 end)
 
-test("told 2915: an empty list says that Wuber is searching, never that nobody is there, until the questions are through", function()
+test("told 2915: an empty list says that Rideshard is searching, never that nobody is there, until the questions are through", function()
 	local w, r = rider({ wait = 70 })
 	local sent = r.W.fallback.toldSent
 	r.W.Mod("Net.RingRider").want(SPOT)
@@ -525,7 +525,7 @@ end)
 
 -- (Every road onto the list goes one way, so that the next one cannot forget the question. This reads the plain writes; one
 -- through another name of the table is found by rider() above, in every scene of this file.)
-test("told 2915: one place in all of Wuber puts a driver on the list", function()
+test("told 2915: one place in all of Rideshard puts a driver on the list", function()
 	local found = {}
 	local files, root = R.wuberFiles()
 	for _, path in ipairs(files) do

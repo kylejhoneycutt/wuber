@@ -1,19 +1,19 @@
--- tools/coverage-map.lua: which Wuber/ files each test executed (file granularity), for tools/tests-for.lua --coverage.
+-- tools/coverage-map.lua: which Rideshard/ files each test executed (file granularity), for tools/tests-for.lua --coverage.
 --
 --   lua5.1 tools/coverage-map.lua ["<filter>"] [--out=<file>] [--append] [--shard K/N | --join N]   (from the repo root)
 --
 -- Sharded (the same split as run.lua --shard; shard K writes tests/out/coverage-map.K.txt, --join N merges them):
 --   for k in $(seq 1 16); do lua5.1 tools/coverage-map.lua --shard $k/16 > tests/out/cm-$k.log 2>&1 & done; wait; lua5.1 tools/coverage-map.lua --join 16
 --
--- (job 2690: the file name is matched at any depth, Wuber/UI/Rider/Trips.lua too; the first version stopped at one folder level, so no
+-- (job 2690: the file name is matched at any depth, Rideshard/UI/Rider/Trips.lua too; the first version stopped at one folder level, so no
 -- UI/Rider, UI/Driver, UI/Map or UI/Settings file was ever in a map built with it.)
 -- (the boot of a world is left out and marked "@boot", see the hook below)
 -- Runs tests/run.lua in this process with the filter (default: every test; the same substring match as
 -- "tests/run.lua <filter>") and a debug.sethook on the "call" event only: each call looks up the source of
--- the called function once (cached per function) and notes the file when it is under Wuber/. No line hook, so a
+-- the called function once (cached per function) and notes the file when it is under Rideshard/. No line hook, so a
 -- comment-only change is not tracked by line; this is a file map: "this test ran code of that file".
 -- Writes tests/out/coverage-map.txt (or --out): one line per test, "<test name> TAB <file>,<file>,..." with files
--- relative to Wuber/ (e.g. UI/Widgets.lua). --append keeps the lines of tests this run does not cover, so a map can
+-- relative to Rideshard/ (e.g. UI/Widgets.lua). --append keeps the lines of tests this run does not cover, so a map can
 -- be built a filter at a time. Cost: about 3.7 s a test with the hook on, about 0.7 s without (measured on "tips", 40 tests:
 -- 147 s against 29 s; the hook looks a function up in a weak cache and asks for its source only once). The suite is
 -- about 4,070 tests, so a full build is about 4 hours on one core, about 15 to 20 minutes on 16 shards; never run it
@@ -94,7 +94,7 @@ local function callHook()
 	local fn = i.func
 	local rel = cache[fn]
 	if rel == nil then
-		rel = tostring(getinfo(2, "S").source):gsub("\\", "/"):match("/Wuber/([%w_/]+%.lua)$") or false
+		rel = tostring(getinfo(2, "S").source):gsub("\\", "/"):match("/Rideshard/([%w_/]+%.lua)$") or false
 		cache[fn] = rel
 	end
 	if rel then cur[rel] = true end

@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "check.head_agrees_with_lines--role-warlock",
 	promise = "check.head_agrees_with_lines",
 	seed = 1,
-	seen = "Check my game says \"All 14 checks passed. Your game runs Wuber fully.\" and a line under it has a cross (Crew not set up yet: who summons with you?).",
+	seen = "Check my game says \"All 14 checks passed. Your game runs Rideshard fully.\" and a line under it has a cross (Crew not set up yet: who summons with you?).",
 	situation = { role = "warlock" },
 	text = "Check my game's heading agrees with the list under it: it says everything passed only when no line under it has a cross, and it counts every cross.",
 }))

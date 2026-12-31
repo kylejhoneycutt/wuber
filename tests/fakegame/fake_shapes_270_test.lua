@@ -57,7 +57,7 @@ test("fake shapes 270: spell, group finder, party invite, tooltip types", functi
 	eq(type(got[8]), "string") -- inviterGUID
 end)
 
-test("fake shapes 270: calls Wuber makes that the fake did not have", function()
+test("fake shapes 270: calls Rideshard makes that the fake did not have", function()
 	local w, a = pair()
 	local env = a.env
 	eq(env.InCinematic(), false)

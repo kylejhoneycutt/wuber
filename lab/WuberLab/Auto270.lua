@@ -181,7 +181,7 @@ check({ id = "a270_stow_factions",
 	title = "Stowaways: today's and the next 30 days' places are safe for Horde and Alliance (data only)",
 	run = function(W, st)
 		local S = mod(W, "Stow")
-		if not (S and has(S, "Spots") and has(S, "Day") and has(S, "Now")) then return "Stowaways is not in this Wuber" end
+		if not (S and has(S, "Spots") and has(S, "Day") and has(S, "Now")) then return "Stowaways is not in this Rideshard" end
 		st.S, st.day = S, S.Day(S.Now())
 		return st.day and true or "no server time"
 	end,
@@ -246,7 +246,7 @@ check({ id = "a270_stow_factions",
 					("%d other-faction towns, %d of them offered%s"):format(towns, #bad, #bad > 0 and ": " .. table.concat(bad, ", ", 1, math.min(#bad, 5)) or ""))
 			end
 		else
-			verdict(out, "places_other_faction_hidden", "skip", "this Wuber has no per-faction places (flight places not merged)")
+			verdict(out, "places_other_faction_hidden", "skip", "this Rideshard has no per-faction places (flight places not merged)")
 		end
 	end })
 
@@ -256,7 +256,7 @@ check({ id = "a270_stow_factions",
 
 local function stow(W)
 	local S = mod(W, "Stow")
-	if not (S and has(S, "OpenShelf") and has(S, "ShowDemo")) then return nil, "Stowaways' screens are not in this Wuber" end
+	if not (S and has(S, "OpenShelf") and has(S, "ShowDemo")) then return nil, "Stowaways' screens are not in this Rideshard" end
 	if has(S, "IsOn") and not S.IsOn() then return nil, "Stowaways is switched off in Settings" end
 	return S
 end
@@ -349,7 +349,7 @@ end
 local function openStage(W, st, game)
 	local S = st.S
 	local char = has(W, "Char") and W.Char() or nil
-	if type(W.db) ~= "table" or type(char) ~= "table" then return "Wuber's saved data is not loaded" end
+	if type(W.db) ~= "table" or type(char) ~= "table" then return "Rideshard's saved data is not loaded" end
 	local why = openSpot(S, W, st, game)
 	if why ~= true then return why end
 	putBack() -- (a copy left over from a run that was cut off)
@@ -365,7 +365,7 @@ local function openStage(W, st, game)
 	if type(W.FX) == "table" and has(W.FX, "Play") then patch(W.FX, "Play", function() end) end
 	rawset(S, "LabSpotOverride", st.spot.place)
 	local here = S.Here(st.spot)
-	if not here.here then return "Wuber does not take the pretend spot here (" .. tostring(here.reason or "no switch in this Wuber") .. ")" end
+	if not here.here then return "Rideshard does not take the pretend spot here (" .. tostring(here.reason or "no switch in this Rideshard") .. ")" end
 	local open = S.OpenStage
 	local frame
 	patch(S, "OpenStage", function(...)
@@ -502,7 +502,7 @@ for _, v in ipairs({
 			if not S then return why end
 			if not has(S, "OpenStage") then return "no game page (Stow.OpenStage)" end
 			if L.InCombat() then return "not in combat" end
-			if not (has(S, "Here") and has(S, "OpenShelf") and has(S, "ExploreShelf")) then return "Stowaways' screens are not in this Wuber" end
+			if not (has(S, "Here") and has(S, "OpenShelf") and has(S, "ExploreShelf")) then return "Stowaways' screens are not in this Rideshard" end
 			if has(S, "Blocked") and S.Blocked() then return "cannot look for a Stowaway just now (" .. S.Blocked() .. ")" end
 			st.S = S
 			return openStage(W, st, v[1])
@@ -600,7 +600,7 @@ check({ id = "a270_settings",
 			local t = controls[row.key]
 			local built = row.part == "Stow" and mod(W, "Stow") or row.part == "FlightMap" and mod(W.UI, "FlightMap")
 			if not built then
-				verdict(out, row.name, "skip", row.what .. " is not in this Wuber")
+				verdict(out, row.name, "skip", row.what .. " is not in this Rideshard")
 			elseif not (type(t) == "table" and has(t, "get")) then
 				verdict(out, row.name, "fail", "no switch " .. row.what .. " in Settings")
 			else
@@ -626,7 +626,7 @@ check({ id = "a270_settings",
 	end })
 
 check({ id = "a271_fx_easy_off",
-	title = "Effects easy off: /wuber fx off|light|on and the Effects row in Settings stay in sync",
+	title = "Effects easy off: /rideshard fx off|light|on and the Effects row in Settings stay in sync",
 	run = function(W, st)
 		if not (has(W, "SlashCommand") and has(W.UI, "OpenSettings") and type(W.FX) == "table" and has(W.FX, "Mode")) then
 			return "no FX or Settings"
@@ -667,7 +667,7 @@ check({ id = "a271_fx_easy_off",
 
 local function flightParts(W)
 	local FM = type(W) == "table" and type(W.UI) == "table" and mod(W.UI, "FlightMap")
-	if not (FM and has(FM, "State") and has(W.FlightKnown, "Gaps")) then return nil, "the flight map page is not in this Wuber" end
+	if not (FM and has(FM, "State") and has(W.FlightKnown, "Gaps")) then return nil, "the flight map page is not in this Rideshard" end
 	return FM
 end
 
@@ -729,11 +729,11 @@ check({ id = "a270_flightmap",
 local ADVERT, ASK, WHO = "-- Ports to UC from ORG -- For Tips!", "WTB port to UC", "Labtest Mira"
 
 check({ id = "a270_oops",
-	title = "Oops holds a player: a made-up portal line through Wuber's own reader, nothing sent",
+	title = "Oops holds a player: a made-up portal line through Rideshard's own reader, nothing sent",
 	run = function(W, st)
 		local DR = mod(W, "Drive")
 		if not (has(DR, "PortalSeller") and has(DR, "OopsPortal") and has(DR, "Oops") and has(DR, "ServeHold")) then
-			return "the Oops hold is not in this Wuber"
+			return "the Oops hold is not in this Rideshard"
 		end
 		if type(DR.db) ~= "table" then return "the driver side is not loaded" end
 		for _, k in ipairs({ "book", "oops", "careful", "stats" }) do keep(DR.db, k) end
@@ -781,7 +781,7 @@ check({ id = "a271_portal_parser",
 	run = function(W, st)
 		local DR = mod(W, "Drive")
 		if not (has(DR, "PortalAsk") and has(DR, "WouldDo") and has(DR, "char") and has(DR, "opts")) then
-			return "the portal parser or line tester is not in this Wuber"
+			return "the portal parser or line tester is not in this Rideshard"
 		end
 		st.DR = DR
 		return true
@@ -861,26 +861,26 @@ end
 local function minutes(secs) return ("%d min"):format(math.floor((num(secs) or 0) / 60)) end
 
 local function goldParts(W)
-	if type(W.OwnWay) ~= "function" then return nil, "time is gold is not in this Wuber" end
+	if type(W.OwnWay) ~= "function" then return nil, "time is gold is not in this Rideshard" end
 	if W.TIMEGOLD_ON ~= true then return nil, "time is gold is switched off in the code" end
 	if W.FLIGHTMAP_ON ~= true then return nil, "the flight map is switched off in the code, so no way there can be compared" end
 	local FK, EX, UI = mod(W, "FlightKnown"), mod(W, "Explore"), mod(W, "UI")
-	if not (has(FK, "Gaps") and has(FK, "Is") and has(EX, "PlaceOf")) then return nil, "the flight paths are not read in this Wuber" end
+	if not (has(FK, "Gaps") and has(FK, "Is") and has(EX, "PlaceOf")) then return nil, "the flight paths are not read in this Rideshard" end
 	if not (type(W.PLACES) == "table" and has(W, "PlaceUsable") and has(W, "Faction") and has(W, "MyPosition") and has(W, "WorldPos")
 		and has(W, "Char") and has(W, "Key") and type(W.drivers) == "table" and type(W.db) == "table") then
-		return nil, "the places or the driver list are not in this Wuber"
+		return nil, "the places or the driver list are not in this Rideshard"
 	end
 	if not (has(UI, "Show") and has(UI, "RefreshNow") and has(UI, "Toggle") and has(UI, "SummonWait") and has(W, "Mod")) then
-		return nil, "the window is not in this Wuber"
+		return nil, "the window is not in this Rideshard"
 	end
 	local ok, B = pcall(W.Mod, "UI.Rider.Booking")
-	if not (ok and has(B, "DialInfo") and has(B, "Gold")) then return nil, "the booking screen's time is gold lines are not in this Wuber" end
-	if not (type(W.Booking) == "table" and has(W.Booking, "Plan")) then return nil, "the driver list for a place is not in this Wuber" end
-	if W.Booking.ON ~= true then return nil, "booking from a place page is switched off in this Wuber: the page lists no driver, so no card is drawn" end
+	if not (ok and has(B, "DialInfo") and has(B, "Gold")) then return nil, "the booking screen's time is gold lines are not in this Rideshard" end
+	if not (type(W.Booking) == "table" and has(W.Booking, "Plan")) then return nil, "the driver list for a place is not in this Rideshard" end
+	if W.Booking.ON ~= true then return nil, "booking from a place page is switched off in this Rideshard: the page lists no driver, so no card is drawn" end
 	if has(W, "InGroup") then
 		local okG, inGroup = pcall(W.InGroup)
 		if okG and inGroup == true then
-			return nil, "this character is in a group: Wuber's place page says to leave it first and lists no driver, so the time is gold lines are not read now"
+			return nil, "this character is in a group: Rideshard's place page says to leave it first and lists no driver, so the time is gold lines are not read now"
 		end
 	end
 	return { FK = FK, EX = EX, UI = UI, B = B }
@@ -1102,7 +1102,7 @@ check({ id = "a270_time_gold",
 				local s, S0 = goldShow(W, st, "place", far)
 				fly.seen = seenBefore
 				local wrong = {}
-				if not (goldShown(s) and onScreen(S0, W.L["Open a flight map here once and Wuber can compare flying with a summon."])) then wrong[#wrong + 1] = "does not say to open a flight map" end
+				if not (goldShown(s) and onScreen(S0, W.L["Open a flight map here once and Rideshard can compare flying with a summon."])) then wrong[#wrong + 1] = "does not say to open a flight map" end
 				if onScreen(S0, words(W, "Saves at least %s")) or weighs(S0) then wrong[#wrong + 1] = "claims a saving it cannot know" end
 				put("time_gold_unread", #wrong == 0 and "pass" or "fail",
 					("the place page for %s with this continent's flight map unread: %s"):format(far, #wrong == 0 and "asks for a flight map, claims nothing" or table.concat(wrong, ", ")))
@@ -1218,7 +1218,7 @@ check({ id = "a270_remember_tip",
 		local UI = mod(W, "UI")
 		if not (UI and type(W.db) == "table" and has(UI, "SetTipPct") and has(UI, "TipPct")
 			and has(UI, "PayTotal") and has(UI, "Show") and has(UI, "Toggle") and has(UI, "RefreshNow")) then
-			return "the Pay tip controls are not in this Wuber"
+			return "the Pay tip controls are not in this Rideshard"
 		end
 		if W.ride ~= nil then return "a ride is already under way" end
 		keep(W.db, "tipPct")
@@ -1318,12 +1318,12 @@ check({ id = "a270_not_built",
 		local mine = type(L.db) == "table" and type(L.db.look270) == "table" and L.db.look270[L.me] or nil
 		if not (mine and mine.time_is_gold and mine.time_is_gold.status ~= "skip") then
 			verdict(out, "time_is_gold", "skip",
-				W.TIMEGOLD_ON == nil and "the time is gold lines are not in this Wuber"
+				W.TIMEGOLD_ON == nil and "the time is gold lines are not in this Rideshard"
 					or "not run in this pass: the time is gold lines are checked by the screen a270_time_gold")
 		end
 		verdict(out, "crew_offer_summary", "skip", "no dry run for the crew offer summary line yet: it would whisper")
 		local code = W.Locale and has(W.Locale, "Code") and W.Locale.Code() or "enUS"
-		verdict(out, "languages", "skip", "Wuber loads one language at start (" .. tostring(code) .. " now): the other languages' fit is the language round's and the hosted checks'")
+		verdict(out, "languages", "skip", "Rideshard loads one language at start (" .. tostring(code) .. " now): the other languages' fit is the language round's and the hosted checks'")
 	end })
 
 -- the 2.7.0 screens with translated words join the language round

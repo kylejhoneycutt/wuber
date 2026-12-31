@@ -13,7 +13,7 @@
 --   * a real rider who asks meanwhile stops it at once, before Wuber hears them (DR.Request,
 --     DR.Lead, the engine's onRequest), and everything is put back first;
 --   * at the end (or a stop, an abort, a logout): the fake riders leave every list and
---     WuberDB is put back exactly as it was (the photo tour's snapshot), then checked for leftovers.
+--     RideshardDB is put back exactly as it was (the photo tour's snapshot), then checked for leftovers.
 -- Steps a real second player is needed for (joining the group, the summon, the trade) are
 -- skipped and marked "needs the rider account".
 
@@ -79,8 +79,8 @@ end
 function L.PretendCan()
 	if L.pretend then return false, "a pretend ride is going already" end
 	local W, DR = W_(), DR_()
-	if not W or type(W.db) ~= "table" then return false, "Wuber isn't loaded" end
-	if not DR or not DR.on then return false, "Wuber's driving isn't on here" end
+	if not W or type(W.db) ~= "table" then return false, "Rideshard isn't loaded" end
+	if not DR or not DR.on then return false, "Rideshard's driving isn't on here" end
 	if L.RunMyRole() ~= "driver" or call(DR.Role) ~= "driver" then return false, "only in the driver's own window (" .. L.RunName("driver") .. ")" end
 	if L.InCombat() then return false, "not in combat" end
 	if L.photo then return false, "the photo tour is running" end
@@ -188,10 +188,10 @@ end
 function L.PretendBegin()
 	local ok, why = L.PretendCan()
 	if not ok then return false, why end
-	if not installGuards() then return false, "could not guard Wuber" end
+	if not installGuards() then return false, "could not guard Rideshard" end
 	local W = W_()
-	L.pretend = { at = L.Now(), snap = L.PhotoSnapshot(rawget(_G, "WuberDB") or W.db), wdb = W.db }
-	L.Log("fake", "pretend rider ON (" .. L.PRETEND_NAME .. "): nothing is sent; WuberDB is put back afterwards")
+	L.pretend = { at = L.Now(), snap = L.PhotoSnapshot(rawget(_G, "RideshardDB") or W.db), wdb = W.db }
+	L.Log("fake", "pretend rider ON (" .. L.PRETEND_NAME .. "): nothing is sent; RideshardDB is put back afterwards")
 	return true
 end
 
@@ -229,7 +229,7 @@ function L.PretendAsk()
 	return true
 end
 
--- Every place a pretend rider could still be (memory and WuberDB): a list of where.
+-- Every place a pretend rider could still be (memory and RideshardDB): a list of where.
 function L.PretendLeftovers()
 	local W, DR = W_(), DR_()
 	local out = {}
@@ -263,11 +263,11 @@ function L.PretendLeftovers()
 			if type(v) == "table" then scan(v, path .. "." .. tostring(k), depth + 1) end
 		end
 	end
-	scan(rawget(_G, "WuberDB") or W.db, "WuberDB", 0)
+	scan(rawget(_G, "RideshardDB") or W.db, "RideshardDB", 0)
 	return out
 end
 
--- Ends the pretend ride: the fakes off every list, WuberDB as it was. Returns the leftovers.
+-- Ends the pretend ride: the fakes off every list, RideshardDB as it was. Returns the leftovers.
 function L.PretendEnd(why)
 	local p = L.pretend
 	if not p then return nil end
@@ -300,7 +300,7 @@ function L.PretendEnd(why)
 	end
 	local ok, err = pcall(function()
 		L.PhotoRestore(p.snap)
-		if rawget(_G, "WuberDB") ~= p.snap.ref then _G.WuberDB = p.snap.ref end
+		if rawget(_G, "RideshardDB") ~= p.snap.ref then _G.RideshardDB = p.snap.ref end
 		if W and W.db ~= p.wdb then W.db = p.wdb end
 	end)
 	if not ok then L.Bug("pretend restore", err) end
@@ -395,8 +395,8 @@ function L.PretendCountStart(n)
 	n = math.floor(n)
 	local W, DR = W_(), DR_()
 	if not (W and DR and type(DR.RankInfo) == "function") then
-		if L.Say then L.Say("pretend confirmed summons: Wuber isn't loaded") end
-		return false, "Wuber isn't loaded"
+		if L.Say then L.Say("pretend confirmed summons: Rideshard isn't loaded") end
+		return false, "Rideshard isn't loaded"
 	end
 	if not installCountGuard() then
 		if L.Say then L.Say("pretend confirmed summons: could not guard DR.RankInfo") end
@@ -404,7 +404,7 @@ function L.PretendCountStart(n)
 	end
 	L.pretendCount = n
 	if L.Say then L.Say("pretend confirmed summons " .. tostring(n) .. ", this window only") end
-	L.Log("fake", "pretend confirmed summons ON (" .. tostring(n) .. "): this window only; WuberDB untouched")
+	L.Log("fake", "pretend confirmed summons ON (" .. tostring(n) .. "): this window only; RideshardDB untouched")
 	refreshCountUI()
 	return true, n
 end
@@ -435,11 +435,11 @@ L.AddCheck({ id = "pr_open", title = "Open (selling)", scene = "pretend", who = 
 	poll = function() if L.J.selling() then return "pass", "open, selling" end end })
 
 L.AddCheck({ id = "pr_console", title = "The console", scene = "pretend", who = "driver", secs = 5, timeout = 60,
-	click = "keep Wuber's window open on the Drive tab",
-	poll = function() if L.J.onDrive() then return "pass", "Wuber's window is on the Drive tab" end end })
+	click = "keep Rideshard's window open on the Drive tab",
+	poll = function() if L.J.onDrive() then return "pass", "Rideshard's window is on the Drive tab" end end })
 
 L.AddCheck({ id = "pr_book", title = "A pretend rider books", scene = "pretend", who = "driver", secs = 5, hold = 3, timeout = 15,
-	say = "the lab plays the rider: 'WTB summon to ...' and the Wuber request (nothing is sent)",
+	say = "the lab plays the rider: 'WTB summon to ...' and the Rideshard request (nothing is sent)",
 	begin = function()
 		local ok, why = L.PretendBegin()
 		if not ok then
@@ -467,7 +467,7 @@ L.AddCheck({ id = "pr_row", title = "Queue row", scene = "pretend", who = "drive
 	end })
 
 L.AddCheck({ id = "pr_invited", title = "Invite (pretend)", scene = "pretend", who = "driver", secs = 3, hold = 3, timeout = 15,
-	say = "Wuber invites by itself (the invite is pretended: nothing goes out)",
+	say = "Rideshard invites by itself (the invite is pretended: nothing goes out)",
 	poll = function()
 		local c = W_() and DR_().customers[L.Key(L.PRETEND_NAME)]
 		if c and c.state == "invited" then return "pass", "invited (kept here)" end
@@ -493,7 +493,7 @@ L.AddCheck({ id = "pr_trade", title = "Trade", scene = "pretend", who = "driver"
 	say = NEEDS .. "paying by trade" })
 
 L.AddCheck({ id = "pr_cancel", title = "Rider cancels", scene = "pretend", who = "driver", secs = 5, hold = 3, timeout = 15,
-	say = "the pretend rider cancels (Wuber's C)",
+	say = "the pretend rider cancels (Rideshard's C)",
 	begin = function() if not L.PretendCancel() then return "fail", "no pretend ride to cancel" end end,
 	poll = function()
 		local W = L.W()
@@ -517,10 +517,10 @@ L.AddCheck({ id = "pr_price", title = "Price question", scene = "pretend", who =
 	end })
 
 L.AddCheck({ id = "pr_clean", title = "Cleaned up", scene = "pretend", who = "driver", secs = 3, timeout = 10,
-	say = "the pretend riders go and WuberDB is put back",
+	say = "the pretend riders go and RideshardDB is put back",
 	begin = function()
 		local left = L.PretendEnd("done")
 		if not left then return "fail", "the pretend ride had already ended" end
 		if #left > 0 then return "fail", "left behind: " .. table.concat(left, ", "):sub(1, 100) end
-		return "pass", "nothing left behind, WuberDB as before"
+		return "pass", "nothing left behind, RideshardDB as before"
 	end })

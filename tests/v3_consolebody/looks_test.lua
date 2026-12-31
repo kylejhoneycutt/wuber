@@ -303,8 +303,8 @@ local WRONG = {
 	{ "paused", "Riders see you as paused", "warn", { bstate = "paused" } },
 	{ "busy", "Riders see you as busy", "warn", { bstate = "busy", parked = true } },
 	{ "not listed", "Riders can't see you", "bad", { listed = false } },
-	{ "resting", "Wuber's channel isn't answering", "warn", { resting = true, restLeft = 40 } },
-	{ "pause", "Wuber's channel is resting here for 24 h", "warn", { paused24 = true, pauseHours = 24 } },
+	{ "resting", "Rideshard's channel isn't answering", "warn", { resting = true, restLeft = 40 } },
+	{ "pause", "Rideshard's channel is resting here for 24 h", "warn", { paused24 = true, pauseHours = 24 } },
 	{ "not joined", "You're not on the riders' channel", "bad", { joinedLive = false, echoLive = false } },
 	{ "no echo", "Your messages aren't getting through", "bad", { echoLive = false, doubt = true } },
 	{ "realm type", "Server type: US PvP", "warn", { saidType = "US PvE", myType = "US PvP" } }, -- (in the place of "Most riders listen on ...", which 2.9.16 took away)
@@ -347,7 +347,7 @@ test("v3 looks: beside a red or amber mark the header says what is wrong, not th
 	end
 	says = facts({ age = 20, echoLive = false })
 	redraw()
-	eq(words(v.openHeader, "checks"):GetText(), open, "while Wuber only checks, nothing is wrong yet")
+	eq(words(v.openHeader, "checks"):GetText(), open, "while Rideshard only checks, nothing is wrong yet")
 	says = facts()
 	redraw()
 	eq(words(v.openHeader, "again"):GetText(), open, "well again")

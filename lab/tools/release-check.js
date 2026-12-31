@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const NEEDLE = /wuber[\s_-]?lab(?!el|or|ou)/i; // not "Wuber label"
+const NEEDLE = /rideshard[\s_-]?lab(?!el|or|ou)/i; // not "Wuber label"
 
 // Every { name, data } in a zip (central directory; local headers for the data offsets).
 function zipEntries(buf) {

@@ -53,7 +53,7 @@ test("run1 o: the Invite public chat buyers confirm has an opaque backdrop, put 
 	pop.text:SetFont("Fonts\\FRIZQT__.TTF", 14, "")
 	pop.text:SetText(DR.PUBLIC_WARNING)
 	pop:SetAlpha(0.6)
-	env.WuberFrame:Show()
+	env.RideshardFrame:Show()
 	eq(DR.PlacePublicWarning(pop), true, "placed")
 	ok(pop.wuberBack, "an opaque backdrop is on the popup")
 	ok(pop.wuberBack:IsShown(), "it is shown")

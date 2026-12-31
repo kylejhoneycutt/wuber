@@ -97,9 +97,9 @@ local function tradeButton(why)
 		a.shown = flag(b.IsShown, b)
 		a.enabled = flag(b.IsEnabled, b)
 	end
-	-- what Wuber recorded for its own forwarded click (cap "trade"; Wuber/Core/Runtime.lua:396-426)
+	-- what Wuber recorded for its own forwarded click (cap "trade"; Rideshard/Core/Runtime.lua:396-426)
 	local W = L.W and L.W() or nil
-	a.wuberBlocked = "no Wuber"
+	a.wuberBlocked = "no Rideshard"
 	if type(W) == "table" and type(W.IsBlocked) == "function" then a.wuberBlocked = flag(W.IsBlocked, "trade") end
 	local verdict = "unknown"
 	if a.exists then
@@ -110,7 +110,7 @@ local function tradeButton(why)
 	end
 	a.verdict = verdict
 	S.trades = S.trades + 1
-	return G.Put("TRADEBTN", ("TradeFrameTradeButton: constraints %s, ScriptedInput %s, forbidden %s, protected %s, Wuber's recorded refusal %s: the secure click would be %s"):format(
+	return G.Put("TRADEBTN", ("TradeFrameTradeButton: constraints %s, ScriptedInput %s, forbidden %s, protected %s, Rideshard's recorded refusal %s: the secure click would be %s"):format(
 		tostring(a.hasAccessConstraints), tostring(a.scriptedInput64), tostring(a.forbidden), tostring(a.protected), tostring(a.wuberBlocked), verdict), a)
 end
 G.TradeButtonNow = tradeButton

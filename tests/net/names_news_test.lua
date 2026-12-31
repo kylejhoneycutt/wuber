@@ -170,7 +170,7 @@ test("names for peers: a rider on 2.6.3 learns every open driver from a founder'
 	T.goOnline(anita)
 	T.goOnline(bob)
 	w:advance(20)
-	local r = Swarm.addClient(w, "Old Rider", { light = true, addonDirs = { Wuber = old } })
+	local r = Swarm.addClient(w, "Old Rider", { light = true, addonDirs = { Rideshard = old } })
 	eq(tostring(r.W.VERSION), "2.6.3", "the rider runs the release")
 	w:splitChannel(r, "alone") -- she hears nothing on the channel: every driver comes to her by whisper
 	local keys = { anita = r.W.Key(ANITA), bob = r.W.Key("Bob Stone"), cara = r.W.Key("Cara Lock") }

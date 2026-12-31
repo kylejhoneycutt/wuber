@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 2082481318,
 	seen = "Text is cut off: Build.lua:774(Tokens.lua) sub \"Other Rides answers your Wub~\".",
 	situation = { phone = "drive", role = "warlock" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

@@ -29,8 +29,8 @@ class Repro(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
         self.out = tempfile.mkdtemp()  # a gauntlet folder outside the repo
-        os.makedirs(os.path.join(self.d, "Wuber"))
-        open(os.path.join(self.d, "Wuber", "Wuber.toc"), "w").write("## Title: fake\n")
+        os.makedirs(os.path.join(self.d, "Rideshard"))
+        open(os.path.join(self.d, "Rideshard", "Rideshard.toc"), "w").write("## Title: fake\n")
         for rel, body in (("hunt/repro/good.lua", REPRO), ("hunt/repro/bad.lua", BADREPRO)):
             p = os.path.join(self.d, "tests", *rel.split("/"))
             os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -68,7 +68,7 @@ class Repro(unittest.TestCase):
         code, out = self.run_rf("--dry")
         self.assertEqual(code, 0)
         self.assertIn("--addon", out[0])
-        self.assertIn(os.path.join(os.path.abspath(self.d), "Wuber"), out[0])
+        self.assertIn(os.path.join(os.path.abspath(self.d), "Rideshard"), out[0])
         self.assertIn("--files=r1/good_test", out[3])
 
 

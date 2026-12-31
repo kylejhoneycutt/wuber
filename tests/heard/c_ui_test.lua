@@ -3,7 +3,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local HEADING = "Heard in chat"
-local NOTE = "Not Wuber drivers. Wuber can't check what they wrote in public chat."
+local NOTE = "Not Rideshard drivers. Rideshard can't check what they wrote in public chat."
 local SWITCH = "Show sellers heard in chat"
 
 local function world(on, withDriver)
@@ -49,7 +49,7 @@ test("heard ui: the block is hidden with the switch off", function()
 	T.clean(w)
 end)
 
-test("heard ui: with the switch on the block shows when no Wuber driver is open and hides when one is", function()
+test("heard ui: with the switch on the block shows when no Rideshard driver is open and hides when one is", function()
 	for _, withDriver in ipairs({ true, false }) do
 		local w, d, r = world(true, withDriver)
 		open(w, r)
@@ -57,11 +57,11 @@ test("heard ui: with the switch on the block shows when no Wuber driver is open 
 		say(w, "Bea Seller", "WTS summons to Stratholme")
 		w:advance(3)
 		if withDriver then
-			eq(has(r, HEADING), nil, "hidden when a Wuber driver is open")
+			eq(has(r, HEADING), nil, "hidden when a Rideshard driver is open")
 			eq(count(r.W.UI.state.cards), 1, "driver card shows")
 		else
 			ok(has(r, HEADING), "the heading when no driver is open")
-			ok(has(r, NOTE), "the line that says they are not Wuber drivers")
+			ok(has(r, NOTE), "the line that says they are not Rideshard drivers")
 			ok(has(r, "Dan Seller"), "the seller's name")
 			ok(has(r, "Summon to Undercity\n2g \194\183 just now"), "the place, and under it the price and the time (" .. table.concat(r:visibleTexts(), " | ") .. ")")
 			ok(has(r, "no price given"), "no price given")
@@ -88,8 +88,8 @@ end)
 test("heard ui: the secure button is made at login and holds no text until a click", function()
 	local w, d, r = world(true, true)
 	open(w, r)
-	local b = r.env.WuberHeardButton
-	ok(b ~= nil, "WuberHeardButton exists")
+	local b = r.env.RideshardHeardButton
+	ok(b ~= nil, "RideshardHeardButton exists")
 	if b then eq(b:GetAttribute("macrotext") or "", "", "no text before a click") end
 	T.clean(w)
 end)
@@ -111,7 +111,7 @@ test("heard ui: a real click sends exactly one whisper and the row says so", fun
 	eq(m.to, "Dan Seller", "to the seller")
 	eq(m.text, "WTB summon to Undercity for 2g", "the request line")
 	ok(has(r, "Whispered. Watch your chat for the answer."), "the row after the click")
-	local b = r.env.WuberHeardButton
+	local b = r.env.RideshardHeardButton
 	eq(b and b:GetAttribute("macrotext") or "", "", "the text is emptied after the click")
 	T.clean(w)
 end)
@@ -177,7 +177,7 @@ test("heard ui: a pill the list's edge cuts, before anybody has scrolled: a clic
 		pointAt(r, cut.button)
 		-- (the join of 2.9.8's side: the part that is seen has its button from the first moment, so nothing has to move under the mouse first)
 		if not early then w:advance(1.2) end
-		eq(r:frameAt(r.mouseAt.x, r.mouseAt.y), r.env.WuberHeardButton, "its button is under the mouse")
+		eq(r:frameAt(r.mouseAt.x, r.mouseAt.y), r.env.RideshardHeardButton, "its button is under the mouse")
 		r:clickAt(r.mouseAt.x, r.mouseAt.y)
 		w:advance(1)
 		eq(#w.whispers, 1, "one whisper")

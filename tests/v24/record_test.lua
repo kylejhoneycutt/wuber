@@ -107,7 +107,7 @@ test("v24 record: unfolded driver side pane hides the line at 0, shows it with t
 	ok(recFs and H.visible(recFs), "record line shown in side pane")
 	local tip = tipOf(d, recFs:GetParent())
 	ok(tip:find("Auto-invites", 1, true), "tooltip title")
-	ok(tip:find("Invites Wuber sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
+	ok(tip:find("Invites Rideshard sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
 
 	local head1 = d:findText("Today's takings", false, true)[1]
 	local top1 = d:findText("Learner", false, true)[1]

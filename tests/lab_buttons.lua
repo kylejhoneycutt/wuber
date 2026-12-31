@@ -4,13 +4,13 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local HAVE_UI = T.HAVE_UI
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab buttons: Wuber Lab not found (skipped)", function() end)
+	test("lab buttons: Rideshard Lab not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
 local function labOf(c) return c.ns.WuberLab end
 local function client(w, name, class)
-	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -127,13 +127,13 @@ local function runBack(step, inset)
 	return w, c, backRows(autoRun(c, w, { "a_back" }, step))
 end
 
-test("lab buttons: Back on every page FAILS on main's Wuber: the header strip covers the arrow, named in the row", function()
+test("lab buttons: Back on every page FAILS on main's Rideshard: the header strip covers the arrow, named in the row", function()
 	local w, c, rs = runBack(nil, false)
 	ok(#rs >= 12, "a row per page and view: " .. #rs .. "\n" .. listRows(rs))
 	for _, r in ipairs(rs) do
-		eq(r.status, "look", "every page's arrow is under the strip on main's Wuber: " .. r.kind .. ": " .. tostring(r.detail))
+		eq(r.status, "look", "every page's arrow is under the strip on main's Rideshard: " .. r.kind .. ": " .. tostring(r.detail))
 		ok(r.detail:find("is covered at its centre", 1, true), "the row says the arrow is covered: " .. r.detail)
-		ok(r.detail:find("the top Wuber frame there, an unnamed Frame (no clip", 1, true) and r.detail:find("in WuberFrame", 1, true), "the row names the header strip, a child of WuberFrame: " .. r.detail)
+		ok(r.detail:find("the top Rideshard frame there, an unnamed Frame (no clip", 1, true) and r.detail:find("in RideshardFrame", 1, true), "the row names the header strip, a child of RideshardFrame: " .. r.detail)
 		eq(r.steps, "BUTTONS-BACK", "the row carries the step id for labreport")
 	end
 	clean(w)

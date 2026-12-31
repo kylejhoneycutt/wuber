@@ -169,20 +169,20 @@ test("trial clicker: asked by name before they joined: the line names Add anyway
 	w:advance(1)
 	for _, n in ipairs({ BOB, CAM }) do
 		local _, line, word = row(ana, n)
-		eq(line, "No Wuber?", n .. ", in the setup") eq(word, "", n)
+		eq(line, "No Rideshard?", n .. ", in the setup") eq(word, "", n)
 	end
 	ana.W.Driver.ShowScreen("crew")
 	w:advance(1)
 	for _, n in ipairs({ BOB, CAM }) do
 		local _, line, word = row(ana, n)
-		eq(line, "No Wuber?", n .. ", in the group") eq(word, "Add", n)
+		eq(line, "No Rideshard?", n .. ", in the group") eq(word, "Add", n)
 		press(w, ana, n)
 	end
 	staysSo(w, ana, bob)
 	T.clean(w)
 end)
 
-test("trial clicker: one whose Wuber is heard after all is asked, not taken for somebody without it", function()
+test("trial clicker: one whose Rideshard is heard after all is asked, not taken for somebody without it", function()
 	local w, ana = world({ crew = { BOB, CAM } })
 	local D, k = ana.W.Drive, ana.W.Key(BOB)
 	ana:clickText("^Ask again$", { pattern = true })

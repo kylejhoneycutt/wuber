@@ -85,13 +85,13 @@ return function(Hunt)
 			if r[1].text ~= want then ctx:fail("The whisper to the buyer does not name your place, your price and the word to answer with.", tostring(r[1].text)) end
 			if #ctx.w.invites ~= inv then ctx:fail("The public line alone got the buyer invited to your group.") end
 			local last = DR.LastReply and DR.LastReply()
-			if not (last and last.place == place and key(last.to) == key(who)) then ctx:fail("Wuber does not remember who it whispered last and for which place.") end
+			if not (last and last.place == place and key(last.to) == key(who)) then ctx:fail("Rideshard does not remember who it whispered last and for which place.") end
 		end,
 	}
 
 	promise{
 		id = "reply.once_an_hour",
-		text = "Wuber whispers the same person at most once an hour: asking again after ten minutes gets no second whisper, after an hour and a bit it does.",
+		text = "Rideshard whispers the same person at most once an hour: asking again after ten minutes gets no second whisper, after an hour and a bit it does.",
 		source = "replyswitch tooltip (At most once an hour per person); AutoReply.lua header",
 		check = function(ctx)
 			local DR, place = setup(ctx)
@@ -210,7 +210,7 @@ return function(Hunt)
 
 	promise{
 		id = "reply.not_group_or_driver",
-		text = "Wuber never auto-whispers someone already in your group, another [Wuber] driver, or someone you blocked.",
+		text = "Rideshard never auto-whispers someone already in your group, another [Wuber] driver, or someone you blocked.",
 		source = "AutoReply.lua header (never to anyone in the group); CanReply",
 		check = function(ctx)
 			local DR, place = setup(ctx)
@@ -254,7 +254,7 @@ return function(Hunt)
 
 	promise{
 		id = "reply.round_trip",
-		text = "When the buyer whispers back the word Wuber suggested, he is invited, and no second reply whisper is sent.",
+		text = "When the buyer whispers back the word Rideshard suggested, he is invited, and no second reply whisper is sent.",
 		source = "AutoReply.lua header (a whisper back is invited by careful mode); replyswitch description",
 		check = function(ctx)
 			local DR, place = setup(ctx)
@@ -276,7 +276,7 @@ return function(Hunt)
 
 	promise{
 		id = "reply.one_driver_answers",
-		text = "With another open Wuber driver at your place, a buyer's public line gets exactly one whisper between you, never two and never none.",
+		text = "With another open Rideshard driver at your place, a buyer's public line gets exactly one whisper between you, never two and never none.",
 		source = "AutoReply.lua DR.ReplyTurn (the lead's review: one whisper per asker)",
 		needs = { role = "warlock", net = "one", ride = "none", combat = "no", group = "solo" },
 		check = function(ctx)
@@ -296,7 +296,7 @@ return function(Hunt)
 				ask(ctx, who, place)
 				ctx:advance(1)
 				local n = #replies(ctx, who)
-				if n ~= 1 then ctx:fail("Two open Wuber drivers stand in the same place and a buyer's request gets " .. n .. " whispers instead of one.", who) end
+				if n ~= 1 then ctx:fail("Two open Rideshard drivers stand in the same place and a buyer's request gets " .. n .. " whispers instead of one.", who) end
 				-- the driver whose turn it is stays quiet for 8 s after a whisper back (AutoReply REPLY_GAP) and nobody else answers
 				-- by design, so the next buyer asks after the gap
 				ctx:advance(9)
@@ -329,7 +329,7 @@ return function(Hunt)
 
 	promise{
 		id = "reply.only_whispers_alone",
-		text = "Besides the auto-reply, Wuber sends no chat line by itself: after public lines and whispers, every line your window sent without a click is one reply whisper.",
+		text = "Besides the auto-reply, Rideshard sends no chat line by itself: after public lines and whispers, every line your window sent without a click is one reply whisper.",
 		source = "CLAUDE.md hard rules (no SendChatMessage from addon code); AutoReply.lua header",
 		check = function(ctx)
 			local DR, place = setup(ctx)

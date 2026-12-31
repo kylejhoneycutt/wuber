@@ -42,7 +42,7 @@ local function watch(c)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	return c:clickOn(b)
 end
@@ -50,9 +50,9 @@ end
 local function party(on)
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(ANA, names, ANA) } })
+	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(BEA, names, ANA) } })
+	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	if on then ana = savedOn(w, ana) end
@@ -189,7 +189,7 @@ test("drive.marker: the click's macro is the same with the switch saved on or of
 		w:botWhisper(DAN, ana, "summon pls")
 		w:advance(3.5)
 		press(ana)
-		local text = ana.env.WuberDriveButton:GetAttribute("macrotext")
+		local text = ana.env.RideshardDriveButton:GetAttribute("macrotext")
 		T.clean(w)
 		return text
 	end

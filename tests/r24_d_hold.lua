@@ -79,7 +79,7 @@ test("r24 hold: the hold covers an animation on the texture itself, a grandparen
 	line:SetStartPoint("LEFT", f)
 	line:SetEndPoint("RIGHT", f)
 	local label = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	label:SetText("Wuber")
+	label:SetText("Rideshard")
 	w:advance(0.3)
 	local ag = fade(outer, 0, 1, 1)
 	ag:Play()

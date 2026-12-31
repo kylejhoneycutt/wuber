@@ -1,8 +1,8 @@
--- Tests of UI.Bug (2.3.2, R3): /wuber bug makes a report to copy. Loaded by tests/run.lua with
+-- Tests of UI.Bug (2.3.2, R3): /rideshard bug makes a report to copy. Loaded by tests/run.lua with
 -- its helper table T.
 --   The contract; the report has every field (version, build, scale, folded, role, open, the
 --   errors, the inner events); other players' names become "driver1", "rider1", "player1" (the same
---   name the same label); nothing from chat; nothing is sent; /wuber bug and the one row in Settings
+--   name the same label); nothing from chat; nothing is sent; /rideshard bug and the one row in Settings
 --   open it; every control has a tooltip. (What the text says about faults: v3_shell/bugtext_test.)
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -33,7 +33,7 @@ test("ui.bug: the report has every field, the last errors and events, and what h
 	for i = 1, 25 do W.Fire("BUG_TEST_" .. i) end
 	W.Fire("BUG_TEST_25")
 	local text = W.UI.Bug.Report()
-	for _, part in ipairs({ "Wuber " .. W.VERSION, "\nGame: ", "UI scale ", "Wuber closed and folded",
+	for _, part in ipairs({ "Rideshard " .. W.VERSION, "\nGame: ", "UI scale ", "Rideshard closed and folded",
 		"\nRole: rider", "\nMe: ", "\nError ", "\nInner events: ", "\nLog (" }) do
 		ok(has(text, part), "the report has " .. part .. "\n" .. text)
 	end
@@ -106,17 +106,17 @@ end)
 
 test("ui.bug: two-letter names, whole and capitalised only; Name-Realm in errors (review)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.BOB)   -- (the default rider is the test character, whose first name "Wuber" the report would hide inside "Wuber/UI/Bug.lua")
+	local r = T.rider(w, T.BOB)   -- (the default rider is the test character, whose first name "Wuber" the report would hide inside "Rideshard/UI/Bug.lua")
 	T.settle(w)
 	local W = r.W
 	W.db.hidden["Al"] = true
 	W.Error("RIDE", "Al left; an alpaca, al dente, Halo, Al")
-	W.Error("net", "whisper to Zed-Argent failed; Zed-Argent again; DRIVE-STATE; Wuber/UI/Bug.lua")
+	W.Error("net", "whisper to Zed-Argent failed; Zed-Argent again; DRIVE-STATE; Rideshard/UI/Bug.lua")
 	W.Error("RIDE", "Al said hi to all at Algalon")
 	local text = W.UI.Bug.Report()
 	ok(has(text, "player1 left; an alpaca, al dente, Halo, player1"), "only the whole, capitalised Al:\n" .. text)
 	ok(has(text, "player1 said hi to all at Algalon"), "there too")
-	ok(has(text, "whisper to player2 failed; player2 again; DRIVE-STATE; Wuber/UI/Bug.lua"), "Name-Realm is a player, the same label:\n" .. text)
+	ok(has(text, "whisper to player2 failed; player2 again; DRIVE-STATE; Rideshard/UI/Bug.lua"), "Name-Realm is a player, the same label:\n" .. text)
 	ok(not has(text, "Zed") and not has(text, "Argent"), "no Zed-Argent")
 	W.db.hidden["Al"] = nil
 	W.lastError = nil
@@ -137,28 +137,28 @@ test("ui.bug: W.Fire's repeats only count (no new entry)", function()
 	T.clean(w)
 end)
 
-test("ui.bug: /wuber bug opens it, the box holds the report, it says where to paste it, nothing is sent", function()
+test("ui.bug: /rideshard bug opens it, the box holds the report, it says where to paste it, nothing is sent", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)
 	W.SlashCommand("bug")
-	ok(UI.Bug.Shown(), "/wuber bug opens it")
+	ok(UI.Bug.Shown(), "/rideshard bug opens it")
 	w:advance(3) -- the sheet rises before the player can reach its buttons
 	local f = UI.Bug.frame
 	ok(f and H.visible(f), "the window shows")
 	ok(#r:findText("2. Paste it at " .. UI.Bug.PAGE, true, true) > 0, "it says where to paste it")
 	eq(UI.Bug.PAGE, "wuber.io/bug", "the one place")
 	ok(#r:findText("iscord", true, true) == 0, "and no other")
-	ok(has(f.copy:Text(), "Wuber " .. W.VERSION), "the copy box holds the report")
+	ok(has(f.copy:Text(), "Rideshard " .. W.VERSION), "the copy box holds the report")
 	ok(f.copy.edit:HasFocus(), "the copy box has the focus (Ctrl+C)")
 	local all
 	local real = f.copy.edit.HighlightText
 	f.copy.edit.HighlightText = function(self, ...) all = select("#", ...) == 0 return real(self, ...) end
 	-- the copy box is read-only: typing puts the report back, selected again
 	r:type(f.copy.edit, "rubbish", false)
-	ok(has(f.copy:Text(), "Wuber " .. W.VERSION) and not has(f.copy:Text(), "rubbish"), "read-only")
+	ok(has(f.copy:Text(), "Rideshard " .. W.VERSION) and not has(f.copy:Text(), "rubbish"), "read-only")
 	ok(all, "all of it is selected again")
 	eq(sent(w), before, "nothing sent (no addon message, whisper or chat)")
 	for _, c in ipairs({ f.copy.edit, f.close }) do
@@ -219,7 +219,7 @@ test("ui.bug: #952 Bug and Improve sheets draw strictly above driver status stri
 	W.UI.ShowDrive("console")
 	w:advance(3)
 	local v = W.Driver.ui and W.Driver.ui.console
-	local btn = d.env.WuberDriveButton
+	local btn = d.env.RideshardDriveButton
 	ok(v and v.statusBox and H.visible(v.statusBox), "control: driver statusBox is visible")
 	ok(v.fare and H.visible(v.fare), "control: driver fare button is visible")
 	ok(W.Drive.Button.Docked() and btn and btn:IsShown(), "control: big Drive button is docked over the slot")
@@ -240,10 +240,10 @@ test("ui.bug: #952 Bug and Improve sheets draw strictly above driver status stri
 	ok(UI.Bug.Shown(), "Report a bug is shown")
 	assertAboveAll(UI.Bug.frame, "Report a bug")
 
-	ok(UI.Bug.OpenImprove(), "Improve Wuber opens on Drive tab")
+	ok(UI.Bug.OpenImprove(), "Improve Rideshard opens on Drive tab")
 	w:advance(2)
-	ok(UI.Bug.ImproveShown(), "Improve Wuber is shown")
-	assertAboveAll(UI.Bug.frame, "Improve Wuber")
+	ok(UI.Bug.ImproveShown(), "Improve Rideshard is shown")
+	assertAboveAll(UI.Bug.frame, "Improve Rideshard")
 
 	ok(UI.Bug.OpenFeedback(), "Send feedback opens on Drive tab")
 	w:advance(2)
@@ -258,7 +258,7 @@ test("ui.bug: #952 Bug and Improve sheets draw strictly above driver status stri
 	ok(UI.Bug.Open(), "Report a bug opens on Ride tab")
 	w:advance(2)
 	eq(UI.Bug.frame.holder:GetFrameStrata(), "DIALOG", "undocked sheet stays at DIALOG under floating Drive button")
-	ok(z(UI.Bug.frame.holder) > z(UI.state.win), "undocked sheet is still above WuberFrame")
+	ok(z(UI.Bug.frame.holder) > z(UI.state.win), "undocked sheet is still above RideshardFrame")
 	T.clean(w)
 end)
 

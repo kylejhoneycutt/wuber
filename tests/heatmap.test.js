@@ -197,15 +197,15 @@ test('demo data makes a report', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Wuber 2.0: WuberDB.drive.log, with the old log beside it
+// Wuber 2.0: RideshardDB.drive.log, with the old log beside it
 // ---------------------------------------------------------------------------
 
-// WuberDB the way the game writes it (only the parts the tool reads, plus noise)
+// RideshardDB the way the game writes it (only the parts the tool reads, plus noise)
 function wuberSaved(log, extra) {
 	const lines = (list) => list.map((s, i) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}", -- [${i + 1}]`).join('\n');
 	const map = (m) => Object.entries(m).map(([k, v]) => `["${k}"] = ${v},`).join('\n');
 	return `
-WuberDB = {
+RideshardDB = {
 ["rides"] = {
 {
 ["dest"] = "Ratchet",
@@ -263,7 +263,7 @@ function account(wtf, name, files) {
 	for (const [file, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, file), text);
 }
 
-test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account without double counting', () => {
+test('Wuber 2.0: reads RideshardDB.drive.log and RitualRidesDB.log of every account without double counting', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
 	const t1 = T(2026, 11, 17, 19, 10);
 	const t2 = T(2026, 11, 18, 20, 5);

@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "Wuber", "Media", "skins")
+OUT = os.path.join(HERE, "..", "Rideshard", "Media", "skins")
 SS = 4  # supersampling factor for crisp anti-aliased flat phone shapes
 
 

@@ -87,7 +87,7 @@ end
 
 for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
 	for _, wuber in ipairs({ false, true }) do
-		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wuber and " (their Wuber is heard)" or ""), function()
+		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wuber and " (their Rideshard is heard)" or ""), function()
 			local w, ana, D = world({ group = { BOB, CAM }, wuber = wuber })
 			local k = ana.W.Key(BOB)
 			if wuber then
@@ -107,7 +107,7 @@ for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
 			isIn(ana, BOB)
 			w:advance(90)
 			isIn(ana, BOB)
-			ok(not ana:said(GONE), "nor does an ask that Wuber sends by itself")
+			ok(not ana:said(GONE), "nor does an ask that Rideshard sends by itself")
 			T.clean(w)
 		end)
 	end

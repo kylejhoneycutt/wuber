@@ -642,7 +642,7 @@ Read on 24 Nov 2026 in the public code of 15 popular WoW Forever addons. Every e
 - Another addon reads the names with `C_ChatInfo.GetChannelRosterInfo(index, i)`.
 
 **13.9 "No player named" after a hidden whisper.**
-- Two addons note that a hidden addon whisper to someone who has logged off prints the "No player named ... is currently playing." line (`ERR_CHAT_PLAYER_NOT_FOUND_S`), which they hide only within a few seconds of their own whisper. Wuber already does this (see 4.8 and `Wuber/Net/Base.lua`).
+- Two addons note that a hidden addon whisper to someone who has logged off prints the "No player named ... is currently playing." line (`ERR_CHAT_PLAYER_NOT_FOUND_S`), which they hide only within a few seconds of their own whisper. Wuber already does this (see 4.8 and `Rideshard/Net/Base.lua`).
 
 **13.10 Other client facts.**
 - Interface 16000-19999 means Forever, read from `GetBuildInfo`'s 4th return. `WOW_PROJECT_ID` is 18 on current builds and was 1 on build 69913.
@@ -653,7 +653,7 @@ Read on 24 Nov 2026 in the public code of 15 popular WoW Forever addons. Every e
 - `C_BattleNet.SearchFriends` is forbidden on Forever. It is not in Wuber's forbidden list; Wuber does not use it.
 - `SendChatMessage` refuses SAY and YELL outside instances, except from a secure macro click.
 - Missing on Forever: the global `LeaveParty` (use `C_PartyInfo.LeaveParty`), `MuteSoundFile`, `SetDesaturation`, `C_Seasons`.
-- Trial accounts cannot send addon whispers. This matches a note in Wuber's own `Wuber/Net/Transport.lua`. The Warcraft Wiki's page on `C_ChatInfo.SendAddonMessage` (read 17 Dec 2026) says more: since 1.60.1 (4 Nov 2026) trial and veteran accounts on Forever can send no addon message at all, so the party and raid channels are closed to them too. They still hear them. Not measured by us.
+- Trial accounts cannot send addon whispers. This matches a note in Wuber's own `Rideshard/Net/Transport.lua`. The Warcraft Wiki's page on `C_ChatInfo.SendAddonMessage` (read 17 Dec 2026) says more: since 1.60.1 (4 Nov 2026) trial and veteran accounts on Forever can send no addon message at all, so the party and raid channels are closed to them too. They still hear them. Not measured by us.
 
 ## 14. Reported by another addon author, not proven on our side: layers and /who
 

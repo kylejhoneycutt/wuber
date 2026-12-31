@@ -6,13 +6,13 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoLooks.lua") then
-	test("lab looks: Wuber Lab's AutoLooks.lua not found (skipped)", function() end)
+	test("lab looks: Rideshard Lab's AutoLooks.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function client(w, class)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = class, money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end

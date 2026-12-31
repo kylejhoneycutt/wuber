@@ -17,7 +17,7 @@ test("breakit Drive.Kitchen: casting update names crew member (2 cases)", functi
 		local w = T.H.NewWorld({})
 		local crew = { { name = T.BEA, role = "lock", app = true }, { name = T.CAL, role = "lock", app = true } }
 		local saved = { chars = { [key(T.ANA)] = { crew = crew, captain = "", wizard = true } } }
-		local ana = w:addClient(T.ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved } })
+		local ana = w:addClient(T.ANA, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = saved } })
 		w:addBot(T.BEA, { spot = "Undercity", class = "WARLOCK" })
 		local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, version = "2.3.0" })
 		w:group({ T.ANA, T.BEA })

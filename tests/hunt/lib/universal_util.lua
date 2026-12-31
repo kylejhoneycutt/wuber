@@ -38,14 +38,14 @@ U.ALLOW = dofile("tests/layout/allow.lua")
 U.HUNT_ALLOW = {
 	-- variant of allow.lua's "windows ^Moments.lua:%d+ .* over ": the same moment card (a card over the phone on purpose) when
 	-- the phone was opened after it, so the phone is the window listed first
-	{ kind = "windows", key = "^WuberFrame over Moments%.lua:%d+", reason = "a moment card is a card over the phone on purpose (the other order of an allowed pair)" },
+	{ kind = "windows", key = "^RideshardFrame over Moments%.lua:%d+", reason = "a moment card is a card over the phone on purpose (the other order of an allowed pair)" },
 	-- variants of allow.lua's "empty Earnings: the note is drawn on the empty heatmap": the same note over a picked cell, and the
 	-- note straddling it, in either order
 	{ kind = "boxes", key = "^Earnings%.lua:%d+ empty over Earnings%.lua:%d+ picked", reason = "empty Earnings: the 'Open for a few hours' note is drawn on the empty heatmap (its picked cell) on purpose" },
 	{ kind = "straddle", key = "^Earnings%.lua:%d+.- straddles Earnings%.lua:%d+.-picked", reason = "empty Earnings: the note is drawn on the empty heatmap (its picked cell) on purpose" },
 	-- the big Drive BUTTON (not its console list) lifted above the opened-out phone when no clear place is left beside it:
 	-- the documented fallback (Drive/Button.lua 340-344, 434-440). The console list over the phone stays reported (HUNT-92).
-	{ kind = "windows", key = "^WuberDriveButton over WuberFrame$", reason = "no clear place beside the opened-out phone: the big button goes above it (Drive/Button.lua, BRIEF18)" },
+	{ kind = "windows", key = "^RideshardDriveButton over RideshardFrame$", reason = "no clear place beside the opened-out phone: the big button goes above it (Drive/Button.lua, BRIEF18)" },
 	-- Finding your driver: the route pill sits over the radar's top left corner on purpose (Rider/Ride.lua buildFinding, "the route header")
 	{ kind = "boxes", screen = "^confirm", key = "^Booking%.lua:%d+.- over Ride%.lua:%d+ Frame", reason = "Finding your driver: the route pill lies over the radar's corner on purpose (Ride.lua buildFinding)" },
 	-- a route pill's words sit under its opaque pill, which hides the map pin they seem to straddle (the pill over the pin is allowed in allow.lua)
@@ -56,10 +56,10 @@ U.HUNT_ALLOW = {
 	-- over the portal pin is by design. NOT the portal pin hidden under the sheet (Confirm.lua:192, HUNT-116): that is a different frame
 	{ kind = "boxes", key = "^HomeMap%.lua:%d+ Button over Confirm%.lua:168 Frame", reason = "the driver stands at the route end, over the portal pin, on purpose (Confirm.lua:166-168)" },
 	-- the alert banner and its counter are deliberate full-screen alerts (Drive/Bell.lua header)
-	{ kind = "windows", key = "^WuberBell", reason = "the alert banner and its counter are deliberate full-screen alerts (Bell.lua)" },
-	-- /wuber bug is a window of its own (DIALOG): the other order of the pair allow.lua lets sit over the phone
+	{ kind = "windows", key = "^RideshardBell", reason = "the alert banner and its counter are deliberate full-screen alerts (Bell.lua)" },
+	-- /rideshard bug is a window of its own (DIALOG): the other order of the pair allow.lua lets sit over the phone
 	-- (2.4 judge rulings, universal.layout) each entry below is one frame, one kind of hit, one state
-	{ kind = "windows", key = "^WuberFrame over WuberFlightPins$", reason = "WuberFlightPins is a holder of price tags lying on the game's own flight map (FlightPins.lua:141): the phone over the game's map covers tags, the world under a window" },
+	{ kind = "windows", key = "^RideshardFrame over RideshardFlightPins$", reason = "RideshardFlightPins is a holder of price tags lying on the game's own flight map (FlightPins.lua:141): the phone over the game's map covers tags, the world under a window" },
 	-- (2.4.2 merge) hunt's "Report a bug over the Ride page's button" allowance (job 097) is left out: it masks E3b-01, a real
 	-- regression the guard tests/v24/e3b11c_layout_allow_test.lua keeps failing
 	{ kind = "boxes", key = "^Confirm%.lua:648", detail = "half over Confirm%.lua:697", reason = "Finding your driver: the level chip lies at the corner of the radar's empty square holder (Confirm.lua:697); the rings are round and do not reach it" },
@@ -74,7 +74,7 @@ U.HUNT_ALLOW = {
 	{ kind = "straddle", key = "^Trips%.lua:342.- straddles Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Wrapped%.lua:183", reason = "Trips: the 'Scroll for your trips' cue floats over the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
 	{ kind = "boxes", key = "^Trips%.lua:335", detail = "half over Trips%.lua:286", reason = "Trips: the 'Scroll for your trips' cue floats over the tray at the bottom edge on purpose (Trips.lua:329-338, mouse off)" },
-	{ kind = "windows", key = " over WuberBug$", reason = "the /wuber bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
+	{ kind = "windows", key = " over RideshardBug$", reason = "the /rideshard bug window is a window of its own; the phone's or the button's top layers lie over it (the other order of an allowed pair)" },
 	-- F033: the splash screen (Phone.lua:51-69) covers the whole window on purpose while it plays
 	{ kind = "chrome", key = "^Phone%.lua:%d+ Frame", what = "Summons, on demand", reason = "the splash screen covers the whole window on purpose while it plays (Phone.lua:51-69)" },
 	-- F037-F042, F049: Finding your driver (Ride.lua buildFinding: the radar) shares Fold.Page() == "confirm", so allow.lua's ^finding rules do not match in the hunt
@@ -105,12 +105,12 @@ function E.scan(c)
 	return sc
 end
 
--- the files of the pages (Wuber/UI/Rider, Wuber/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
+-- the files of the pages (Rideshard/UI/Rider, Rideshard/UI/Driver; read from the TOC once): what Settings, an opaque panel over the whole window, hides
 local pageFiles
 function U.pageOwned(name)
 	if not pageFiles then
 		pageFiles = {}
-		local f = io.open(tostring(H.ADDONS.Wuber) .. "/Wuber.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Rideshard) .. "/Rideshard.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^UI[\\/]Rider[\\/]([%w_]+%.lua)") or line:match("^UI[\\/]Driver[\\/]([%w_]+%.lua)")
@@ -151,7 +151,7 @@ end
 
 -- the card in UI/InFlight.lua that stands over the game for a while, by its frame: the Helper's address to copy.
 -- obj: a piece of a card, never the card's own frame
-local SELF_CARDS = { WuberHelperCopyBox = true }
+local SELF_CARDS = { RideshardHelperCopyBox = true }
 function U.onSelfCard(obj)
 	local p = S[obj].parent
 	while p do
@@ -161,13 +161,13 @@ function U.onSelfCard(obj)
 	return false
 end
 
--- the files of Wuber/FX (read from the TOC once): effects that play over the window for a moment
+-- the files of Rideshard/FX (read from the TOC once): effects that play over the window for a moment
 -- c: the client whose piece has this name (E.nameOf)
 local fxFiles
 function U.fxOwned(name, c)
 	if not fxFiles then
 		fxFiles = {}
-		local f = io.open(tostring(H.ADDONS.Wuber) .. "/Wuber.toc", "r")
+		local f = io.open(tostring(H.ADDONS.Rideshard) .. "/Rideshard.toc", "r")
 		if f then
 			for line in f:lines() do
 				local base = line:match("^FX[\\/]([%w_]+%.lua)")
@@ -191,7 +191,7 @@ end
 
 -- the first-open coach card and the tip card with their ring (UI/Coach.lua, UI/Tips.lua): meant to lie over what they explain
 function U.coachOwned(name)
-	return name:find("^Coach%.lua:") ~= nil or name:find("^Tips%.lua:") ~= nil or name:find("^WuberTipCard") ~= nil
+	return name:find("^Coach%.lua:") ~= nil or name:find("^Tips%.lua:") ~= nil or name:find("^RideshardTipCard") ~= nil
 end
 
 ---------------------------------------------------------------------------
@@ -386,18 +386,18 @@ end
 
 local tagOff
 function U.install()
-	local want = H.ADDONS.Wuber
+	local want = H.ADDONS.Rideshard
 	if U.tagged ~= want then
 		if tagOff then tagOff() end
-		tagOff = E.tag({ Wuber = want, WuberLab = H.ADDONS.WuberLab })
+		tagOff = E.tag({ Rideshard = want, WuberLab = H.ADDONS.WuberLab })
 		U.tagged = want
-		-- when the Wuber window (WuberFrame) last moved, was shown, hidden or resized: huntMovedAt on its state (world clock). The big
+		-- when the Wuber window (RideshardFrame) last moved, was shown, hidden or resized: huntMovedAt on its state (world clock). The big
 		-- button and its console re-place within about 0.5 s of it (Drive/Button.lua watch), so the layout check does not judge them
 		-- over the window in that moment. (E.tag's own restore puts the real newWidget back, so a re-install wraps again.)
 		local tagged = H.newWidget
 		H.newWidget = function(client, otype, name, parent, kind)
 			local obj = tagged(client, otype, name, parent, kind)
-			if name == "WuberFrame" then
+			if name == "RideshardFrame" then
 				for _, m in ipairs({ "SetPoint", "SetAllPoints", "ClearAllPoints", "SetScale", "SetSize", "SetWidth", "SetHeight", "Show", "Hide" }) do
 					local orig = obj[m]
 					if type(orig) == "function" then
@@ -449,7 +449,7 @@ function U.plain(t)
 end
 
 -- is this widget one of Wuber's (the tagger saw Wuber code make it)
-function U.isWuber(obj) return E.tagOf(obj) == "Wuber" end
+function U.isWuber(obj) return E.tagOf(obj) == "Rideshard" end
 
 -- the visible Wuber widgets of a client with this Lua type ("Button", "CheckButton", "EditBox", "FontString", "Slider")
 function U.shown(c, otypes)

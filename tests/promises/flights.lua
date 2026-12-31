@@ -40,14 +40,14 @@ return function(Hunt)
 			if overlayOpen(ctx) then ctx:na("Settings, Help or the report stays on top after a tab is clicked") end
 		end
 	end
-	-- the player opens Wuber with /wuber, lets the splash end and stands on the Ride tab's Home page
+	-- the player opens Wuber with /rideshard, lets the splash end and stands on the Ride tab's Home page
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/rideshard")
+			ctx:note("/rideshard")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /rideshard") end
 			ctx:advance(2.2)
 		end
 		leaveOverlays(ctx, "Ride")
@@ -65,7 +65,7 @@ return function(Hunt)
 	end
 	local function worldMod(ctx)
 		local m = ctx:mod("UI.Rider.WorldMap")
-		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wuber has no World view (UI.Rider.WorldMap)") end
+		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Rideshard has no World view (UI.Rider.WorldMap)") end
 		return m
 	end
 	-- the world view that is on screen now (nil when none)
@@ -96,7 +96,7 @@ return function(Hunt)
 	local function plain(s) return (tostring(s or ""):gsub("|T.-|t", "")) end
 	local function flightsOk(ctx)
 		local W = ctx.W
-		if not (type(W.FlightTime) == "function" and type(W.FlightCost) == "function") then ctx:cannot("this Wuber has no W.FlightTime / W.FlightCost") end
+		if not (type(W.FlightTime) == "function" and type(W.FlightCost) == "function") then ctx:cannot("this Rideshard has no W.FlightTime / W.FlightCost") end
 	end
 
 	-- the flight master at Thunder Bluff lists Orgrimmar (slot 2) with a price
@@ -120,7 +120,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "flights.flight_time_remembered",
 		area = "Flights",
-		text = "When you fly from one town to another, Wuber remembers how long it really took; flying it again within 10 percent keeps the shorter time.",
+		text = "When you fly from one town to another, Rideshard remembers how long it really took; flying it again within 10 percent keeps the shorter time.",
 		source = "Core.Flights header (measured flight times); CHANGELOG 2.3.0 (your own flights)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "ride", "none") and is(sit, "combat", "no") and is(sit, "place", "town") and is(sit, "cost", "plain") and sit.session ~= "first" end,
@@ -130,13 +130,13 @@ return function(Hunt)
 			fly(ctx, 150)
 			local t, src = ctx.W.FlightTime("Thunder Bluff", "Orgrimmar")
 			if not (type(t) == "number" and math.abs(t - 150) <= 3 and src == "own") then
-				ctx:fail("You fly from Thunder Bluff to Orgrimmar in 150 seconds and Wuber does not remember it as your own flight time.",
-					("Wuber says %s (%s)"):format(tostring(t), tostring(src)))
+				ctx:fail("You fly from Thunder Bluff to Orgrimmar in 150 seconds and Rideshard does not remember it as your own flight time.",
+					("Rideshard says %s (%s)"):format(tostring(t), tostring(src)))
 			end
 			fly(ctx, 160)
 			local t2 = ctx.W.FlightTime("Thunder Bluff", "Orgrimmar")
 			if not (type(t2) == "number" and math.abs(t2 - 150) <= 3) then
-				ctx:fail("You fly the same route again, ten seconds slower, and Wuber does not keep the shorter time.", ("Wuber says %s after 150 then 160"):format(tostring(t2)))
+				ctx:fail("You fly the same route again, ten seconds slower, and Rideshard does not keep the shorter time.", ("Rideshard says %s after 150 then 160"):format(tostring(t2)))
 			end
 		end,
 	}
@@ -181,7 +181,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "flights.estimate_says_about",
 		area = "Flights",
-		text = "A flight time Wuber has only worked out (never flown or heard) is written with 'about' on the booking screen, unless a price sits right beside it ('4 min · costing 2s 20c').",
+		text = "A flight time Rideshard has only worked out (never flown or heard) is written with 'about' on the booking screen, unless a price sits right beside it ('4 min · costing 2s 20c').",
 		source = "hard rule: estimates are labelled 'about'; Core.Flights header (est: say about)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") and sit.net ~= "none" and is(sit, "place", "town") and is(sit, "cost", "plain") end,
@@ -214,7 +214,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "flights.unknown_price_hidden",
 		area = "Flights",
-		text = "When Wuber does not know what flying there costs, the booking screen shows no flying price and no saving against flying in gold.",
+		text = "When Rideshard does not know what flying there costs, the booking screen shows no flying price and no saving against flying in gold.",
 		source = "hard rule: unknown numbers are hidden; never show a number we can't back (SPEC5)",
 		kind = "scenario",
 		needs = { place = "fm_unknown", role = "rider" },
@@ -233,7 +233,7 @@ return function(Hunt)
 				local l = t:lower()
 				local money = raw:find("MoneyFrame", 1, true) or t:find("%d+[gsc]%f[%A]")
 				if money and (l:find("vs flying", 1, true) or l:find("cheaper", 1, true) or l:find("dearer", 1, true) or l:find("saves ", 1, true) or l:find("^fly")) then
-					ctx:fail("Wuber does not know what flying costs and the booking screen still gives a flying price or a saving in gold: '" .. t .. "'.", onScreen(ctx))
+					ctx:fail("Rideshard does not know what flying costs and the booking screen still gives a flying price or a saving in gold: '" .. t .. "'.", onScreen(ctx))
 				end
 			end
 		end,
@@ -242,13 +242,13 @@ return function(Hunt)
 	Hunt.promise{
 		id = "flights.pin_never_covers_flight_point",
 		area = "Flights",
-		text = "A Wuber pin never covers a flight point: whenever the flight map is open and pins show, no price tag's rectangle crosses a flight point's button rectangle, and the holder and markers have the mouse off.",
+		text = "A Rideshard pin never covers a flight point: whenever the flight map is open and pins show, no price tag's rectangle crosses a flight point's button rectangle, and the holder and markers have the mouse off.",
 		source = "UI.FlightPins header (marker centred on flight point, clickable price tag beside it)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") and sit.net ~= "none" and is(sit, "place", "town") and is(sit, "ride", "none") end,
 		check = function(ctx)
 			local FP = ctx:mod("UI.FlightPins")
-			if not (FP and type(FP.Pins) == "function") then ctx:cannot("this Wuber has no UI.FlightPins") end
+			if not (FP and type(FP.Pins) == "function") then ctx:cannot("this Rideshard has no UI.FlightPins") end
 			if ctx.W.db and ctx.W.db.flightOffers == false then ctx:na("flight map prices are off in Settings") end
 			if ctx.me.player.combat then ctx:na("in combat") end
 			local env = ctx.me.env
@@ -283,9 +283,9 @@ return function(Hunt)
 			if not (type(tf) == "table" and type(tf.IsShown) == "function" and tf:IsShown() == true) then ctx:na("the flight map did not open") end
 			local pins = FP.Pins()
 			if #pins == 0 then ctx:na("no flight map pins are showing") end
-			local holder = env.WuberFlightPins
+			local holder = env.RideshardFlightPins
 			if holder and type(holder.IsMouseEnabled) == "function" and holder:IsMouseEnabled() then
-				ctx:fail("The flight map pin holder WuberFlightPins has the mouse enabled and can swallow clicks on the flight map.", "")
+				ctx:fail("The flight map pin holder RideshardFlightPins has the mouse enabled and can swallow clicks on the flight map.", "")
 			end
 			local mr = rectOf(tf)
 			if not (mr and mr.r > mr.l and mr.t > mr.b) then ctx:cannot("TaxiFrame has no readable rectangle") end
@@ -321,14 +321,14 @@ return function(Hunt)
 			end
 			for _, p in ipairs(pins) do
 				if p.marker and type(p.marker.IsMouseEnabled) == "function" and p.marker:IsMouseEnabled() then
-					ctx:fail(("A Wuber flight map marker for %s has the mouse enabled and can block a flight point."):format(tostring(p.node)), "")
+					ctx:fail(("A Rideshard flight map marker for %s has the mouse enabled and can block a flight point."):format(tostring(p.node)), "")
 				end
 				if p.tag and type(p.tag.IsShown) == "function" and p.tag:IsShown() == true then
 					local tr = rectOf(p.tag)
 					if tr then
 						for _, b in ipairs(btnRects) do
 							if tr.l < b.r.r and b.r.l < tr.r and tr.b < b.r.t and b.r.b < tr.t then
-								ctx:fail(("A Wuber price tag for %s covers flight point %s."):format(tostring(p.node), tostring(b.name)),
+								ctx:fail(("A Rideshard price tag for %s covers flight point %s."):format(tostring(p.node), tostring(b.name)),
 									("tag=(%.1f,%.1f,%.1f,%.1f) btn=(%.1f,%.1f,%.1f,%.1f)"):format(tr.l, tr.b, tr.r, tr.t, b.r.l, b.r.b, b.r.r, b.r.t))
 							end
 						end

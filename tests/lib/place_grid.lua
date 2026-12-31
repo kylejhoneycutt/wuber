@@ -44,7 +44,7 @@ function G.world(langs, o)
 		for _, side in ipairs({ "H", "A" }) do
 			if not o.side or o.side == side then
 				local c = T.rider(g.w, NAMES[i] .. (side == "H" and " Hollow" or " Abbey"), { faction = side == "H" and "Horde" or "Alliance",
-					addonDirs = o.dir and { Wuber = o.dir } or nil, spot = side == "H" and "Orgrimmar" or "Stormwind" })
+					addonDirs = o.dir and { Rideshard = o.dir } or nil, spot = side == "H" and "Orgrimmar" or "Stormwind" })
 				g[side][lang], g.all[#g.all + 1] = c, c
 			end
 		end

@@ -116,7 +116,7 @@ test("r7 ui: confirm (02 v3) - the fare right of the driver, the savings pill, t
 	ok(has(r, "Summon wins by about 5 min", true) and has(r, "Net " .. G("27" .. SI) .. " vs flying", true) and not has(r, "5 min faster", true), "the savings pill: " .. texts(r))
 	ok(has(r, "Pay 50s when you land", true), "how you pay: " .. texts(r))
 	ok(has(r, "Summon me · 50s", true), "the button")
-	ok(H.visible(r.env.WuberRequestButton), "the secure button is over it")
+	ok(H.visible(r.env.RideshardRequestButton), "the secure button is over it")
 	allOnPhone(r, s.frame, "confirm")
 	-- no flight data, no time data: no pill at all
 	r.W.FlightCost = function() return nil end

@@ -1,5 +1,5 @@
 -- 2.6.3 Lab tidy: verifies the new /lab auto checks (a_263_rider, a_263_driver, a_263_settings)
--- pass cleanly in the fake game without mutating WuberDB or sending messages, and verifies
+-- pass cleanly in the fake game without mutating RideshardDB or sending messages, and verifies
 -- StepsData.lua invariants (unique increasing step numbers, keeps 06b and 07, drops Guidelime).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -39,7 +39,7 @@ end
 
 local function dbSnap(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -75,11 +75,11 @@ test("lab 263 tidy: StepsData.lua has unique increasing step numbers, keeps 06b 
 	eq(opt3Count, 3, "marks all three 3+ account steps as Optional (3+ accounts...)")
 end)
 
-test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating WuberDB", function()
+test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating RideshardDB", function()
 	H.ADDONS.WuberLab = LAB_DIR
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -128,14 +128,14 @@ test("lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto c
 	eq(sentAfter, sentBefore, "Auto check sent nothing")
 
 	stripClock()
-	eq(dbSnap(c), beforeDB, "WuberDB restored identically")
+	eq(dbSnap(c), beforeDB, "RideshardDB restored identically")
 end)
 
 test("lab 263 tidy: 263-03b dispatches PARTY_INVITE_REQUEST via W.frame and proves lateInvite rejection", function()
 	H.ADDONS.WuberLab = LAB_DIR
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end

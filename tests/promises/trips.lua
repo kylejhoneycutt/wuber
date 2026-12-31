@@ -41,14 +41,14 @@ return function(Hunt)
 			if overlayOpen(ctx) then ctx:na("Settings, Help or the report stays on top after a tab is clicked") end
 		end
 	end
-	-- the player opens Wuber with /wuber, lets the splash end and stands on the Ride tab's Home page
+	-- the player opens Wuber with /rideshard, lets the splash end and stands on the Ride tab's Home page
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/rideshard")
+			ctx:note("/rideshard")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /rideshard") end
 			ctx:advance(2.2)
 		end
 		leaveOverlays(ctx, "Ride")
@@ -66,7 +66,7 @@ return function(Hunt)
 	end
 	local function worldMod(ctx)
 		local m = ctx:mod("UI.Rider.WorldMap")
-		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wuber has no World view (UI.Rider.WorldMap)") end
+		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Rideshard has no World view (UI.Rider.WorldMap)") end
 		return m
 	end
 	-- the world view that is on screen now (nil when none)
@@ -97,12 +97,12 @@ return function(Hunt)
 	local function trips(ctx) return ctx:mod("UI.Rider.Trips") end
 	local function view(ctx)
 		local m = trips(ctx)
-		if not (m and type(m.view) == "function") then ctx:cannot("this Wuber has no Trips tab (UI.Rider.Trips)") end
+		if not (m and type(m.view) == "function") then ctx:cannot("this Rideshard has no Trips tab (UI.Rider.Trips)") end
 		return m.view()
 	end
 	local function wrapped(ctx)
 		local m = ctx:mod("UI.Rider.Wrapped")
-		if not (m and type(m.Due) == "function") then ctx:cannot("this Wuber has no Wrapped (UI.Rider.Wrapped)") end
+		if not (m and type(m.Due) == "function") then ctx:cannot("this Rideshard has no Wrapped (UI.Rider.Wrapped)") end
 		return m
 	end
 
@@ -110,10 +110,10 @@ return function(Hunt)
 	local function atTrips(ctx, again)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/rideshard")
+			ctx:note("/rideshard")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /rideshard") end
 			ctx:advance(2.2)
 		end
 		local WR = ctx:mod("UI.Rider.Wrapped")

@@ -36,14 +36,14 @@ You almost never need to read more than one or two modules.
 
 ## Add a new feature
 
-One folder, `Wuber/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wuber itself.
+One folder, `Rideshard/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wuber itself.
 
 ## Add a new module
 
 1. Create `Wuber/<Folder>/<Name>.lua` starting with the header block (copy one: Module, Purpose, API, Internals, Uses, Later, Events, Standalone, Test, From), then `local _, W = ...` and `local Mod = W.Module("<Folder.Name>", { ...deps })`. The module name is the path with dots.
-2. Add it to `Wuber/Wuber.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
+2. Add it to `Rideshard/Rideshard.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
 3. Write its test (the file named by `Test:`, `tests/<area>/<name>_test.lua`) and wire it like the others.
-4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Wuber/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
+4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Rideshard/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
 5. Run `tools/check.lua`. The maintainer or lead regenerates `ARCHITECTURE.md` after the last merge (`lua5.1 tools/map.lua --write`).
 6. Say in the pull request that players must restart the game once.
 

@@ -58,14 +58,14 @@ local function rider(w, name, o)
 	return r
 end
 local function known(dir) -- (tests/lib/swarm.lua knowFolders: a folder the fake game does not know is slow)
-	if dir and not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
+	if dir and not H.ADDONS["Rideshard (" .. dir .. ")"] then H.ADDONS["Rideshard (" .. dir .. ")"] = dir end
 end
 -- A driver with the real engine and the real beacon of its release.
 local function driver(w, name, ver, o)
 	o = o or {}
 	local dir = dirOf(ver)
 	known(dir)
-	return onServer(T.driver(w, name, { addonDirs = dir and { Wuber = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
+	return onServer(T.driver(w, name, { addonDirs = dir and { Rideshard = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
 end
 -- beacon values laid over the engine's own
 local function dress(c, extra)
@@ -214,7 +214,7 @@ test("299 fit look: every release at once at one place, " .. (walk and "with the
 		local dir, have = dirOf(rel[1])
 		if have then
 			local name = "Driver " .. string.char(64 + i) .. "xa"
-			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wuber = dir } or nil }))
+			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Rideshard = dir } or nil }))
 			local own = c.W
 			own.SetLocalDriver(function()
 				if own.Char().drive ~= true then return nil end
@@ -267,7 +267,7 @@ end
 local function changeTo(w, d, ver)
 	local dir = dirOf(ver)
 	known(dir)
-	d.addonDirs = dir and { Wuber = dir } or nil
+	d.addonDirs = dir and { Rideshard = dir } or nil
 	local n = onServer(w:reload(d))
 	n.W.Char().frontDoor = true
 	dressFull(n)
@@ -519,7 +519,7 @@ end)
 test("299 fit look: a rider whose game has not loaded the file of the rule: every driver is listed", function()
 	local w = world(23)
 	local r = Swarm.addClient(w, RIDER, { light = true, rewrite = function(addon, file, body)
-		if addon == "Wuber" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
+		if addon == "Rideshard" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
 		return body
 	end })
 	T.settle(w)

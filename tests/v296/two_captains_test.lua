@@ -30,8 +30,8 @@ local function two(o)
 	for _, me in ipairs({ ANA, BEA }) do
 		local other = me == ANA and BEA or ANA
 		local old = (me == ANA and o.a or me == BEA and o.b) == "old"
-		c[me] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, addonDirs = old and { Wuber = assert(release("v2.9.5")) } or nil,
-			saved = { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = CAL, role = "helper", app = false },
+		c[me] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10, addonDirs = old and { Rideshard = assert(release("v2.9.5")) } or nil,
+			saved = { Rideshard = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = CAL, role = "helper", app = false },
 				{ name = BOB, role = "helper", app = false } }, captain = "", wizard = true, price = me == ANA and 50000 or 60000 } } } } })
 	end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = "Orgrimmar", class = "ROGUE" }) end
@@ -163,7 +163,7 @@ test("296 two captains: while the leader casts, the other one goes on with the n
 	w:advance(1)
 	eq(has(c, DAN), "Ana", "setup: Dan is next" .. seen(c))
 	A.Button.Refresh()
-	c[ANA]:clickOn(c[ANA].env.WuberDriveButton)
+	c[ANA]:clickOn(c[ANA].env.RideshardDriveButton)
 	w:advance(2)
 	eq(A.customers[key(DAN)].state, "summoning", "setup: Ana casts")
 	eq(A.Plan().title, "Summoning Dan")
@@ -224,7 +224,7 @@ test("296 two captains: 3.0.0, nobody chooses: one casts, the other goes on with
 	w:advance(1)
 	eq(has(c, DAN), "Ana+Bea", "setup: Dan is next in both" .. seen(c))
 	B.Button.Refresh()
-	c[BEA]:clickOn(c[BEA].env.WuberDriveButton)
+	c[BEA]:clickOn(c[BEA].env.RideshardDriveButton)
 	w:advance(2)
 	eq(B.customers[key(DAN)].state, "summoning", "Bea casts, and she does not lead")
 	eq(A.customers[key(DAN)].caster, key(BEA), "Ana's window knows")

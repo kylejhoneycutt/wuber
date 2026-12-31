@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "ride.auto_invite_message--ride-requested",
 	promise = "ride.auto_invite_message",
 	seed = 2122591328,
-	seen = "Auto-accept is on, Wuber has already joined you to your driver's group, and a message still tells you to accept the invite.",
+	seen = "Auto-accept is on, Rideshard has already joined you to your driver's group, and a message still tells you to accept the invite.",
 	situation = { ride = "requested" },
-	text = "With Auto-accept on, Wuber never tells you to accept the driver's invite: it joins you, so nothing says Accept the invite.",
+	text = "With Auto-accept on, Rideshard never tells you to accept the driver's invite: it joins you, so nothing says Accept the invite.",
 }))

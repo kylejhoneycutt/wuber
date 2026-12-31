@@ -14,7 +14,7 @@ os.exit(Hunt.repro({
 	id = "universal.no_unclicked_send--after-chatv.boss_fight_never_l",
 	promise = "universal.no_unclicked_send",
 	seed = 454999349,
-	seen = "Wuber sent a S message (a ride message) to Tina Trial and you had not clicked anything.",
+	seen = "Rideshard sent a S message (a ride message) to Tina Trial and you had not clicked anything.",
 	situation = {},
-	text = "Wuber sends nothing that reaches another player (a whisper, a chat line, an invite, a ride request) unless you clicked; the exceptions are the whisper back to someone asking for a summon in public chat (2.4, with its own switch) and three lines to your own rider (the greeting, the pay reminder, \"You're next\"), each only when its own switch is on and that rider asked you for a ride.",
+	text = "Rideshard sends nothing that reaches another player (a whisper, a chat line, an invite, a ride request) unless you clicked; the exceptions are the whisper back to someone asking for a summon in public chat (2.4, with its own switch) and three lines to your own rider (the greeting, the pay reminder, \"You're next\"), each only when its own switch is on and that rider asked you for a ride.",
 }))

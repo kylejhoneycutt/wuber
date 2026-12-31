@@ -9,9 +9,9 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- Mia then switches to raid summons and Bea's window closes before it says the summon ended.
 local function run(switch)
 	local w = T.newWorld()
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = { chars = { [key(MIA)] = {
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Rideshard = { chars = { [key(MIA)] = {
 		crew = { { name = BEA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(BEA)] = {
 		crew = { { name = MIA, role = "lock", app = true } }, captain = MIA, wizard = true } } } } })
 	local names = { MIA, BEA, "Dan Moss" }
 	w:addBot("Dan Moss", { spot = "Orgrimmar" })
@@ -30,7 +30,7 @@ local function run(switch)
 	w:advance(3)
 	local c = D.customers["dan moss"]
 	ok(c, "Dan is Mia's customer")
-	local b = bea.env.WuberDriveButton
+	local b = bea.env.RideshardDriveButton
 	ok(b and H.visible(b), "Bea's button is shown: " .. tostring(bea.W.Drive.Plan().title))
 	bea:click(b)
 	w:advance(2)

@@ -82,7 +82,7 @@ local function refuse(what, why)
 	if L.Log then L.Log("chan", "guard refused " .. tostring(what) .. ": " .. why) end
 	if not told[why] and not quietNow then
 		told[why] = true
-		if L.Say then L.Say("channel tests are off: " .. why) else print("Wuber Lab: channel tests are off: " .. why) end
+		if L.Say then L.Say("channel tests are off: " .. why) else print("Rideshard Lab: channel tests are off: " .. why) end
 	end
 	return false
 end
@@ -92,7 +92,7 @@ end
 function G.allowed(what, quiet)
 	quietNow = quiet == true
 	local ok = true
-	if G.streaming() then ok = refuse(what, "Streaming is on in Wuber's settings on this character")
+	if G.streaming() then ok = refuse(what, "Streaming is on in Rideshard's settings on this character")
 	elseif not G.testClient() and not G.switchOn() then
 		ok = refuse(what, "this is the live game; type /lab chantests on to allow them (/lab chantests off again)")
 	end
@@ -102,7 +102,7 @@ end
 
 -- A test's join (fn: JoinTemporaryChannel unless named, e.g. JoinChannelByName; ...: its password). Returns whether sent.
 function G.join(name, fn, ...)
-	if not G.mayTouch(name) then return refuse("join " .. tostring(name), "not a test channel or one of Wuber's") end
+	if not G.mayTouch(name) then return refuse("join " .. tostring(name), "not a test channel or one of Rideshard's") end
 	if not G.allowed("join") then return false end
 	local f = fn or gfn("JoinTemporaryChannel") or gfn("JoinChannelByName")
 	if type(f) ~= "function" then return false end
@@ -111,7 +111,7 @@ end
 
 -- A test's leave. A test channel is always left (that is cleaning up); one of Wuber's own only when tests may run.
 function G.leave(name)
-	if not G.mayTouch(name) then return refuse("leave " .. tostring(name), "not a test channel or one of Wuber's") end
+	if not G.mayTouch(name) then return refuse("leave " .. tostring(name), "not a test channel or one of Rideshard's") end
 	if not G.isTest(name) and not G.allowed("leave") then return false end
 	local f = gfn("LeaveChannelByName")
 	if type(f) ~= "function" then return false end

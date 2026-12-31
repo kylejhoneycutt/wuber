@@ -1,8 +1,8 @@
-# Lines that really fooled Wuber, one per row, with the answer it must give now.
+# Lines that really fooled Rideshard, one per row, with the answer it must give now.
 # Row: expect<TAB>line<TAB>why (the why is for people, the test ignores it). Lines starting with # are skipped.
 # expect is what DR.Careful(line, "public") answers for a driver open in Orgrimmar with watch public chat on:
 #   ignore = not a buyer (nothing logged or listed, no reply)   lead = waits as a clickable lead   invite = a clear request
-# To add a row: when a real line fooled Wuber and you have fixed it, add it here with the answer it should give.
+# To add a row: when a real line fooled Rideshard and you have fixed it, add it here with the answer it should give.
 # Use the neutral names the tests use (Orgrimmar, Undercity), never a real player or character name.
 # Not the chat gauntlet (tests/fixtures/gauntlet): that is a big generated sample; this is the short kept list.
 ignore	Port Orgrimmar	the bare place name in Trade (an example the author gave)

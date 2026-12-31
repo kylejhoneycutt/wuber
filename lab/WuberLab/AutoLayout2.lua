@@ -355,44 +355,44 @@ do
 		return type(E) == "table" and type(E.HomeCard) == "function" and type(E.ShopDraw) == "function"
 	end
 	for _, v in ipairs({
-		{ "eats_card_one", "Wuber Eats card: one Mage delivering", { mages = 1 } },
-		{ "eats_card_list", "Wuber Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true } },
-		{ "eats_card_sheet", "Wuber Eats order sheet: water and food, the cap and the promise",
+		{ "eats_card_one", "Rideshard Eats card: one Mage delivering", { mages = 1 } },
+		{ "eats_card_list", "Rideshard Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true } },
+		{ "eats_card_sheet", "Rideshard Eats order sheet: water and food, the cap and the promise",
 			{ mages = 2, open = true, mage = MAGES[1].key, water = 4, food = 2 } },
-		{ "eats_card_ranks", "Wuber Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
+		{ "eats_card_ranks", "Rideshard Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
 			{ mages = 2, open = true, mage = MAGES[1].key, water = 2, food = 1, level = 37 } },
-		{ "eats_card_260", "Wuber Eats order sheet: 2.6.0 Mage with the hasn't-said note",
+		{ "eats_card_260", "Rideshard Eats order sheet: 2.6.0 Mage with the hasn't-said note",
 			{ mages = 2, open = true, mage = MAGES[2].key, water = 1, food = 0, level = 37 } },
-		{ "eats_card_lower", "Wuber Eats order sheet: lower-level Mage with This Mage's best",
+		{ "eats_card_lower", "Rideshard Eats order sheet: lower-level Mage with This Mage's best",
 			{ mages = 3, open = true, mage = MAGES[3].key, water = 1, food = 0, level = 60 } },
-		{ "eats_card_status", "Wuber Eats card with an accepted order: the status, what was ordered, Cancel",
+		{ "eats_card_status", "Rideshard Eats card with an accepted order: the status, what was ordered, Cancel",
 			{ mages = 1, order = { id = "demo1", state = "accepted", mageName = MAGES[1].name, mage = MAGES[1].key,
 				rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } } },
-		{ "eats_card_inn_wait", "Wuber Eats card accepted order: buyer not resting, faster-delivery Inn hint",
+		{ "eats_card_inn_wait", "Rideshard Eats card accepted order: buyer not resting, faster-delivery Inn hint",
 			{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 				rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } } },
-		{ "eats_card_inn_at", "Wuber Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
+		{ "eats_card_inn_at", "Rideshard Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
 			{ mages = 1, resting = true, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 				rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } } },
-		{ "eats_card_inn_flight", "Wuber Eats card accepted order: Mage flying with scroll, wait at an Inn",
+		{ "eats_card_inn_flight", "Rideshard Eats card accepted order: Mage flying with scroll, wait at an Inn",
 			{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = "landing", mageName = MAGES[1].name, mage = MAGES[1].key,
 				rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } } },
-		{ "eats_console", "Wuber Eats Mage console: You can make and mixed ranks in bags",
+		{ "eats_console", "Rideshard Eats Mage console: You can make and mixed ranks in bags",
 			{ mages = 0, console = true } },
-		{ "eats_offer", "Wuber Eats Mage offer: buyer level, conjure hints, Accept and Decline",
+		{ "eats_offer", "Rideshard Eats Mage offer: buyer level, conjure hints, Accept and Decline",
 			{ mages = 0, console = true, offer = true } },
-		{ "eats_offer_inn_at", "Wuber Eats Mage console accepted offer: buyer resting and in group",
+		{ "eats_offer_inn_at", "Rideshard Eats Mage console accepted offer: buyer resting and in group",
 			{ mages = 0, console = true, offerInn = true, buyerResting = true, inGroup = true } },
-		{ "eats_offer_inn_wait", "Wuber Eats Mage console accepted offer: buyer not resting, Ask button shown",
+		{ "eats_offer_inn_wait", "Rideshard Eats Mage console accepted offer: buyer not resting, Ask button shown",
 			{ mages = 0, console = true, offerInn = true, buyerResting = false, inGroup = false } },
-		{ "eats_find", "Wuber Eats Mage console, accepted order: where the buyer is, Invite and Target",
+		{ "eats_find", "Rideshard Eats Mage console, accepted order: where the buyer is, Invite and Target",
 			{ mages = 0, console = true, find = true } },
-		{ "eats_more", "Wuber Eats Mage console with More open: You can make, the cap line, the invite setting",
+		{ "eats_more", "Rideshard Eats Mage console with More open: You can make, the cap line, the invite setting",
 			{ mages = 0, console = true, more = true } },
 	}) do
 		local o = v[3]
 		screen({ id = v[1], side = "rider", title = v[2],
-			need = gate("Wuber Eats card (UI.Eats.Card)", haveEats),
+			need = gate("Rideshard Eats card (UI.Eats.Card)", haveEats),
 			run = function(w)
 				local Eats = w.Eats
 				undo(function(W) putAway(W) end)
@@ -477,7 +477,7 @@ do
 					end
 					local inner = (Kit and tonumber(Kit.INNER) or 320) - 28
 					local con = Eats.Console(holder, inner)
-					if not (con and con:IsShown()) then return "the Wuber Eats console did not show" end
+					if not (con and con:IsShown()) then return "the Rideshard Eats console did not show" end
 					shownCon = con
 					con.moreOpen = o.more and true or nil -- (2.9.2: eats_more opens More)
 					if o.more then Eats.RefreshConsole() end
@@ -486,7 +486,7 @@ do
 					return true
 				end
 				local card = Eats.HomeCard(holder, Kit and tonumber(Kit.INNER) or 320)
-				if not (card and card:IsShown()) then return "the Wuber Eats card did not show" end
+				if not (card and card:IsShown()) then return "the Rideshard Eats card did not show" end
 				shown = card
 				card:ClearAllPoints()
 				card:SetPoint("TOP", holder, "TOP", 0, 0)
@@ -503,14 +503,14 @@ do
 			hide = function() putAway(L.W()) end })
 	end
 	for _, v in ipairs({
-		{ "home_eats_off", "Rider home, nobody online, Wuber Eats off: nothing of it here", { state = "off" } },
-		{ "home_eats_unavail", "Rider home, nobody online, Wuber Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" } },
+		{ "home_eats_off", "Rider home, nobody online, Rideshard Eats off: nothing of it here", { state = "off" } },
+		{ "home_eats_unavail", "Rider home, nobody online, Rideshard Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" } },
 		{ "home_eats_mage", "Rider home, nobody online, a Mage delivering: nothing of it here", { state = "on", mage = true, mages = { MAGES[1] } } },
 		{ "home_eats_on", "Rider home, nobody online, a Mage heard: nothing of it here", { state = "on", mage = false, mages = { MAGES[1] } } },
 	}) do
 		local id, o = v[1], v[3]
 		screen({ id = id, side = "rider", unfold = true, declares = KIT.NO_UNFOLD, title = v[2],
-			need = gate("Wuber Eats card (W.Eats, the tour's home_empty)", function(W)
+			need = gate("Rideshard Eats card (W.Eats, the tour's home_empty)", function(W)
 				return type(W.Eats) == "table" and haveTour("home_empty")
 			end),
 			run = function(w, view)
@@ -541,7 +541,7 @@ do
 	local homeHide = hookIf("home", "hide")
 	screen({ id = "home_eats_order", side = "rider", -- (3.0.0: the Eats tab is one pane wide)
 		title = "The Eats tab, drivers open: the order screen",
-		need = gate("Wuber Eats order screen (W.Eats.OpenOrder, the tour's home)", function(W)
+		need = gate("Rideshard Eats order screen (W.Eats.OpenOrder, the tour's home)", function(W)
 			return haveEats(W) and type(W.Eats.OpenOrder) == "function" and haveTour("home")
 		end),
 		run = function(w, view)
@@ -563,7 +563,7 @@ do
 			if w.UI.RefreshNow then w.UI.RefreshNow() end
 			local page = w.Mod("UI.Eats.Card").page -- (3.0.0: the Eats tab)
 			local card = page and page:IsOpen() and page.frame
-			if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Wuber Eats order screen is not on its page" end
+			if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Rideshard Eats order screen is not on its page" end
 			shown = card
 			return true
 		end,
@@ -602,14 +602,14 @@ do
 		local v = type(w.Driver.ui) == "table" and w.Driver.ui.console
 		local tip = type(v) == "table" and v.closeTip
 		if not (tip and tip:IsShown()) then return "the console shows no close-window line" end
-		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Wuber."]
+		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Rideshard."]
 			or w.L["You can close this window. The big button stays on screen and keeps hosting."]
 		if tip:GetText() ~= want then return "the close-window line reads: " .. tostring(tip:GetText()) end
 		return true
 	end
 	-- (the layout check adds the second first, so the two end up in this order after console_closed)
 	for _, s in ipairs({
-		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Wuber (keep this window open); a clicker relogs" },
+		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Rideshard (keep this window open); a clicker relogs" },
 		{ "console_close_line", false, "Driver console: open, nobody waiting (you can close this window); clickers offline, whom to log in" } }) do
 		screen({ id = s[1], side = "driver", unfold = true, title = s[3],
 			need = gate("the 2.5.1 Drive lines (Drive.CrewParkedLine, the tour's console_closed)", function(W) return haveLines(W) and haveTour("console_closed") end),
@@ -1075,8 +1075,8 @@ do
 		return Rows and haveTour("settings")
 	end
 	screen({ id = "settings_sending", side = "settings", unfold = true,
-		title = "Settings: Riding, the row \"What Wuber sends\" (found by the search, opened)",
-		need = gate("the \"What Wuber sends\" row (UI.Settings.Rows.sendingRow)", function(W)
+		title = "Settings: Riding, the row \"What Rideshard sends\" (found by the search, opened)",
+		need = gate("the \"What Rideshard sends\" row (UI.Settings.Rows.sendingRow)", function(W)
 			local Rows = mod(W, "UI.Settings.Rows")
 			return haveRows(W) and type(Rows.sendingRow) == "function"
 		end),
@@ -1088,7 +1088,7 @@ do
 			local Find, Panel = mod(w, "UI.Settings.Find"), mod(w, "UI.Settings.Panel")
 			if not (Find and Panel) then return "no Settings search" end
 			local hit
-			for _, m in ipairs(Find.match("what wuber sends")) do if m.label == "What Wuber sends" then hit = m end end
+			for _, m in ipairs(Find.match("what wuber sends")) do if m.label == "What Rideshard sends" then hit = m end end
 			if not hit then return "the search does not find the row" end
 			Panel.openResult(hit)
 			local st = w.UI.settings
@@ -1779,7 +1779,7 @@ do
 end
 
 ---------------------------------------------------------------------------
--- tests/layout/d4_d_screens.lua: Wuber's own tooltip, the frame WuberTip (tip_edge, tip_long, tip_whole, tip_chip)
+-- tests/layout/d4_d_screens.lua: Wuber's own tooltip, the frame RideshardTip (tip_edge, tip_long, tip_whole, tip_chip)
 ---------------------------------------------------------------------------
 
 do
@@ -1807,13 +1807,13 @@ do
 	end
 	-- the visible controls of the window that have a tip, each with its box in the window's own units
 	local function tipped(w)
-		local win = rawget(_G, "WuberFrame")
+		local win = rawget(_G, "RideshardFrame")
 		local list = {}
 		if type(win) ~= "table" then return list end
 		for _, f in ipairs(children(win, {})) do
 			-- (a control: the window's thin drag edges have a tip too and are no place to show one)
 			if type(f.wuberTip) == "table" and f:IsVisible() and f:GetRight() and f:GetLeft()
-				and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Wuber") ~= "Wuber" then
+				and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Rideshard") ~= "Rideshard" then
 				list[#list + 1] = f
 			end
 		end
@@ -1829,8 +1829,8 @@ do
 	end
 	local function haveTip(W) return type(W.Theme) == "table" and type(W.Theme.TipShow) == "function" end
 	screen({ id = "tip_edge", side = "driver", unfold = true,
-		title = "Wuber's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
-		need = gate("Wuber's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
+		title = "Rideshard's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
+		need = gate("Rideshard's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
 		run = function(w) return runOf("row_marks")(w) end,
 		post = function(w)
 			local best
@@ -1840,8 +1840,8 @@ do
 			return show(w, best)
 		end })
 	screen({ id = "tip_long", side = "driver", unfold = true,
-		title = "Wuber's tooltip with many words: it wraps at the card's width and nothing is cut",
-		need = gate("Wuber's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
+		title = "Rideshard's tooltip with many words: it wraps at the card's width and nothing is cut",
+		need = gate("Rideshard's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
 		run = function(w) return runOf("row_marks")(w) end,
 		post = function(w)
 			local best, most = nil, 0
@@ -1857,11 +1857,11 @@ do
 		end })
 	-- (group I2) a driver row whose name is cut: hovering it shows the name whole, first, on the same card
 	screen({ id = "tip_whole", side = "driver", unfold = true,
-		title = "Wuber's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
-		need = gate("Wuber's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
+		title = "Rideshard's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
+		need = gate("Rideshard's own tooltip (Theme.TipShow, the tour's row_marks)", function(W) return haveTip(W) and haveTour("row_marks") end),
 		run = function(w) return runOf("row_marks")(w) end,
 		post = function(w)
-			local win = rawget(_G, "WuberFrame")
+			local win = rawget(_G, "RideshardFrame")
 			if type(win) ~= "table" then return "no window" end
 			local D = w.Driver
 			if type(D) ~= "table" or type(D.PaintRow) ~= "function" or type(D.Row) ~= "function" then return "no driver rows" end
@@ -1913,7 +1913,7 @@ do
 	local edit = tourScreen("messages_edit")
 	screen({ id = "tip_chip", side = edit and edit.side or "driver", unfold = true,
 		title = "A message chip's tooltip: beside the chip, covering no chip of the rows below",
-		need = gate("Wuber's own tooltip (Theme.TipShow, the tour's messages_edit)", function(W) return haveTip(W) and haveTour("messages_edit") end),
+		need = gate("Rideshard's own tooltip (Theme.TipShow, the tour's messages_edit)", function(W) return haveTip(W) and haveTour("messages_edit") end),
 		run = function(w) return runOf("messages_edit")(w) end,
 		post = function(w)
 			-- the chip tip's last words in the client's own language (English: ".\nClick to put it where the cursor is.")
@@ -2124,7 +2124,7 @@ do
 		{ "reach_fight", "Driver console: the Can riders see you? row, joins after the fight", { combat = true, joinedLive = false, echoLive = false }, false },
 		{ "reach_pending", "Driver console: the Can riders see you? row, rejoining", { pending = true, joinedLive = false, echoLive = false, age = 20 }, false },
 		{ "reach_type", "Driver console: the Can riders see you? row, others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, false },
-		{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, false },
+		{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Rideshard heard", { othersLive = NONE, others = NONE }, false },
 		{ "reach_joining", "Driver console: the Can riders see you? row, just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, false },
 		{ "reach_echo", "Driver console: the Can riders see you? row, my messages do not come back", { echoLive = false, doubt = true, echoOn = NONE, othersLive = NONE }, false },
 		{ "reach_mark_ok", "Driver console, three riders: the Can riders see you? mark in the header, all green", { }, false, true },
@@ -2136,7 +2136,7 @@ do
 		{ "reach_sheet_crew", "Driver console, the Can riders see you? sheet over it: not listed: crew not complete", { listed = false, crew = true, seats = NONE }, true },
 		{ "reach_sheet_rest", "Driver console, the Can riders see you? sheet over it: the channel is resting", { resting = true, restLeft = 40, joinedLive = false, echoLive = false }, true },
 		{ "reach_sheet_type", "Driver console, the Can riders see you? sheet over it: others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, true },
-		{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, true },
+		{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Rideshard heard", { othersLive = NONE, others = NONE }, true },
 		{ "reach_sheet_joining", "Driver console, the Can riders see you? sheet over it: just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, true },
 	}) do
 		screen({ id = sc[1], side = "driver", unfold = false, title = sc[2],
@@ -2618,7 +2618,7 @@ end
 do
 	local wait, maxWait = timing("float_summon")
 	local function shut()
-		local f = _G.WuberNames
+		local f = _G.RideshardNames
 		if type(f) == "table" then f:Hide() end
 	end
 	local function floatNames(id, kind, title)
@@ -2638,7 +2638,7 @@ do
 				w.Drive.Button.Place() -- (the window has only just gone: the big button takes its own place first, as it has long done when a driver clicks)
 				w.Driver.UpdateMini()
 				w.Driver.ShowNames(kind, "mini")
-				local f = _G.WuberNames
+				local f = _G.RideshardNames
 				return type(f) == "table" and f:IsShown() and true or "the list of names is not open"
 			end,
 			afterShot = shut,
@@ -2753,7 +2753,7 @@ do
 				mm:Hide()
 				w._vigRestoreMinimap = mm
 			end
-			for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberInFlight", "WuberCrewOffer", "WuberBell" }) do
+			for _, name in ipairs({ "RideshardDriveButton", "RideshardDriveMini", "RideshardDriveFrame", "WuberInFlight", "RideshardCrewOffer", "RideshardBell" }) do
 				local f = _G[name]
 				if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 			end
@@ -2894,11 +2894,11 @@ do
 		return true
 	end
 	for _, sc in ipairs({
-		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "confirm_vig_wh", theme = "arcane_plasma", cb = false, confirm = true, title = "Confirm card (Arcane Plasma): VIG gold driver header with WUBER HOUR banner and Favourite heart" },
+		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + RIDESHARD HOUR row, and normal row" },
+		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + RIDESHARD HOUR row, and normal row" },
+		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + RIDESHARD HOUR row, and normal row" },
+		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + RIDESHARD HOUR row, and normal row" },
+		{ id = "confirm_vig_wh", theme = "arcane_plasma", cb = false, confirm = true, title = "Confirm card (Arcane Plasma): VIG gold driver header with RIDESHARD HOUR banner and Favourite heart" },
 	}) do
 		screen({ id = sc.id, side = "rider",
 			title = sc.title,
@@ -2912,7 +2912,7 @@ do
 end
 
 -- (2.8.2) tests/layout/baller_screens.lua: BALLER MODE's Gold Aviator Shades (baller_stack, tip_baller_shades)
--- Nothing is sent: the shades are marked on your own key only (W.BallerMark keeps your own key out of WuberDB), and each
+-- Nothing is sent: the shades are marked on your own key only (W.BallerMark keeps your own key out of RideshardDB), and each
 -- row's undo puts back what it changed (your own shades as they were, the emblem preview, the Silver Badge's tip).
 do
 	local function myKey(w)
@@ -3289,7 +3289,7 @@ screen({ id = "settings_helper_outdated", side = "settings", only = "unfolded", 
 		if r ~= true then return r end
 		local P = mod(w, "UI.Settings.Panel")
 		if type(L.PhotoOpenSetting) == "function" and P then
-			L.PhotoOpenSetting(w.UI, P, "List me in Wuber's starter list")
+			L.PhotoOpenSetting(w.UI, P, "List me in Rideshard's starter list")
 			local st = w.UI and w.UI.settings
 			if type(st) == "table" and type(st.scroll) == "number" and st.content and st.clip then
 				local y = math.min(st.scrollMax or st.scroll, st.scroll + 45)
@@ -3897,7 +3897,7 @@ screen({ id = "shift_goal_reached", side = "driver",
 	end })
 
 ---------------------------------------------------------------------------
--- tests/layout/improve_screens.lua: /wuber improve copy sheet (improve_sheet)
+-- tests/layout/improve_screens.lua: /rideshard improve copy sheet (improve_sheet)
 ---------------------------------------------------------------------------
 
 do
@@ -3912,7 +3912,7 @@ do
 		hadOops, savedOops = nil, nil
 	end
 	screen({ id = "improve_sheet", side = "settings", unfold = true,
-		title = "Requests Wuber was unsure about copy sheet over Help",
+		title = "Requests Rideshard was unsure about copy sheet over Help",
 		need = gate("UI.Bug.OpenImprove and the tour's help_bug", function(W)
 			return type(W.UI) == "table" and type(W.UI.Bug) == "table" and type(W.UI.Bug.OpenImprove) == "function" and haveTour("help_bug")
 		end),
@@ -3946,7 +3946,7 @@ do
 end
 
 ---------------------------------------------------------------------------
--- tests/layout/improve_screens.lua: /wuber netreport copy sheet (netreport_sheet)
+-- tests/layout/improve_screens.lua: /rideshard netreport copy sheet (netreport_sheet)
 ---------------------------------------------------------------------------
 
 do
@@ -4021,7 +4021,7 @@ do
 		if w.UI and w.UI.state then
 			if w.UI.state.win and w.UI.state.win.Hide then w.UI.state.win:Hide() end
 		end
-		for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberInFlight", "WuberCrewOffer", "WuberBell" }) do
+		for _, name in ipairs({ "RideshardDriveButton", "RideshardDriveMini", "RideshardDriveFrame", "WuberInFlight", "RideshardCrewOffer", "RideshardBell" }) do
 			local f = rawget(_G, name)
 			if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 		end
@@ -4058,9 +4058,9 @@ do
 		end,
 		post = function(w)
 			stubLooking(w, LONG_PLACES, false)
-			local mm = (w.UI and w.UI.state and w.UI.state.minimap) or rawget(_G, "WuberMinimapButton")
+			local mm = (w.UI and w.UI.state and w.UI.state.minimap) or rawget(_G, "RideshardMinimapButton")
 			local enter = mm and mm.GetScript and mm:GetScript("OnEnter")
-			if not enter then return "WuberMinimapButton has no OnEnter" end
+			if not enter then return "RideshardMinimapButton has no OnEnter" end
 			hoveredMm = mm
 			enter(mm)
 			if w.Theme and w.Theme.TipOwner and w.Theme.TipOwner() ~= mm then return "minimap hover tip did not show" end
@@ -4113,7 +4113,7 @@ do
 			})
 			w.UI.Toast = sunk
 			if not okT or type(t) ~= "table" then return "the See how toast did not show" end
-			t.tip = w.L["Click to open Wuber."]
+			t.tip = w.L["Click to open Rideshard."]
 			up[#up + 1] = t
 			return true
 		end,
@@ -4379,7 +4379,7 @@ do
 			if type(L.PhotoOpenSetting) ~= "function" then return "no L.PhotoOpenSetting" end
 			r = L.PhotoOpenSetting(w.UI, mod(w, "UI.Settings.Panel"), w.L["What riders see about you"])
 			if r ~= true then return r end
-			local line = w.L["While you are open with \"Guild rides on the house\" on, every Wuber user on your realm and faction can also see that guildies who book you with Wuber ride free."]
+			local line = w.L["While you are open with \"Guild rides on the house\" on, every Rideshard user on your realm and faction can also see that guildies who book you with Rideshard ride free."]
 			if not saidInTip(w, line) then return "the guild line is not in the row's tooltip" end
 			return true
 		end })
@@ -4500,7 +4500,7 @@ do
 		return type(W.ShowName) == "function" and type(W.streamAlias) == "table"
 			and haveTour("home") and haveTour("confirm") and haveTour("customers")
 	end
-	-- the setting and the numbers put back by L.PhotoReset (WuberDB is the same text afterwards)
+	-- the setting and the numbers put back by L.PhotoReset (RideshardDB is the same text afterwards)
 	local function dressed(base)
 		return function(w)
 			local prev = w.db.streamHide
@@ -4539,23 +4539,23 @@ end
 ---------------------------------------------------------------------------
 
 do
-	local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
-	local KEPT = "Wuber isn't on its channel. It keeps trying; whispers still work."
+	local FULL = "Too many chat channels for Rideshard. Leave one: type /leave and its number."
+	local KEPT = "Rideshard isn't on its channel. It keeps trying; whispers still work."
 	local function baseOf(id)
 		for _, set in ipairs({ L.PHOTO_SCREENS, L.AUTO_SCREENS }) do
 			for _, s in ipairs(set or {}) do if s.id == id then return s end end
 		end
 	end
 	for _, sc in ipairs({
-		{ "where_channel_full", "where_to_empty", "rider", "Simple Home Where to?: too many chat channels for Wuber's own", FULL },
-		{ "where_channel_kept", "where_to_three", "rider", "Simple Home Where to? with drivers open: kept off Wuber's channel", KEPT },
-		{ "home_channel_full", "home", "rider", "Rider home, the drivers' list: too many chat channels for Wuber's own", FULL },
-		{ "home_channel_empty", "home_empty", "rider", "Rider home, nobody online: kept off Wuber's channel", KEPT },
-		{ "console_channel_full", "console_open", "driver", "Driver console, open: too many chat channels for Wuber's own", FULL },
-		{ "console_channel_kept", "console_closed", "driver", "Driver console, closed: kept off Wuber's channel", KEPT },
+		{ "where_channel_full", "where_to_empty", "rider", "Simple Home Where to?: too many chat channels for Rideshard's own", FULL },
+		{ "where_channel_kept", "where_to_three", "rider", "Simple Home Where to? with drivers open: kept off Rideshard's channel", KEPT },
+		{ "home_channel_full", "home", "rider", "Rider home, the drivers' list: too many chat channels for Rideshard's own", FULL },
+		{ "home_channel_empty", "home_empty", "rider", "Rider home, nobody online: kept off Rideshard's channel", KEPT },
+		{ "console_channel_full", "console_open", "driver", "Driver console, open: too many chat channels for Rideshard's own", FULL },
+		{ "console_channel_kept", "console_closed", "driver", "Driver console, closed: kept off Rideshard's channel", KEPT },
 	}) do
 		screen({ id = sc[1], side = sc[3], unfold = false, title = sc[4],
-			need = gate("the line while Wuber is off its own channel (W.ChannelNote)", function(W)
+			need = gate("the line while Rideshard is off its own channel (W.ChannelNote)", function(W)
 				local b = baseOf(sc[2])
 				return type(W.ChannelNote) == "function" and b ~= nil and (type(b.need) ~= "function" or b.need(W) == true)
 			end),
@@ -5071,7 +5071,7 @@ do
 			for _, m in ipairs(w.Drive.Crew() or {}) do
 				if not m.me and m.app ~= false and m.here ~= false and not who then who = m.key end
 			end
-			if not who then return "nobody in the crew has Wuber" end
+			if not who then return "nobody in the crew has Rideshard" end
 			if shotStub(w.Drive, "Unlinked", function(k) return k == who end) == false then return "no shot stub (L.PhotoKit)" end
 			shotStub(w.Drive, "IsCaptain", function() return true end)
 			shotStub(w.Drive, "NoWord", function(k) return k == who and state == "noapp" end)
@@ -5094,13 +5094,13 @@ do
 	end, "Add anyway")
 
 	local function hideOffer()
-		local f = rawget(_G, "WuberCrewOffer")
+		local f = rawget(_G, "RideshardCrewOffer")
 		if type(f) == "table" and type(f.Hide) == "function" then f.from = nil f:Hide() end
 	end
 	local function clear(w) -- the card alone: no window, no big button under it
 		if w.UI.IsShown and w.UI.IsShown() then w.UI.Toggle(false) end
 		for _, f in ipairs({ w.UI.state.win or false, w.UI.state.phone or false }) do if f then f:Hide() end end
-		for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberInFlight", "WuberNewsCard", "WuberBell" }) do
+		for _, name in ipairs({ "RideshardDriveButton", "RideshardDriveMini", "RideshardDriveFrame", "WuberInFlight", "WuberNewsCard", "RideshardBell" }) do
 			local f = rawget(_G, name)
 			if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 		end

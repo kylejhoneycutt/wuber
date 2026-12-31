@@ -2,7 +2,7 @@
 -- once for every small fix, because quick-check always started from the merge base).
 --   * tools/pr-checks.sh: a PASS on a committed tree is kept in tests/out/pr-checks-pass.txt; the next fast gate on the same branch
 --     runs quick-check --since that head and the languages pass only when words changed after it; the last line shows the run time
---   * tools/quick-select.lua and tools/quick-check.sh: Wuber/Locales/*.lua picks the locale and text fit tests, not every test the
+--   * tools/quick-select.lua and tools/quick-check.sh: Rideshard/Locales/*.lua picks the locale and text fit tests, not every test the
 --     coverage map saw loading it; the file that ran in the most tests is named
 -- The pr-checks cases run it on a throwaway git tree with a fake Lua and a fake quick-check that log their arguments.
 local T = ...
@@ -12,7 +12,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wuber-prsince-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/rideshard-prsince-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -31,7 +31,7 @@ local function put(path, text)
 	f:close()
 	if path:match("%.sh$") then sh('chmod +x "' .. path .. '"') end
 end
-local function newdir(tag) return tmpbase() .. "/wuber-prsince-" .. tag .. "-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq end
+local function newdir(tag) return tmpbase() .. "/rideshard-prsince-" .. tag .. "-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq end
 local function git(d, cmd) return (sh('cd "' .. d .. '" && git -c user.name=t -c user.email=t@t ' .. cmd):gsub("%s+$", "")) end
 local function commit(d, msg) git(d, "add -A") git(d, 'commit -qm "' .. msg .. '"') end
 local function head(d) return git(d, "rev-parse HEAD") end
@@ -39,8 +39,8 @@ local function head(d) return git(d, "rev-parse HEAD") end
 local function tree()
 	local d = newdir("gate")
 	sh('mkdir -p "' .. d .. '/tools" && cd "' .. ROOT .. '/tools" && cp pr-checks.sh pr-scope.lua cpu-friendly.sh below-normal.py text-scope.sh "' .. d .. '/tools/"')
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
-	put(d .. "/Wuber/Core/Net.lua", "return 1\n")
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
+	put(d .. "/Rideshard/Core/Net.lua", "return 1\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true,\n\tfixtures = true }\n")
 	put(d .. "/tools/quick-check.sh", '#!/bin/bash\necho "$*" >> quick.txt\nif [ -n "$FAKE_PICKED" ]; then echo "picked: $FAKE_PICKED"; fi\n'
@@ -62,8 +62,8 @@ local function checks(d, args, env)
 end
 local function read(d, f) return (sh('cat "' .. d .. '/' .. f .. '" 2>/dev/null'):gsub("%s+$", "")) end
 local function sinceOf(d) return read(d, "quick.txt"):match("%-%-since (%S+)") end
-local function words(d, s) put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "' .. s .. '"\n') commit(d, "words") end
-local function code(d, n) put(d .. "/Wuber/Core/Net.lua", "return " .. n .. "\n") commit(d, "code " .. n) end
+local function words(d, s) put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "' .. s .. '"\n') commit(d, "words") end
+local function code(d, n) put(d .. "/Rideshard/Core/Net.lua", "return " .. n .. "\n") commit(d, "code " .. n) end
 
 -- guard: infra, failed before because every run diffed against the merge base and ran the languages pass again
 T.test("pr-checks: after a PASS the next run on the branch checks only what changed since it", function()
@@ -100,7 +100,7 @@ T.test("pr-checks: a failed run, uncommitted work, another branch, a rewritten h
 	local out = checks(d, nil, "FAKE_QUICK_FAIL=1")
 	ok(out:find("=> FAIL", 1, true), out)
 	eq(read(d, "tests/out/pr-checks-pass.txt"), "", "a FAIL is not remembered")
-	put(d .. "/Wuber/Core/Net.lua", "return 3\n")
+	put(d .. "/Rideshard/Core/Net.lua", "return 3\n")
 	out = checks(d)
 	ok(out:find("not remembered", 1, true), out)
 	eq(read(d, "tests/out/pr-checks-pass.txt"), "", "uncommitted work is not remembered")
@@ -123,7 +123,7 @@ T.test("pr-checks: a failed run, uncommitted work, another branch, a rewritten h
 	eq(sinceOf(d), base, "another branch: " .. out)
 	-- the base moved and was merged in
 	git(d, "checkout -q base")
-	put(d .. "/Wuber/Core/Other.lua", "return 1\n")
+	put(d .. "/Rideshard/Core/Other.lua", "return 1\n")
 	commit(d, "base moves")
 	git(d, "checkout -q other")
 	git(d, "merge -q --no-edit base")
@@ -135,13 +135,13 @@ end)
 T.test("pr-checks: the last line shows the run time, and a slow run names the file that picked the tests", function()
 	local d = tree()
 	code(d, 2)
-	local why = "5575 tests picked because of Wuber/Core/Net.lua"
+	local why = "5575 tests picked because of Rideshard/Core/Net.lua"
 	local out = checks(d, nil, 'FAKE_PICKED="' .. why .. '"')
 	ok(out:find("=> PASS in %d+m%d+s\nexit=0"), out)
 	ok(not out:find(why, 1, true), "a quick run does not name a file: " .. out)
 	code(d, 3)
 	out = checks(d, nil, 'WUBER_SLOW_SECS=0 FAKE_PICKED="' .. why .. '"')
-	ok(out:find("=> PASS in %d+m%d+s, 5575 tests picked because of Wuber/Core/Net%.lua\nexit=0"), out)
+	ok(out:find("=> PASS in %d+m%d+s, 5575 tests picked because of Rideshard/Core/Net%.lua\nexit=0"), out)
 end)
 
 -- guard: infra, new mode: the light gate keeps its own memory, so its PASS never lets a fast gate skip the languages pass
@@ -170,12 +170,12 @@ local function qcTree()
 	local d = newdir("qc")
 	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/fixtures" && cd "' .. ROOT .. '/tools" && cp quick-check.sh quick-select.lua tests-for.lua gates.lua "' .. d .. '/tools/"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true,\n\tfixtures = true }\n")
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["a"] = "b"\n')
-	put(d .. "/Wuber/Core/Net.lua", "return 1\n")
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["a"] = "b"\n')
+	put(d .. "/Rideshard/Core/Net.lua", "return 1\n")
 	put(d .. "/tests/locale/words_test.lua", "-- x\n")
 	put(d .. "/tests/localisation/glyph_coverage_test.lua", "-- x\n")
 	put(d .. "/tests/theme/fit_test.lua", "-- x\n")
-	put(d .. "/tests/busyzones/zones_test.lua", "-- reads Wuber/Locales\n")
+	put(d .. "/tests/busyzones/zones_test.lua", "-- reads Rideshard/Locales\n")
 	put(d .. "/tests/core/other_test.lua", "-- x\n")
 	put(d .. "/.gitignore", "tests/out/\nmap.txt\n")
 	put(d .. "/map.txt", "loads every file\tLocales/deDE.lua,Core/Net.lua\nonly loads words\tLocales/deDE.lua\nnet only\tCore/Net.lua\n")
@@ -191,7 +191,7 @@ end
 -- guard: infra, failed before because a locale file picked every test the coverage map saw loading it
 T.test("quick-check: a locale file picks the locale and text fit tests, not the tests the map saw loading it", function()
 	local d = qcTree()
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["a"] = "c"\n')
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["a"] = "c"\n')
 	commit(d, "words")
 	local out = list(d)
 	ok(not out:find("only loads words", 1, true), out)
@@ -201,7 +201,7 @@ T.test("quick-check: a locale file picks the locale and text fit tests, not the 
 		ok(parts:find("," .. p .. ",", 1, true), p .. " not picked: " .. out)
 	end
 	ok(not parts:find("core/other_test", 1, true), out)
-	put(d .. "/Wuber/Core/Net.lua", "return 2\n")
+	put(d .. "/Rideshard/Core/Net.lua", "return 2\n")
 	commit(d, "code")
 	out = list(d)
 	ok(out:find("net only", 1, true), "a code file still picks by the map: " .. out)
@@ -211,7 +211,7 @@ end)
 -- guard: infra, new flag: the light gate runs only the changed files' own tests, never the coverage map's
 T.test("quick-check: --no-map leaves the coverage map's tests out and keeps a changed test file", function()
 	local d = qcTree()
-	put(d .. "/Wuber/Core/Net.lua", "return 2\n")
+	put(d .. "/Rideshard/Core/Net.lua", "return 2\n")
 	put(d .. "/tests/core/other_test.lua", "-- y\n")
 	commit(d, "code")
 	local out = sh('cd "' .. d .. '" && QC_MAP="' .. d .. '/map.txt" QC_CACHE="' .. d .. '/none" WUBER_LUA="' .. REAL_LUA .. '" bash tools/quick-check.sh . --since base --no-surface --no-map --list')
@@ -224,7 +224,7 @@ end)
 T.test("quick-select: names the changed file that ran in the most tests, never a locale file", function()
 	local d = qcTree()
 	sh('mkdir -p "' .. d .. '/out"')
-	local out = sh('cd "' .. ROOT .. '" && "' .. REAL_LUA .. '" tools/quick-select.lua --map="' .. d .. '/map.txt" --out="' .. d .. '/out" Wuber/Locales/deDE.lua Wuber/Core/Net.lua')
-	ok(out:find("picked: 2 tests picked because of Wuber/Core/Net.lua", 1, true), out)
+	local out = sh('cd "' .. ROOT .. '" && "' .. REAL_LUA .. '" tools/quick-select.lua --map="' .. d .. '/map.txt" --out="' .. d .. '/out" Rideshard/Locales/deDE.lua Rideshard/Core/Net.lua')
+	ok(out:find("picked: 2 tests picked because of Rideshard/Core/Net.lua", 1, true), out)
 	ok(out:find("selected 2 tests", 1, true), out)
 end)

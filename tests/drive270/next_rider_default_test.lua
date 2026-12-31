@@ -14,7 +14,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function driver(opts, crew)
 	local w = H.NewWorld({})
 	local list = crew ~= false and { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } } or {}
-	local c = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = {
+	local c = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = {
 		drive = opts and { opts = opts } or nil, chars = { [key(ANA)] = { crew = list, captain = "", wizard = true } } } } })
 	if crew ~= false then
 		for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
@@ -33,7 +33,7 @@ local SAVED = {
 	{ "one at a time and switched off", { oneAtATime = true, takeNextRider = false } },
 }
 
-test("next rider default: whatever an older Wuber saved, the next rider is invited, and riders see an open driver with one ahead", function()
+test("next rider default: whatever an older Rideshard saved, the next rider is invited, and riders see an open driver with one ahead", function()
 	for _, s in ipairs(SAVED) do
 		local w, c, DR = driver(s[2])
 		for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = "Orgrimmar", class = "ROGUE", acceptsInvites = true }) end
@@ -52,12 +52,12 @@ test("next rider default: whatever an older Wuber saved, the next rider is invit
 	end
 end)
 
-test("next rider default: nothing about it is written; what an older Wuber saved stays unread, for the way back to it", function()
+test("next rider default: nothing about it is written; what an older Rideshard saved stays unread, for the way back to it", function()
 	for _, s in ipairs(SAVED) do
 		local w, c = driver(s[2])
 		c = w:reload(c)
 		eq(c.W.Drive.TakesNext(), true, s[1] .. ": after a /reload")
-		local o, was = w:logout(c).Wuber.drive.opts, s[2] or {}
+		local o, was = w:logout(c).Rideshard.drive.opts, s[2] or {}
 		eq(o.takeNextRider, was.takeNextRider, s[1])
 		eq(o.oneAtATime, was.oneAtATime and false, s[1] .. ": One at a time has become Auto, once")
 		T.clean(w)
@@ -88,7 +88,7 @@ end)
 test("next rider default: neither can be set, by a window or a command: nothing is saved and nothing goes to the crew", function()
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = BOB, role = "helper", app = false } },
+		return { Rideshard = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true }, { name = BOB, role = "helper", app = false } },
 			captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA, BEA) })
@@ -105,9 +105,9 @@ test("next rider default: neither can be set, by a window or a command: nothing 
 	for i = sent + 1, #w.addonLog do ok(not w.addonLog[i].text:find("^CFG~"), w.addonLog[i].text) end
 	eq(DR.COMMAND_TOGGLES.oneatatime, nil)
 	local n = #ana.chatLines
-	ana:slash("/wuber drive help")
+	ana:slash("/rideshard drive help")
 	for i = n + 1, #ana.chatLines do ok(not tostring(ana.chatLines[i]):find("oneatatime", 1, true), tostring(ana.chatLines[i])) end
-	ana:slash("/wuber drive oneatatime on")
+	ana:slash("/rideshard drive oneatatime on")
 	w:advance(2)
 	eq(DR.opts().oneAtATime, nil) eq(DR.opts().takeNextRider, nil)
 	eq(DR.TakesNext(), true) eq(bea.W.Drive.TakesNext(), true)

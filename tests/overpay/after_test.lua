@@ -178,7 +178,7 @@ test("overpay after: a second trade once the fare is paid is a gift, not a slip 
 	T.clean(w)
 end)
 
-test("overpay after: a rider without Wuber - the driver's note works alone", function()
+test("overpay after: a rider without Rideshard - the driver's note works alone", function()
 	local w, d, DR = plain({ DAN })
 	trade(w, d, w:player(DAN), 850000)
 	eq(DR.customers[key(DAN)] and DR.customers[key(DAN)].paid, 850000, "control: counted")
@@ -269,7 +269,7 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	local ANA, BEA = "Ana Smith", "Bea Jones"
 	local w = H.NewWorld({})
 	local function member(name, other, captain)
-		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(name)] = {
+		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = { [key(name)] = {
 			crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true } } } } })
 	end
 	local a, b = member(ANA, BEA, ""), member(BEA, ANA, ANA)
@@ -293,8 +293,8 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	T.clean(w)
 end)
 
-test("overpay after: Wuber types, changes and presses nothing", function()
-	local f = assert(io.open(T.dir .. "/../Wuber/UI/Overpay.lua", "rb"))
+test("overpay after: Rideshard types, changes and presses nothing", function()
+	local f = assert(io.open(T.dir .. "/../Rideshard/UI/Overpay.lua", "rb"))
 	local code = f:read("*a"):gsub("%-%-[^\n]*", "")
 	f:close()
 	for _, name in ipairs({ "SetTradeMoney", "AcceptTrade", "CancelTrade", "CloseTrade", "MoneyInputFrame", "SendChatMessage", "%.Send%(" }) do
@@ -335,7 +335,7 @@ test("blocked for not paying: one line in the driver's own chat says who, how mu
 	eq(lines(a, BLOCKED), 1, "never again")
 	T.clean(w)
 end)
-test("blocked for not paying: no line when nobody was blocked by Wuber itself", function()
+test("blocked for not paying: no line when nobody was blocked by Rideshard itself", function()
 	local w, a, DR = unpaid({ autoBlock = false })
 	eq(DR.BlockEntry(key(DAN)), nil, "control: not blocked")
 	eq(lines(a, "blocked now"), 0)

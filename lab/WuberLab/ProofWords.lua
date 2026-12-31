@@ -4,7 +4,7 @@
 -- Five fixed wording promises:
 --   1. a_proof_words_openmap       OpenMap row tooltip no longer claims the map glides to a driver.
 --   2. a_proof_words_drive_gear    Settings opened from the Drive tab gear shows the Driving page.
---   3. a_proof_words_share_notes   /wuber drive sharenotes off turns shareNotes off and says so.
+--   3. a_proof_words_share_notes   /rideshard drive sharenotes off turns shareNotes off and says so.
 --   4. a_proof_words_minimap_pause Minimap tooltip offers Shift-right-click to pause only while open to drive.
 --   5. a_proof_words_crew_own      Crew card offers 'This is my own character' whether sharing notes is on or off (it also says whose settings count).
 --
@@ -192,7 +192,7 @@ screen({
 })
 
 ---------------------------------------------------------------------------
--- 3. /wuber drive sharenotes off says notes stay on this account
+-- 3. /rideshard drive sharenotes off says notes stay on this account
 ---------------------------------------------------------------------------
 
 local capturing = false
@@ -213,7 +213,7 @@ end
 screen({
 	id = "a_proof_words_share_notes",
 	side = "driver",
-	title = "Proof words: /wuber drive sharenotes off turns shareNotes off and says so",
+	title = "Proof words: /rideshard drive sharenotes off turns shareNotes off and says so",
 	need = function(W)
 		return type(W.Drive) == "table" and type(W.Drive.opts) == "function"
 			and type(rawget(_G, "SlashCmdList")) == "table" and type(rawget(_G, "SlashCmdList").WUBER) == "function"
@@ -259,7 +259,7 @@ screen({
 	side = "rider",
 	title = "Proof words: minimap tooltip shows Shift-right-click pause line only while open",
 	need = function(W)
-		return type(W.Drive) == "table" and type(W.Drive.IsOpen) == "function" and type(rawget(_G, "WuberMinimapButton")) == "table"
+		return type(W.Drive) == "table" and type(W.Drive.IsOpen) == "function" and type(rawget(_G, "RideshardMinimapButton")) == "table"
 	end,
 	run = function(W)
 		if inCombat() then return "in combat" end
@@ -268,7 +268,7 @@ screen({
 	end,
 	verify = function(W)
 		if inCombat() then return { result("Minimap pause line", "skip", "in combat") } end
-		local btn = rawget(_G, "WuberMinimapButton")
+		local btn = rawget(_G, "RideshardMinimapButton")
 		local origIsOpen = W.Drive.IsOpen
 
 		W.Drive.IsOpen = function() return false end

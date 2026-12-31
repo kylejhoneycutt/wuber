@@ -140,7 +140,7 @@ local function small(closed)
 		w:advance(2)
 		DR.customers["hal reed"] = { name = "Hal Reed", key = "hal reed", state = "arrived", source = "whisper", at = a.env.GetTime(), order = 1, price = 20000, paid = 0, tries = 0 }
 	end
-	local m = a.env.WuberDriveMini
+	local m = a.env.RideshardDriveMini
 	m.dirty = true
 	W.Driver.UpdateMini()
 	return w, a, W, DR, m
@@ -191,7 +191,7 @@ test("crew card: answered on the page during a fight, it does not come back afte
 		c.W.Drive.pendingOffers["ana smith"] = { from = T.ANA, service = "Orgrimmar", at = c.env.GetTime() }
 		c.W.UI.CrewOffer(T.ANA, "Orgrimmar")
 		w:advance(0.3)
-		local card = c.env.WuberCrewOffer
+		local card = c.env.RideshardCrewOffer
 		ok(card:IsShown(), "setup: the card")
 		w:enterCombat(c)
 		w:advance(1)

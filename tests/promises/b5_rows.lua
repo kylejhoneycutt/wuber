@@ -1,5 +1,5 @@
 -- Bug hunt wave 4 promises for Driver Rows, Crew, and Draw
--- (Wuber/UI/Driver/Rows.lua, Crew.lua, Draw.lua).
+-- (Rideshard/UI/Driver/Rows.lua, Crew.lua, Draw.lua).
 -- Prefix: b5rows.
 return function(Hunt)
 	local FOLDABLE = {
@@ -51,12 +51,12 @@ return function(Hunt)
 		if inCombat(ctx) then ctx:na("in combat") end
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/rideshard")
 			ctx:advance(2.0)
 		end
 		clearOverlays(ctx)
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/rideshard")
 			ctx:advance(2.0)
 		end
 		local ui = kit(ctx)
@@ -86,7 +86,7 @@ return function(Hunt)
 		id = "b5rows.row_describe_stages",
 		area = "Rows",
 		text = "D.Describe describes queued, invited, joined, summoning, waiting, arrived, and paid riders with accurate stage words.",
-		source = "Wuber/UI/Driver/Rows.lua:79-114",
+		source = "Rideshard/UI/Driver/Rows.lua:79-114",
 		kind = "scenario",
 		when = function(sit) return isDriverRole(sit) end,
 		check = function(ctx)
@@ -115,7 +115,7 @@ return function(Hunt)
 		id = "b5rows.row_describe_helper_and_walked",
 		area = "Rows",
 		text = "D.Describe labels a helper row as 'came with <who>?' and a walked-in rider as 'is here (no ride)'.",
-		source = "Wuber/UI/Driver/Rows.lua:82,104",
+		source = "Rideshard/UI/Driver/Rows.lua:82,104",
 		kind = "scenario",
 		when = function(sit) return isDriverRole(sit) end,
 		check = function(ctx)
@@ -136,8 +136,8 @@ return function(Hunt)
 	promise{
 		id = "b5rows.row_tip_contents",
 		area = "Rows",
-		text = "A queue row's tooltip mentions Wuber booking for app riders and lists Click, Ctrl-click, Right-click, and Shift-right-click.",
-		source = "Wuber/UI/Driver/Rows.lua:139-173",
+		text = "A queue row's tooltip mentions Rideshard booking for app riders and lists Click, Ctrl-click, Right-click, and Shift-right-click.",
+		source = "Rideshard/UI/Driver/Rows.lua:139-173",
 		kind = "scenario",
 		when = function(sit) return isDriverRole(sit) end,
 		check = function(ctx)
@@ -145,7 +145,7 @@ return function(Hunt)
 			if not D or not D.RowTip then ctx:cannot("no D.RowTip") end
 			local tip = D.RowTip({ name = "Ada-TestRealm", state = "joined", source = "wuber" })
 			for _, want in ipairs({
-				"Booked through the Wuber app.",
+				"Booked through the Rideshard app.",
 				"Click: summon this one next.",
 				"Ctrl-click: mark as paid.",
 				"Right-click: take off the list.",
@@ -162,8 +162,8 @@ return function(Hunt)
 	promise{
 		id = "b5rows.row_toggle_get_app",
 		area = "Rows",
-		text = "Toggling 'Get Wuber' on a live chat rider queues the whisper for the big button's next click, and toggling again cancels it.",
-		source = "Wuber/UI/Driver/Rows.lua:265-275",
+		text = "Toggling 'Get Rideshard' on a live chat rider queues the whisper for the big button's next click, and toggling again cancels it.",
+		source = "Rideshard/UI/Driver/Rows.lua:265-275",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" and sit.opt_whisperMode ~= "off" end,
 		check = function(ctx)
@@ -177,21 +177,21 @@ return function(Hunt)
 			if not c then ctx:cannot("could not add chat rider") end
 			if c.source == "wuber" or c.wuber then
 				if not had and DR.Do then pcall(DR.Do, "DROP", "Chatrider") end
-				ctx:na("rider already has Wuber")
+				ctx:na("rider already has Rideshard")
 			end
 			local ok1 = D.ToggleGetApp(c)
 			local st1 = DR.GetAppState and DR.GetAppState(c)
 			local ok2 = D.ToggleGetApp(c)
 			local st2 = DR.GetAppState and DR.GetAppState(c)
 			ctx:advance(0.3)
-			local msg2 = hasText(ctx, "\"Get Wuber\" won't be sent", true)
+			local msg2 = hasText(ctx, "\"Get Rideshard\" won't be sent", true)
 			if not had and DR.Do then pcall(DR.Do, "DROP", "Chatrider") end
 			ctx:advance(4.5)
 			if not ok1 or st1 ~= "queued" then
-				ctx:fail("Toggling 'Get Wuber' on did not queue it.", string.format("ok1=%s st1=%s", tostring(ok1), tostring(st1)))
+				ctx:fail("Toggling 'Get Rideshard' on did not queue it.", string.format("ok1=%s st1=%s", tostring(ok1), tostring(st1)))
 			end
 			if not ok2 or st2 == "queued" or not msg2 then
-				ctx:fail("Toggling 'Get Wuber' off did not cancel it and tell the driver.", string.format("ok2=%s st2=%s msg2=%s", tostring(ok2), tostring(st2), tostring(msg2)))
+				ctx:fail("Toggling 'Get Rideshard' off did not cancel it and tell the driver.", string.format("ok2=%s st2=%s msg2=%s", tostring(ok2), tostring(st2), tostring(msg2)))
 			end
 		end,
 	}
@@ -201,7 +201,7 @@ return function(Hunt)
 		id = "b5rows.raid_describe_and_tip",
 		area = "Rows",
 		text = "D.DescribeRaid and D.RaidTip describe waiting, claimed, retry, and fresh raid summon requests accurately.",
-		source = "Wuber/UI/Driver/Rows.lua:317-350",
+		source = "Rideshard/UI/Driver/Rows.lua:317-350",
 		kind = "scenario",
 		when = function(sit) return isDriverRole(sit) end,
 		check = function(ctx)
@@ -227,7 +227,7 @@ return function(Hunt)
 		id = "b5rows.crew_just_you_when_empty",
 		area = "Crew",
 		text = "When a solo Warlock has no other crew members, the Crew screen shows 'Just you' with 'You need two others in your group to click the portal before you can open.'",
-		source = "Wuber/UI/Driver/Crew.lua:305-316",
+		source = "Rideshard/UI/Driver/Crew.lua:305-316",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
@@ -250,7 +250,7 @@ return function(Hunt)
 		id = "b5rows.crew_split_rule_and_slider",
 		area = "Crew",
 		text = "In Advanced mode on the Crew screen, switching Fair split to 'Equal' hides the 'Warlocks' part' slider, and 'By clicks' shows it.",
-		source = "Wuber/UI/Driver/Crew.lua:220-247,346-366",
+		source = "Rideshard/UI/Driver/Crew.lua:220-247,346-366",
 		kind = "scenario",
 		needs = { advanced = "on" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -291,7 +291,7 @@ return function(Hunt)
 		id = "b5rows.crew_run_setup_opens_wizard",
 		area = "Crew",
 		text = "Clicking 'Run the setup again' on the Crew screen opens the crew setup wizard.",
-		source = "Wuber/UI/Driver/Crew.lua:248-251",
+		source = "Rideshard/UI/Driver/Crew.lua:248-251",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
@@ -315,7 +315,7 @@ return function(Hunt)
 		id = "b5rows.crew_leave_requires_two_clicks",
 		area = "Crew",
 		text = "For a crew member, clicking 'Leave this crew' once asks 'Click again to leave' without leaving, and clicking again leaves.",
-		source = "Wuber/UI/Driver/Crew.lua:252-265",
+		source = "Rideshard/UI/Driver/Crew.lua:252-265",
 		kind = "scenario",
 		when = function(sit) return sit.role == "crew" end,
 		check = function(ctx)
@@ -347,7 +347,7 @@ return function(Hunt)
 		id = "b5rows.draw_fuel_info_colours",
 		area = "Draw",
 		text = "D.FuelInfo and D.PaintFuel show amber at or below 2x lowShards and red at or below lowShards.",
-		source = "Wuber/UI/Driver/Draw.lua:88-119",
+		source = "Rideshard/UI/Driver/Draw.lua:88-119",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
@@ -382,7 +382,7 @@ return function(Hunt)
 		id = "b5rows.draw_closed_dims_pause_and_advert",
 		area = "Draw",
 		text = "When the Warlock's Drive console is closed, the Pause and Advertise pills are dimmed (alpha < 1), and when open they are full brightness.",
-		source = "Wuber/UI/Driver/Draw.lua:279-289",
+		source = "Rideshard/UI/Driver/Draw.lua:279-289",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)

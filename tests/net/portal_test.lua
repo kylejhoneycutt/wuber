@@ -313,7 +313,7 @@ test("net.portal: FounderSummon: the founder's own cast; a CONFIRM_SUMMON fills 
 	local r = T.rider(w)
 	eq(d.W.FounderSummon({ own = true }), true, "Anita's own screen")
 	eq(d.W.FounderSummon({ own = true, caster = BOB }), false, "someone else's cast on my screen")
-	eq(r.W.FounderSummon({ own = true }), false, "Wuber is no founder")
+	eq(r.W.FounderSummon({ own = true }), false, "Rideshard is no founder")
 	T.clean(w)
 	-- the game's own summoner, read at CONFIRM_SUMMON
 	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })

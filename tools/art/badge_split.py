@@ -11,8 +11,8 @@ boxes (x, y, w, h in source pixels), so the same box can go to flipbook.py --cro
 
 sheet: takes six flipbook sheets of 10 frames each (flipbook.py --frames 10 --cell 64 --green-key, one per badge, in
 the order of BADGE_IDS) and places their runs at frames 0, 10, 20, 30, 40, 50 (row-major, 8 columns of 64) of a
-512 x 512 sheet: the BADGE_FIRST table in Wuber/FX/Effects.lua. Frames 60 to 63 stay clear.
-Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Wuber/.
+512 x 512 sheet: the BADGE_FIRST table in Rideshard/FX/Effects.lua. Frames 60 to 63 stay clear.
+Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Rideshard/.
 """
 import argparse
 import os

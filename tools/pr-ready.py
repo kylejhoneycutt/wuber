@@ -6,7 +6,7 @@ From a branch in your own git worktree it runs, in order, and stops at the first
   2. the tests: the whole suite in 16 shards (tools/suite-par.sh), or with --quick only the tests for the
      changed files (tools/tests-for.lua --run; it falls back to the whole suite when that says so), and the
      Python test files (test_*.py) the branch changed
-  3. the layout check (tools/layout-check.lua) when a file under Wuber/UI/ changed (--quick: only the shots
+  3. the layout check (tools/layout-check.lua) when a file under Rideshard/UI/ changed (--quick: only the shots
      the changed files draw)
   4. the scrub check of the commit being pushed (every file and file name, read from git, nothing unpacked)
      and of the pull request text, with the public list and, with --private-list <file>, that list too. The
@@ -376,8 +376,8 @@ def main(argv=None, runner=None, out=sys.stdout):
     exists = lambda f: os.path.exists(os.path.join(repo, f))
     present = [f for f in files if exists(f)]
     gone = [f for f in files if not exists(f)]
-    ui = [f for f in files if f.startswith("Wuber/UI/")]
-    say("changed: %d files%s%s" % (len(files), (", %d under Wuber/UI/" % len(ui)) if ui else "",
+    ui = [f for f in files if f.startswith("Rideshard/UI/")]
+    say("changed: %d files%s%s" % (len(files), (", %d under Rideshard/UI/" % len(ui)) if ui else "",
                                     (", %d deleted" % len(gone)) if gone else ""))
 
     lua = find_lua(a.lua)
@@ -403,8 +403,8 @@ def main(argv=None, runner=None, out=sys.stdout):
     # 2 tests
     full = not a.quick
     if a.quick:
-        if any(f.startswith(("Wuber/", "tests/")) for f in gone):
-            say("tests: a Wuber/ or tests/ file was deleted; running the whole suite")
+        if any(f.startswith(("Rideshard/", "tests/")) for f in gone):
+            say("tests: a Rideshard/ or tests/ file was deleted; running the whole suite")
             full = True
         else:
             cmd = [lua, "tools/tests-for.lua", "--run"] + present
@@ -449,7 +449,7 @@ def main(argv=None, runner=None, out=sys.stdout):
             return 1
         results["layout"] = res
     else:
-        skipped["layout"] = "no file under Wuber/UI/ changed"
+        skipped["layout"] = "no file under Rideshard/UI/ changed"
     # 4 scrub: the commit's files and names + the pull request text; rules and public list from the base
     lists_text = "public" + (" + private" if a.private_list else "")
     say("[scrub] commit %s and the pull request text, %s list" % (sha[:10], lists_text))

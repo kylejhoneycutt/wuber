@@ -28,7 +28,7 @@ local function setup(window)
 	local DR = d.W.Drive
 	local key = d.W.Key(T.TESTCHAR)
 	local c = DR.customers[key]
-	ok(c and c.state == "joined", "setup: Wuber is in the group, " .. tostring(c and c.state))
+	ok(c and c.state == "joined", "setup: Rideshard is in the group, " .. tostring(c and c.state))
 	return w, d, DR, key, c, r
 end
 

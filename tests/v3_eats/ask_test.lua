@@ -226,7 +226,7 @@ test("v3 eats ask: a Mage whose answer leaves six seconds after the ask (it wait
 	done(w)
 end)
 
-test("v3 eats ask: the player presses something of Wuber Eats: it asks at once", function()
+test("v3 eats ask: the player presses something of Rideshard Eats: it asks at once", function()
 	local w, b = world(7)
 	b.W.UI.Show("home")
 	w:advance(2.5) -- (the channel is joined)

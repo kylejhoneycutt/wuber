@@ -3,7 +3,7 @@
 one Lua process per check, which takes hours for the whole addon's ~32,000 sites on Windows).
 Same output and same runner patch as instrument.py.
 Usage: python tools/audit/instrument_fast.py <scratch tree> <cand.json> <cand-ok.json>   (WUBER_LUA = Lua 5.1)
-Never run on a real worktree: it rewrites the scratch tree's Wuber/ files and tests/run.lua."""
+Never run on a real worktree: it rewrites the scratch tree's Rideshard/ files and tests/run.lua."""
 import sys, os, json, subprocess
 
 if len(sys.argv) < 4 or sys.argv[1] in ('-h', '--help'):

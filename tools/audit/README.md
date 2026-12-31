@@ -4,7 +4,7 @@ Scripts for finding lines that no test protects. They break one line at a time i
 
 | Script | What it does |
 |---|---|
-| gen_candidates.py | Picks mutation sites in Wuber/ (one per line: flip a comparison, return nil, negate an if, nil a local, drop a statement, swap and/or) and writes cand.json. |
+| gen_candidates.py | Picks mutation sites in Rideshard/ (one per line: flip a comparison, return nil, negate an if, nil a local, drop a statement, swap and/or) and writes cand.json. |
 | instrument.py | Puts a hit marker in front of each site in a scratch tree and patches its tests/run.lua so each test records the sites it ran. It starts one Lua process per parse check. |
 | instrument_fast.py | The same as instrument.py, but with one persistent Lua process for the parse checks. The whole addon (about 32,000 sites) takes 40 s instead of hours. |
 | run_mutants.py | Runs a sample of mutants against every test that ran the line (the first audit). |

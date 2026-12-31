@@ -10,7 +10,7 @@ output frame i (i < K) is a mix of sample i and sample N + i, the weight moving 
 early one. So the step from the last output frame to the first is as small as an ordinary step.
 Needs Python 3, Pillow, numpy; ffmpeg and ffprobe on PATH for clips (png folders need no ffmpeg).
 Writes the sheet as a 32-bit TGA the way tools/make_media.py does, and a report beside it (.json).
-Tool only: it writes nothing into Wuber/.
+Tool only: it writes nothing into Rideshard/.
 """
 import argparse
 import glob
@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import greenkey  # noqa: E402  (the shared green-screen key, tools/art/greenkey.py)
 
 MAX_SHEET = 2048
-ADDON_FPS = 20       # Wuber/FX/Effects.lua FPS: the one shared driver steps flipbooks 20 times a second
+ADDON_FPS = 20       # Rideshard/FX/Effects.lua FPS: the one shared driver steps flipbooks 20 times a second
 ADDON_MAX_LIVE = 12  # Effects.lua MAX_LIVE: flipbooks animating at once; the rest are shown still
 
 

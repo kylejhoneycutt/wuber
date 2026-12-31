@@ -72,11 +72,11 @@ local function solo(driverSide, riderSide, version)
 	end)
 end
 
-test("mixed players: a rider with main's Wuber and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
-test("mixed players: a rider with this tree's Wuber and a driver with main's, one whole paid ride", function() solo("old", "new") end)
+test("mixed players: a rider with main's Rideshard and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
+test("mixed players: a rider with this tree's Rideshard and a driver with main's, one whole paid ride", function() solo("old", "new") end)
 
 -- a test build of this tree says "3.0.0-rc1": main's Wuber must read that as a version it can deal with
-test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's Wuber", function()
+test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's Rideshard", function()
 	solo("new", "old", { old = "own", new = "3.0.0-rc1" })
 	solo("old", "new", { old = "own", new = "3.0.0-rc1" })
 end)
@@ -119,7 +119,7 @@ end
 test("mixed players: two test builds of this tree, one whole paid ride", function() solo("new", "new", RC) end)
 test("mixed players: a cancel and a place with a second driver, between test builds of this tree only", function() cancelAndPlace("new", "new", "new") end)
 test("mixed players: a cancel and a place with a second driver, a test build rides, one of each drives", function() cancelAndPlace("old", "new", "new") end)
-test("mixed players: a cancel and a place with a second driver, main's Wuber rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
+test("mixed players: a cancel and a place with a second driver, main's Rideshard rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
 
 -- a crew of two Warlocks and two clickers, one old and one new of each; the captain is asked, the Warlock at `by` casts
 local function crewRide(sides, riderSide, by)
@@ -141,9 +141,9 @@ local function crewRide(sides, riderSide, by)
 	end)
 end
 
-test("mixed players: a crew led by this tree's Wuber, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
-test("mixed players: a crew led by main's Wuber, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
-test("mixed players: a crew led by main's Wuber casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
+test("mixed players: a crew led by this tree's Rideshard, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
+test("mixed players: a crew led by main's Rideshard, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
+test("mixed players: a crew led by main's Rideshard casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
 
 -- Both Wubers have the board of clickers (kind H; version 3 keeps no tab for it). A main Warlock whose crew is short asks on it, a main player
 -- offers and says they can click. This tree's player beside them hears both, says nothing by itself, sees nothing open or pop up, and still

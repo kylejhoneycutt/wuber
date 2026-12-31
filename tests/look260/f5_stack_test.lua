@@ -1,4 +1,4 @@
--- (2.6.0, text fit group F5: stacks and titles; design 4597 "Migration plan" row 5, plan 3.1) T.Stack (Wuber/Theme/Stack.lua):
+-- (2.6.0, text fit group F5: stacks and titles; design 4597 "Migration plan" row 5, plan 3.1) T.Stack (Rideshard/Theme/Stack.lua):
 -- a column whose items follow each other's real heights, so a title may take two lines and what lies below starts at its
 -- real bottom, and text under a picture hangs from the picture's edge, not from a typed offset that assumed one line.
 -- The sites: Confirm's headline (headExtra, no typed 14), Done's "Thank you for riding" under the crest (no typed -42),
@@ -15,7 +15,7 @@ local function world()
 	return w, r
 end
 
-local function src(rel) return T.readFile(H.ADDONS.Wuber .. "/" .. rel) or "" end
+local function src(rel) return T.readFile(H.ADDONS.Rideshard .. "/" .. rel) or "" end
 
 -- a point's y offset (the stack places every item by one point)
 local function yOf(region)
@@ -24,9 +24,9 @@ local function yOf(region)
 end
 
 test("f5 stack 1: Theme/Stack.lua is in the TOC after the Theme files and gives T.Stack, T.TextHeight, T.LineExtra", function()
-	local toc = src("Wuber.toc")
+	local toc = src("Rideshard.toc")
 	local forms, stack, fx = toc:find("Theme\\Forms%.lua"), toc:find("Theme\\Stack%.lua"), toc:find("FX\\Effects%.lua")
-	ok(stack ~= nil, "Theme\\Stack.lua is listed in Wuber.toc")
+	ok(stack ~= nil, "Theme\\Stack.lua is listed in Rideshard.toc")
 	ok(stack and forms and stack > forms and (not fx or stack < fx), "after Theme\\Forms.lua, before the FX files")
 	local w, r = world()
 	local Th = r.W.Theme

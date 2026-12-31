@@ -49,7 +49,7 @@ local function record()
 	H.ADDONS.WuberRec = REC_DIR
 	local w = T.newWorld()
 	local d = T.driver(w, OTHER, { spot = "Orgrimmar" })
-	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 100000, addons = { "Wuber", "WuberRec" },
+	local c = w:addClient(ROCKS, { spot = "Orgrimmar", class = "MAGE", money = 100000, addons = { "Rideshard", "WuberRec" },
 		allowMissing = not T.HAVE_UI })
 	w:advance(15)
 	c.ns.WuberRec.C.EVENTS = 12
@@ -276,12 +276,12 @@ test("rec: import: facts: every kind is derived from the sample sessions, table-
 	eq(list(ids["reload:pew"].v.a, ","), "false,true")
 	eq(ids["channels:reload"].v.n, 6, "the reload kept the game's five channels and WuberNet")
 	eq(ids["settings:known"].v, true, "a settings snapshot")
-	eq(ids["boot:file"].v.wdb, "table", "Wuber's saved data was there when the recorder's file ran")
+	eq(ids["boot:file"].v.wdb, "table", "Rideshard's saved data was there when the recorder's file ran")
 	eq(ids["api:C_TaxiMap"].v, "t", "the fake has C_TaxiMap, as the real client")
 	eq(ids["build"].v[4], 16001)
 	-- a fresh login (no sample session has one): the channels at PLAYER_LOGIN and the seconds to the first list
 	local login = { why = "boot", boot = { db = "table", wdb = "nil", wuber = "table", li = false }, events = {
-		{ t = 0, e = "ADDON_LOADED", n = 1, a = { "Wuber" } }, { t = 0.2, e = "PLAYER_LOGIN", n = 0, a = {} },
+		{ t = 0, e = "ADDON_LOADED", n = 1, a = { "Rideshard" } }, { t = 0.2, e = "PLAYER_LOGIN", n = 0, a = {} },
 		{ t = 0.2, e = "PLAYER_ENTERING_WORLD", n = 2, a = { true, false } }, { t = 3.2, e = "CHANNEL_UI_UPDATE", n = 0, a = {} } },
 		snaps = { { t = 0.2, id = "channels", why = "PLAYER_LOGIN", d = { n = 0, list = {} } },
 			{ t = 3.2, id = "channels", why = "CHANNEL_UI_UPDATE", d = { n = 5, list = {} } },
@@ -293,7 +293,7 @@ test("rec: import: facts: every kind is derived from the sample sessions, table-
 	eq(lf["channels:login"].first, 3, "the first list 3 s after PLAYER_LOGIN")
 	eq(lf["channels:reload"], nil, "not a reload")
 	eq(lf["settings:known"], false, "no settings snapshot")
-	eq(lf["boot:file"].wdb, "nil", "no saved data of Wuber's yet (a first login)")
+	eq(lf["boot:file"].wdb, "nil", "no saved data of Rideshard's yet (a first login)")
 	eq(lf["screen:ui"].from, "screen", "an older recording (UIParent read as protected): the screen's size")
 	eq(lf["screen:ui"].w, 1365)
 	-- one row adds a kind

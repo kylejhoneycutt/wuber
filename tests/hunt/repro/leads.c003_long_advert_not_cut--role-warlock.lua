@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c003_long_advert_not_cut--role-warlock",
 	promise = "leads.c003_long_advert_not_cut",
 	seed = 407041816,
-	seen = "You save a 200 byte advert (the editor said 200 / 200 and that Wuber adds [Wuber] in front) and the posted line loses its last 8 bytes (200 bytes posted).",
+	seen = "You save a 200 byte advert (the editor said 200 / 200 and that Rideshard adds [Wuber] in front) and the posted line loses its last 8 bytes (200 bytes posted).",
 	situation = { role = "warlock" },
 	text = "A driver's own advert line of 200 bytes (the Messages editor's limit) is posted whole, after the [Wuber] tag.",
 }))

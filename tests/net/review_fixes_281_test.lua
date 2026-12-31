@@ -14,8 +14,8 @@ test("review_fixes_281: #5 windowBox does not mutate settled state.winBox before
 	local DR = W.Drive
 	local B = DR.Button
 	local state = W.Mod("Drive.Cast").state
-	local frame = d.env.WuberFrame
-	ok(frame ~= nil, "WuberFrame exists")
+	local frame = d.env.RideshardFrame
+	ok(frame ~= nil, "RideshardFrame exists")
 	frame:Show()
 	local l, r, bt, tp = 100, 420, 100, 700
 	frame.GetLeft = function() return l end
@@ -30,7 +30,7 @@ test("review_fixes_281: #5 windowBox does not mutate settled state.winBox before
 	local a1, a2, a3, a4 = state.winBox[1], state.winBox[2], state.winBox[3], state.winBox[4]
 	ok(a1 and a2 and a3 and a4, "state.winBox has 4 coordinates")
 
-	-- Move WuberFrame and let a single settleWindow(false) tick run (every 4th 0.25s tick, or while dragging):
+	-- Move RideshardFrame and let a single settleWindow(false) tick run (every 4th 0.25s tick, or while dragging):
 	-- it records state.winSeen and returns false without settling.
 	state.dragging = true
 	l, r, bt, tp = 300, 620, 180, 780

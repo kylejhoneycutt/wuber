@@ -123,7 +123,7 @@ end
 -- --list
 ---------------------------------------------------------------------------
 if o.list then
-	out("Wuber: " .. Hunt.addonInfo())
+	out("Rideshard: " .. Hunt.addonInfo())
 	loadReport()
 	out(("%d dials, %d promises, %d actions"):format(#Hunt.dialOrder, #Hunt.promiseOrder, #Hunt.actionOrder))
 	local byPhase = {}
@@ -770,7 +770,7 @@ if o.shrinkPart then
 	os.exit(0)
 end
 
-out("Wuber: " .. Hunt.addonInfo())
+out("Rideshard: " .. Hunt.addonInfo())
 loadReport()
 
 if o.makeSets then

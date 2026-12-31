@@ -1,5 +1,5 @@
 -- Promises about the driver's demand view, raid view, and floating mini console.
--- New promises for Wuber/UI/Driver/Demand.lua, Raid.lua, and Mini.lua.
+-- New promises for Rideshard/UI/Driver/Demand.lua, Raid.lua, and Mini.lua.
 return function(Hunt)
 	local function canDrive(sit)
 		return (sit.saved == nil or sit.saved == "fresh") and sit.group ~= "raid"
@@ -182,7 +182,7 @@ return function(Hunt)
 		id = "b4demand.folded_line_sorts_and_truncates",
 		area = "DriverDemand",
 		text = "On the folded Drive console, the demand line names the most-wanted place first with +N more, and clicking it opens the What riders want sheet showing at most 5 places.",
-		source = "Wuber/UI/Driver/Demand.lua:44-67,162-196,206-246",
+		source = "Rideshard/UI/Driver/Demand.lua:44-67,162-196,206-246",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -228,7 +228,7 @@ return function(Hunt)
 		id = "b4demand.serve_away_vs_here",
 		area = "DriverDemand",
 		text = "Clicking Serve it for a place where you are not standing keeps you on the demand sheet and tells you to go there, while clicking Serve it for where you stand opens the price and place sheet.",
-		source = "Wuber/UI/Driver/Demand.lua:89-96,108-114,135-154",
+		source = "Rideshard/UI/Driver/Demand.lua:89-96,108-114,135-154",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -268,7 +268,7 @@ return function(Hunt)
 		id = "b4demand.hidden_when_watch_off_or_raid",
 		area = "DriverDemand",
 		text = "Turning Show what riders want off, or switching to raid mode, hides both the folded demand line and the unfolded Wanted nearby card.",
-		source = "Wuber/UI/Driver/Demand.lua:45-48,163-167,283",
+		source = "Rideshard/UI/Driver/Demand.lua:45-48,163-167,283",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -308,7 +308,7 @@ return function(Hunt)
 		id = "b4demand.unfolded_wanted_nearby_card",
 		area = "DriverDemand",
 		text = "On the unfolded Drive console with active bounties, the Wanted nearby card shows each place's rider count, fare range (or single price when low equals high), and newest age.",
-		source = "Wuber/UI/Driver/Demand.lua:71-105,146-154,253-290",
+		source = "Rideshard/UI/Driver/Demand.lua:71-105,146-154,253-290",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -344,7 +344,7 @@ return function(Hunt)
 		id = "b4demand.empty_demand_sheet",
 		area = "DriverDemand",
 		text = "When no bounties are active, the What riders want sheet says Nobody is asking for a place right now and explains that a bounty is a wish, not a payment.",
-		source = "Wuber/UI/Driver/Demand.lua:211-245",
+		source = "Rideshard/UI/Driver/Demand.lua:211-245",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -373,7 +373,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_toggle",
 		area = "DriverRaid",
 		text = "On the folded Raid page, Not here (N) starts collapsed and clicking it opens the list of absent raid members with their zones; clicking it again collapses the list.",
-		source = "Wuber/UI/Driver/Raid.lua:158-174,434-480",
+		source = "Rideshard/UI/Driver/Raid.lua:158-174,434-480",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -408,7 +408,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_plus_button",
 		area = "DriverRaid",
 		text = "On a Not here row, the + button is dimmed and does not queue the raider while raid summons are stopped, and is full brightness and queues them once raid summons are started.",
-		source = "Wuber/UI/Driver/Raid.lua:78-80,104-115",
+		source = "Rideshard/UI/Driver/Raid.lua:78-80,104-115",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -459,7 +459,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_empty_text",
 		area = "DriverRaid",
 		text = "When everyone in your raid is at the summoners' place, expanding Not here (0) says Everyone in your raid is here.",
-		source = "Wuber/UI/Driver/Raid.lua:342-347,466-475",
+		source = "Rideshard/UI/Driver/Raid.lua:342-347,466-475",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -487,7 +487,7 @@ return function(Hunt)
 		id = "b4demand.raid_empty_state_and_tonight",
 		area = "DriverRaid",
 		text = "On the folded Raid page with nobody waiting, the empty card says Raid summons are stopped when stopped and Nobody waiting when started, with Summoned tonight shown below.",
-		source = "Wuber/UI/Driver/Raid.lua:414-429,481-484",
+		source = "Rideshard/UI/Driver/Raid.lua:414-429,481-484",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -519,7 +519,7 @@ return function(Hunt)
 		id = "b4demand.raid_wide_side_pane",
 		area = "DriverRaid",
 		text = "When the Drive console is unfolded in raid mode, the side pane shows Raiders (N), Not here (N), and Summoners, while the folded raid list and cue are hidden.",
-		source = "Wuber/UI/Driver/Raid.lua:322-339,541-637",
+		source = "Rideshard/UI/Driver/Raid.lua:322-339,541-637",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -570,7 +570,7 @@ return function(Hunt)
 		id = "b4demand.mini_shows_when_floating_and_open_close",
 		area = "DriverMini",
 		text = "When the big Drive button floats while closed, the mini console hides Pause and shows Open; clicking Open opens your service and shows both Pause and Stop driving.",
-		source = "Wuber/UI/Driver/Mini.lua:206-243,287-309,405-433",
+		source = "Rideshard/UI/Driver/Mini.lua:206-243,287-309,405-433",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -602,7 +602,7 @@ return function(Hunt)
 		id = "b4demand.mini_pause_toggles_resume",
 		area = "DriverMini",
 		text = "On the floating mini console while open, clicking Pause pauses your service and changes the button to Resume, and clicking Resume resumes it.",
-		source = "Wuber/UI/Driver/Mini.lua:220-229,335,419-420",
+		source = "Rideshard/UI/Driver/Mini.lua:220-229,335,419-420",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -637,8 +637,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4demand.mini_caps_at_four_and_shows_more",
 		area = "DriverMini",
-		text = "With more than 4 riders in your queue, the floating mini console shows at most 4 rider rows and displays +N more in Wuber's Drive tab.",
-		source = "Wuber/UI/Driver/Mini.lua:368-404",
+		text = "With more than 4 riders in your queue, the floating mini console shows at most 4 rider rows and displays +N more in Rideshard's Drive tab.",
+		source = "Rideshard/UI/Driver/Mini.lua:368-404",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -663,7 +663,7 @@ return function(Hunt)
 			if shown > 4 or shown == 0 then
 				ctx:fail("Floating mini console showed " .. shown .. " rows for 6 queued riders.")
 			end
-			local expectedMore = "+" .. (6 - shown) .. " more in Wuber's Drive tab"
+			local expectedMore = "+" .. (6 - shown) .. " more in Rideshard's Drive tab"
 			if not (m.more and m.more:IsShown() and m.more.wuberText == expectedMore) then
 				ctx:fail("Floating mini console did not show '" .. expectedMore .. "' (got '" .. tostring(m.more and m.more.wuberText) .. "').")
 			end
@@ -674,7 +674,7 @@ return function(Hunt)
 		id = "b4demand.drive_summary_reflects_state",
 		area = "DriverMini",
 		text = "UI.DriveSummary returns nil for a rider, Driving: closed when closed with no activity, Driving: Open or Paused when open, and Raid summons: ... in raid mode.",
-		source = "Wuber/UI/Driver/Mini.lua:533-551",
+		source = "Rideshard/UI/Driver/Mini.lua:533-551",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -718,7 +718,7 @@ return function(Hunt)
 		id = "b4demand.crew_offer_yes_no_hide",
 		area = "DriverMini",
 		text = "When a crew offer arrives, clicking No thanks dismisses it without joining, and clicking Hide them dismisses it and adds that player to your hidden list.",
-		source = "Wuber/UI/Driver/Mini.lua:46-110,147-197,491",
+		source = "Rideshard/UI/Driver/Mini.lua:46-110,147-197,491",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,

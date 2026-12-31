@@ -9,7 +9,7 @@
 -- stands in for the whole step line.
 --
 -- The only clicks (X.press: the button's own insecure OnClick, never a secure button), all local to this
--- window and all put back by the tour's WuberDB snapshot at the end:
+-- window and all put back by the tour's RideshardDB snapshot at the end:
 --   Settings > Look and size: Wide pages "Always narrow", "Wide or narrow, per page" Reset, Window position Reset,
 --   Help > Replay; Settings > Driving: the Share notes switch (off, then on again); the setup's "My friends help" card.
 -- Nothing here opens the driver, invites, whispers, advertises, trades, summons or sends a report.
@@ -440,7 +440,7 @@ screen({ id = "a_minimap_tip", side = "rider", title = "The minimap button's too
 		return P.rider(W, "home")
 	end,
 	verify = function()
-		local b = rawget(_G, "WuberMinimapButton")
+		local b = rawget(_G, "RideshardMinimapButton")
 		if type(b) ~= "table" or not (fn(b, "IsVisible") and b:IsVisible()) then return "skip", "the minimap button is switched off" end
 		local text, bad, why = X.tip(b)
 		if not text then return "look", "no tooltip: " .. tostring(why) end
@@ -758,7 +758,7 @@ screen({ id = "a_welcome", side = "driver", title = "Drive's first page for a ch
 		local DR, D = W.Drive, W.Driver
 		local c = fn(W, "Char") and W.Char()
 		if type(c) ~= "table" then return "no character settings" end
-		c.wizard, c.welcomed = false, false -- (WuberDB is put back at the end)
+		c.wizard, c.welcomed = false, false -- (RideshardDB is put back at the end)
 		P.shotStub(DR, "Crew", function() return {} end)
 		if fn(D, "CrewCount") then P.shotStub(D, "CrewCount", function() return 0 end) end
 		P.driveRefresh(W)
@@ -845,7 +845,7 @@ screen({ id = "a_pos_reset", side = "settings", title = "Settings > Look and siz
 		W.db.pos = { "TOPLEFT", "TOPLEFT", 40, -40 } -- (a saved place to forget; the tour puts the real one back at the end)
 		d.pos.ok, d.pos.why = X.press(b)
 		d.pos.forgot = W.db.pos == nil
-		-- the window's own size again (Reset also forgets the size; WuberDB is put back at the end, the look now)
+		-- the window's own size again (Reset also forgets the size; RideshardDB is put back at the end, the look now)
 		if scale ~= nil and W.db.scale ~= scale then
 			W.db.scale = scale
 			if fn(W.UI, "ApplyScale") then pcall(W.UI.ApplyScale) end
@@ -858,7 +858,7 @@ screen({ id = "a_pos_reset", side = "settings", title = "Settings > Look and siz
 		if not d.ok then return "look", "Reset: " .. tostring(d.why) end
 		if not d.forgot then return "look", "the saved place was not forgotten" end
 		if not X.toasted({ "Window back in its usual place", "setting reset.", "settings reset." }, d.toasts) then return "look", 'no toast "Window back in its usual place" or "N settings reset."' end
-		return "pass", "the saved place is forgotten and Wuber says the window is back"
+		return "pass", "the saved place is forgotten and Rideshard says the window is back"
 	end })
 
 -- (2.6.3 11a) Fresh install: emptying saved data in memory, W.InitDB and UI.MaybeCoach show no tip of the guide
@@ -869,11 +869,11 @@ screen({ id = "a_no_first_tips", side = "home", title = "Fresh install: no first
 	end,
 	post = function(W)
 		local d = data()
-		local savedDB, savedWdb = WuberDB, W.db
+		local savedDB, savedWdb = RideshardDB, W.db
 		local ui = type(W.UI) == "table" and W.UI.state or nil
 		local savedTried = ui and ui.coachTried
 		local okRun, err = pcall(function()
-			WuberDB = {}
+			RideshardDB = {}
 			if ui then ui.coachTried = false end
 			W.InitDB()
 			if type(W.UI) == "table" and type(W.UI.MaybeCoach) == "function" then
@@ -885,7 +885,7 @@ screen({ id = "a_no_first_tips", side = "home", title = "Fresh install: no first
 				shown = ui and ui.coach and ui.coach.IsShown and ui.coach:IsShown() or false,
 			}
 		end)
-		WuberDB = savedDB
+		RideshardDB = savedDB
 		W.db = savedWdb
 		if ui then ui.coachTried = savedTried end
 		if not okRun then return tostring(err) end

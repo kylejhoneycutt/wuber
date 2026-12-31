@@ -1,5 +1,5 @@
 -- The second summon costs what the first did. A rider whose ride fell off asks again while the driver's row still says "summoning"
--- (Wuber/Drive/Net.lua, resummon): the new ride must carry the driver's price on both sides, not nothing and not the least fare.
+-- (Rideshard/Drive/Net.lua, resummon): the new ride must carry the driver's price on both sides, not nothing and not the least fare.
 -- The price is 2g here on purpose: at the 50s minimum a lost price looks right.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

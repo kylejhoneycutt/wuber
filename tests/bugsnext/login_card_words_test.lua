@@ -147,7 +147,7 @@ test("login card words (2.9.1): the weekly recap card's main button keeps its wo
 			local w = T.newWorld()
 			local r = T.rider(w, T.TESTCHAR, {
 				spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-				saved = { Wuber = { coach = true, theme = look, glass = 20 } },
+				saved = { Rideshard = { coach = true, theme = look, glass = 20 } },
 			})
 			T.settle(w)
 			-- Stop right after login delay (3s) + 1 frame, BEFORE the 0.16s fade finishes, to prove
@@ -188,7 +188,7 @@ test("login card words (2.9.1): Weekly, tip and guide cards keep readable button
 			local w = T.newWorld({ realm = H.FOUNDER_REALM })
 			local r = T.rider(w, T.TESTCHAR, {
 				spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-				saved = { Wuber = { coach = true, theme = look, glass = 20 } },
+				saved = { Rideshard = { coach = true, theme = look, glass = 20 } },
 			})
 			local W = r.W
 			local Th = W.Theme
@@ -239,7 +239,7 @@ end)
 test("login card words (2.9.1): unlaid-out SheetCard, post-fade RefreshTextUnder (skip on abort), idle watch stability, OnSizeChanged, draw order, and toggles", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Rideshard = { coach = true, theme = "arcane_plasma", glass = 20 } },
 	})
 	local W = r.W
 	local Th = W.Theme
@@ -384,7 +384,7 @@ test("login card words (2.9.1): cold-start WatchFont warms all Inter weights and
 	w2.fontReadyAt = w2.time + 6
 	local warmed = {}
 	local r2 = T.rider(w2, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Rideshard = { coach = true, theme = "arcane_plasma", glass = 20 } },
 		prepare = function(env)
 			local origCF = env.CreateFrame
 			env.CreateFrame = function(...)
@@ -430,7 +430,7 @@ test("login card words (2.9.1): cold-start WatchFont warms all Inter weights and
 	local w3 = T.newWorld()
 	w3.fontReadyAt = w3.time + 5
 	local r3 = T.rider(w3, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Rideshard = { coach = true, theme = "arcane_plasma", glass = 20 } },
 		prepare = function(env)
 			local origCF = env.CreateFrame
 			env.CreateFrame = function(...)
@@ -461,7 +461,7 @@ end)
 test("login card words (2.9.1): T.SetFont GameFontNormal fallback preserves MainButton ink colour without poisoning ownColour", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Rideshard = { coach = true, theme = "arcane_plasma", glass = 20 } },
 	})
 	local W = r.W
 	local Th = W.Theme

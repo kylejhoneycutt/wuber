@@ -1,4 +1,4 @@
--- Tests for Stow.SettingsOpen in Wuber/UI/Stow/Card.lua.
+-- Tests for Stow.SettingsOpen in Rideshard/UI/Stow/Card.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

@@ -14,7 +14,7 @@ local function live(W, name)
 	if owner == "CL" then return W.Clickers and W.Clickers.LIMITS and W.Clickers.LIMITS[key] end
 	if owner == "W" then return W[key] end
 	if owner == "OFFERS" then return W.Drive.OFFERS[key] end
-	if owner == "EATS" then -- (Wuber Eats, 2.6.0) the EATS table of Wuber/Eats/Net.lua
+	if owner == "EATS" then -- (Wuber Eats, 2.6.0) the EATS table of Rideshard/Eats/Net.lua
 		local m = W.Mod("Eats.Net")
 		return type(m) == "table" and type(m.EATS) == "table" and m.EATS[key] or nil
 	end
@@ -66,7 +66,7 @@ test("polestar 19: every number in docs/POLITE-SENDING.md is the live limit", fu
 	-- (Wuber Eats) every limit of the EATS table has its row
 	for _, k in ipairs({ "BEACON_EVERY", "ANSWER_WAIT", "CANCEL_WAIT", "ORDERS_PER_10MIN", "WAITING_PER_MAGE", "LIVE_ORDERS_PER_BUYER",
 		"POSITION_EVERY", "POSITIONS_PER_ORDER", "PIN_FADE", "PIN_HIDE", "SILENT_MAGES" }) do
-		ok(seen["EATS." .. k], "EATS." .. k .. " has a row in the Wuber Eats section")
+		ok(seen["EATS." .. k], "EATS." .. k .. " has a row in the Rideshard Eats section")
 	end
 	-- (Booking, 2.6.3) every booking limit has its row
 	for _, k in ipairs({ "BOOK_MAX", "BOOK_STEP" }) do

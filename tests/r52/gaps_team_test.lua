@@ -243,7 +243,7 @@ test("drive.team: CRW counts only from my captain: never me, never a name twice,
 	eq(B.CrewEntry(key(T.CAL)).role, "helper", "the first entry for a name counts")
 	eq(B.CrewEntry(key("Zed Pop")), nil, "an unknown role is skipped")
 	local wick = B.CrewEntry(key("Wick Lock"))
-	ok(wick, "S is a summoner without Wuber")
+	ok(wick, "S is a summoner without Rideshard")
 	eq(wick.role, "lock") eq(wick.app, false)
 	local names = { "Ana Smith:L" }
 	for i = 1, 11 do names[#names + 1] = "Helper H" .. string.char(96 + i) .. ":H" end
@@ -395,14 +395,14 @@ test("drive.team: own settings put back from damaged saved values are clamped (p
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.team: the crew list on the wire: the captain first, then L, H, P (helper without Wuber), S; 9 pairs at most", function()
+test("drive.team: the crew list on the wire: the captain first, then L, H, P (helper without Rideshard), S; 9 pairs at most", function()
 	local w = T.newWorld()
 	local crewList = {
 		{ name = T.BEA, role = "lock", app = true }, { name = T.CAL, role = "helper", app = true },
 		{ name = "Dru Oak", role = "helper", app = false }, { name = "Wick Lock", role = "lock", app = false },
 	}
 	local ana = w:addClient(T.ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(T.ANA)] = { crew = crewList, captain = "", wizard = true } } } } })
+		saved = { Rideshard = { chars = { [key(T.ANA)] = { crew = crewList, captain = "", wizard = true } } } } })
 	T.settle(w)
 	local A = ana.W.Drive
 	eq(A.CrewList(), "Ana Smith:L,Bea Jones:L,Cal Brown:H,Dru Oak:P,Wick Lock:S", "the wire")

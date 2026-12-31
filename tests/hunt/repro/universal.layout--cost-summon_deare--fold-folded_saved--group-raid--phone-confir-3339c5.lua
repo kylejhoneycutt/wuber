@@ -22,5 +22,5 @@ os.exit(Hunt.repro({
 		size = "2662x2089@2.2",
 		timeValue = "low",
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

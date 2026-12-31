@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c118_largest_group_number--role-warlock",
 	promise = "leads.c118_largest_group_number",
 	seed = 329729736,
-	seen = "You have two helpers; Wuber keeps your group to 10 people, but Settings > Driving > Largest group says 5 people.",
+	seen = "You have two helpers; Rideshard keeps your group to 10 people, but Settings > Driving > Largest group says 5 people.",
 	situation = { role = "warlock" },
-	text = "Settings > Driving > Largest group shows the group size Wuber really uses.",
+	text = "Settings > Driving > Largest group shows the group size Rideshard really uses.",
 }))

@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1073489413,
 	seen = "Text is cut off: Booking.lua:419(Tokens.lua) from \"Undercity\".",
 	situation = { net = "oldpeer", phone = "confirm", place = "fm_known", ride = "requested", saved = "old" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

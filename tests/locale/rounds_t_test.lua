@@ -15,13 +15,13 @@ local function client(loc, opts0)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Rideshard = { languageTest = true } }
 		local prep = opts.prepare
 		opts.prepare = function(env) env.GetLocale = function() return loc end if prep then prep(env) end end
 	end
 	local c = w:addClient(opts.name or "Lockale", opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Rideshard shows")
 	return w, c
 end
 
@@ -109,7 +109,7 @@ local function zoneLabel(loc, clientName)
 	return text
 end
 
-test("locale rounds t: a zone the German client names in English (Winterspring) shows Wuber's German word", function()
+test("locale rounds t: a zone the German client names in English (Winterspring) shows Rideshard's German word", function()
 	eq(zoneLabel("deDE", "Winterspring"), "Winterquell", "German client answering in English")
 	eq(zoneLabel("deDE", "Winterquell"), "Winterquell", "German client answering in German")
 	eq(zoneLabel("ruRU", "Зимние Ключи"), "Зимние Ключи", "Russian: the client's own name")

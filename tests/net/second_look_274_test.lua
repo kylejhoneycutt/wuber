@@ -34,7 +34,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 		local t0 = w.time
 		while w.time - t0 < 95 and not c.W.OnNetwork() do w:advance(5) end
 		ok(c.W.OnNetwork(), "setup: on the network after the first wait (" .. describe(c) .. ")")
-		ok((c.W.ChannelIndex() or 99) <= 2, "setup: Wuber's channel holds /1 or /2 (" .. describe(c) .. ")")
+		ok((c.W.ChannelIndex() or 99) <= 2, "setup: Rideshard's channel holds /1 or /2 (" .. describe(c) .. ")")
 		w:advance(120)
 		ok(c.W.OnNetwork(), "setup: still on the network before the /reload")
 		local c2 = w:reload(c)
@@ -99,7 +99,7 @@ local function oursLow(c)
 	return nil
 end
 
-test("second look 274: a /reload long after the wait whose list lost Wuber's names: a join waits again, /1 and /2 stay free", function()
+test("second look 274: a /reload long after the wait whose list lost Rideshard's names: a join waits again, /1 and /2 stay free", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	setList(r)
@@ -117,7 +117,7 @@ test("second look 274: a /reload long after the wait whose list lost Wuber's nam
 	T.clean(w)
 end)
 
-test("second look 274: a /reload whose list shows only after 3 s keeps Wuber's name on /1", function()
+test("second look 274: a /reload whose list shows only after 3 s keeps Rideshard's name on /1", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	r.player.channels = {}

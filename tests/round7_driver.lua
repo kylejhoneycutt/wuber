@@ -72,9 +72,9 @@ test("r7 driver: closed, the hero card dims (the gold Open pill is the one brigh
 	clean(w)
 end)
 
-test("r7 driver: the docked big button stays the secure WuberDriveButton, its own face hidden, over the slot", function()
+test("r7 driver: the docked big button stays the secure RideshardDriveButton, its own face hidden, over the slot", function()
 	local w, a, W, DR = console("go")
-	local b = DR.button or a.env.WuberDriveButton
+	local b = DR.button or a.env.RideshardDriveButton
 	ok(b, "the big button")
 	ok(b:IsProtected() ~= false, "a secure button")
 	ok(DR.Button.Docked(), "docked over the console's slot")

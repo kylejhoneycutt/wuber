@@ -71,7 +71,7 @@ test("301 lowest fare: with only a cheap driver there the place is empty, a favo
 	T.clean(w)
 end)
 
-test("301 lowest fare: WUBER HOUR's fare is offered in the hour and not after it", function()
+test("301 lowest fare: RIDESHARD HOUR's fare is offered in the hour and not after it", function()
 	local w, r, W = rider()
 	local low, on = W.Key(LOW), true
 	W.WuberHourHeard = function() return on end

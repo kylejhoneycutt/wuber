@@ -256,7 +256,7 @@ test("close prices: a VIG with a proof is no exception: last when dearer than th
 	T.clean(w)
 end)
 
-test("close prices: a WUBER HOUR driver is before a normal one at a close or lower price", function()
+test("close prices: a RIDESHARD HOUR driver is before a normal one at a close or lower price", function()
 	local w = T.newWorld()
 	local r = T.rider(w, ME)
 	T.settle(w)

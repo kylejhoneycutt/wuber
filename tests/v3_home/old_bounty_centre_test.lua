@@ -13,10 +13,10 @@ local function check(loc, scale)
 	local good, err = pcall(function()
 		local w = T.newWorld({ seed = tonumber(os.getenv("WUBER_LIST_SEED") or "") })
 		local opts = { screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080,
-			saved = { Wuber = { coach = false, advanced = true, scale = scale, scaleV = 2 } } }
+			saved = { Rideshard = { coach = false, advanced = true, scale = scale, scaleV = 2 } } }
 		if loc ~= "enUS" then
 			opts.locale = loc
-			opts.saved.Wuber.languageTest = true
+			opts.saved.Rideshard.languageTest = true
 			opts.prepare = function(env) env.GetLocale = function() return loc end end
 		end
 		local r = T.rider(w, T.TESTCHAR, opts)
@@ -50,7 +50,7 @@ local function check(loc, scale)
 end
 
 for _, loc in ipairs({ "enUS", "deDE", "frFR", "ruRU" }) do
-	test("bounty button: coin and words: " .. loc .. " at Wuber sizes 1, 1.5 and 2.2", function()
+	test("bounty button: coin and words: " .. loc .. " at Rideshard sizes 1, 1.5 and 2.2", function()
 		for _, scale in ipairs({ 1, 1.5, 2.2 }) do check(loc, scale) end
 	end)
 end

@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local OLD = "10 chat channels"
-local NEW = "The Wuber channel has a password; requests still work by whisper."
+local NEW = "The Rideshard channel has a password; requests still work by whisper."
 
 local function capture(W)
 	local lines = {}

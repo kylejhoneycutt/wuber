@@ -1,5 +1,5 @@
--- Wuber Eats E5, the Mage's advert (Wuber/Eats/Advert.lua, the third secure overlay WuberEatsAdvertButton in
--- Wuber/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
+-- Wuber Eats E5, the Mage's advert (Rideshard/Eats/Advert.lua, the third secure overlay RideshardEatsAdvertButton in
+-- Rideshard/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
 -- sent in English; it goes out only through the overlay's PreClick on the Mage's own left-button release; nothing on
 -- Delivering: on, on a timer or on an event; SendChatMessage is never called by Eats Lua; the 15-minute wait is shared
 -- with the driver advert; refused in combat and in the test addon's test mode; a heard Eats line counts no driver
@@ -130,11 +130,11 @@ test("eats advert: the line is the approved one with the fee, in English, under 
 	T.clean(w)
 end)
 
-test("eats advert: only through WuberEatsAdvertButton on the Mage's own left-button release", function()
+test("eats advert: only through RideshardEatsAdvertButton on the Mage's own left-button release", function()
 	local w, m, con, chat = mage()
 	local Em = m.W.Eats
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
-	local b = m.env.WuberEatsAdvertButton
+	local b = m.env.RideshardEatsAdvertButton
 	ok(b ~= nil, "the third overlay exists after login")
 	if not b then T.clean(w) return end
 	local s = S[b]

@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 550553431,
 	seen = "A layout problem (under): Trips.lua:335(Tokens.lua) label \"Scroll for your trips\".",
 	situation = { fold = "narrow", phone = "trips", role = "friend" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

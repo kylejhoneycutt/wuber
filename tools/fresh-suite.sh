@@ -24,7 +24,7 @@ for a in "$@"; do
     exit 2
   fi
 done
-root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/wuber-fresh}"
+root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/rideshard-fresh}"
 clone="$root/$(basename "$repo")"
 export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WuberLab}"
 here="$(cd "$(dirname "$0")" && pwd)"

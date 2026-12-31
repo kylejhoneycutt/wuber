@@ -1,8 +1,8 @@
 -- Wuber Lab (developer only, never ship): the Pioneer emblem's look (Wuber 2.3.2). The fake
 -- game can't draw a 3D model over a head, so the tester judges it: each check shows Wuber's own local
--- preview ("/wuber emblem preview": only this screen, nothing sent) in one of the three looks and asks
+-- preview ("/rideshard emblem preview": only this screen, nothing sent) in one of the three looks and asks
 -- one short Yes/No. The answers (and which model loaded, or the flat ring) go in the report, so the
--- look can be picked: "/wuber emblem 1|2|3".
+-- look can be picked: "/rideshard emblem 1|2|3".
 --
 -- Scene "emblem" ("/lab run emblem"; not in "Start test run"; loose, one window: Anita Lift; no run
 -- messages): look 1, 2, 3, the drivers' colour,
@@ -65,7 +65,7 @@ local function lookCheck(n, kind, id, title, words)
 		click = "stand still in the open world, camera a few steps back; look above your character's head",
 		when = function(ctx) if ctx.sim then return "skip", "test mode: the 3D emblem can only be seen in game" end end,
 		begin = function(ctx)
-			if not show(n, kind) then return "fail", "Wuber's emblem (W.Emblem) isn't loaded" end
+			if not show(n, kind) then return "fail", "Rideshard's emblem (W.Emblem) isn't loaded" end
 		end,
 		poll = function(ctx)
 			local s = status()
@@ -98,7 +98,7 @@ L.AddCheck({ id = "em_plate", title = "Emblem over a nameplate", scene = "emblem
 	click = "turn on friendly nameplates (Shift+V), stand near Farra Way and target her",
 	when = function(ctx) if ctx.sim then return "skip", "test mode: nameplates can only be seen in game" end end,
 	begin = function(ctx)
-		if not show(1, "rider") then return "fail", "Wuber's emblem (W.Emblem) isn't loaded" end
+		if not show(1, "rider") then return "fail", "Rideshard's emblem (W.Emblem) isn't loaded" end
 	end,
 	poll = function(ctx)
 		local e = E()

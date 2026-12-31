@@ -2,7 +2,7 @@
 # SWITCHED OFF until the maintainer sets a site up: a site whose token secret (or project id) is missing is skipped with one line, so
 # with no secrets this workflow uploads nothing and still passes. Turning a site on = adding its secret; turning it off = deleting it.
 #   secrets      CF_API_KEY (CurseForge), WAGO_API_TOKEN (Wago Addons), WOWI_API_TOKEN (WoWInterface)
-#   project ids  "## X-Curse-Project-ID", "## X-Wago-ID", "## X-WoWI-ID" in Wuber/Wuber.toc (read from the zip), else the repository
+#   project ids  "## X-Curse-Project-ID", "## X-Wago-ID", "## X-WoWI-ID" in Rideshard/Rideshard.toc (read from the zip), else the repository
 #                variables CURSE_PROJECT_ID, WAGO_PROJECT_ID, WOWI_ADDON_ID
 #   variable     RELEASE_JSON=on also attaches release.json to the GitHub release (WowUp reads it to match the zip to WoW Forever)
 # What is sent: the release asset Wuber-<x.y.z>.zip byte for byte (built by tools/release.sh from the tag; never rebuilt here), and as

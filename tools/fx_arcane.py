@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The arcane effect pack, part 2: three Blender-rendered effects for Wuber, encoded as 32-bit TGA sheets
-in Wuber/Media/fx (art only: nothing in the addon loads them yet). Round 2 renders every final frame at
+in Rideshard/Media/fx (art only: nothing in the addon loads them yet). Round 2 renders every final frame at
 384 px or more (552 px for the summon circle), uses a tighter glow and a light unsharp pass on the light
 effects. Part 1 (rift, wisps, title emblems, tether, hourglass, portal key) is make_fx.py --arcane.
 

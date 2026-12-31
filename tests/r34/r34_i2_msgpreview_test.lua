@@ -36,7 +36,7 @@ test("r34 i2: an emptied box previews the default wording that Save goes back to
 	local text = s.preview()
 	ok(not tostring(text):find("zzq", 1, true), "the old custom wording is not previewed: " .. tostring(text))
 	-- (3.0.0: the greeting goes with the cast, so the rider it is previewed for is being summoned by this driver)
-	ok(DR.SetTemplate("greet", nil), "back to Wuber's own words")
+	ok(DR.SetTemplate("greet", nil), "back to Rideshard's own words")
 	local def = DR.Text("greet", { name = "Dan Rider", key = "dan rider", state = "summoning", caster = a.W.myKey })
 	ok(not def:find("zzq", 1, true), "control: the default")
 	eq(text, def, "it previews the default")

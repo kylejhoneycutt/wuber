@@ -302,12 +302,12 @@ test("net.heading.polestar: worth-it (next table vs TravelSaved 60/180), turnin 
 end)
 
 local function reloadHeading(W, env)
-	local fn, err = loadfile("Wuber/Net/Heading.lua")
+	local fn, err = loadfile("Rideshard/Net/Heading.lua")
 	if not fn then error("reloadHeading: " .. tostring(err), 0) end
 	setfenv(fn, env)
 	local savedMod = W.Module
 	W.Module = function() return {} end
-	local okLoad, rerr = pcall(fn, "Wuber", W)
+	local okLoad, rerr = pcall(fn, "Rideshard", W)
 	W.Module = savedMod
 	if not okLoad then error(rerr, 0) end
 end

@@ -455,7 +455,7 @@ test("299 one place: a table that says the driver is gone makes it a told row wi
 	T.clean(w)
 end)
 
-test("299 one place: Wuber Eats is not in it", function()
+test("299 one place: Rideshard Eats is not in it", function()
 	local E = dofile(T.dir .. "/eats/lib.lua")(T)
 	local w = T.newWorld({ seed = 15 })
 	local m = E.mage(w, ANA)
@@ -505,7 +505,7 @@ local function watch(w, r, seconds, seen)
 	end
 end
 
-test("299 one place, real driver: riding through eight zones and back with Wuber open", function()
+test("299 one place, real driver: riding through eight zones and back with Rideshard open", function()
 	local w, a, r = pair(21)
 	local way = { at(1411, 0.5, 0.5, "Durotar"), at(1413, 0.5, 0.3, "The Barrens"), at(1440, 0.6, 0.6, "Ashenvale"), at(1448, 0.5, 0.5, "Felwood"),
 		at(1452, 0.6, 0.4, "Winterspring", "Everlook"), at(1448, 0.5, 0.5, "Felwood"), at(1440, 0.6, 0.6, "Ashenvale"), at(1413, 0.5, 0.3, "The Barrens"),
@@ -556,7 +556,7 @@ end)
 local function crewSaved(me, all, captain)
 	local crew = {}
 	for _, n in ipairs(all) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain, runner = (me == captain), crew = crew } } } }
+	return { Rideshard = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain, runner = (me == captain), crew = crew } } } }
 end
 local function crewWorld(seed)
 	local w = T.newWorld({ seed = seed })

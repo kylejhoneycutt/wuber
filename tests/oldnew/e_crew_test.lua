@@ -50,7 +50,7 @@ X.same("a crew ride with clickers: a summon that never came (FAIL), cast again, 
 	P.idle(w, 20)
 end, "R 2, V, V:nosummon, S:failed, S:paid 2, WUBERT.FAIL, WUBERT.CAST 3, WUBERT.END 3, WUBERT.HELP, WUBERT.CFG, WUBERT.SVC, WUBERT.PAID 2")
 
-X.same("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
+X.same("a crew in RIDESHARD HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
 	local hour, minute = 16, 18
 	local function clock(env) env.GetGameTime = function() return hour, minute end end
 	local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { price = 10000, wuberHourAuto = true }, prepare = clock })

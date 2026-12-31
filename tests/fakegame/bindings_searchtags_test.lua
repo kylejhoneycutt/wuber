@@ -1,4 +1,4 @@
--- Keeps search words out of Wuber's key bindings (Wuber/Bindings.xml). A searchTags attribute on a binding makes the
+-- Keeps search words out of Wuber's key bindings (Rideshard/Bindings.xml). A searchTags attribute on a binding makes the
 -- game's Options search read those words, and a tag word that an addon wrote taints that search (the Discord sign-in row
 -- then fails with ADDON_ACTION_FORBIDDEN). Wuber has none today; these tests keep it that way. Run from the repository
 -- root, like the other tests: lua5.1 tests/run.lua "bindings:"
@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local REASON = "searchTags on a key binding taints the game's Options search (the Discord sign-in row then fails with " ..
-	"ADDON_ACTION_FORBIDDEN): remove the attribute from the binding in Wuber/Bindings.xml"
+	"ADDON_ACTION_FORBIDDEN): remove the attribute from the binding in Rideshard/Bindings.xml"
 
 -- Every line of a Bindings.xml text that carries searchTags, as {line = number, text = the line}.
 local function searchTagHits(text)
@@ -35,9 +35,9 @@ local function readFile(path)
 end
 
 -- guard: the real Bindings.xml has no searchTags on the old addon either; this keeps it that way
-test("bindings: Wuber/Bindings.xml has no searchTags attribute on any binding", function()
-	local text = readFile("Wuber/Bindings.xml")
-	ok(text ~= nil, "Wuber/Bindings.xml could not be read (run from the repository root)")
+test("bindings: Rideshard/Bindings.xml has no searchTags attribute on any binding", function()
+	local text = readFile("Rideshard/Bindings.xml")
+	ok(text ~= nil, "Rideshard/Bindings.xml could not be read (run from the repository root)")
 	if not text then return end
 	local hits = searchTagHits(text)
 	ok(#hits == 0, #hits .. " searchTags found: " .. describe(hits) .. ". " .. REASON)

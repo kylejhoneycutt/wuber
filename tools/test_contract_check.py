@@ -139,11 +139,11 @@ class ContractCheckTests(unittest.TestCase):
         self.assertIn("result=error", proc.stdout.strip().splitlines()[-1])
 
     def test_gate_target_fixtures_default_to_its_own_tests_folder(self) -> None:
-        (self.tmp / "target" / "Wuber" / "Core").mkdir(parents=True)
+        (self.tmp / "target" / "Rideshard" / "Core").mkdir(parents=True)
         (self.tmp / "target" / "tests" / "fixtures" / "rec").mkdir(parents=True)
-        (self.tmp / "target" / "Wuber" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
+        (self.tmp / "target" / "Rideshard" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
         proc = run("--gate", "--wtf", str(self.tmp / "wtf"), "--rec", str(self.tmp / "good.lua"),
-                   "--wuber", str(self.tmp / "target" / "Wuber"), "--known", str(self.tmp / "none.txt"), "--json")
+                   "--wuber", str(self.tmp / "target" / "Rideshard"), "--known", str(self.tmp / "none.txt"), "--json")
         # json mode prints the report then the GAUNTLET line; sources must not include this repo's fixtures
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertNotIn(str(REPO_ROOT / "tests" / "fixtures" / "rec"), proc.stdout.replace("\\\\", "\\"))

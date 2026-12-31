@@ -69,7 +69,7 @@ return {
 	states = {
 		{ id = "closed", title = "closed: who is here, and Add to crew", data = {}, shows = { ASK, "Add to crew", "Crew" } },
 		{ id = "waiting", title = "closed: asked, no answer yet: the click still takes them", data = { offer = "waiting" }, shows = { ASK, "Add to crew", "Crew" } },
-		{ id = "anyway", title = "closed: no Wuber answered: the same button", data = { offer = "noapp" }, shows = { ASK, "Add to crew" } },
+		{ id = "anyway", title = "closed: no Rideshard answered: the same button", data = { offer = "noapp" }, shows = { ASK, "Add to crew" } },
 		{ id = "no", title = "closed: they said no: named, and no button for them", data = { offer = "no" }, shows = { NO, "Crew" } },
 		{ id = "many", title = "closed: three of them", data = { here = { "Bea Jones", "Cal Brown", "Dee White" } }, shows = { ASK, "Add to crew" } },
 		{ id = "open", title = "open and held up: the red card names them, the buttons under it", data = { open = true }, shows = { ASK, "Add to crew" } },
@@ -79,6 +79,6 @@ return {
 	},
 	allow = {
 		{ kind = "clipped", state = "sheet", locale = "frFR", words = { "on %s" }, reason = "the list scrolls here, and the line over the buttons says so" },
-		{ kind = "clipped", state = "sheet", locale = "koKR,zhCN,zhTW", words = { "Other Wuber heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so" },
+		{ kind = "clipped", state = "sheet", locale = "koKR,zhCN,zhTW", words = { "Other Rideshard heard", "not yet this shift" }, reason = "the list scrolls here, and the line over the buttons says so" },
 	},
 }

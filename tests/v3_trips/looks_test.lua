@@ -14,7 +14,7 @@ local function rider(rides, o)
 	local opts = { spot = "Orgrimmar", class = "MAGE", money = 100000, screenW = 1365, screenH = o.screenH or 768 }
 	if o.loc then
 		w:setLocale(o.loc)
-		opts.locale, opts.saved = o.loc, { Wuber = { languageTest = true } }
+		opts.locale, opts.saved = o.loc, { Rideshard = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return o.loc end end
 	end
 	local r = w:addClient(T.TESTCHAR, opts)

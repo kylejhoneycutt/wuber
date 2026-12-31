@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "leads.c136_toast_dodges_closed_phone--size-1920x1080_1",
 	promise = "leads.c136_toast_dodges_closed_phone",
 	seed = 1342902087,
-	seen = "Wuber is closed and a toast turns up beside or above where the window would be, instead of at the top of the screen.",
+	seen = "Rideshard is closed and a toast turns up beside or above where the window would be, instead of at the top of the screen.",
 	situation = { size = "1920x1080@1.5" },
-	text = "With Wuber closed, a toast appears in its usual place at the top of the screen, not moved aside for a window that is not there.",
+	text = "With Rideshard closed, a toast appears in its usual place at the top of the screen, not moved aside for a window that is not there.",
 }))

@@ -18,7 +18,7 @@ local function oldCode(commits)
 	for _, c in ipairs(commits) do want[c] = true end
 	local function lf(s) return (s:gsub("\r\n", "\n")) end -- (a checkout with CRLF line ends matches too)
 	return function(addon, file, text)
-		if addon ~= "Wuber" then return text end
+		if addon ~= "Rideshard" then return text end
 		text = lf(text)
 		for _, h in ipairs(OLD) do
 			if h.file == file and want[h.commit] then
@@ -420,7 +420,7 @@ test("harness draw: the photo tour on the old code draws what the game drew (Dri
 	end
 	local function tour(old)
 		local w = T.newWorld()
-		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 			screenW = 1920, screenH = 1080, rewrite = old and oldCode({ "0aa37c2", "28a70b8", "441fcf8", "after a fade" }) or nil })
 		T.settle(w)
 		local W, L = c.W, c.ns.WuberLab

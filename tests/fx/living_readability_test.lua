@@ -422,7 +422,7 @@ test("LivingReadability.MiniRide: the mini Ride previews in Settings and Quick S
 	local W, w, env, r = loadWorld()
 	local client = clientOf(env)
 	local bad, seen = {}, {}
-	r:slash("/wuber settings")
+	r:slash("/rideshard settings")
 	T.settle(w)
 	-- the previews live on This window (Pages.fxRow) and are made the first time their row shows: open that page
 	W.UI.OpenSettings("window")
@@ -540,7 +540,7 @@ test("LivingReadability.ShowcaseContrast: every showcase text has 4.5:1 against 
 		for _, id in ipairs(SKINS) do
 			setSkin(W, id, cb)
 			TP.RunTest()
-			local root = env.WuberThemeTestFrame
+			local root = env.RideshardThemeTestFrame
 			local label = id .. (cb and " (cb)" or "")
 			w:advance(0.1)
 			showcaseContrast(client, root, label .. " start", bad, counted)
@@ -555,7 +555,7 @@ test("LivingReadability.ShowcaseContrast: every showcase text has 4.5:1 against 
 		for _, id in ipairs(SKINS) do
 			setSkin(W, id, cb)
 			w:advance(0.1)
-			showcaseContrast(client, env.WuberThemeTestFrame, id .. (cb and " (cb)" or "") .. " live", bad, counted)
+			showcaseContrast(client, env.RideshardThemeTestFrame, id .. (cb and " (cb)" or "") .. " live", bad, counted)
 		end
 		TP.StopTest()
 	end
@@ -640,7 +640,7 @@ test("LivingReadability.Shots: the showcase scenes of every Big Moment are writt
 			w:advance(mo[2] - clock)
 			clock = mo[2]
 			local sm = scan(client)
-			local card = env.WuberThemeTestFrame
+			local card = env.RideshardThemeTestFrame
 			local cr = card and H.rect(card)
 			ok(cr ~= nil, "the showcase frame has a box")
 			if dir and cr then

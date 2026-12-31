@@ -687,7 +687,7 @@ test("rings list rider: the API for other addons does not give out a told row", 
 	w:advance(3)
 	ok(listed(r, "Bea Told").told, "told")
 	local names = {}
-	for _, d in ipairs(r.env.WuberAPI.Drivers()) do names[d.name] = true end
+	for _, d in ipairs(r.env.RideshardAPI.Drivers()) do names[d.name] = true end
 	ok(names[LH], "the driver who spoke is given out")
 	ok(not names["Bea Told"], "the told one is not")
 	T.clean(w)

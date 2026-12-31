@@ -134,16 +134,16 @@ local function onOther(what, fname, slash)
 end
 
 T.actions = {
-	["My Wuber channels"] = function()
+	["My Rideshard channels"] = function()
 		local mine = {}
 		for _, n in ipairs(channelNames()) do
 			if n:lower():find("^wuber") then mine[#mine + 1] = n end
 		end
-		note("Wuber channels: " .. (#mine > 0 and table.concat(mine, ", ") or "none") .. " (all channels: " .. #channelNames() .. ")")
+		note("Rideshard channels: " .. (#mine > 0 and table.concat(mine, ", ") or "none") .. " (all channels: " .. #channelNames() .. ")")
 	end,
 	["Net report"] = function()
-		local f = SlashCmdList and SlashCmdList.WUBER
-		if f then f("netreport") else note("Wuber is not loaded") end
+		local f = SlashCmdList and SlashCmdList.RIDESHARD
+		if f then f("netreport") else note("Rideshard is not loaded") end
 	end,
 	["Fill my slots"] = function()
 		if not (G and G.allowed("fill slots")) then note("not done: channel tests are off") return end
@@ -201,7 +201,7 @@ T.actions = {
 }
 
 local COLUMNS = {
-	{ "Both", { "My Wuber channels", "Net report", "Fill my slots", "Free my slots", "Join WuberNet", "WuberNet other way", "Try world", "Leave" } },
+	{ "Both", { "My Rideshard channels", "Net report", "Fill my slots", "Free my slots", "Join WuberNet", "WuberNet other way", "Try world", "Leave" } },
 	{ "Owner (driver)", { "Make channel", "Set password", "Clear password", "Mute", "Unmute", "Kick", "Ban", "Unban", "Auto check (A)", "Auto check 2 (A)", "Auto check 3 (A)", "Next" } },
 	{ "Watcher (second)", { "Join", "Join wrong password", "Join other way", "Close box: off", "State", "Send", "Auto check (B)", "Auto check 2 (B)", "Auto check 3 (B)" } },
 }

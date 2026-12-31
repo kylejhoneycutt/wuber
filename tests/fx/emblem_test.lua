@@ -55,7 +55,7 @@ test("fx.emblem: contract (registered, deps, header, public names)", function()
 	})
 	eq(#W.Emblem.LOOKS, 3, "three looks to pick from")
 	eq(W.Emblem.Look(), 2, "look 2 (the Orb, the author's pick) is the default")
-	eq(W.Emblem.MODELS, nil, "no game models any more: Wuber's own art (BRIEF16)")
+	eq(W.Emblem.MODELS, nil, "no game models any more: Rideshard's own art (BRIEF16)")
 	eq(W.Mod("FX.Nameplates").emblem, W.Emblem, "FX.Nameplates' hook slot is filled")
 	T.clean(w)
 end)
@@ -104,7 +104,7 @@ test("fx.emblem: a listed rider and driver get one on their plate (different col
 	eq(emblemOn(r, ANITA), nil, "a founder on the list: no emblem (the crown wins)")
 	eq(emblemOn(r, "Dee Nobody"), nil, "not listed: nothing")
 	eq(W.Emblem.Count(), 2, "two emblems")
-	eq(count(r, "PlayerModel"), 0, "no model frames: the orb is Wuber's own sprite")
+	eq(count(r, "PlayerModel"), 0, "no model frames: the orb is Rideshard's own sprite")
 	eq(S[b.orb].texture, W.Emblem.ATLAS.rider, "riders: the violet atlas")
 	eq(S[c.orb].texture, W.Emblem.ATLAS.driver, "Pioneer Drivers: the teal atlas")
 	ok(b.orb:IsShown() and not b.ring:IsShown() and not b.flat, "the orb, not the fallback ring")
@@ -234,7 +234,7 @@ test("fx.emblem: a Pioneer who hides theirs flags it on their beacon (field 20) 
 	r.W.Ping()
 	w:advance(1)
 	local qs = T.msgs(w, "Q", TESTCHAR)
-	ok(#qs > q0, "Wuber pinged")
+	ok(#qs > q0, "Rideshard pinged")
 	local q = qs[#qs]
 	eq(T.fields(q)[4], "0", "Q field 2 is 0: " .. q.text)
 	d.W.SlashCommand("emblem mine on")
@@ -332,10 +332,10 @@ end
 test("fx.emblem: the atlas: both colours are on disk in the crown's format, and the frame grid is right", function()
 	local W, w = T.contract("FX.Emblem", "tests/fx/emblem_test.lua", {})
 	local A = W.Emblem.ATLAS
-	eq(A.rider, "Interface\\AddOns\\Wuber\\Media\\fx\\emblem", "riders' (violet) atlas path")
-	eq(A.driver, "Interface\\AddOns\\Wuber\\Media\\fx\\emblem_teal", "Pioneer Drivers' (teal) atlas path")
+	eq(A.rider, "Interface\\AddOns\\Rideshard\\Media\\fx\\emblem", "riders' (violet) atlas path")
+	eq(A.driver, "Interface\\AddOns\\Rideshard\\Media\\fx\\emblem_teal", "Pioneer Drivers' (teal) atlas path")
 	for _, name in ipairs({ "emblem", "emblem_teal" }) do
-		local wd, ht, bpp, kind, size, pixels = tgaSize(T.H.ADDONS.Wuber .. "/Media/fx/" .. name .. ".tga")
+		local wd, ht, bpp, kind, size, pixels = tgaSize(T.H.ADDONS.Rideshard .. "/Media/fx/" .. name .. ".tga")
 		eq(wd, A.w, name .. ".tga width")
 		eq(ht, A.h, name .. ".tga height")
 		eq(bpp, 32, name .. ".tga: 32 bits (alpha)")
@@ -392,12 +392,12 @@ test("fx.emblem: the frames step at the look's spin, each emblem from its own fr
 	T.clean(w)
 end)
 
-test("fx.emblem: if the orb art won't load, Wuber's flat ring turns instead and Status says so", function()
+test("fx.emblem: if the orb art won't load, Rideshard's flat ring turns instead and Status says so", function()
 	local w, r, restore = world()
 	local W = r.W
 	local A = W.Emblem.ATLAS
 	local rider = A.rider
-	A.rider = "Interface\\AddOns\\Wuber\\Media\\fx\\no_such_emblem"
+	A.rider = "Interface\\AddOns\\Rideshard\\Media\\fx\\no_such_emblem"
 	showAll(r, w)
 	local b = emblemOn(r, BOB)
 	ok(b and b.flat, "the flat ring")
@@ -412,7 +412,7 @@ test("fx.emblem: if the orb art won't load, Wuber's flat ring turns instead and 
 	eq(W.Emblem.Status().model, "flat ring (the portal art didn't load)")
 	W.Emblem.Preview(false)
 	A.rider = rider
-	w.missingFiles["Interface\\AddOns\\Wuber\\Media\\fx\\no_such_emblem"] = nil
+	w.missingFiles["Interface\\AddOns\\Rideshard\\Media\\fx\\no_such_emblem"] = nil
 	restore()
 	T.clean(w)
 end)
@@ -460,7 +460,7 @@ test("fx.emblem: Settings shows its rows only once the lists name someone (a Pio
 	r2.W.UI.OpenSettings("sound")
 	w2:advance(1)
 	ok(#r2:findText("Pioneer emblems") > 0, "with names on the lists it says Pioneer emblems")
-	ok(st2.controls.myEmblem, "Wuber is listed: his own row (Map, Advanced)")
+	ok(st2.controls.myEmblem, "Rideshard is listed: his own row (Map, Advanced)")
 	ok(st2.controls.plates.wuberTip and st2.controls.plates.wuberTip.text and st2.controls.plates.wuberTip.text:find("emblem", 1, true), "the merged row's toggle has a tooltip naming the emblems")
 	ok(st2.controls.myEmblem.wuberTip and st2.controls.myEmblem.wuberTip.text, "and the Pioneer's own")
 	st2.controls.myEmblem:Click()

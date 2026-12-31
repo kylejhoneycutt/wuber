@@ -40,14 +40,14 @@ X.same("a driver's own hand: a rider dropped from the queue, one marked as paid,
 	P.idle(w, 30)
 end, "R 4, A 2, P 3, N, S:paid, WUBERT.DROP, WUBERT.PAID")
 
-X.same("a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew", function(w)
+X.same("a crew whose Warlock has no Rideshard: the leader's button asks, the cast and its end are told to the crew", function(w)
 	local MAGE, LOCK = "Mia Stone", "Pat Lock"
 	local function saved(me)
 		local crew = {}
 		for _, m in ipairs({ { MAGE, "helper", true }, { P.CLICK1, "helper", true }, { LOCK, "lock", false } }) do
 			if m[1] ~= me then crew[#crew + 1] = { name = m[1], role = m[2], app = m[3] } end
 		end
-		return { Wuber = { chars = { [P.key(me)] = { crew = crew, captain = me == MAGE and "" or MAGE, wizard = true, price = 10000,
+		return { Rideshard = { chars = { [P.key(me)] = { crew = crew, captain = me == MAGE and "" or MAGE, wizard = true, price = 10000,
 			runner = me == MAGE or nil, summoners = me == MAGE and { LOCK } or nil } } } }
 	end
 	local mia = w:addClient(MAGE, { spot = P.SPOT, class = "MAGE", saved = saved(MAGE) })

@@ -92,7 +92,7 @@ test("r8 E: bounty -> driver demand -> the driver opens there -> the rider's bou
 	local d = T.driver(w, ANITA, { spot = "Gadgetzan" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "Wuber pins a bounty")
+	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "Rideshard pins a bounty")
 	w:advance(2)
 	local dem = d.W.Bounty.Demand()
 	eq(#dem, 1, "Anita sees the demand")

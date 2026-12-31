@@ -19,7 +19,7 @@ test("v24 f3g: an uncalibrated flight estimate flies at 30 yards a second (4,558
 	T.clean(w)
 end)
 
-test("v24 f3g: Wuber's two text fields give their edit box a font of its own, so the chat box keeps its font", function()
+test("v24 f3g: Rideshard's two text fields give their edit box a font of its own, so the chat box keeps its font", function()
 	H.shareEditFont = true
 	local okRun, err = pcall(function()
 		local w = T.newWorld()

@@ -1,6 +1,6 @@
 -- Wuber Lab AutoHand.lua: Auto check rows for steps the tester did by hand in game (Window height Tall, the Ask for a summon
 -- pill, General /1 and Trade /2). Each row is shown two ways in the fake game: on the current Wuber
--- it passes and leaves nothing sent and WuberDB as it was; on a Wuber copy with the fix undone (the client's opts.rewrite
+-- it passes and leaves nothing sent and RideshardDB as it was; on a Wuber copy with the fix undone (the client's opts.rewrite
 -- changes the source it loads) or a game that breaks the step, it says look. Skipped with one passing note without the Lab.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -42,7 +42,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 local function sentBy(w, name)
@@ -58,7 +58,7 @@ end
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n")
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -72,7 +72,7 @@ end
 local function autoRun(words, rewrite, prepare)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local L, W = c.ns.WuberLab, c.W
@@ -107,7 +107,7 @@ local function problems(last)
 	return table.concat(out, " | ")
 end
 
-test("lab auto hand: on the current Wuber every hand-step row passes, nothing is sent and WuberDB is put back", function()
+test("lab auto hand: on the current Rideshard every hand-step row passes, nothing is sent and RideshardDB is put back", function()
 	local last, c, w, was = autoRun(SCREENS)
 	eq(last.reason, nil, "the Auto check ended by itself")
 	eq(problems(last), "", "no check broke")
@@ -116,7 +116,7 @@ test("lab auto hand: on the current Wuber every hand-step row passes, nothing is
 		eq((last.steps or {})[step], "pass", step .. " passes: " .. rows(last, step))
 	end
 	eq(sentBy(w, "Anita Lift") - was.sent, 0, "messages, whispers, chat lines or invites sent")
-	eq(dbText(c), was.before, "WuberDB after the Auto check")
+	eq(dbText(c), was.before, "RideshardDB after the Auto check")
 	eq(#w.errors, 0, "Lua errors: " .. table.concat(w.errors, "; "))
 	clean(w)
 end)
@@ -128,7 +128,7 @@ local BREAKS = {
 }
 for i, b in ipairs(BREAKS) do
 	local screenId, step, file, find, repl, words = b[1], b[2], b[3], b[4], b[5], b[6]
-	test(("lab auto hand: %s says look on a Wuber with the fix undone (%s, %d)"):format(step, file, i), function()
+	test(("lab auto hand: %s says look on a Rideshard with the fix undone (%s, %d)"):format(step, file, i), function()
 		local rewrite, hit = undo(file, find, repl)
 		local last, c, w = autoRun({ screenId }, rewrite)
 		ok(hit(), "the broken copy was made (" .. file .. " was loaded)")
@@ -139,12 +139,12 @@ for i, b in ipairs(BREAKS) do
 	end)
 end
 
-test("lab auto hand: HAND-SLOTS says look when Wuber's channel took /1", function()
+test("lab auto hand: HAND-SLOTS says look when Rideshard's channel took /1", function()
 	local last, c, w = autoRun({ "a_hand_slots" }, nil, function(cl, W)
 		cl.env.GetChannelList = function() return 1, W.CHANNEL, false, 2, "General", false, 3, "Trade", false end
 	end)
-	eq((last.steps or {})["HAND-SLOTS"], "look", "a game with Wuber's channel at /1: " .. rows(last, "HAND-SLOTS"))
-	ok(rows(last, "HAND-SLOTS"):find("Wuber's channel took /1", 1, true) ~= nil, "says why: " .. rows(last, "HAND-SLOTS"))
+	eq((last.steps or {})["HAND-SLOTS"], "look", "a game with Rideshard's channel at /1: " .. rows(last, "HAND-SLOTS"))
+	ok(rows(last, "HAND-SLOTS"):find("Rideshard's channel took /1", 1, true) ~= nil, "says why: " .. rows(last, "HAND-SLOTS"))
 	clean(w)
 end)
 

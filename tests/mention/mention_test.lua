@@ -34,7 +34,7 @@ local function sayAll(w, who, line) for _, n in ipairs(who) do w:chatFrom(n, lin
 
 test("mention: every form of the word asks its sender once; the tag still takes the advert path; near misses do nothing", function()
 	local w, r = calm()
-	local lines = { { "Ann One", "Wuber" }, { "Ben Two", "WUBER" }, { "Cat Three", "does anyone use wuber's list?" }, { "Dan Four", "Wubers are cool" },
+	local lines = { { "Ann One", "Rideshard" }, { "Ben Two", "WUBER" }, { "Cat Three", "does anyone use wuber's list?" }, { "Dan Four", "Rideshards are cool" },
 		{ "Eli Five", "wuberaddon is nice" }, { "Fay Six", "wuber-" } }
 	for _, l in ipairs(lines) do
 		w:chatFrom(l[1], l[2], "CHANNEL", "Trade")

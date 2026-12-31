@@ -1,4 +1,4 @@
--- Audit of DR.SellerLine (Wuber/Drive/Careful.lua) on real chat lines already in the repository's test files,
+-- Audit of DR.SellerLine (Rideshard/Drive/Careful.lua) on real chat lines already in the repository's test files,
 -- hand-sorted into sellers and not-sellers before running DR.SellerLine, plus invented edge-case lines kept apart.
 -- Test-only: nothing under Wuber/ is changed. Loaded by tests/run.lua; lua5.1 tests/run.lua "seller audit"
 local T = ...
@@ -153,7 +153,7 @@ local INVENTED = {
 	},
 }
 
--- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; Wuber/Drive/Careful.lua untouched)
+-- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; Rideshard/Drive/Careful.lua untouched)
 local KNOWN_MISSED_SELLERS = {
 	["tests/chatlines/real_lines_test.lua: long way to THUNDER BLUFF? summons for tips /w me"] = true,
 }

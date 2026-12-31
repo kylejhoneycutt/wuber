@@ -30,7 +30,7 @@ end
 
 for _, first in ipairs({ true, false }) do
 	for _, auto in ipairs({ true, false }) do
-		test(("invite blocked by another addon, loaded %s Wuber, accepting by itself %s: the ride says so"):format(first and "before" or "after", auto and "on" or "off"), function()
+		test(("invite blocked by another addon, loaded %s Rideshard, accepting by itself %s: the ride says so"):format(first and "before" or "after", auto and "on" or "off"), function()
 			local w, d, r, other = start({ first = first, last = not first, auto = auto })
 			ok(r.W.RequestRide(P.key(P.DRIVER)), "asked")
 			w:advance(30)
@@ -60,7 +60,7 @@ test("invite declined by the rider, half a second after it came: no mark", funct
 	T.clean(w)
 end)
 
-test("an invite that Wuber turns down leaves no mark", function()
+test("an invite that Rideshard turns down leaves no mark", function()
 	local w, _, r = start({ auto = false })
 	ok(r.W.RequestRide(P.key(P.DRIVER)), "asked")
 	P.wait(w, 30, "invited", function() return r.popups.PARTY_INVITE end)

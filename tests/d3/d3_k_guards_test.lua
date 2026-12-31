@@ -22,7 +22,7 @@ local function screen()
 	local win = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	win:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 100, 100)
 	win:SetSize(300, 400)
-	S[win].lcTag = "Wuber"
+	S[win].lcTag = "Rideshard"
 	return c, win
 end
 local function label(win, y, text, path, size)
@@ -55,7 +55,7 @@ test("d3 guard: the type rule is quiet for a T.Text label and hits the same labe
 	local win = r.env.CreateFrame("Frame", nil, r.env.UIParent)
 	win:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)
 	win:SetSize(300, 200)
-	S[win].lcTag = "Wuber"
+	S[win].lcTag = "Rideshard"
 	local fs = Th.Text(win, "body", "white", "LEFT", "medium")
 	fs:SetPoint("TOPLEFT", win, "TOPLEFT", 10, -10)
 	fs:SetText("A theme label")

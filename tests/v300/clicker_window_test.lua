@@ -13,7 +13,7 @@ local function crew(o)
 		for _, c in ipairs({ { LOCK, "lock" }, { AXE, o.class == "WARLOCK" and "lock" or "helper" }, { OAK, "helper" } }) do
 			if c[1] ~= me then list[#list + 1] = { name = c[1], role = c[2], app = c[1] ~= OAK } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
+		return { Rideshard = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
 	end
 	local d = w:addClient(LOCK, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = true, saved = saved(LOCK) })
 	local a = w:addClient(AXE, { spot = "Ratchet", class = o.class or "WARRIOR", simple = o.simple ~= false, saved = saved(AXE) })
@@ -27,7 +27,7 @@ local function crew(o)
 	return w, d, a, a.W.Drive
 end
 local function words(a)
-	local b, m = a.env.WuberDriveButton, a.env.WuberDriveMini
+	local b, m = a.env.RideshardDriveButton, a.env.RideshardDriveMini
 	ok(b and b:IsVisible(), "control: the big button shows")
 	ok(m and m:IsVisible(), "control: with its small window")
 	return b.title.wuberText, b.sub.wuberText, m
@@ -54,7 +54,7 @@ test("v300 clicker: the window of somebody who said Yes says wait here, with Sto
 	title = words(a)
 	eq(title, "New Lock summons Dan", "who is summoned")
 	eq(m.rows[1]:IsVisible(), false, "no rider's row to mind in Simple")
-	d:clickOn(d.env.WuberDriveButton)
+	d:clickOn(d.env.RideshardDriveButton)
 	w:advance(1)
 	eq(words(a), "CLICK THE PORTAL", "the one thing to do")
 	eq(#w.violations, 0, T.list(w.violations))

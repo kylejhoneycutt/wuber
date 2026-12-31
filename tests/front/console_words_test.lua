@@ -13,7 +13,7 @@ test("console words 2: Crew page drops first 'Your crew' sentence and shows 'my 
 	local chars = {
 		[key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "helper", app = true } }, price = 5000, dest = SPOT },
 	}
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { coach = true, chars = chars } } })
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	T.settle(w)
 	T.openDrive(a)
@@ -40,7 +40,7 @@ end)
 
 test("console words 3: big button uses dot separators and 'click' instead of 'tap'", function()
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { coach = true } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = { coach = true } } })
 	T.settle(w)
 	local W, DR = a.W, a.W.Drive
 
@@ -81,7 +81,7 @@ end)
 
 test("console words 5: busy-zone 'asking' count shows only while driver's own list is empty", function()
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { coach = true } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = { coach = true } } })
 	T.settle(w)
 	local W, DR, D = a.W, a.W.Drive, a.W.Driver
 	DR.Sorted = function() return {} end
@@ -107,7 +107,7 @@ end)
 test("console words 6: 'Note...' button comes from W.L locale table", function()
 	local w = T.newWorld()
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", languageOn = true,
-		saved = { Wuber = { coach = true, advanced = true } } })
+		saved = { Rideshard = { coach = true, advanced = true } } })
 	T.settle(w)
 	local W, D = a.W, a.W.Driver
 	W.L["Note..."] = "DE:Notiz..."

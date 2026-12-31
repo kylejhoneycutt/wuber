@@ -49,7 +49,7 @@ class Runs(unittest.TestCase):
 
     def test_what_is_asked_for_is_passed_on(self):
         self.assertIn("--themes fel --looks all", runs("--themes", "fel", "--looks", "all")[0][1])
-        self.assertIn("--files Wuber/UI/Rider/Trips.lua", runs("--files", "Wuber/UI/Rider/Trips.lua")[0][1])
+        self.assertIn("--files Rideshard/UI/Rider/Trips.lua", runs("--files", "Rideshard/UI/Rider/Trips.lua")[0][1])
         self.assertTrue(all("--themes fel" in args for _, args, _, _ in runs("--themes", "fel", "--languages", "deDE")))
 
     def test_every_picture_is_drawn_over_the_night_and_over_the_snow(self):
@@ -190,7 +190,7 @@ class Drawing(unittest.TestCase):
 
     def test_a_round_mask_cuts_and_a_turned_picture_turns_to_the_left(self):
         red = self.box(1, [20, 20, 80, 80], [1, 0, 0])
-        media = "Interface\\AddOns\\Wuber\\Media\\"
+        media = "Interface\\AddOns\\Rideshard\\Media\\"
         red["masks"] = [{"path": media + "v3\\disc_128", "box": [20, 20, 80, 80], "wrap": "BLACK"}]
         img = self.draw(red)
         self.assertEqual(img.getpixel((50, 50)), (255, 0, 0))

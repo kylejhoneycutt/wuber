@@ -48,7 +48,7 @@ local function raidRunner()
 	return w, dru, DD
 end
 
-proof("AU24-15", "(V4 corrected) /wuber drive on in raid mode talks about raid summons, not about riders whispering a word or a fare", function()
+proof("AU24-15", "(V4 corrected) /rideshard drive on in raid mode talks about raid summons, not about riders whispering a word or a fare", function()
 	local w, dru, DD = raidRunner()
 	local out = printed(dru.W)
 	DD.Command("on")

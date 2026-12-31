@@ -308,8 +308,8 @@ end)
 
 test("v3 earnings page: the map on the console's side pane keeps its own square and says its numbers", function()
 	local w, a, W, DR, M = driver({ log = true })
-	local hm = W.Driver.BuildHeatmap(a.env.WuberFrame, 324)
-	hm:SetPoint("TOPRIGHT", a.env.WuberFrame, "TOPLEFT", -8, -40)
+	local hm = W.Driver.BuildHeatmap(a.env.RideshardFrame, 324)
+	hm:SetPoint("TOPRIGHT", a.env.RideshardFrame, "TOPLEFT", -8, -40)
 	eq(W.Driver.PaintHeatmap(hm, 7, "me"), true, "there is something on it")
 	ok(hm:GetHeight() > 180, "it has its height: " .. hm:GetHeight())
 	local b = hm.byId[50]

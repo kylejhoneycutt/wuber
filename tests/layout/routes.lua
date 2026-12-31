@@ -57,7 +57,7 @@ function Routes.walk(H, E, root, cfg)
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = w:addClient(spec.name or "Wuber TestCharacter", { spot = spec.spot or "Orgrimmar", class = spec.class or "MAGE", money = 100000,
 			screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h, simple = true, saved = spec.saved, prepare = spec.prepare,
-			addons = { "Wuber" } })
+			addons = { "Rideshard" } })
 		w:advance(15)
 		c.W.db.scale = cfg.scale
 		pcall(c.W.UI.ApplyScale)
@@ -250,13 +250,13 @@ function Routes.walk(H, E, root, cfg)
 		R.UI.Toggle(false)
 		w:advance(1)
 		local cat = c.settingsCats and c.settingsCats[1]
-		if not (cat and cat.frame) then error("the Wuber Options category is not registered") end
+		if not (cat and cat.frame) then error("the Rideshard Options category is not registered") end
 		c.env.SettingsPanel:Show()
 		cat.frame:Show()
 		cat.frame.openBtn:Click()
-		R.step("Options > AddOns > Wuber > Open Wuber settings", "settings", "settings")
+		R.step("Options > AddOns > Rideshard > Open Rideshard settings", "settings", "settings")
 		R.click("the Settings back chevron (over the game's Options window)", c.W.Mod("UI.Settings.Rows").st.back)
-		R.step("back chevron: Wuber stays on Trips", "tab:Trips", "trips")
+		R.step("back chevron: Rideshard stays on Trips", "tab:Trips", "trips")
 		R.click("the cog", R.ui.gear)
 		R.step("the cog: Settings again", "settings", "settings")
 	end)
@@ -309,7 +309,7 @@ function Routes.walk(H, E, root, cfg)
 	end)
 
 	-- the first-open coach mark and the login tip are up when Settings opens (their cards sit above the window)
-	walkRoute("coach-settings", { saved = { Wuber = { coach = true } } }, function(R)
+	walkRoute("coach-settings", { saved = { Rideshard = { coach = true } } }, function(R)
 		local c, w = R.c, R.w
 		R.UI.Toggle(true)
 		for _ = 1, 400 do
@@ -358,10 +358,10 @@ end
 function Routes.child(ctx)
 	arg = { [0] = ctx.root .. "/tests/run.lua" }
 	local H = require("harness")
-	if ctx.wuber then H.ADDONS.Wuber = ctx.wuber:gsub("\\", "/") end
+	if ctx.wuber then H.ADDONS.Rideshard = ctx.wuber:gsub("\\", "/") end
 	local E = assert(loadfile(ctx.root .. "/tests/layout/engine.lua"))(H)
 	-- (every widget knows which addon's code made it: the engine only checks Wuber's)
-	E.tag({ Wuber = H.ADDONS.Wuber })
+	E.tag({ Rideshard = H.ADDONS.Rideshard })
 	local lines = {}
 	for _, text in ipairs(ctx.configs or CONFIGS) do
 		local cfg = parseConfig(text)

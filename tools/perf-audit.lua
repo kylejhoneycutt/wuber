@@ -59,7 +59,7 @@ local out = {}
 local function emit(k, v) out[#out + 1] = k .. "=" .. tostring(v) end
 local function kb() return collectgarbage("count") end
 local function full() collectgarbage("collect") collectgarbage("collect") return kb() end
-if addonDir then H.ADDONS.Wuber = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
+if addonDir then H.ADDONS.Rideshard = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
 
 -- --own: who made the garbage. One side is running at any time, the addon or the fake game (this tool counts as the
 -- fake game). At each crossing the change of the memory counter since the last one goes to the side that was running.
@@ -81,7 +81,7 @@ if own then
 	local intoOf = setmetatable({}, { __mode = "kv" })
 	local outOf = setmetatable({}, { __mode = "kv" })
 	local function isAddon(fn)
-		return (getinfo(fn, "S").source or ""):find("/Wuber/", 1, true) ~= nil
+		return (getinfo(fn, "S").source or ""):find("/Rideshard/", 1, true) ~= nil
 	end
 	-- a call from the fake game into the addon
 	local function into(fn)
@@ -119,7 +119,7 @@ if own then
 						if not inf then break end
 						local src = inf.short_src or "?"
 						if inf.what ~= "C" and inf.what ~= "tail" and not src:find("perf-audit.lua", 1, true) and (inf.currentline or 0) > 0 then
-							chain[#chain + 1] = src:gsub("^.*/Wuber/", "") .. ":" .. inf.currentline
+							chain[#chain + 1] = src:gsub("^.*/Rideshard/", "") .. ":" .. inf.currentline
 						end
 						lvl = lvl + 1
 					end
@@ -248,8 +248,8 @@ local function gcRestart() collectgarbage("restart") end
 local realCompiled = H.compiled
 H.compiled = function(path)
 	local chunk, err = realCompiled(path)
-	if not chunk or not path:find("/Wuber/", 1, true) then return chunk, err end
-	local short = path:match("/Wuber/(.*)$") or path
+	if not chunk or not path:find("/Rideshard/", 1, true) then return chunk, err end
+	local short = path:match("/Rideshard/(.*)$") or path
 	local wrapper
 	wrapper = function(...)
 		gcStop() -- (no globals here: the harness gives this wrapper the game window's environment)
@@ -284,7 +284,7 @@ local function siteOf(fn)
 		if not nxt then break end
 		cur, info = nxt, debug.getinfo(nxt, "S")
 	end
-	return info and ((info.short_src or "?"):gsub("^.*/Wuber/", "") .. ":" .. (info.linedefined or 0)) or "?"
+	return info and ((info.short_src or "?"):gsub("^.*/Rideshard/", "") .. ":" .. (info.linedefined or 0)) or "?"
 end
 H.protect = function(world, client, where, fn, ...)
 	if type(fn) ~= "function" or not tostring(where):find("C_Timer", 1, true) then return realProtect(world, client, where, fn, ...) end
@@ -363,7 +363,7 @@ if role == "actions" then
 	end
 	-- the rider: 50 drivers known, one real driver window online
 	local rw, rc = Scenes.world(H, { drivers = 50, trips = 30, name = "Plain Rider" })
-	local d = rw:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local d = rw:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Rideshard" } })
 	rw:advance(10)
 	pcall(function() d.W.Driver.SetOnline(true) end)
 	rw:advance(30)
@@ -446,7 +446,7 @@ elseif role == "driver" then
 else
 	w, c = Scenes.world(H, { drivers = 12, trips = 30, name = "Plain Rider" })
 	c.W.UI.Toggle(true)
-	local d = w:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local d = w:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Rideshard" } })
 	w:advance(10)
 	pcall(function() d.W.Driver.SetOnline(true) end)
 	w:advance(20)
@@ -529,12 +529,12 @@ local prof = { cpu = {}, alloc = {}, own = {} }
 local function wuberFile()
 	local path, n = nil, 0
 	local running = debug.getinfo(3, "S")
-	local mine = running and ((running.short_src or ""):find("/Wuber/", 1, true) ~= nil)
+	local mine = running and ((running.short_src or ""):find("/Rideshard/", 1, true) ~= nil)
 	for lvl = 3, 40 do
 		local info = debug.getinfo(lvl, "S")
 		if not info then break end
 		local src = info.short_src or info.source or ""
-		local f = src:match("/Wuber/(.*)$") or src:match("^Wuber/(.*)$")
+		local f = src:match("/Rideshard/(.*)$") or src:match("^Rideshard/(.*)$")
 		if f then
 			if not byFunc then return f, mine end
 			path = (path and (path .. " < ") or "") .. f .. ":" .. (info.linedefined or 0)
@@ -672,7 +672,7 @@ for _, f in ipairs(c.updaters or {}) do
 		for _ = 1, n do pcall(script, f, 0.016) end
 		local ms = (os.clock() - c0) / n * 1000
 		local info = debug.getinfo(script, "S")
-		ups[#ups + 1] = { src = (info.short_src or "?"):gsub("^.*/Wuber/", "") .. ":" .. info.linedefined, vis = vis, ms = ms }
+		ups[#ups + 1] = { src = (info.short_src or "?"):gsub("^.*/Rideshard/", "") .. ":" .. info.linedefined, vis = vis, ms = ms }
 	end
 end
 table.sort(ups, function(a, b) return a.ms * (a.vis and 1 or 0) > b.ms * (b.vis and 1 or 0) end)
@@ -694,7 +694,7 @@ do
 		for lvl = 2, 30 do
 			local info = debug.getinfo(lvl, "S")
 			if not info then break end
-			local f = (info.short_src or ""):match("/Wuber/(.*)$")
+			local f = (info.short_src or ""):match("/Rideshard/(.*)$")
 			if f then
 				local k = f .. ":" .. (info.linedefined or 0)
 				fnHits[k] = (fnHits[k] or 0) + 1

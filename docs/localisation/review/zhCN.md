@@ -1,6 +1,6 @@
 # Simplified Chinese (`zhCN`) Localisation Review
 
-Reviewed `Wuber/Locales/zhCN.lua` key by key against `docs/localisation/GLOSSARY.md`, `docs/localisation/KEYS.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`.
+Reviewed `Rideshard/Locales/zhCN.lua` key by key against `docs/localisation/GLOSSARY.md`, `docs/localisation/KEYS.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`.
 
 - **Changed keys:** 55
 - **Keys added / removed / renamed:** 0

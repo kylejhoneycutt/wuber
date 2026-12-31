@@ -23,11 +23,11 @@ local function setup(opts)
 	end
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Rideshard = { coach = true, chars = chars } } })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "WARLOCK" }) end
 	local b
 	if opts.withCrewClient then
-		b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { chars = {
+		b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Rideshard = { chars = {
 			[key(BEA)] = { captain = ANA, wizard = true, crew = { { name = ANA, role = "lock", app = true }, { name = CAL, role = "lock", app = false } } } } } } })
 	end
 	T.settle(w)

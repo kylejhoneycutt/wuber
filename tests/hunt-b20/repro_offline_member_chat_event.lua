@@ -12,7 +12,7 @@ os.exit(Hunt.repro({
 	id = "repro_offline_member_chat_event",
 	promise = "crew20.booked_paused_public_ignored",
 	seed = 1266491573,
-	seen = "While auto-paused (crew), Wuber listed a public chat buyer on your console (queued).",
+	seen = "While auto-paused (crew), Rideshard listed a public chat buyer on your console (queued).",
 	situation = { crew_event = "public_asked", crew_flow = "member_offline", crew_setup = "wuber_crew", opt_autoPublic = "on", opt_watchPublic = "on", role = "warlock" },
 	text = "While you are auto-paused for an incomplete crew, AFK, flight or an instance, a buyer asking in public chat gets no invite, no auto-reply whisper, and no lead row.",
 }))

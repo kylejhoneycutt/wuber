@@ -25,9 +25,9 @@ end
 
 L.STEPS = {
 	rider = {
-		S("r_open", "Basics", "App opens", "Type /wuber or click the minimap button.", "app_open"),
-		S("r_check", "Basics", "Check my game runs", "Wuber > gear > Check my game.", "selftest_ui"),
-		S("r_tips", "Basics", "Tooltips show (3 different)", "Hover three buttons in Wuber.", { sig = "tip", test = function(n) return (tonumber(n) or 0) >= 3 end }),
+		S("r_open", "Basics", "App opens", "Type /rideshard or click the minimap button.", "app_open"),
+		S("r_check", "Basics", "Check my game runs", "Rideshard > gear > Check my game.", "selftest_ui"),
+		S("r_tips", "Basics", "Tooltips show (3 different)", "Hover three buttons in Rideshard.", { sig = "tip", test = function(n) return (tonumber(n) or 0) >= 3 end }),
 		S("r_slider", "Basics", "A slider works", "Settings, Look and size: move the Glass slider.", "slider"),
 		S("r_minimap", "Basics", "Minimap button works", "Click the minimap button (then drag it round the rim).", "minimap"),
 		S("r_booked", "Ride", "Booked a ride", "Pick the tester's team on Home, then Request.", real("ride_requesting")),
@@ -36,8 +36,8 @@ L.STEPS = {
 		S("r_queue", "Ride", "Queue position shown", "If the team is busy the card says 'You're 2nd in line'.", real("ride_position")),
 		S("r_invite", "Ride", "Invite auto-accepted (no click)", "Don't click: the invite should be taken for you.", real("auto_accept")),
 		S("r_summon", "Ride", "Summon popup / portal", "The summon box and the portal effect appear.", real("ride_portal")),
-		S("r_arrived", "Ride", "Arrived", "Accept the summon (Wuber's button or the game's box).", real("ride_arrived")),
-		S("r_payclick", "Ride", "Paid by typing the fare", "Driver opens trade; type what Wuber says (50 in silver), click Trade.", real("pay_done")),
+		S("r_arrived", "Ride", "Arrived", "Accept the summon (Rideshard's button or the game's box).", real("ride_arrived")),
+		S("r_payclick", "Ride", "Paid by typing the fare", "Driver opens trade; type what Rideshard says (50 in silver), click Trade.", real("pay_done")),
 		S("r_pay", "Ride", "Fare paid, trade done", "Wait for the driver to accept the trade.", real("pay_done")),
 		S("r_left", "Ride", "Left the group by itself", "Wait 3 s after paying.", real("auto_left")),
 		S("r_rated", "Ride", "Rating sent", "Tap the stars on the Done screen.", real("rated")),
@@ -59,11 +59,11 @@ L.STEPS = {
 		S("r_sort", "Looks", "Sorting: open first, cheapest", "Fake drivers on: check the order of cards."),
 	},
 	driver = {
-		S("d_provider", "Setup", "Ritual Rides drives for Wuber", "Log in with Wuber and Ritual Rides on.", "provider"),
+		S("d_provider", "Setup", "Ritual Rides drives for Rideshard", "Log in with Rideshard and Ritual Rides on.", "provider"),
 		S("d_online", "Setup", "Beacon: open", "/rr on (group leader or main caster).", "beacon_open"),
-		S("d_check", "Setup", "Check my game runs", "Wuber > gear > Check my game.", "selftest_ui"),
+		S("d_check", "Setup", "Check my game runs", "Rideshard > gear > Check my game.", "selftest_ui"),
 		S("d_seen", "Setup", "Team seen on the rider's list and map", "Look on Wuber Rocks' screen."),
-		S("d_request", "Ride", "Wuber request arrives", "Wuber Rocks books the team.", "prov_request"),
+		S("d_request", "Ride", "Rideshard request arrives", "Wuber Rocks books the team.", "prov_request"),
 		S("d_accept", "Ride", "Accepted (A sent)", "Ritual Rides accepts by itself.", "api_accept"),
 		S("d_queue", "Ride", "Queue place sent", "Have one customer waiting when the rider books.", "api_queue"),
 		S("d_invited", "Ride", "Invited", "Ritual Rides invites the rider.", "stage_invited"),
@@ -82,9 +82,9 @@ L.STEPS = {
 		S("d_coins", "Looks", "Coin shower on 5 stars", "Rider gives 5 stars.", "fx_coins"),
 	},
 	team = {
-		S("t_open", "Setup", "App opens", "/wuber", "app_open"),
-		S("t_check", "Setup", "Check my game runs", "Wuber > gear > Check my game.", "selftest_ui"),
-		S("t_provider", "Setup", "Ritual Rides drives for Wuber", "Log in with both addons on.", "provider"),
+		S("t_open", "Setup", "App opens", "/rideshard", "app_open"),
+		S("t_check", "Setup", "Check my game runs", "Rideshard > gear > Check my game.", "selftest_ui"),
+		S("t_provider", "Setup", "Ritual Rides drives for Rideshard", "Log in with both addons on.", "provider"),
 		S("t_quiet", "Setup", "No beacon from this window", "Only Anita's window beacons (report shows D senders)."),
 		S("t_summon", "Ride", "Helps with the ritual", "Click the portal when Anita casts."),
 		S("t_cashier", "Ride", "Took a fare in trade", "If you are the cashier, open trade with the rider.", "cashier"),
@@ -100,7 +100,7 @@ local R260 = {
 	S("v260_rows", "2.6.0 check", "Drive console list scrolls a whole row at a time", "With a few riders queued: the mouse wheel moves one row; never half a row cut at the bottom."),
 	S("v260_wrap", "2.6.0 check", "English rows wrap, not shrink", "Rank line, caster row and tracker line take two lines at full size; the Leave pill sits higher on its row."),
 	S("v260_art", "2.6.0 check", "Flat art and turning portal marks", "Flat medals, titles and rider levels; the portal marks on the map pins turn slowly anticlockwise."),
-	S("v260_eats", "2.6.0 check", "Wuber Eats shows", "Ride screen: 'A Mage can bring you food and water.' with Order water and Order food; a Mage can press Start delivering and see the Wuber Eats console."),
+	S("v260_eats", "2.6.0 check", "Rideshard Eats shows", "Ride screen: 'A Mage can bring you food and water.' with Order water and Order food; a Mage can press Start delivering and see the Rideshard Eats console."),
 	S("v260_trophy", "2.6.0 check", "Trophy shelf and Your week", "Trips: the trophy button on the Milestones card opens the shelf; 'Show my week' opens the week card."),
 }
 for _, role in ipairs({ "rider", "driver", "team" }) do

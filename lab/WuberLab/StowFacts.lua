@@ -109,7 +109,7 @@ local function stageScreen(kind, game)
 			d = { before = fps(), samples = {} }
 			local S = stow()
 			if not S or type(S.ShowDemo) ~= "function" then
-				d.why = S and "this Wuber's Stowaways has no demo stage (Stow.ShowDemo)" or "Wuber's Stow files are not loaded"
+				d.why = S and "this Rideshard's Stowaways has no demo stage (Stow.ShowDemo)" or "Rideshard's Stow files are not loaded"
 				return true
 			end
 			local ok, frame = pcall(S.ShowDemo, kind)
@@ -192,7 +192,7 @@ screen({ id = "a_stow_faction",
 		end
 		record("faction", e)
 		local detail = ("%s, day %s, %s"):format(tostring(e.faction), tostring(day),
-			e.slots and (#e.slots .. " slots") or (S and "no timetable" or "Wuber's Stow files are not loaded"))
+			e.slots and (#e.slots .. " slots") or (S and "no timetable" or "Rideshard's Stow files are not loaded"))
 		return { result("faction", S and not e.slots and "look" or "info", detail) }
 	end })
 
@@ -252,7 +252,7 @@ end
 local lastCursor
 local function cursorTick()
 	if not stow() or (L.AutoRunning and L.AutoRunning()) then return end
-	local f = rawget(_G, "WuberFrame")
+	local f = rawget(_G, "RideshardFrame")
 	if m(f, "IsVisible") ~= true or m(f, "IsMouseOver") ~= true then return end
 	local get = rawget(_G, "GetCursorPosition")
 	if type(get) ~= "function" then return end

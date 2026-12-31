@@ -35,7 +35,7 @@ end
 local function rider(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, sizeAsked = true, tipsOn = false } }
+	opts.saved = { Rideshard = { coach = true, sizeAsked = true, tipsOn = false } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	w:advance(15)
 	needColumn(c)
@@ -131,7 +131,7 @@ test("v3 kit float: it stands clear of a slot's drawn button and of the big butt
 	ok(f:Open()) w:advance(1)
 	local r = H.rect(f)
 	ok(math.abs(r.l + r.w / 2 - 800) < 1, "the top middle when nothing is there: " .. r.l)
-	local slot = c.env.WuberShareButton
+	local slot = c.env.RideshardShareButton
 	ok(slot, "the slot's invisible button is there")
 	local was = slot.pill
 	slot.pill = plain(c, 200, 40, 700, 200)
@@ -151,13 +151,13 @@ end)
 
 test("v3 kit float: a driver's big button and small console stay clear", function()
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Rideshard = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)
 	w:advance(20)
 	needColumn(d)
-	local big, mini = d.env.WuberDriveButton, d.env.WuberDriveMini
+	local big, mini = d.env.RideshardDriveButton, d.env.RideshardDriveMini
 	ok(H.visible(big), "the big button floats")
 	big:ClearAllPoints()
 	big:SetPoint("TOP", d.env.UIParent, "TOP", 0, -170 / (big:GetScale() or 1))
@@ -233,7 +233,7 @@ local function asking(opts)
 	local d = T.driver(w, "Mia Runner", { spot = "Ratchet", netOnly = true })
 	T.goOnline(d, { price = 5000 })
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, scale = 1, sizeAsked = true } }
+	opts.saved = { Rideshard = { coach = true, scale = 1, sizeAsked = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	T.settle(w)
 	w:advance(15)
@@ -252,13 +252,13 @@ test("v3 kit float: the second click of a double click on its x never reaches th
 	local on, sync = {}, UI.SyncSecure
 	function UI.SyncSecure()
 		for f in pairs(on) do
-			if H.visible(f) then return c.env.WuberRequestButton:Hide() end
+			if H.visible(f) then return c.env.RideshardRequestButton:Hide() end
 		end
 		sync()
 	end
 	function UI.Cover(f, yes) on[f] = yes or nil UI.SyncSecure() end
 	T.openConfirm(c, MIA)
-	local over, request = c.env.WuberRequestButton, UI.state.screens.confirm.request
+	local over, request = c.env.RideshardRequestButton, UI.state.screens.confirm.request
 	eq(c:topAt(request), over, "control: a click on Request asks")
 	local r = H.rect(request)
 	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", at = function(self) -- its x in the middle of Request
@@ -296,7 +296,7 @@ test("v3 kit float: with the mouse on it, new words, more content and a second O
 	UI.Toggle(false)
 	local f, part = card(c, "WuberTestCard", { near = "top", title = "Top" })
 	ok(f:Open()) w:advance(1)
-	local slot = c.env.WuberShareButton
+	local slot = c.env.RideshardShareButton
 	local was = slot.pill
 	slot.pill = plain(c, 200, 40, 700, 200)
 	ok(over(f, slot.pill), "control: a slot's drawn button came under the card")
@@ -621,7 +621,7 @@ end)
 test("v3 kit float: a place that belongs to the window goes along while the window is dragged; any other stays", function()
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(true) w:advance(1)
-	local win = c.env.WuberFrame
+	local win = c.env.RideshardFrame
 	local function at() return 900, 200 end
 	local along, stays = card(c, "WuberTestAlong", { near = "window", at = at, follow = true }), card(c, "WuberTestStays", { near = "window", at = function() return 1250, 200 end })
 	ok(along:Open()) ok(stays:Open()) w:advance(0.5)

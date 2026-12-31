@@ -56,7 +56,7 @@ X.same("a driver opens, changes the price, moves, pauses, goes on, closes, opens
 	w:advance(60)
 end, "D 6, D:paused, D:open 3, X, WUBERT.CFG 4, WUBERT.PAU 2")
 
-X.same("Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", function(w)
+X.same("Rideshard Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
 	local b = P.rider(w, T.BEA, { class = "WARRIOR" })

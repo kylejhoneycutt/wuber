@@ -10,7 +10,7 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab tour round: Wuber Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab tour round: Rideshard Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -31,7 +31,7 @@ end
 test("lab tour round: a whisper round asked while the Auto check runs sends nothing, during it or after it", function()
 	local w = newWorld()
 	-- (no real Mia Runner: a driver heard on the channel is not asked, and the demo drivers are Bob Stone and Mia Runner)
-	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.IsInGuild = function() return true end

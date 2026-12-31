@@ -112,7 +112,7 @@ releases() -- extracted once, before the runs start side by side
 local data = o.data
 if not data then
 	local tmp = (os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
-	data = tmp .. "/wuber-speed-feel-" .. os.date("%Y%m%d-%H%M%S")
+	data = tmp .. "/rideshard-speed-feel-" .. os.date("%Y%m%d-%H%M%S")
 end
 if windows then os.execute('mkdir "' .. data:gsub("/", "\\") .. '" 2>nul') else os.execute('mkdir -p "' .. data .. '"') end
 

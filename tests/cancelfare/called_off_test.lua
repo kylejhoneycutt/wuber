@@ -92,7 +92,7 @@ for _, word in ipairs({ true, false }) do
 		local c = back(DR)
 		eq(c.caster, "anita lift", "cast here")
 		eq(DR.ignored[KEY], nil, "no stray any more")
-		ok(tostring(d.env.WuberDriveButton.title:GetText()):find("Dana", 1, true), "the button is at their fare")
+		ok(tostring(d.env.RideshardDriveButton.title:GetText()):find("Dana", 1, true), "the button is at their fare")
 		-- they pay it: one ride, and nothing comes back after it
 		local rides, gold = DR.session.rides, d.player.money
 		w:openTrade(d.player, r.player)
@@ -257,9 +257,9 @@ end)
 test("called off: the crew's other window has the row back too, at the same fare, and blocks nobody", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local BEA = T.BEA
-	local d = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { ["anita lift"] = {
+	local d = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = { chars = { ["anita lift"] = {
 		wizard = true, captain = "", price = FARE, crew = { { name = BEA, role = "helper", app = true } } } } } } })
-	local b = w:addClient(BEA, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { ["bea jones"] = {
+	local b = w:addClient(BEA, { spot = "Orgrimmar", class = "MAGE", saved = { Rideshard = { chars = { ["bea jones"] = {
 		wizard = true, captain = ANITA, price = 90000, crew = { { name = ANITA, role = "lock", app = true } } } } } } })
 	local r = T.rider(w, RIDER, { spot = "Ratchet" })
 	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)

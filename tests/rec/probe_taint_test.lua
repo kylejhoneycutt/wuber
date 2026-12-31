@@ -62,11 +62,11 @@ end)
 -- the generated list
 ---------------------------------------------------------------------------
 test("k4 list: windows, C_ tables and their fields come out; the addon's own names and comments do not", function()
-	local src = { 'local m = WorldMapFrame.ScrollContainer\nC_Map.GetBestMapForUnit("player")\nlocal f = WuberFrame\n-- TradeFrame2 in a comment\nGameTooltip:Show()' }
+	local src = { 'local m = WorldMapFrame.ScrollContainer\nC_Map.GetBestMapForUnit("player")\nlocal f = RideshardFrame\n-- TradeFrame2 in a comment\nGameTooltip:Show()' }
 	local list = TL.scan(src, { parents = { Minimap = "x" }, fields = { ["StaticPopup1.text"] = "y" } })
 	local g = "," .. table.concat(list.globals, ",") .. ","
 	for _, n in ipairs({ "WorldMapFrame", "C_Map", "Minimap", "UIParent", "StaticPopup1" }) do ok(g:find("," .. n .. ",", 1, true), n) end
-	ok(not g:find("WuberFrame", 1, true) and not g:find("TradeFrame2", 1, true) , g)
+	ok(not g:find("RideshardFrame", 1, true) and not g:find("TradeFrame2", 1, true) , g)
 	local f = {}
 	for _, p in ipairs(list.fields) do f[p[1] .. "." .. p[2]] = true end
 	ok(f["WorldMapFrame.ScrollContainer"] and f["C_Map.GetBestMapForUnit"] and f["StaticPopup1.text"], "fields")

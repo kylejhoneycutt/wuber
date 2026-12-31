@@ -69,7 +69,7 @@ test("trophy shelf 2: the first ride to a capital city, a town and a dungeon; a 
 	eq(W.PlaceFamily("booty"), "town", "Booty Bay (as typed) is a town")
 	eq(W.PlaceFamily("sm"), "dungeon", "Scarlet Monastery is a dungeon")
 	eq(W.PlaceFamily("The Barrens"), nil, "a whole zone is no family")
-	eq(W.PlaceFamily("somewhere odd"), nil, "a place Wuber does not know")
+	eq(W.PlaceFamily("somewhere odd"), nil, "a place Rideshard does not know")
 	W.AddTrip(trip(dayAt(0), "The Barrens"))
 	W.CheckMilestones()
 	ok(not (earned(r, "city") or earned(r, "town") or earned(r, "dungeon")), "a whole zone earns none")
@@ -123,7 +123,7 @@ test("trophy shelf 4: saved stats from before load unchanged; what old trips ear
 	local totals = { paidOnly = true, rides = 3, spent = 15000, saved = 0, savedValue = 0, placeCount = 2,
 		places = { ratchet = true, undercity = true }, drivers = { ["mia runner"] = { name = "Mia Runner", n = 3 } },
 		firstAt = rides[1].at, lastAt = rides[3].at, lastDay = 99999, streak = 1 }
-	local saved = { Wuber = { rides = rides, totals = totals, progressReady = true, tierSeen = 1,
+	local saved = { Rideshard = { rides = rides, totals = totals, progressReady = true, tierSeen = 1,
 		milestones = { first = rides[1].at, tier1 = rides[3].at } } }
 	local r = T.rider(w, T.TESTCHAR, { saved = saved })
 	r.events = 0

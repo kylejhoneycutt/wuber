@@ -160,9 +160,9 @@ end
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
 local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
 
-test("r13 c: I8 - no string a player can see says ritual (every literal in Wuber's files and the TOC)", function()
-	local root = T.dir .. "/../Wuber/"
-	local toc = assert(T.readFile(root .. "Wuber.toc"), "the TOC")
+test("r13 c: I8 - no string a player can see says ritual (every literal in Rideshard's files and the TOC)", function()
+	local root = T.dir .. "/../Rideshard/"
+	local toc = assert(T.readFile(root .. "Rideshard.toc"), "the TOC")
 	for l in toc:gmatch("[^\r\n]+") do
 		if not l:match("^##%s*SavedVariables") then ok(not l:lower():find("ritual", 1, true), "the TOC: " .. l) end
 	end
@@ -218,7 +218,7 @@ test("r13 c: I8 - the spell's own name still reaches the game (the button's /cas
 	eq(DR.RITUAL_NAME, "Ritual of Summoning", "the English name handed to the game")
 	local spell = DR.Ritual()
 	eq(spell, "Ritual of Summoning", "the lookup /cast uses")
-	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/wuber drive spell (the help's word) and ritual (the old one) are one command")
+	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/rideshard drive spell (the help's word) and ritual (the old one) are one command")
 	-- the reasons a crew member can't summon read "summoning spell" / "summon on cooldown"
 	local _, why = DR.CanCast("nobody here")
 	ok(not tostring(why):lower():find("ritual", 1, true), "why: " .. tostring(why))

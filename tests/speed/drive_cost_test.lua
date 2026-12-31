@@ -34,7 +34,7 @@ end
 -- an open driver, the whole addon; the askers are players without a client
 local function openDriver(n)
 	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Wuber = OTHER } or nil })
+	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Rideshard = OTHER } or nil })
 	local who = names(n or ASKERS)
 	for _, name in ipairs(who) do w:addBot(name) end
 	T.settle(w)

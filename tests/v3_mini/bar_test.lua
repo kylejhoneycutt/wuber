@@ -13,7 +13,7 @@ local function world(o)
 	W.SetAdvanced(o.simple ~= true)
 	W.Drive.SetOpen(true)
 	w:advance(5)
-	ok(not (d.env.WuberFrame and d.env.WuberFrame:IsShown()), "control: the window is shut")
+	ok(not (d.env.RideshardFrame and d.env.RideshardFrame:IsShown()), "control: the window is shut")
 	return w, d, W.Drive, W
 end
 local function whisperer(w, d, DR, name)
@@ -24,7 +24,7 @@ local function whisperer(w, d, DR, name)
 	return assert(DR.customers[d.W.Key(name)], name .. " is on the list")
 end
 local function mini(d)
-	local m = d.env.WuberDriveMini
+	local m = d.env.RideshardDriveMini
 	m.dirty = true
 	d.W.Driver.UpdateMini()
 	return m
@@ -201,7 +201,7 @@ test("mini offer: another captain's offer under the pressed mouse is not answere
 	local answers = {}
 	DR.AnswerOffer = function(who, yes) answers[#answers + 1] = who .. " " .. tostring(yes) end
 	W.UI.CrewOffer("Mia Runner")
-	local f = d.env.WuberCrewOffer
+	local f = d.env.RideshardCrewOffer
 	H.runScript(f.yes, "OnMouseDown", "LeftButton")
 	W.UI.CrewOffer("Nia Walker")
 	H.runScript(f.yes, "OnClick", "LeftButton")
@@ -220,16 +220,16 @@ for _, gap in ipairs({ 0.1, 0.2, 0.35 }) do
 		local w, d, DR = world()
 		for _, name in ipairs({ "Dan Miller", "Eve Long", "Fay Moss" }) do whisperer(w, d, DR, name) end
 		w:advance(6)
-		local m, n, was = d.env.WuberDriveMini, 0, DR.Skip
+		local m, n, was = d.env.RideshardDriveMini, 0, DR.Skip
 		DR.Skip = function(...) n = n + 1 return was(...) end
 		d:clickOn(m.skip) w:advance(gap) d:clickOn(m.skip)
 		eq(n, 0, "the button skips nobody by itself")
-		local row = d.env.WuberNames.rows[1]
+		local row = d.env.RideshardNames.rows[1]
 		local s = row:GetEffectiveScale()
 		local x, y = (row:GetLeft() + row:GetRight()) / 2 * s, (row:GetTop() + row:GetBottom()) / 2 * s
 		d:clickOn(row) w:advance(gap) d:clickAt(x, y)
 		eq(n, 1, "one skipped")
-		w:advance(0.5) d:clickOn(m.skip) d:clickOn(d.env.WuberNames.rows[1])
+		w:advance(0.5) d:clickOn(m.skip) d:clickOn(d.env.RideshardNames.rows[1])
 		eq(n, 2, "and the next one when it is meant")
 		T.clean(w)
 	end)
@@ -242,7 +242,7 @@ for _, which in ipairs({ "skip", "gift" }) do
 		local first = DR.SkipTarget()
 		local other = first == dan and eve or dan
 		DR.Do("DROP", first.name) w:advance(0.1)
-		d:clickOn(d.env.WuberDriveMini[which])
+		d:clickOn(d.env.RideshardDriveMini[which])
 		eq(DR.customers[other.key], other, "still on the list")
 		ok(not other.gifted, "and no gift")
 		T.clean(w)
@@ -255,7 +255,7 @@ for _, which in ipairs({ "yes", "no", "never" }) do
 		local n = 0
 		DR.AnswerOffer = function() n = n + 1 end
 		W.UI.CrewOffer("Mia Runner") w:advance(3)
-		local f = d.env.WuberCrewOffer
+		local f = d.env.RideshardCrewOffer
 		W.UI.CrewOffer("Nia Walker") w:advance(0.1)
 		d:clickOn(f[which])
 		eq(n, 0, "nobody was answered") eq(f.from, "Nia Walker", "the offer still waits")

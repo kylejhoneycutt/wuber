@@ -70,7 +70,7 @@ end)
 
 local function withOptions(env, client) T.H.fakeOptionsList(env, client, "new") end
 
-test("run1 a: Open Wuber settings (Options > AddOns) opens Wuber on Settings, above the game's Options", function()
+test("run1 a: Open Rideshard settings (Options > AddOns) opens Rideshard on Settings, above the game's Options", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	-- the player was on Trips last time, then shut the window
@@ -110,7 +110,7 @@ test("run1 a: Open Wuber settings (Options > AddOns) opens Wuber on Settings, ab
 	T.clean(w)
 end)
 
-test("run1 a: Open Wuber settings while the window is still zooming shut: Settings shows, the window stays", function()
+test("run1 a: Open Rideshard settings while the window is still zooming shut: Settings shows, the window stays", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	UI.Toggle(true)
@@ -163,7 +163,7 @@ test("run1 a: wide (unfolded) window: the Ride page is hidden under Settings and
 	T.clean(w)
 end)
 
-test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) closes Settings back to the page, keeping Wuber and Options open", function()
+test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) closes Settings back to the page, keeping Rideshard and Options open", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	UI.Toggle(true)
@@ -176,10 +176,10 @@ test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) 
 	f:Show()
 	f.openBtn:Click()
 	w:advance(1)
-	ok(UI.IsShown() and UI.SettingsShown(), "Wuber opened on Settings")
+	ok(UI.IsShown() and UI.SettingsShown(), "Rideshard opened on Settings")
 	eq(r:clickOn(ui.close), ui.close, "top-right X takes the click")
 	w:advance(2)
-	ok(UI.IsShown(), "Wuber window stays open")
+	ok(UI.IsShown(), "Rideshard window stays open")
 	ok(not UI.SettingsShown(), "Settings closes")
 	eq(ui.settingsOpen, false, "settingsOpen is false")
 	ok(H.visible(UI.GetTab("Trips")), "back on Trips")
@@ -188,6 +188,6 @@ test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) 
 	-- clicking the top-right X again (now on Trips) closes Wuber
 	eq(r:clickOn(ui.close), ui.close, "top-right X on Trips takes the click")
 	w:advance(2)
-	ok(not UI.IsShown(), "Wuber closes on the second X click")
+	ok(not UI.IsShown(), "Rideshard closes on the second X click")
 	T.clean(w)
 end)

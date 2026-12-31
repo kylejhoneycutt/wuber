@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Coach.lua
+-- Rideshard/UI/Coach.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Coach.lua:220 (cmp ==->~=: MaybeCoach starts even when W.db.coach is true)
+-- guards Rideshard/UI/Coach.lua:220 (cmp ==->~=: MaybeCoach starts even when W.db.coach is true)
 test("mutation b6 ui: MaybeCoach does not start when coach is already completed", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)
@@ -28,5 +28,5 @@ test("mutation b6 ui: MaybeCoach does not start when coach is already completed"
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/WhatsNew.lua
+-- Rideshard/UI/WhatsNew.lua
 ---------------------------------------------------------------------------

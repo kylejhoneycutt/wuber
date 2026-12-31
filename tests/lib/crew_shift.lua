@@ -239,7 +239,7 @@ function Shift.run(o)
 			for i, n in ipairs(names) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = i <= nLocks and "lock" or "helper", app = true } end
 			end
-			return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
+			return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = me == LOCKS[1] and "" or LOCKS[1], wizard = true, price = PRICE,
 				caster = me == LOCKS[1] and o.caster or nil } } } }
 		end
 		local humans = {}
@@ -353,7 +353,7 @@ function Shift.run(o)
 			local pl = plan(h)
 			if h.lock and h.p.trade and h.p.trade.accepted[h.name] ~= 1 and pl.acceptTrade or (pl.type and h.lock) then
 				h.c.W.Drive.Button.Refresh()
-				h.c:clickOn(h.c.env.WuberDriveButton)
+				h.c:clickOn(h.c.env.RideshardDriveButton)
 				h.pressed = (h.pressed or 0) + 1
 			elseif pl.title == "CLICK THE PORTAL" and not mine then
 				local who = portalNamed(pl.sub)

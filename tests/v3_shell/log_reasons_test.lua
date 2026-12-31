@@ -35,7 +35,7 @@ local function crew(o)
 			end
 		end
 		local alone = o.alone and o.alone ~= n
-		s.cl[n] = s.w:addClient(n, { spot = HOME, class = class[n], shards = o.shards or 10, money = 100000, saved = { Wuber = { chars = { [key(n)] = {
+		s.cl[n] = s.w:addClient(n, { spot = HOME, class = class[n], shards = o.shards or 10, money = 100000, saved = { Rideshard = { chars = { [key(n)] = {
 			crew = alone and {} or mates, captain = (n == ANA or o.alone) and "" or ANA, wizard = true, price = 10000, bookOwn = o.own and own or nil } } } } })
 		s.D[n] = s.cl[n].W.Drive
 	end
@@ -51,7 +51,7 @@ local function crew(o)
 	return s
 end
 
-test("log reason: a crew message that is not read: too long, of a later kind of Wuber, driving off, another summoning addon", function()
+test("log reason: a crew message that is not read: too long, of a later kind of Rideshard, driving off, another summoning addon", function()
 	local s = crew()
 	s.tell(ANA, BEA, "HI~1~" .. ("x"):rep(300))
 	has(s.cl[ANA], "crew.drop too-long")
@@ -127,7 +127,7 @@ test("log reason: an invite that does not go out, or is turned away, and what co
 	D.Request(DAN, "whisper", "summon to Undercity pls") s.w:advance(3)
 	has(c, "invite.failed call-failed")
 	-- stub: the game refuses the call while it runs, and names it
-	party.InviteUnit = function() c:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "InviteUnit()") end
+	party.InviteUnit = function() c:fire("ADDON_ACTION_FORBIDDEN", "Rideshard", "InviteUnit()") end
 	c.W.RetryBlocked() s.w:advance(3)
 	has(c, "invite.failed switched-off-after-a-refusal")
 	c.W.RetryBlocked()
@@ -223,7 +223,7 @@ test("log reason: opened, closed and hidden by another window of the group", fun
 	s.tell(ANA, DEE, config(s, DEE, { [3] = 0, [21] = D.OpenClickAt() + 4, [20] = 0 }))
 	has(c, "drive.sign-ignored not-a-warlock-window-of-my-crew")
 	-- another summoning addon takes over
-	c.env.WuberAPI.SetDriver({ name = "Another" })
+	c.env.RideshardAPI.SetDriver({ name = "Another" })
 	has(c, "drive.closed another-addon-drives")
 	eq(s.D[DEE].SetPaused(true), false) has(s.cl[DEE], "drive.pause-refused a-helper-window-never-pauses")
 	s.D[BEA].LastRideHeard(key(ANA), "1") has(s.cl[BEA], "drive.last-ride captain")
@@ -476,7 +476,7 @@ test("log reason: the ring of the alert character has nobody to go to", function
 	D.BellSet("Gus Fox") s.w:advance(2)
 	c.W.db.blockedBuild[c.W.Build()] = { bell = true } ring("game-refuses-its-whispers")
 	c.W.RetryBlocked()
-	c.W.Try("comm", function() c:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end) ring("game-refuses-crew-messages")
+	c.W.Try("comm", function() c:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") end) ring("game-refuses-crew-messages")
 	c.W.RetryBlocked()
 	c:fire("CHAT_MSG_SYSTEM", (c.env.ERR_CHAT_PLAYER_NOT_FOUND_S or "No player named '%s' is currently playing."):format("Gus Fox"))
 	ring("alert-character-is-offline")
@@ -711,7 +711,7 @@ test("log reason: a guild ride on the house: no guild list yet, known only after
 	s.w:advance(2)
 	has(s.d, "ask.held for-0g-and-no-guild-list-yet")
 	local verdict = s.d.W.UI.Bug.Report():match("Verdict:\n(.-)\n\n") or s.d.W.UI.Bug.Report()
-	ok(verdict:find("rider1 asked for a ride at 0g and gets no answer: the game has not given Wuber the guild list yet", 1, true), verdict:sub(1, 600))
+	ok(verdict:find("rider1 asked for a ride at 0g and gets no answer: the game has not given Rideshard the guild list yet", 1, true), verdict:sub(1, 600))
 	T.clean(s.w)
 	-- the list comes just after they left owing
 	s = G.scene({ roster = "late", wuber = true })

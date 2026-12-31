@@ -7,7 +7,7 @@ local ANA, BEA, DAN = "Ana Smith", "Bea Jones", "Dan Miller"
 
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function saved(me, other)
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = me == ANA and "" or ANA, crew = { { name = other, role = "lock", app = true } } } } } }
+	return { Rideshard = { chars = { [key(me)] = { wizard = true, captain = me == ANA and "" or ANA, crew = { { name = other, role = "lock", app = true } } } } } }
 end
 
 -- Ana leads in Orgrimmar, Bea summons to Undercity; Dan rides to Orgrimmar and their summon is out

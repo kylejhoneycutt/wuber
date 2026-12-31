@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "snap.auto_invite_can_still_be_oopsed--role-warlock",
 	promise = "snap.auto_invite_can_still_be_oopsed",
 	seed = 1483380546,
-	seen = "A rider Wuber invited by itself is in your group; after a /reload there is no Oops for him any more.",
+	seen = "A rider Rideshard invited by itself is in your group; after a /reload there is no Oops for him any more.",
 	situation = { role = "warlock" },
-	text = "A rider Wuber invited by itself who is in your group is still marked as an automatic invite after a /reload, so Oops is still offered.",
+	text = "A rider Rideshard invited by itself who is in your group is still marked as an automatic invite after a /reload, so Oops is still offered.",
 }))

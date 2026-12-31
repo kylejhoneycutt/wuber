@@ -37,7 +37,7 @@ test("speed: idle on Home makes under 30 SetPoint and 20 SetText calls a second"
 	T.clean(w)
 end)
 
-test("speed: with the window shut and nothing animating no Wuber OnUpdate runs", function()
+test("speed: with the window shut and nothing animating no Rideshard OnUpdate runs", function()
 	local w, c, sess = upTo("idle_closed", { name = "Plain Rider" })
 	local m = sess:measure(function() end, { settle = 5 })
 	sess:close()
@@ -93,7 +93,7 @@ end)
 
 -- guard: the late font (Theme.Tokens WatchFont -> T.RefreshText) must still re-set every row's words: the idle row cache
 -- (rowLayout) and the refresh's layout hold together must not leave a row title laid out with the fallback font ("tap Res...")
-test("speed: when the font arrives late, no shown Wuber text stays laid out in the fallback font (list rows included)", function()
+test("speed: when the font arrives late, no shown Rideshard text stays laid out in the fallback font (list rows included)", function()
 	local w = T.newWorld()
 	w.fontReadyAt = (w.time or 0) + 25
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, screenW = 1920, screenH = 1080 })

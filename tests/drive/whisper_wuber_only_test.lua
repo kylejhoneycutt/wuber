@@ -22,7 +22,7 @@ test("whisper wuber only: both options default to Everyone, and a bad saved valu
 	eq(DR.Opt("mailWhisper"), "all", "mail default")
 	eq(DR.WhisperChoice("busyWhisper"), "all", "choice reads the default")
 	DR.SetOpt("busyWhisper", "wuber")
-	eq(DR.WhisperChoice("busyWhisper"), "wuber", "Wuber users only is kept")
+	eq(DR.WhisperChoice("busyWhisper"), "wuber", "Rideshard users only is kept")
 	DR.SetOpt("busyWhisper", "none")
 	eq(DR.WhisperChoice("busyWhisper"), "none", "Nobody is kept")
 	DR.SetOpt("busyWhisper", "banana")
@@ -81,7 +81,7 @@ local function leadUnchanged(DR, c)
 end
 
 local function clickAndCount(w, d)
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(T.H.visible(b), "the big button is on screen")
 	d.W.Drive.Button.Refresh() -- (its words first: a click does only what they say)
 	d:clickOn(b)
@@ -89,7 +89,7 @@ local function clickAndCount(w, d)
 	return busyTold(w)
 end
 
-test("whisper wuber only: Everyone (the default) tells a rider who does not run Wuber and one who does", function()
+test("whisper wuber only: Everyone (the default) tells a rider who does not run Rideshard and one who does", function()
 	local w, d, DR, c = busyLead(nil, false)
 	ok(owesBusy(DR), "the whisper is owed")
 	eq(clickAndCount(w, d), 1, "told once")
@@ -97,32 +97,32 @@ test("whisper wuber only: Everyone (the default) tells a rider who does not run 
 	leadUnchanged(DR, c)
 	T.clean(w)
 	w, d, DR, c = busyLead("all", true)
-	ok(owesBusy(DR), "owed to a Wuber user too")
+	ok(owesBusy(DR), "owed to a Rideshard user too")
 	eq(clickAndCount(w, d), 1, "told once")
 	T.clean(w)
 end)
 
-test("whisper wuber only: Wuber users only tells a rider who runs Wuber and keeps quiet for one who does not", function()
+test("whisper wuber only: Rideshard users only tells a rider who runs Rideshard and keeps quiet for one who does not", function()
 	local w, d, DR, c = busyLead("wuber", true)
-	ok(owesBusy(DR), "owed to a Wuber user")
-	eq(clickAndCount(w, d), 1, "a Wuber user is told once")
+	ok(owesBusy(DR), "owed to a Rideshard user")
+	eq(clickAndCount(w, d), 1, "a Rideshard user is told once")
 	T.clean(w)
 	w, d, DR, c = busyLead("wuber", false)
-	ok(not owesBusy(DR), "not owed to a rider Wuber does not know runs Wuber")
+	ok(not owesBusy(DR), "not owed to a rider Rideshard does not know runs Rideshard")
 	eq(clickAndCount(w, d), 0, "he is not told")
 	eq(c.busyTold, nil, "not marked told: nothing was sent")
 	leadUnchanged(DR, c)
 	-- the same rider is told as soon as Wuber learns he runs Wuber (the no is asked again after a few seconds)
 	c.wuberVer = "2.8.0"
 	w:advance(6)
-	ok(owesBusy(DR), "owed once Wuber knows he runs Wuber")
+	ok(owesBusy(DR), "owed once Rideshard knows he runs Rideshard")
 	T.clean(w)
 end)
 
 test("whisper wuber only: Nobody tells nobody, and the lead stays as it was", function()
 	local w, d, DR, c = busyLead("none", true)
-	ok(not owesBusy(DR), "not owed to a Wuber user")
-	eq(clickAndCount(w, d), 0, "a Wuber user is not told")
+	ok(not owesBusy(DR), "not owed to a Rideshard user")
+	eq(clickAndCount(w, d), 0, "a Rideshard user is not told")
 	leadUnchanged(DR, c)
 	T.clean(w)
 	w, d, DR, c = busyLead("none", false)
@@ -144,8 +144,8 @@ local function countHasWuber(DR)
 	return n, function() DR.HasWuber = real end
 end
 
-test("whisper wuber only: Wuber users only asks DR.HasWuber once per busy lead across many Pending passes", function()
-	for _, side in ipairs({ { false, "a rider Wuber does not know" }, { true, "a Wuber user" } }) do
+test("whisper wuber only: Rideshard users only asks DR.HasWuber once per busy lead across many Pending passes", function()
+	for _, side in ipairs({ { false, "a rider Rideshard does not know" }, { true, "a Rideshard user" } }) do
 		local w, d, DR, c = busyLead("wuber", side[1])
 		local n, undo = countHasWuber(DR)
 		for _ = 1, 6 do owesBusy(DR) end
@@ -159,7 +159,7 @@ test("whisper wuber only: Wuber users only asks DR.HasWuber once per busy lead a
 	ok(not owesBusy(DR), "not owed yet")
 	c.wuberVer = "2.8.0"
 	w:advance(6)
-	ok(owesBusy(DR), "owed once Wuber knows he runs Wuber")
+	ok(owesBusy(DR), "owed once Rideshard knows he runs Rideshard")
 	T.clean(w)
 end)
 
@@ -203,7 +203,7 @@ local function team()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(1)
@@ -213,7 +213,7 @@ local function team()
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button shows")
 	return c:clickOn(b)
 end
@@ -272,7 +272,7 @@ local function tracking(DR)
 	ok(DR.owing and true, "owing is still there")
 end
 
-test("whisper wuber only: Everyone sends the mail whisper to a rider who does not run Wuber, once, with the driver's click", function()
+test("whisper wuber only: Everyone sends the mail whisper to a rider who does not run Rideshard, once, with the driver's click", function()
 	local w, ana = mailWorld(nil, false)
 	local DR = ana.W.Drive
 	tracking(DR)
@@ -284,19 +284,19 @@ test("whisper wuber only: Everyone sends the mail whisper to a rider who does no
 	T.clean(w)
 end)
 
-test("whisper wuber only: Wuber users only sends the mail whisper to a Wuber user and not to anyone else; the list is the same", function()
+test("whisper wuber only: Rideshard users only sends the mail whisper to a Rideshard user and not to anyone else; the list is the same", function()
 	local w, ana = mailWorld("wuber", true)
 	local DR = ana.W.Drive
 	tracking(DR)
-	ok(owesMail(DR), "owed to a Wuber user")
+	ok(owesMail(DR), "owed to a Rideshard user")
 	press(ana)
 	w:advance(1)
-	eq(mailWhispers(w), 1, "a Wuber user is told once")
+	eq(mailWhispers(w), 1, "a Rideshard user is told once")
 	T.clean(w)
 	w, ana = mailWorld("wuber", false)
 	DR = ana.W.Drive
 	tracking(DR)
-	ok(not owesMail(DR), "not owed to a rider Wuber does not know runs Wuber")
+	ok(not owesMail(DR), "not owed to a rider Rideshard does not know runs Rideshard")
 	press(ana)
 	w:advance(1)
 	eq(mailWhispers(w), 0, "he is not told")
@@ -311,7 +311,7 @@ test("whisper wuber only: Nobody sends no mail whisper, and what he owes is stil
 	local w, ana = mailWorld("none", true)
 	local DR = ana.W.Drive
 	tracking(DR)
-	ok(not owesMail(DR), "not owed to a Wuber user")
+	ok(not owesMail(DR), "not owed to a Rideshard user")
 	press(ana)
 	w:advance(1)
 	eq(mailWhispers(w), 0, "nobody is told")
@@ -376,33 +376,33 @@ test("whisper wuber only: the Settings rows show the saved choice and a click sa
 		ok(seg, row[1] .. " segmented control")
 		eq(seg.value, "all", row[1] .. " starts on Everyone")
 		seg.buttons[2]:Click() -- direct-click: a segment of the settings page, which scrolls; its saved value is what is proved here
-		eq(DR.opts()[row[2]], "wuber", row[1] .. " Wuber users only is saved")
+		eq(DR.opts()[row[2]], "wuber", row[1] .. " Rideshard users only is saved")
 		seg.buttons[3]:Click() -- direct-click: same segment, next choice
 		eq(DR.opts()[row[2]], "none", row[1] .. " Nobody is saved")
 		seg.buttons[1]:Click() -- direct-click: same segment, first choice
 		eq(DR.opts()[row[2]], "all", row[1] .. " Everyone is saved")
 	end
 	-- a typed command moves the row, too
-	d:slash("/wuber drive busywhisper wuber")
+	d:slash("/rideshard drive busywhisper wuber")
 	eq(DR.opts().busyWhisper, "wuber", "the command saved it")
 	d.W.UI.UpdateSettings()
 	eq(st.controls["drive.busyWhisper"].value, "wuber", "the row follows the command")
 	T.clean(w)
 end)
 
-test("whisper wuber only: /wuber drive busywhisper and mailwhisper take everyone, wuber and nobody and say what is set", function()
+test("whisper wuber only: /rideshard drive busywhisper and mailwhisper take everyone, wuber and nobody and say what is set", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANA)
 	T.settle(w)
 	local DR = d.W.Drive
 	for _, c in ipairs({ { "busywhisper", "busyWhisper" }, { "mailwhisper", "mailWhisper" } }) do
-		d:slash("/wuber drive " .. c[1] .. " nobody")
+		d:slash("/rideshard drive " .. c[1] .. " nobody")
 		eq(DR.opts()[c[2]], "none", c[1] .. " nobody")
-		d:slash("/wuber drive " .. c[1] .. " wuber")
+		d:slash("/rideshard drive " .. c[1] .. " wuber")
 		eq(DR.opts()[c[2]], "wuber", c[1] .. " wuber")
-		d:slash("/wuber drive " .. c[1] .. " everyone")
+		d:slash("/rideshard drive " .. c[1] .. " everyone")
 		eq(DR.opts()[c[2]], "all", c[1] .. " everyone")
-		d:slash("/wuber drive " .. c[1] .. " banana")
+		d:slash("/rideshard drive " .. c[1] .. " banana")
 		eq(DR.opts()[c[2]], "all", c[1] .. " a word that is none of the three changes nothing")
 	end
 	T.clean(w)

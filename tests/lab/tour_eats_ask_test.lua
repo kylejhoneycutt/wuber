@@ -9,7 +9,7 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab tour eats ask: Wuber Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab tour eats ask: Rideshard Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -31,13 +31,13 @@ end
 
 test("lab tour eats ask: an ask made while the Auto check runs sends nothing, during it or after it", function()
 	local w = newWorld()
-	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.IsInGuild = function() return true end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	local L, W = c.ns.WuberLab, c.W
-	ok(type(W.Eats) == "table" and type(W.Eats.AskMages) == "function", "Wuber Eats has its ask")
+	ok(type(W.Eats) == "table" and type(W.Eats.AskMages) == "function", "Rideshard Eats has its ask")
 	if not (type(W.Eats) == "table" and type(W.Eats.AskMages) == "function") then return end
 	-- (more than a minute after login: the once-a-minute limit says yes)
 	w:advance(70)

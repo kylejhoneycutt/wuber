@@ -260,7 +260,7 @@ test("v300 reload in a summon: the game's answer comes 5 s after the window, the
 	T.clean(w)
 end)
 
-test("v300 reload in a summon: a crew's rider without Wuber is next again though the game keeps an old answer about their summon", function()
+test("v300 reload in a summon: a crew's rider without Rideshard is next again though the game keeps an old answer about their summon", function()
 	local w = T.newWorld()
 	local d = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { caster = "-" } })[1]
 	local DAN = "Dan Miller"
@@ -284,7 +284,7 @@ test("v300 reload in a summon: a crew's rider without Wuber is next again though
 	T.clean(w)
 end)
 
-test("v300 reload in a summon: a crew whose captain (an older Wuber) takes one rider at a time: the summon is gone, they are next again", function()
+test("v300 reload in a summon: a crew whose captain (an older Rideshard) takes one rider at a time: the summon is gone, they are next again", function()
 	local w = T.newWorld()
 	local cap, second = two(w)
 	dofile(T.dir .. "/lib/old_ways.lua").switch(cap, false)

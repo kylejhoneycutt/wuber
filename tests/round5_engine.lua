@@ -32,7 +32,7 @@ end
 local function runnerSaved(me, crew, extra)
 	local ch = { crew = crew, captain = "", wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { Wuber = { chars = { [key(me)] = ch } } }
+	return { Rideshard = { chars = { [key(me)] = ch } } }
 end
 
 -- a member of `captain`'s crew; all = every crew name { name, role }
@@ -41,12 +41,12 @@ local function memberSaved(me, captain, all)
 	for _, m in ipairs(all) do
 		if m.name ~= me then crew[#crew + 1] = { name = m.name, role = m.role, app = m.app ~= false } end
 	end
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.RideshardDriveButton
+	ok(b, c.player.name .. ": no RideshardDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -194,7 +194,7 @@ test("r5 engine: scenario 1 - a Mage runner: role, open, the network driver, 'Su
 	eq(dan.W.ride.payto, "Bea")
 	eq(state(mia, "Dan Miller"), "arrived")
 	eq(DM.Payee("Dan Miller"), key(BEA))
-	ok(DM.PayeeHasApp("Dan Miller"), "Bea has Wuber: her trade is read")
+	ok(DM.PayeeHasApp("Dan Miller"), "Bea has Rideshard: her trade is read")
 	clean(w)
 end)
 
@@ -202,10 +202,10 @@ end)
 -- Scenario 2 (engine): Bea has no Wuber
 ---------------------------------------------------------------------------
 
-test("r5 engine: scenario 2 - a summoner without Wuber: cast order, payee blind, no auto-block when the rider leaves", function()
+test("r5 engine: scenario 2 - a summoner without Rideshard: cast order, payee blind, no auto-block when the rider leaves", function()
 	local w, mia, _, pia = mageCrew({ beaApp = false })
 	local DM = DRof(mia)
-	ok(not DM.SummonerHasApp(key(BEA)), "Bea has no Wuber")
+	ok(not DM.SummonerHasApp(key(BEA)), "Bea has no Rideshard")
 	eq(list(DM.CastOrder()), key(BEA), "Bea in the cast order")
 	ok(DM.CanCast(key(BEA)), "in the group is enough")
 	ok(DM.SetOpen(true))
@@ -225,7 +225,7 @@ test("r5 engine: scenario 2 - a summoner without Wuber: cast order, payee blind,
 	-- the runner's window saw Bea's channel (B's watch, or by hand here): CAST name, Bea
 	DM.Do("CAST", "Dan Miller", key(BEA))
 	w:advance(1)
-	eq(customer(mia, "Dan Miller").caster, key(BEA), "c.caster = the summoner without Wuber")
+	eq(customer(mia, "Dan Miller").caster, key(BEA), "c.caster = the summoner without Rideshard")
 	eq(customer(pia, "Dan Miller").caster, key(BEA), "the same on Pia's window")
 	DM.Do("END", "Dan Miller", 1, key(BEA))
 	w:player("Dan Miller").zone = SPOT -- (lands)
@@ -399,7 +399,7 @@ test("r5 engine: scenario 4 - two stations: routed by place, each lock plans its
 	clean(w)
 end)
 
-test("r5 engine: stations - one switched off is not offered; a Wuber request for the other station is taken", function()
+test("r5 engine: stations - one switched off is not offered; a Rideshard request for the other station is taken", function()
 	local w, c = twoStations()
 	local DA = DRof(c.ana)
 	ok(DA.SetOpen(true))
@@ -620,7 +620,7 @@ test("r5 engine: scenario 6 - raid summons: a Druid assist runs it, two summoner
 	clean(w)
 end)
 
-test("r5 engine: raid summons - a raider's own Wuber sees the raid summons and asks with one click (RQ)", function()
+test("r5 engine: raid summons - a raider's own Rideshard sees the raid summons and asks with one click (RQ)", function()
 	local w, dru, cal = raid20()
 	local DD = DRof(dru)
 	local ray = w:addClient("Ray Ash", { spot = "Orgrimmar", class = "ROGUE" })

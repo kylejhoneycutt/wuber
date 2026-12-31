@@ -182,7 +182,7 @@ end)
 -- Flight masters (node names are localised: "Unterstadt, Tirisfal")
 ---------------------------------------------------------------------------
 
-check("flights-learn", "a flight master's prices are learned under Wuber's place keys", function(ctx, loc)
+check("flights-learn", "a flight master's prices are learned under Rideshard's place keys", function(ctx, loc)
 	local w = world(loc)
 	ctx.w = w
 	local r = T.rider(w, T.TESTCHAR, { spot = "Undercity" })

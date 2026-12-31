@@ -40,7 +40,7 @@ end
 
 test("d1 j: a queue row's menu button says Options and carries no dots", function()
 	local w, d = setup()
-	local m = d.env.WuberDriveMini
+	local m = d.env.RideshardDriveMini
 	local row = m.rows[1]
 	ok(row and H.visible(row), "control: the first row shows a rider")
 	eq(labelOf(row.more), "Options", "the button's word")
@@ -55,7 +55,7 @@ end)
 
 test("d1 j: the Options button opens the same menu as the dots did", function()
 	local w, d = setup()
-	local m = d.env.WuberDriveMini
+	local m = d.env.RideshardDriveMini
 	local row = m.rows[1]
 	d:clickOn(row.more) w:advance(1)
 	local ui = d.W.Driver.ui

@@ -192,7 +192,7 @@ test("gf b1.9: the mini console's toggle takes the driver offline and removes th
 	d.W.UI.Toggle(false)
 	w:advance(2)
 	w:advance(1)
-	local mini = d.env.WuberDriveMini
+	local mini = d.env.RideshardDriveMini
 	ok(mini and mini:IsShown(), "the mini console shows while the big button floats")
 	d:clickOn(mini.close)
 	w:advance(2)

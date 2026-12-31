@@ -6,7 +6,7 @@
   python tools/gallery.py trips --quick    English only
   python tools/gallery.py trips.           only the declared screen "trips" (tests/gallery/screens/trips.lua); trips.empty = one state
   python tools/gallery.py                  every screen (minutes)
-  python tools/gallery.py --files Wuber/UI/Rider/Trips.lua      the screens those files draw
+  python tools/gallery.py --files Rideshard/UI/Rider/Trips.lua      the screens those files draw
   python tools/gallery.py --list           every screen's name
   python tools/gallery.py --parts          the shared parts themselves on a few pages (tests/gallery/parts.lua), no screen; --parts sheet,rows
 

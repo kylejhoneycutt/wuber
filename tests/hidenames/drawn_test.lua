@@ -16,7 +16,7 @@ end
 
 local function riderWorld()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Rideshard = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	-- stub: the real W.TravelSaved reads the flight paths the character knows; the fake game has none, and the page only needs a number
@@ -139,10 +139,10 @@ test("hide names: on, the Skip and Gift ride tips, their toast and a 'summoning'
 	W.Driver.ShowNames("skip", "page")
 	cs[1].wantsPrice = nil
 	local names = {}
-	for _, r in ipairs(a.env.WuberNames.rows) do if r:IsVisible() then names[#names + 1] = plain(r.label:GetText() .. " " .. r.sub:GetText()) end end
+	for _, r in ipairs(a.env.RideshardNames.rows) do if r:IsVisible() then names[#names + 1] = plain(r.label:GetText() .. " " .. r.sub:GetText()) end end
 	eq(#names, 2, "both are on the list of names")
 	eq(leaks(table.concat(names, " | ")), "", "the list of names leaks: " .. table.concat(names, " | "))
-	a.env.WuberNames:Hide()
+	a.env.RideshardNames:Hide()
 	local dan = cs[1]
 	cs[1], cs[2] = dan, nil
 	DR.SkipTarget = function() return dan end
@@ -236,7 +236,7 @@ test("hide names: on, Eats.StatusText, FirstFareCard, Bell prints, and Wrapped s
 
 	-- 3) FirstFareCard via DRIVE_PAID: keeps raw who so numbering matches W.ShowName("Ferris Wrenlow", "rider", "as")
 	local w2 = T.newWorld()
-	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Wuber = { coach = false } } })
+	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Rideshard = { coach = false } } })
 	w2:advance(45)
 	local W2 = a.W
 	W2.db.streamHide = true

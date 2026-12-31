@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1498285693,
 	seen = "A layout problem (chrome): HomeMap.lua:81 canvas.",
 	situation = { phone = "here_view" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

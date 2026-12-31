@@ -42,7 +42,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 local function sentBy(w, name)
@@ -58,7 +58,7 @@ end
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n") -- a CRLF checkout must still find the text
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -69,7 +69,7 @@ local function undo(file, find, repl)
 end
 
 local function client(w, rewrite)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	return c
@@ -83,7 +83,7 @@ local function autoRun(words, rewrite)
 	local L, W = c.ns.WuberLab, c.W
 	c.env.IsInGuild = function() return true end
 	-- the game's list of addons (the fake game has none): Wuber and the Lab are loaded, a third is switched off
-	local ADDONS = { "Wuber", "WuberLab", "SomeOtherAddon" }
+	local ADDONS = { "Rideshard", "WuberLab", "SomeOtherAddon" }
 	c.env.C_AddOns = { GetNumAddOns = function() return #ADDONS end, GetAddOnInfo = function(i) return ADDONS[i] end,
 		IsAddOnLoaded = function(n) return n ~= "SomeOtherAddon" end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -118,7 +118,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab auto7: on the current Wuber every step of the new screens passes, nothing is sent and WuberDB is put back", function()
+test("lab auto7: on the current Rideshard every step of the new screens passes, nothing is sent and RideshardDB is put back", function()
 	local last, c, w, was = autoRun(SCREENS)
 	eq(last.reason, nil, "the Auto check ended by itself")
 	eq(problems(last), "", "no check broke")
@@ -130,7 +130,7 @@ test("lab auto7: on the current Wuber every step of the new screens passes, noth
 		eq((last.steps or {})[step], "pass", step .. " passes: " .. rows(last, step))
 	end
 	eq(sentBy(w, "Anita Lift") - was.sent, 0, "messages, whispers, chat lines or invites sent")
-	eq(dbText(c), was.before, "WuberDB after the Auto check")
+	eq(dbText(c), was.before, "RideshardDB after the Auto check")
 	eq(#w.errors, 0, "Lua errors: " .. table.concat(w.errors, "; "))
 	clean(w)
 end)
@@ -143,8 +143,8 @@ local BREAKS = {
 	{ "a_settings_asks", "PR-78", "UI/BugText.lua", 'return "Me: " .. character() end', 'return "Me: unknown" end', "class and level" },
 	{ "a_settings_asks", "PR-78", "UI/BugText.lua", 'return "Settings that differ: " .. (#out > 0 and table.concat(out, " ") or "none")', 'return "Settings that differ: none"', "the changed setting" },
 	{ "a_settings_asks", "PR-50", "FX/Emblem.lua", "E.Sweep()\n\t\tsyncSettings()\n\t\tsay(a == \"on\"", "E.Sweep()\n\t\tsay(a == \"on\"", "OFF" },
-	{ "a_settings_asks", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Wuber frame" },
-	{ "a_driver_hits", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Wuber frame" },
+	{ "a_settings_asks", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Rideshard frame" },
+	{ "a_driver_hits", "PR-62", "UI/Window.lua", "top:SetHitRectInsets(inset, rinset, 0, 0)", "top:SetHitRectInsets(0, rinset, 0, 0)", "top Rideshard frame" },
 	{ "a_rider_checks", "PR-115", "UI/Moments.lua", "\tUI.SelectTab(\"Trips\")\n\treturn true", "\treturn true", "tab" },
 	{ "a_rider_checks", "PR-116", "UI/Rider/Trips.lua", 'if type(t) == "table" and not t.unpaid then', 'if type(t) == "table" then', "trips" },
 	{ "a_rider_checks", "PR-116", "Core/Stats.lua", "if trip.unpaid then return end", "", "rides" },
@@ -153,7 +153,7 @@ local BREAKS = {
 }
 for i, b in ipairs(BREAKS) do
 	local screenId, step, file, find, repl, words = b[1], b[2], b[3], b[4], b[5], b[6]
-	test(("lab auto7: %s says look on a Wuber with the fix undone (%s, %d)"):format(step, file, i), function()
+	test(("lab auto7: %s says look on a Rideshard with the fix undone (%s, %d)"):format(step, file, i), function()
 		local rewrite, hit = undo(file, find, repl)
 		local last, c, w = autoRun({ screenId }, rewrite)
 		ok(hit(), "the broken copy was made (" .. file .. " was loaded)")
@@ -191,9 +191,9 @@ test("lab auto7: PR-76 a changed key between logout and the next login says look
 	w:advance(5)
 	local saved = w:logout(r)
 	ok(saved.WuberLab and saved.WuberLab.savedSum, "a sum was kept at PLAYER_LOGOUT")
-	saved.Wuber.timeValue = (tonumber(saved.Wuber.timeValue) or 100000) + 1234
-	saved.Wuber.labChangedKey = { deep = 1 }
-	local r2 = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	saved.Rideshard.timeValue = (tonumber(saved.Rideshard.timeValue) or 100000) + 1234
+	saved.Rideshard.labChangedKey = { deep = 1 }
+	local r2 = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, saved = saved })
 	settle(w)
 	w:advance(5)
@@ -234,21 +234,21 @@ test("lab auto7: PR-76 the result is in the last Auto check's steps and results,
 	clean(w2)
 end)
 
-test("lab auto7: PR-76 no kept sum, or another Wuber version, is not judged", function()
+test("lab auto7: PR-76 no kept sum, or another Rideshard version, is not judged", function()
 	local w = newWorld()
 	local r = client(w)
 	w:advance(2)
 	local L = labOf(r)
-	local st, why = L.SavedCompare(nil, r.env.WuberDB, "2.4.2")
+	local st, why = L.SavedCompare(nil, r.env.RideshardDB, "2.4.2")
 	eq(st, nil, "no sum: no verdict")
 	ok(why:find("no checksum", 1, true), why)
-	local sum = L.SavedSum(r.env.WuberDB)
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.1" }, r.env.WuberDB, "2.4.2")
+	local sum = L.SavedSum(r.env.RideshardDB)
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.1" }, r.env.RideshardDB, "2.4.2")
 	eq(st, nil, "another version: no verdict")
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.WuberDB, "2.4.2")
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.RideshardDB, "2.4.2")
 	eq(st, "pass", "the same data and version")
-	r.env.WuberDB.zzz = 1
-	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.WuberDB, "2.4.2")
+	r.env.RideshardDB.zzz = 1
+	st = L.SavedCompare({ sum = sum, wuber = "2.4.2" }, r.env.RideshardDB, "2.4.2")
 	eq(st, "look", "one new key")
 	clean(w)
 end)

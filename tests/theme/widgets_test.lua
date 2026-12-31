@@ -43,9 +43,9 @@ end)
 
 -- (round 13, I5) a reviewer's shots 37, 56, 57: a tooltip let the page under it show through, its text
 -- mixing with what was behind ('Gifted on 17 Nov.' ran into 'Crew · 12 shards'). (design 4) A Wuber tip is
--- Wuber's own card (the frame WuberTip): solid and on the tooltip layer every time, and the game's own
+-- Wuber's own card (the frame RideshardTip): solid and on the tooltip layer every time, and the game's own
 -- tooltip is left exactly as the game (or another addon) had it. More in tests/d4/d4_d_tip_test.lua.
-test("Theme.Widgets r13 I5: a Wuber tooltip is solid and on the tooltip layer, every time, and the game's tooltip keeps its look", function()
+test("Theme.Widgets r13 I5: a Rideshard tooltip is solid and on the tooltip layer, every time, and the game's tooltip keeps its look", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)
@@ -62,7 +62,7 @@ test("Theme.Widgets r13 I5: a Wuber tooltip is solid and on the tooltip layer, e
 		gt:SetAlpha(0.6)
 		gt.NineSlice:SetCenterColor(0.09, 0.09, 0.19, 0.8)
 		S[f].scripts.OnEnter(f)
-		local card = env.WuberTip
+		local card = env.RideshardTip
 		ok(card and H.visible(card), round .. ": the tip card shows")
 		eq(card:GetFrameStrata(), "TOOLTIP", round .. ": on the tooltip layer")
 		w:advance(0.5)
@@ -73,7 +73,7 @@ test("Theme.Widgets r13 I5: a Wuber tooltip is solid and on the tooltip layer, e
 		eq(gt:GetAlpha(), 0.6, round .. ": and its alpha")
 		local _, _, _, a = gt.NineSlice:GetCenterColor()
 		eq(a, 0.8, round .. ": and its background")
-		eq(gt.wuberSolid, nil, round .. ": nothing of Wuber's is put on it")
+		eq(gt.wuberSolid, nil, round .. ": nothing of Rideshard's is put on it")
 		S[f].scripts.OnLeave(f)
 		ok(not H.visible(card), round .. ": hidden again")
 	end
@@ -89,7 +89,7 @@ test("Theme.Widgets r13 I5: hand-built tooltips (minimap button, big button) are
 	local env, W = c.env, c.W
 	local gt = env.GameTooltip
 	local S = H.state
-	local targets = { { "the minimap button", env.WuberMinimapButton }, { "the big button", env.WuberDriveButton } }
+	local targets = { { "the minimap button", env.RideshardMinimapButton }, { "the big button", env.RideshardDriveButton } }
 	ok(targets[1][2] and targets[2][2], "both buttons exist")
 	for _, t in ipairs(targets) do
 		local name, b = t[1], t[2]
@@ -97,7 +97,7 @@ test("Theme.Widgets r13 I5: hand-built tooltips (minimap button, big button) are
 			gt:SetFrameStrata("MEDIUM")
 			gt.NineSlice:SetCenterColor(0.09, 0.09, 0.19, 0.8)
 			S[b].scripts.OnEnter(b)
-			local card = env.WuberTip
+			local card = env.RideshardTip
 			ok(card and H.visible(card), name .. ": its tip card shows")
 			eq(card and card:GetFrameStrata(), "TOOLTIP", name .. ": on the tooltip layer")
 			eq(W.Theme.TipOwner(), b, name .. ": it is this button's")
@@ -130,7 +130,7 @@ test("Theme.Widgets BRIEF18: tooltips stay on the screen (the side flips near an
 	end
 	local function hover(f)
 		S[f].scripts.OnEnter(f)
-		local card = env.WuberTip
+		local card = env.RideshardTip
 		local side = card.side
 		ok(card:GetLeft() >= -0.5 and card:GetRight() <= sw + 0.5, ("on the screen (%.0f to %.0f of %.0f)"):format(card:GetLeft(), card:GetRight(), sw))
 		ok(card:GetRight() <= f:GetLeft() + 0.5 or card:GetLeft() >= f:GetRight() - 0.5 or card:GetBottom() >= f:GetTop() - 0.5 or card:GetTop() <= f:GetBottom() + 0.5, "not on its owner")
@@ -150,7 +150,7 @@ test("Theme.Widgets BRIEF18: tooltips stay on the screen (the side flips near an
 	W.Theme.Tip(mid, "A title", "Words.")
 	eq(hover(mid), "right", "with room: as asked")
 	S[right].scripts.OnEnter(right)
-	ok(env.WuberTip:IsClampedToScreen(), "clamped to the screen")
+	ok(env.RideshardTip:IsClampedToScreen(), "clamped to the screen")
 	S[right].scripts.OnLeave(right)
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)

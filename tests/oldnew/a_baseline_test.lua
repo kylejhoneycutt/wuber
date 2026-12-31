@@ -25,7 +25,7 @@ test("baseline: tests/fixtures/baseline-main.txt names the last main commit merg
 	ok(not wrong, wrong)
 end)
 
-test("baseline: the old Wuber is that commit's own code, and a window given it runs it and nothing of this tree", function()
+test("baseline: the old Rideshard is that commit's own code, and a window given it runs it and nothing of this tree", function()
 	eq(Base.damaged(), nil, "every file as git has it")
 	ok(Base.version():match("^%d+%.%d+%.%d+"), "its version: " .. Base.version())
 	X.withOld(function()
@@ -34,15 +34,15 @@ test("baseline: the old Wuber is that commit's own code, and a window given it r
 		local old, new = T.driver(w), T.driver(w, T.BOB)
 		T.settle(w)
 		eq(old.W.VERSION, Base.version(), "the old window's version")
-		eq(new.W.VERSION, (T.readFile(H.ADDONS.Wuber .. "/Core/Base.lua")):match('\nW%.VERSION = "([^"\r\n]+)"'), "the new window's version")
+		eq(new.W.VERSION, (T.readFile(H.ADDONS.Rideshard .. "/Core/Base.lua")):match('\nW%.VERSION = "([^"\r\n]+)"'), "the new window's version")
 		w:reload(old)
 		w:advance(5)
-		eq(w:player(T.ANITA).client.side, "old", "still the old Wuber after a /reload")
+		eq(w:player(T.ANITA).client.side, "old", "still the old Rideshard after a /reload")
 		T.clean(w)
 	end)
 end)
 
-test("baseline: a clone of one commit, as the hosted checks make it, fetches the old Wuber by itself", function()
+test("baseline: a clone of one commit, as the hosted checks make it, fetches the old Rideshard by itself", function()
 	local dir = scratch()
 	local root = (T.dir .. "/.."):gsub("\\", "/")
 	Base.dir() -- (on a hosted check this very clone is shallow: it has the commit now)
@@ -69,7 +69,7 @@ test("baseline: a clone of one commit, as the hosted checks make it, fetches the
 	if not good then error(err, 0) end
 end)
 
-test("baseline: when the old Wuber cannot be had, asking for it is an error, not a skip", function()
+test("baseline: when the old Rideshard cannot be had, asking for it is an error, not a skip", function()
 	local dir = scratch()
 	sh('git init -q --bare "' .. dir .. '/empty.git"')
 	local B = dofile(T.dir .. "/lib/baseline.lua")(T, { root = dir .. "/empty.git", home = dir .. "/unpacked" })
@@ -78,7 +78,7 @@ test("baseline: when the old Wuber cannot be had, asking for it is an error, not
 	drop(dir)
 	eq(good, false, "no error")
 	ok(tostring(err):find("could not be fetched", 1, true), "it says why: " .. tostring(err))
-	eq(half, false, "nothing left behind that a later run would take for the old Wuber")
+	eq(half, false, "nothing left behind that a later run would take for the old Rideshard")
 end)
 
 test("baseline: a clone whose origin/main is old is brought up to date before the line is judged; without a network it says so", function()

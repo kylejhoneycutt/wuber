@@ -9,7 +9,7 @@ test("v292 pi UI.Driver.Mini: newer DRIVE_OFFER during MAYOPEN_CLOSED delay is n
 
 	c.W.UI.CrewOffer("Anita Lift", "Stormwind")
 	w:advance(0.25)
-	local offer = c.env.WuberCrewOffer
+	local offer = c.env.RideshardCrewOffer
 	T.ok(offer and offer:IsShown(), "initial crew offer is shown")
 	T.eq(offer.from, "Anita Lift", "initial offer is from Anita Lift")
 

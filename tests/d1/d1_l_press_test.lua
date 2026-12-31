@@ -2,7 +2,7 @@
 -- and the one soft click on mouse down; no click handler adds a second; A.Tap scales nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local CLICK = "Interface\\AddOns\\Wuber\\Media\\sound\\tap.ogg"
+local CLICK = "Interface\\AddOns\\Rideshard\\Media\\sound\\tap.ogg"
 
 local function clicks(c, from)
 	local n = 0
@@ -348,8 +348,8 @@ end
 -- unchanged-fill and second-click controls, and the number checked.
 local function tour(w, c, steps, site)
 	local res = { silent = {}, double = {}, still = {}, second = {}, skipped = {}, reached = {}, checked = 0, clicked = 0 }
-	local root = c.env.WuberFrame
-	ok(root, "the Wuber window exists")
+	local root = c.env.RideshardFrame
+	ok(root, "the Rideshard window exists")
 	local known = {}
 	local function id(step, e) return step .. ": " .. (site[e.f] or "?") .. " \"" .. textOf(e.f) .. "\"" end
 	-- A button that raised a sheet (Pick summoners, the price sheet) leaves it over the page: the player lets it finish rising, then
@@ -371,7 +371,7 @@ local function tour(w, c, steps, site)
 		if c:topAt(f) ~= f and not c:onScreen(f) then pcall(c.scrollIntoView, c, f) end
 		local top = c:topAt(f)
 		if top == f then return f end
-		if top and top.GetName and top:GetName() == "WuberRequestButton" then return top end
+		if top and top.GetName and top:GetName() == "RideshardRequestButton" then return top end
 		return nil, "the mouse reaches " .. (top and top:GetDebugName() or "nothing (clipped out)") .. " there"
 	end
 	for _, step in ipairs(steps) do
@@ -467,8 +467,8 @@ local function sites()
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = tostring(info.short_src):gsub("\\", "/")
-			if src:find("Wuber/") and not src:find("Wuber/Theme/") then
-				site[f] = src:match("Wuber/(.+)$") .. ":" .. tostring(info.currentline)
+			if src:find("Rideshard/") and not src:find("Rideshard/Theme/") then
+				site[f] = src:match("Rideshard/(.+)$") .. ":" .. tostring(info.currentline)
 				break
 			end
 		end
@@ -510,7 +510,7 @@ test("d1 l walk: every rider and settings control answers a mouse down with one 
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	local site, prepare = sites()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true } }, prepare = prepare })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Rideshard = { coach = true } }, prepare = prepare })
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(5)
@@ -518,7 +518,7 @@ test("d1 l walk: every rider and settings control answers a mouse down with one 
 	W.db.sound = true
 	local key = d.W.myKey
 	local function base()
-		if not r.env.WuberFrame or not r.env.WuberFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
+		if not r.env.RideshardFrame or not r.env.RideshardFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
 		if UI.CloseHelp then pcall(UI.CloseHelp) end
 		if UI.CloseSettings then pcall(UI.CloseSettings) end
 	end
@@ -551,7 +551,7 @@ test("d1 l walk: every driver control answers a mouse down with one click, and i
 	w:advance(5)
 	local UI, D = d.W.UI, d.W.Driver
 	local function base()
-		if not d.env.WuberFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
+		if not d.env.RideshardFrame:IsShown() then UI.Toggle(true) w:advance(2.5) end
 		if UI.CloseHelp then pcall(UI.CloseHelp) end
 		if UI.CloseSettings then pcall(UI.CloseSettings) end
 		UI.SelectTab("Drive")
@@ -579,7 +579,7 @@ test("d1 l: the Request overlay passes the press on: one click, the pill's press
 	r.W.db.sound = true
 	T.openConfirm(r, d.W.myKey)
 	w:advance(1)
-	local over = r.env.WuberRequestButton
+	local over = r.env.RideshardRequestButton
 	ok(over and over:IsShown(), "the secure Request overlay is up")
 	local pill = over.pill
 	ok(pill and pill:IsVisible(), "over the Request pill")
@@ -604,11 +604,11 @@ test("d1 l: the hand-written clicks that stay are the map's, Enter in the price 
 		local n = 0
 		for line in io.lines(path) do
 			n = n + 1
-			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("Wuber/(.+)$") .. ":" .. n end
+			if line:find('W.Sound("click")', 1, true) and not line:match("^%s*%-%-") then kept[#kept + 1] = path:match("Rideshard/(.+)$") .. ":" .. n end
 		end
 	end
-	local root = T.dir .. "/../Wuber/"
-	for line in io.lines(root .. "Wuber.toc") do
+	local root = T.dir .. "/../Rideshard/"
+	for line in io.lines(root .. "Rideshard.toc") do
 		local rel = line:match("^%s*([%w_\\/]+%.lua)%s*$")
 		if rel then scan(root .. rel:gsub("\\", "/")) end
 	end
@@ -633,7 +633,7 @@ test("d1 l: the driver's big button gives one click for a whole click (in its ow
 	w:advance(5)
 	T.openDrive(d)
 	d.W.db.sound = true
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(b and b:IsVisible(), "the big button is up")
 	eq(b:GetScript("OnMouseDown"), nil, "no mouse-down script on the secure button")
 	ok(not b.wuberPress, "T.Press was never put on it")

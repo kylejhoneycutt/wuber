@@ -37,7 +37,7 @@ local function crew()
 	local w = H.NewWorld({})
 	local function window(me, other, captain)
 		return w:addClient(me, { spot = "Undercity", class = "WARLOCK", shards = 10, prepare = function(env) env.tonumber = gameNumber end,
-			saved = { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true,
+			saved = { Rideshard = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true,
 				bookOwn = { [key(other)] = true } } } } } })
 	end
 	local a, b = window(ANA, BEA, ""), window(BEA, ANA, ANA)
@@ -101,6 +101,6 @@ test("297 saved numbers: no field of any crew message brings one into the saved 
 	end
 	w:advance(5)
 	DR.Snapshot()
-	eq(table.concat(notNumbers(a.env.WuberDB, "WuberDB"), ", "), "", "saved")
+	eq(table.concat(notNumbers(a.env.RideshardDB, "RideshardDB"), ", "), "", "saved")
 	T.clean(w)
 end)

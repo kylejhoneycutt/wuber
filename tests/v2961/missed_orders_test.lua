@@ -143,7 +143,7 @@ test("2961 missed orders: a real buyer at their own limit is never told busy by 
 			Eb.CancelOrder(id)
 			c.w:advance(Eb.EATS.CANCEL_WAIT)
 		end
-		eq(select(2, Eb.PlaceOrder(c.key, ROWS)), "limit", "their own Wuber says no to a fifth")
+		eq(select(2, Eb.PlaceOrder(c.key, ROWS)), "limit", "their own Rideshard says no to a fifth")
 		c.w:advance(600 - Eb.EATS.ORDERS_PER_10MIN * (Eb.EATS.CANCEL_WAIT + 1) + 1)
 	end
 	T.clean(c.w)

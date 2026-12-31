@@ -77,7 +77,7 @@ test("v24 words: Skip the bird card shows two short lines, Book pill, and old se
 	local gt = r.env.GameTooltip
 	S[c.hit].scripts.OnEnter(c.hit)
 	ok(H.visible(gt), "card tooltip shows")
-	ok((c.wuberShown.tip or ""):find("A Wuber driver summons there faster than the flight. Click to book.", 1, true) ~= nil, "tooltip keeps lead paragraph")
+	ok((c.wuberShown.tip or ""):find("A Rideshard driver summons there faster than the flight. Click to book.", 1, true) ~= nil, "tooltip keeps lead paragraph")
 	ok((c.wuberShown.tip or ""):find(oldMsg, 1, true) ~= nil, "tooltip second paragraph is Mod.Message")
 	S[c.hit].scripts.OnLeave(c.hit)
 	eq(#w.errors, 0, "no Lua errors")
@@ -123,7 +123,7 @@ test("v24 words: Messages list shows titles and short whens without body text; t
 	local titles = {
 		"Greeting", "Price", "Offer", "You're next", "Welcome, please pay", "Thanks",
 		"Thanks for the tip", "Paid too little", "Already in a group", "Blocked",
-		"Oops, wrong invite", "My advert line", "Where to?", "Get Wuber",
+		"Oops, wrong invite", "My advert line", "Where to?", "Get Rideshard",
 		"Ask a summoner", "Raid: summon coming", "Raid: click the portal",
 	}
 	for _, title in ipairs(titles) do

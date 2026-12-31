@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 908718475,
 	seen = "You click a lead and it does not invite them.",
 	situation = { ride = "arrived", role = "warlock", saved = "acct4_main" },
-	text = "A whisper Wuber is not sure about (a question, an offer, an unknown word) invites nobody and waits as a lead; one click on it invites.",
+	text = "A whisper Rideshard is not sure about (a question, an offer, an unknown word) invites nobody and waits as a lead; one click on it invites.",
 }))

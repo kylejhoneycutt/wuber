@@ -144,7 +144,7 @@ test("static surface: apisurface.lua carries the secret kinds the generator used
 end)
 
 -- guard: current main code stays clean; the allow list is exact (a finding with no entry fails, an entry matching nothing fails)
-test("static surface: the whole addon (Wuber + Lab by their TOCs) has no P and no B4 finding left outside tests/surface/allow.lua", function()
+test("static surface: the whole addon (Rideshard + Lab by their TOCs) has no P and no B4 finding left outside tests/surface/allow.lua", function()
 	local t0 = os.clock()
 	local found, stat = SS.run({ root = H.root })
 	ok(found, "the pass ran: " .. tostring(stat))

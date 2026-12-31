@@ -110,7 +110,7 @@ function X.install(L, W)
 				if type(c) ~= "table" then return "no landed demo rider" end
 				shotStub(c, "gifted", true)
 				shotStub(c, "guildHouse", true)
-				local note = w.L["Guildie: free with Wuber"]
+				local note = w.L["Guildie: free with Rideshard"]
 				local other
 				for _, o in pairs(cs) do if o ~= c and o.state == "joined" and not o.crewRide and (not other or o.key < other.key) then other = o end end
 				if not other then return "no demo rider who is ready to summon" end
@@ -118,7 +118,7 @@ function X.install(L, W)
 				local D = w.Driver
 				if type(D) == "table" and type(D.RefreshNow) == "function" then D.RefreshNow() elseif type(D) == "table" and type(D.Refresh) == "function" then D.Refresh(true) end
 				if drawn(w.L["Guildie: on the house"]) == false then return "no \"Guildie: on the house\" on the console" end
-				if drawn(note) == false then return "no \"Guildie: free with Wuber\" on the console" end
+				if drawn(note) == false then return "no \"Guildie: free with Rideshard\" on the console" end
 				return true
 			end })
 		added[#added + 1] = "console_guild"
@@ -174,7 +174,7 @@ function X.install(L, W)
 				if not okp then P = nil end
 				r = L.PhotoOpenSetting(w.UI, P, w.L["What riders see about you"])
 				if r ~= true then return r end
-				local line = w.L["While you are open with \"Guild rides on the house\" on, every Wuber user on your realm and faction can also see that guildies who book you with Wuber ride free."]
+				local line = w.L["While you are open with \"Guild rides on the house\" on, every Rideshard user on your realm and faction can also see that guildies who book you with Rideshard ride free."]
 				if not saidInTip(w, line) then return "the guild line is not in the row's tooltip" end
 				return true
 			end }

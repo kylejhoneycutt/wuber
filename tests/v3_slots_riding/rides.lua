@@ -35,7 +35,7 @@ local function booked(more)
 	return bs
 end
 st("asked", "one driver was asked", { ride = ASKED, group = "none", shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
-st("whisper", "a driver without Wuber was asked by whisper: 120 seconds", { ride = { state = "requesting", noAddon = true }, group = "none",
+st("whisper", "a driver without Rideshard was asked by whisper: 120 seconds", { ride = { state = "requesting", noAddon = true }, group = "none",
 	shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
 st("booking", "a place was asked for: one said no, one never answered, the third is asked", { ride = ASKED, group = "none",
 	booking = booked({ declined = { { key = "bob stone", name = BOB } } }), shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
@@ -76,8 +76,8 @@ st("own_group", "the rider is still in a group of their own", { ride = { state =
 	shows = { "Undercity", "Leave group", "Cancel ride" }, says = { act = "leave", cancel = true, finish = false } })
 st("invited", "the invite box is up", { ride = { state = "invited", autoAccepted = false }, group = "none", invite = true, db = { autoAccept = false },
 	shows = { "Undercity", "Accept invite", "Cancel ride" }, says = { act = "invite", cancel = true, finish = false } })
-st("joining", "Wuber accepted the invite, the group is a moment away", { ride = { state = "invited", autoAccepted = true }, group = "none",
-	shows = { "Undercity", { "Wuber accepted %s's invite for you.", part = true }, "Joining %s's group...", "Cancel ride" }, says = WAITS })
+st("joining", "Rideshard accepted the invite, the group is a moment away", { ride = { state = "invited", autoAccepted = true }, group = "none",
+	shows = { "Undercity", { "Rideshard accepted %s's invite for you.", part = true }, "Joining %s's group...", "Cancel ride" }, says = WAITS })
 st("ingroup", "in the group", { ride = { state = "ingroup" }, shows = { "Undercity", "Waiting for the portal", "Cancel ride" },
 	says = { act = false, cancel = true, finish = false, row = "50s | Pay when you land" } })
 st("instance", "in the group, the rider is in a dungeon: no word that the driver waits", { ride = { state = "ingroup", waitingOut = true }, instance = true,
@@ -115,7 +115,7 @@ st("crew_ride", "a crew ride: no fare", { ride = { state = "ingroup", crewRide =
 	shows = { "Undercity", "Crew ride", "Cancel ride" }, says = WAITS })
 st("guild_ride", "a guild ride on the house", { ride = { state = "ingroup", guildRide = true, price = 0 }, shows = { "Undercity", "Cancel ride" }, says = WAITS })
 st("gift", "the driver gives the ride as a gift", { ride = { state = "ingroup", gifted = true, price = 0 }, shows = { "Undercity", "Gift", "Cancel ride" }, says = WAITS })
-st("creator", "a summon of Wuber's maker", { ride = { state = "ingroup" }, crown = "creator", gold = true, shows = { "Undercity", "Cancel ride" }, says = WAITS })
+st("creator", "a summon of Rideshard's maker", { ride = { state = "ingroup" }, crown = "creator", gold = true, shows = { "Undercity", "Cancel ride" }, says = WAITS })
 st("vig", "a summon of a VIG", { ride = { state = "portal", summonUp = true }, crown = "vig", gold = true,
 	shows = { "Undercity", "Accept summon" }, says = { act = "summon", cancel = false, finish = false } })
 local function row(words) return { act = false, cancel = true, finish = false, row = words } end
@@ -167,9 +167,9 @@ st("over_custom", "the mouse is on Custom: its note", { ride = LANDED, over = "C
 st("over_sum", "the mouse is on the sum: what to do with it", { ride = LANDED, over = "to pay now", shows = { "50s", "BALLER MODE", "End ride" }, says = pays(5000) })
 st("over_end", "the mouse is on End ride: its note", { ride = LANDED, over = "End ride", shows = { "50s", "BALLER MODE", "End ride" }, says = pays(5000) })
 st("baller", "BALLER MODE", { ride = landed({ baller = true }), shows = { "5g 50s", "BALLER MODE", "End ride" }, says = pays(55000, nil, { baller = "on" }) })
-st("hour", "WUBER HOUR: BALLER MODE at half price", { ride = landed({ wuberHour = true, price = 6700 }), hour = true,
+st("hour", "RIDESHARD HOUR: BALLER MODE at half price", { ride = landed({ wuberHour = true, price = 6700 }), hour = true,
 	shows = { "67s", "BALLER MODE", "End ride" }, says = pays(6700) })
-st("hour_baller", "WUBER HOUR, BALLER MODE on", { ride = landed({ wuberHour = true, price = 6700, baller = true }), hour = true,
+st("hour_baller", "RIDESHARD HOUR, BALLER MODE on", { ride = landed({ wuberHour = true, price = 6700, baller = true }), hour = true,
 	shows = { "3g 17s", "BALLER MODE", "End ride" }, says = pays(31700, nil, { baller = "on" }) })
 st("glow", "the tip counts for the driver's GLOW UP and lifts it", { ride = LANDED, tip = 10, driver = { ver = "2.9.0", glow = "2" },
 	shows = { "55s", "BALLER MODE", "End ride" }, says = pays(5500) })

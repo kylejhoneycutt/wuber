@@ -92,7 +92,7 @@ test("v24 qw c whispercheck: offline the first time: sent as before, the game's 
 	T.clean(w)
 end)
 
-test("v24 qw c whispercheck: offline after proof: nothing is sent, no line reaches the chat, Wuber reacts as it does to the game's line", function()
+test("v24 qw c whispercheck: offline after proof: nothing is sent, no line reaches the chat, Rideshard reacts as it does to the game's line", function()
 	local w, r, TM = setup({ delay = 0.2 }, { offline = true })
 	r.W.SendTo(BOB, "C", "hello")
 	w:advance(3)

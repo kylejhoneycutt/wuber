@@ -21,7 +21,7 @@
 --   unserved   the rider paid by trade before the summon, the driver closed, the rider cancelled and left; the driver is
 --              open again
 -- Every step is what a player does: the Request click (W.RequestRide and the button's chat whisper), the invite box,
--- the big summon button (WuberDriveButton), two portal clicks (bots stand in for the friends who click), the summon
+-- the big summon button (RideshardDriveButton), two portal clicks (bots stand in for the friends who click), the summon
 -- box (W.AcceptSummon on a hardware click), the trade (the rider types the money; both accept), the thank click.
 -- Facts: rideState (the addon's name: the rider's W.ride.state, or the customer's state on MY window, nil when off
 -- it), riderState, rideId, price (copper), driverName, riderName, payee, paid (copper),
@@ -185,8 +185,8 @@ local function summon(ctx, t)
 		end
 		ctx:advance(0.5)
 		-- (with slow messages, net=late, the caster's window learns of the rider a few seconds later)
-		local b = t.caster.env.WuberDriveButton
-		waitFor(ctx, function() b = t.caster.env.WuberDriveButton return b and ctx.H.visible(b) end, 6, 0.25)
+		local b = t.caster.env.RideshardDriveButton
+		waitFor(ctx, function() b = t.caster.env.RideshardDriveButton return b and ctx.H.visible(b) end, 6, 0.25)
 		-- "Show the big button" off hides only the FLOATING button; the docked one is on the Drive tab: a driver with
 		-- that setting opens Wuber on the Drive tab and clicks it there
 		local openedPhone = false
@@ -195,7 +195,7 @@ local function summon(ctx, t)
 			if UIc and type(UIc.ShowDrive) == "function" and not (type(UIc.IsShown) == "function" and UIc.IsShown()) then
 				openedPhone = pcall(UIc.ShowDrive) or false
 				if type(ctx.note) == "function" then ctx:note("ride: the big button is hidden (floating off); the Drive tab opened for the docked one") end
-				waitFor(ctx, function() b = t.caster.env.WuberDriveButton return b and ctx.H.visible(b) end, 4, 0.25)
+				waitFor(ctx, function() b = t.caster.env.RideshardDriveButton return b and ctx.H.visible(b) end, 4, 0.25)
 			end
 		end
 		must(ctx, b and ctx.H.visible(b), "the big button is not shown on " .. t.caster.player.name .. "'s window")
@@ -238,7 +238,7 @@ local function pay(ctx, t)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Rideshard never saw the fare go")
 	return fare
 end
 
@@ -251,7 +251,7 @@ local function thank(ctx, t)
 	end
 	-- (paid, or already off the queue: with slow messages the rider can leave the group first, "paid, left")
 	must(ctx, waitFor(ctx, function() return shopState(t) == "paid" or cust(t.shop, t) == nil end, 6), "the driver never marked it paid (" .. tostring(shopState(t)) .. ")")
-	local b = t.caster.env.WuberDriveButton
+	local b = t.caster.env.RideshardDriveButton
 	for _ = 1, 3 do
 		if b and ctx.H.visible(b) then t.caster:click(b) end
 		if waitFor(ctx, function() return cust(t.shop, t) == nil end, 2) then break end
@@ -330,7 +330,7 @@ end
 
 local function unserved(ctx)
 	local t = team(ctx)
-	must(ctx, not t.old, "the round-one Wuber keeps no such ride")
+	must(ctx, not t.old, "the round-one Rideshard keeps no such ride")
 	local w = ctx.w
 	local home = t.rider.player
 	local back = home.mapID and { mapID = home.mapID, x = home.x, y = home.y, zone = home.zone, sub = home.subZone }
@@ -345,7 +345,7 @@ local function unserved(ctx)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Rideshard never saw the fare go")
 	-- the driver closes before casting; the rider gives up
 	local DR = t.shop.W.Drive
 	DR.SetOpen(false)

@@ -144,7 +144,7 @@ test("v300 raid list: who left the raid meanwhile is not on it, nor is a list ol
 	w:advance(20)
 	eq(names(cal), RAY)
 	w:logout(cal)
-	w.savedOf[T.CAL].Wuber.chars[P.key(T.CAL)].raidList.at = 1
+	w.savedOf[T.CAL].Rideshard.chars[P.key(T.CAL)].raidList.at = 1
 	cal = w:addClient(T.CAL, { saved = w.savedOf[T.CAL], spot = "Blackrock Mountain", class = "WARLOCK" })
 	w:advance(20)
 	eq(names(cal), "")

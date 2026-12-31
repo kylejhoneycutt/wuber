@@ -1,5 +1,5 @@
 -- "Add rider": a rider's friend who joined the group ("came with Dan?") becomes a rider with one click on their row
--- (Wuber/UI/Driver/Rows.lua: D.CanAddRider, D.AddRider, the pill; Sheets.lua: the row menu's first choice, in the same words).
+-- (Rideshard/UI/Driver/Rows.lua: D.CanAddRider, D.AddRider, the pill; Sheets.lua: the row menu's first choice, in the same words).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -15,7 +15,7 @@ local function story(o)
 	w.helperEvents = false
 	if o.loc then w:setLocale(o.loc) end
 	local function saved(me)
-		return { Wuber = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = {
+		return { Rideshard = { chars = { [key(me)] = { captain = me == ANA and "" or ANA, wizard = true, crew = {
 			{ name = me == ANA and BEA or ANA, role = "lock", app = true },
 			{ name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } } } } } }
 	end
@@ -89,7 +89,7 @@ local function driveTo(w, a, name)
 	for _ = 1, 14 do
 		local c = cust(a, name)
 		if c and (c.tries or 0) > 0 then return true end
-		local b = a.env.WuberDriveButton
+		local b = a.env.RideshardDriveButton
 		if b and H.visible(b) then a:clickOn(b) end
 		w:advance(1)
 		w:clickPortal(BOB) w:clickPortal(BEA)

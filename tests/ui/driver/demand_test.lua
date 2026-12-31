@@ -316,7 +316,7 @@ test("ui.driver.demand 2.9.2: zero toasts or sounds while Open or in combat; Go 
 	a:clickOn(tbRow.serve)
 	w:advance(0.5)
 	ok(ps.travelNote and ps.travelNote:IsShown(), "calm inline travel note shows")
-	ok(ps.travelNote.text.wuberText:find("Travel to Thunder Bluff first", 1, true), "travel note explains Wuber summons where you stand")
+	ok(ps.travelNote.text.wuberText:find("Travel to Thunder Bluff first", 1, true), "travel note explains Rideshard summons where you stand")
 	eq(DR.char().dest, destBefore, "Go there never changes dest")
 	eq(DR.char().price, priceBefore, "Go there never changes price")
 	eq(#w.addonLog, sentBefore, "Go there sends 0 wire messages")

@@ -1,4 +1,4 @@
-"""Wuber Eats (2.8.0): the gnome courier's textures in Wuber/Media, from the approved painting.
+"""Wuber Eats (2.8.0): the gnome courier's textures in Rideshard/Media, from the approved painting.
     python tools/art/make_eats_art.py           writes the three TGAs and checks each one (tools/make_media.py's check)
     python tools/art/make_eats_art.py --sheet out.png   also a look sheet: every size, real pixels, on dark and light
 

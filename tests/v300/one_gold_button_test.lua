@@ -37,7 +37,7 @@ end)
 -- Ana drives with two who could click in her group, and neither is in the crew yet
 local function unmarked()
 	local w = T.newWorld()
-	local a = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { ["ana smith"] = {
+	local a = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = { chars = { ["ana smith"] = {
 		captain = "", wizard = true, welcomed = true, crew = {} } } } } })
 	a.crewRule = true
 	for _, n in ipairs({ "Bea Jones", "Cal Brown" }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end

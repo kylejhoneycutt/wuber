@@ -1,4 +1,4 @@
--- Version 3, Net.FindLog: the record of each channel name, two lines a name in /wuber netreport.
+-- Version 3, Net.FindLog: the record of each channel name, two lines a name in /rideshard netreport.
 -- A name can go silent for one player while the game still lists it and says nothing. The lines tell the two cases apart: our own
 -- messages came back after the last join (the name was lost later), or they never did (that join did not take). Numbers only: no
 -- player's name in a line or in what is saved. Loaded by tests/run.lua.

@@ -45,7 +45,7 @@ local function readAll(path)
 end
 
 local function wuberEventNames()
-	local files, dir = H.tocFiles("Wuber")
+	local files, dir = H.tocFiles("Rideshard")
 	local seen, out = {}, {}
 	local function add(name) if not seen[name] then seen[name] = true out[#out + 1] = name end end
 	for _, file in ipairs(files) do
@@ -91,7 +91,7 @@ end
 
 local function keys(t) local out = {} for k in pairs(t) do out[#out + 1] = k end table.sort(out) return out end
 
-test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, or is on the exact never-fired list", function()
+test("fake b7 213 events: every event Rideshard asks for is fired by a fake helper, or is on the exact never-fired list", function()
 	local names = wuberEventNames()
 	ok(#names > 50, "control: the scan found " .. #names .. " event names")
 	local src = fakeSource()
@@ -106,7 +106,7 @@ test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, 
 	local unlisted, stale = {}, {}
 	for _, name in ipairs(keys(never)) do if not NEVER_FIRED[name] then unlisted[#unlisted + 1] = name end end
 	for _, name in ipairs(keys(NEVER_FIRED)) do if not never[name] then stale[#stale + 1] = name end end
-	eq(table.concat(unlisted, ", "), "", "asked for by Wuber, fired by no fake helper and not on NEVER_FIRED (fire it from a helper, or list it with why)")
+	eq(table.concat(unlisted, ", "), "", "asked for by Rideshard, fired by no fake helper and not on NEVER_FIRED (fire it from a helper, or list it with why)")
 	eq(table.concat(stale, ", "), "", "on NEVER_FIRED but now fired by a fake helper, or no longer asked for (take its line off)")
 	for name, why in pairs(NEVER_FIRED) do
 		ok(H.KNOWN_EVENTS[name], name .. ": accepted by the fake (RegisterEvent works)")
@@ -114,7 +114,7 @@ test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, 
 	end
 end)
 
-test("fake b7 213 events: a never-fired event still reaches Wuber's handler when a test fires it by hand", function()
+test("fake b7 213 events: a never-fired event still reaches Rideshard's handler when a test fires it by hand", function()
 	local w = T.newWorld()
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

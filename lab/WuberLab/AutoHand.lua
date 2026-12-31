@@ -1,7 +1,7 @@
 -- Wuber Lab (developer only, never ship): AutoHand.lua, Auto check rows for steps the tester did by hand in game.
 -- Each row was a line of the in-game step list; the game now does it by itself inside the Auto check. Local only: nothing is
 -- sent to a player or the network, only Wuber's own functions and a button's own insecure handler are called, nothing runs in
--- combat, and every setting or saved table a row changes is put back by the row (and WuberDB by the tour's snapshot as well).
+-- combat, and every setting or saved table a row changes is put back by the row (and RideshardDB by the tour's snapshot as well).
 --
 --   a_hand_tall     HAND-TALL    Settings, Window height: Tall makes the list's view taller by at least one row, and Normal
 --                                puts it back exactly (was: "switch Normal to Tall, check that lists show more rows, switch back")
@@ -112,7 +112,7 @@ local function tallCheck(W)
 	local UI = W.UI
 	if inCombat() then return { skip = "in combat: the window's size is not changed in a fight" } end
 	if not (fn(UI, "ApplyHeight") and fn(UI, "WantedHeight")) or type(W.db) ~= "table" then
-		return { skip = "this Wuber has no Window height setting (older than 2.6.5)" }
+		return { skip = "this Rideshard has no Window height setting (older than 2.6.5)" }
 	end
 	local was = W.db.winHeight
 	local out = {}
@@ -137,7 +137,7 @@ local function tallCheck(W)
 	pcall(P.refresh, W)
 	if not okRun then return { broke = tostring(err):sub(1, 200) } end
 	if not (out.normal and out.tall and out.back) then return { ok = false, why = "the Ride list's view was not found" } end
-	if out.fellBack then return { skip = "this game window has no room for Tall (Wuber says so with a toast): try a taller window" } end
+	if out.fellBack then return { skip = "this game window has no room for Tall (Rideshard says so with a toast): try a taller window" } end
 	local row = out.row or 40
 	local grew = out.tall - out.normal
 	local why = ("list view %s at Normal, %s at Tall (+%s, one row is %s), %s back at Normal"):format(round(out.normal), round(out.tall),
@@ -296,7 +296,7 @@ local function slotsCheck(W)
 	end
 	if mine then
 		for i = 1, 2 do
-			if at[i] and at[i]:lower() == mine:lower() then bad[#bad + 1] = "Wuber's channel took /" .. i end
+			if at[i] and at[i]:lower() == mine:lower() then bad[#bad + 1] = "Rideshard's channel took /" .. i end
 		end
 	end
 	if #bad > 0 then return { ok = false, why = table.concat(bad, "; ") } end
@@ -304,7 +304,7 @@ local function slotsCheck(W)
 end
 
 screen({ id = "a_hand_slots", side = "rider", noWin = true, steps = { S.SLOTS },
-	title = "Chat channels: General is /1, Trade is /2, Wuber's hidden channel is neither",
+	title = "Chat channels: General is /1, Trade is /2, Rideshard's hidden channel is neither",
 	run = function() return true end,
 	post = function(W)
 		local d = data()
@@ -322,7 +322,7 @@ screen({ id = "a_hand_slots", side = "rider", noWin = true, steps = { S.SLOTS },
 
 local function freeCheck(W)
 	if type(W.FreeChannelSlots) ~= "function" then
-		return { ok = false, why = "Wuber has no free-slot count (a new file: restart the game)" }
+		return { ok = false, why = "Rideshard has no free-slot count (a new file: restart the game)" }
 	end
 	local n = W.FreeChannelSlots()
 	if not n then return { skip = "the game gave no channel list" } end

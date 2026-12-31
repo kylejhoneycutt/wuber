@@ -77,7 +77,7 @@ test("v3 drivers data: what matters most is said first", function()
 	has(it.tip(), "You pay Bob")
 	it = row(r, { wuberHour = true })
 	eq(it.kind, "gold")
-	has(says(it), "WUBER HOUR")
+	has(says(it), "RIDESHARD HOUR")
 	it = row(r, { note = "Free cookies" })
 	has(says(it), "Free cookies")
 	W.db.showDriverNotes = false
@@ -95,7 +95,7 @@ test("v3 drivers data: what must be said: the place, the danger, the wait, the G
 	eq(must(row(r, { team = 1, note = "Free cookies" })), "Undercity | Bring 2 clickers", "a note never needs a line")
 	has(says(row(r, { team = 1, note = "Free cookies" })), "Bring 2 clickers | Free cookies")
 	eq(must(row(r, { summoner = "Bob Stone" })), "Undercity | Summoned by Bob")
-	eq(must(row(r, { wuberHour = true })), "Undercity | WUBER HOUR")
+	eq(must(row(r, { wuberHour = true })), "Undercity | RIDESHARD HOUR")
 	W.GroupFinder.ListedZone = function(key) return key == "mia runner" and "Ashenvale" or nil end
 	eq(must(row(r, { state = "busy", queue = 1 })), "Undercity | Busy · 1 waiting | In the Group Finder, Ashenvale")
 	eq(row(r, { state = "busy", queue = 1 }).brief, "Busy", "shorter, when that saves a line")
@@ -151,14 +151,14 @@ test("v3 drivers data: a special driver's row has its card, its word and its pic
 	eq(it.tag, "Founder")
 	eq(it.picture, "crown")
 	eq(it.goldBadge, false)
-	has(it.tip(), "A Wuber founder")
+	has(it.tip(), "A Rideshard founder")
 	-- in WUBER HOUR the row has the gold card, like everybody's
 	it = row(r, { wuberHour = true, badge = "bolt" })
 	eq(it.kind, "gold")
 	eq(it.tag, "Founder")
 	eq(it.goldBadge, false, "their picture stays as it is")
-	has(says(it), "WUBER HOUR")
-	has(it.tip(), "A Wuber founder")
+	has(says(it), "RIDESHARD HOUR")
+	has(it.tip(), "A Rideshard founder")
 	done(w)
 end)
 
@@ -231,7 +231,7 @@ test("v3 drivers data: Held keeps everybody where they stand; who is new comes l
 end)
 
 -- (3.0.0) a VIG with a proven code stands where everybody else would: the mark is a look
-test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the list, a search, an order the player picks, nor in whom Wuber asks or picks", function()
+test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the list, a search, an order the player picks, nor in whom Rideshard asks or picks", function()
 	for what, o in pairs({ free = {}, waiting = { queue = 2 }, ahead = { ahead = 1 }, full = { seats = 0 } }) do
 		local w, r, W, List = rider()
 		hear(r, "Bob Stone", "Undercity", 12000)
@@ -252,7 +252,7 @@ test("v3 drivers data: a VIG mark, proven or claimed, moves nobody: not in the l
 		local free = what == "free"
 		local asked = W.Booking.Plan("Undercity").drivers[1]
 		eq(asked.name, "Bob Stone", what .. ": who is asked first")
-		eq(W.DriverList.Sorted("best")[1].name, "Bob Stone", what .. ": whom Wuber picks by itself")
+		eq(W.DriverList.Sorted("best")[1].name, "Bob Stone", what .. ": whom Rideshard picks by itself")
 		for _, order in ipairs({ "price", "ready" }) do
 			List.SetOrder(order)
 			eq(keys(List.Data().items), was[order], what .. ": as without the mark by " .. order)
@@ -290,7 +290,7 @@ test("v3 drivers data: a VIG in the list goes by the rules for everybody: who is
 	eq(list({ queue = 1 }), "Bob Nia Mia Eve", "who let this player down stands after the others")
 	W.LetDown = down
 	hear(r, "Bob Stone", "Undercity", W.WUBER_HOUR_PRICE, { wuberHour = true })
-	eq(list({ queue = 1 }), "Bob Nia Mia Eve", "WUBER HOUR: its drivers first, then by the price")
+	eq(list({ queue = 1 }), "Bob Nia Mia Eve", "RIDESHARD HOUR: its drivers first, then by the price")
 	done(w)
 end)
 

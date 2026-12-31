@@ -179,7 +179,7 @@ test("curseforge page sync: CurseForge-safe HTML and players-only text", functio
 	-- Players-only text: no repo file paths, PR numbers, or maintainer notes.
 	local forbidden = {
 		{ pat = "contributing%.md", label = "CONTRIBUTING.md" },
-		{ pat = "wuber/license", label = "Wuber/LICENSE" },
+		{ pat = "wuber/license", label = "Rideshard/LICENSE" },
 		{ pat = "docs/", label = "docs/ path" },
 		{ pat = "release/", label = "release/ path" },
 		{ pat = "tests/", label = "tests/ path" },

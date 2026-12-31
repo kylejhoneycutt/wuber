@@ -53,11 +53,11 @@ end
 
 for _, b in ipairs(BROKEN) do
 	local what, file, was, now, where = unpack(b)
-	test("same messages, a broken Wuber is seen: " .. what, function()
+	test("same messages, a broken Rideshard is seen: " .. what, function()
 		X.withOld(function()
 			local found = 0
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= file then return text end
+				if addon ~= "Rideshard" or name:gsub("\\", "/") ~= file then return text end
 				local a, z = text:find(was, 1, true)
 				if not a then return text end
 				if text:find(was, z + 1, true) then error(file .. " has this text twice: " .. was, 0) end

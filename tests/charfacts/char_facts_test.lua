@@ -139,7 +139,7 @@ test("char facts: the game names no realm: the server id is still saved, and the
 	eq(entry(c).server, 9871, "the server id stays")
 
 	-- a second character of the account on the same server id: it gets the realm type without ever asking for it
-	local second = w:addClient("Nameless Two", { spot = "Orgrimmar", class = "MAGE", faction = "Horde", saved = { Wuber = c.W.db } })
+	local second = w:addClient("Nameless Two", { spot = "Orgrimmar", class = "MAGE", faction = "Horde", saved = { Rideshard = c.W.db } })
 	noRealmName(second, 9871, 2)
 	loadingScreen(w, second)
 	eq(entry(second).ruleset, "US-HC", "the account's memory of the server id fills the second character's realm type")

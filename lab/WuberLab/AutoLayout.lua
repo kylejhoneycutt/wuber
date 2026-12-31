@@ -30,7 +30,7 @@ local SCREENS = L.AUTO_SCREENS
 local function screen(s)
 	s.auto = true
 	local d = type(s.declares) == "table" and s.declares or (s.declares and { s.declares } or {})
-	if s.need then d[#d + 1] = "this Wuber has no" end -- (a need that says no, never an error)
+	if s.need then d[#d + 1] = "this Rideshard has no" end -- (a need that says no, never an error)
 	s.declares = d
 	SCREENS[#SCREENS + 1] = s
 	return s
@@ -95,7 +95,7 @@ local function gate(what, test)
 	return function(W)
 		local ok, r = pcall(test, W)
 		if ok and r then return true end
-		return "this Wuber has no " .. what
+		return "this Rideshard has no " .. what
 	end
 end
 
@@ -130,22 +130,22 @@ local MANUAL = L.AUTO_MANUAL or {}
 L.AUTO_MANUAL = MANUAL
 MANUAL.login_paused = "The layout check starts a new game window whose font arrives 25 s after login and looks at the Paused bar of the floating Drive bar at that moment. "
 	.. "The Auto check runs in a game that has been up for a while (the font is long loaded), so it cannot make that moment. a_font (AutoSteps2.lua: the font files, "
-	.. "Wuber's widths) and a_ruler (AutoSteps6.lua: real text widths and cuts) look at the font once it is there, not at the seconds before it arrives. "
+	.. "Rideshard's widths) and a_ruler (AutoSteps6.lua: real text widths and cuts) look at the font once it is there, not at the seconds before it arrives. "
 	.. "Stays a hand step: log in fresh, open nothing, set the Drive bar to Open then Paused, and watch it until the font arrives."
 MANUAL.login_drive = "The layout check opens the window on the Drive tab while the font is still loading and looks again when it arrives (25 s after login). "
 	.. "The Auto check runs in a game that has been up for a while, so the loading moment cannot be made again; a_font and a_ruler (see login_paused) only see the finished font. "
-	.. "Stays a hand step: log in fresh, open Wuber on the Drive tab at once, and watch the page until the font arrives."
-MANUAL.wuberhour_list = "The layout check injects a synthetic WUBER HOUR driver into the rider Home list to check the WUBER HOUR badge at any hour of the day. "
-	.. "The real game only shows live WUBER HOUR drivers during the daily 16:20 to 17:19 realm-time window, so the Auto check cannot stage a live driver outside that hour. "
-	.. "In the real game the Auto check's a291_hour_ride_list row (Auto291.lua) covers it: realm clock faked to 16:21, a sample WUBER HOUR driver."
-MANUAL.wuberhour_confirm = "The layout check injects a synthetic WUBER HOUR driver to open the rider Confirm card with the WUBER HOUR banner at any hour of the day. "
-	.. "The real game only shows the WUBER HOUR Confirm banner for a live opted-in driver during the 16:20 to 17:19 realm-time window. "
-	.. "In the real game the Auto check's a291_hour_confirm row (Auto291.lua) covers it: realm clock faked to 16:21, a sample WUBER HOUR driver."
-MANUAL.wuberhour_pay = "The layout check injects a synthetic arrived WUBER HOUR ride to check the Pay card's crossed-out 5g to 2g 50s BALLER button and GLOW UP sign at any hour. "
-	.. "The real game only reaches the WUBER HOUR Pay card after an actual summon during the 16:20 to 17:19 realm-time window. "
-	.. "In the real game the Auto check's a291_hour_baller row (Auto291.lua) covers it: the tour's Pay card with a WUBER HOUR ride at a faked 16:21."
-MANUAL.drive_wuberhour_card = "The layout check sets realm time to 16:15 to check the Drive tab's 4:15 WUBER HOUR Join today / Not today card at any hour of the day. "
-	.. "The real game only shows this card between 16:15 and 17:19 realm time when the driver has not enabled every-day WUBER HOUR. "
+	.. "Stays a hand step: log in fresh, open Rideshard on the Drive tab at once, and watch the page until the font arrives."
+MANUAL.wuberhour_list = "The layout check injects a synthetic RIDESHARD HOUR driver into the rider Home list to check the RIDESHARD HOUR badge at any hour of the day. "
+	.. "The real game only shows live RIDESHARD HOUR drivers during the daily 16:20 to 17:19 realm-time window, so the Auto check cannot stage a live driver outside that hour. "
+	.. "In the real game the Auto check's a291_hour_ride_list row (Auto291.lua) covers it: realm clock faked to 16:21, a sample RIDESHARD HOUR driver."
+MANUAL.wuberhour_confirm = "The layout check injects a synthetic RIDESHARD HOUR driver to open the rider Confirm card with the RIDESHARD HOUR banner at any hour of the day. "
+	.. "The real game only shows the RIDESHARD HOUR Confirm banner for a live opted-in driver during the 16:20 to 17:19 realm-time window. "
+	.. "In the real game the Auto check's a291_hour_confirm row (Auto291.lua) covers it: realm clock faked to 16:21, a sample RIDESHARD HOUR driver."
+MANUAL.wuberhour_pay = "The layout check injects a synthetic arrived RIDESHARD HOUR ride to check the Pay card's crossed-out 5g to 2g 50s BALLER button and GLOW UP sign at any hour. "
+	.. "The real game only reaches the RIDESHARD HOUR Pay card after an actual summon during the 16:20 to 17:19 realm-time window. "
+	.. "In the real game the Auto check's a291_hour_baller row (Auto291.lua) covers it: the tour's Pay card with a RIDESHARD HOUR ride at a faked 16:21."
+MANUAL.drive_wuberhour_card = "The layout check sets realm time to 16:15 to check the Drive tab's 4:15 RIDESHARD HOUR Join today / Not today card at any hour of the day. "
+	.. "The real game only shows this card between 16:15 and 17:19 realm time when the driver has not enabled every-day RIDESHARD HOUR. "
 	.. "In the real game the Auto check's a291_hour_console row (Auto291.lua) covers it: realm clock faked to 16:16, every day off."
 MANUAL.mini_sg_empty_small = "The layout check stages the floating driving bar at Small size under the Arcane Plasma living skin with an empty queue to verify the Skip and Gift icon slots stay hidden while keeping their room. "
 	.. "Stays a hand step: switch to Arcane Plasma and Small driving bar with an empty queue and verify Main window keeps its width."
@@ -627,7 +627,7 @@ do
 		end }) end
 	row("crew_find", "Your crew while clickers are missing: Find clickers", "crew")
 	row("wizard_find_clickers", "The setup of a Warlock on their own: Find clickers under Invite a friend", "wizard")
-	row("find_clickers", "Find clickers: Wuber is asking, three can click", "find")
+	row("find_clickers", "Find clickers: Rideshard is asking, three can click", "find")
 end
 screen({ id = "console_crew_short", side = "driver",
 	title = "Ready card: 1 clicker to go",
@@ -856,7 +856,7 @@ end
 ---------------------------------------------------------------------------
 
 do
-	local LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Wuber."
+	local LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Rideshard."
 	local NOTE = "Mail seen: 123g 45s 67c from Wolfgangbert, 21 Nov."
 	local function haveMail(W)
 		local Mail = mod(W, "Drive.Mail")

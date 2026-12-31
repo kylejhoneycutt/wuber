@@ -7,7 +7,7 @@ local newWorld, settle, clean, HAVE_UI = T.newWorld, T.settle, T.clean, T.HAVE_U
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not (H.exists(LAB_DIR .. "/WuberLab.toc") and H.exists(LAB_DIR .. "/Emblem.lua")) then
-	test("lab emblem: this Wuber Lab has no Emblem.lua - skipped", function() end)
+	test("lab emblem: this Rideshard Lab has no Emblem.lua - skipped", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -26,7 +26,7 @@ end
 
 local function labWorld()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Rideshard", "WuberLab" }, allowMissing = not HAVE_UI })
 	w:addBot(FARRA, { spot = "Orgrimmar", class = "MAGE" })
 	settle(w)
 	return w, c, c.ns.WuberLab

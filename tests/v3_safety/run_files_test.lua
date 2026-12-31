@@ -36,5 +36,5 @@ test("run files: tests-for knows the test files run.lua finds by itself, and wha
 	eq(names("tests/leave/crew_ride_test.lua"), "tests: --files=leave/crew_ride_test", "an older folder in no list")
 	eq(names("tests/v3_slots/tour.lua"), "tests: --files=v3_safety/tour_test", "a part's shots")
 	ok(names("tests/v3_slots/nothing_here.lua"):find("full suite", 1, true), "a file that is no test asks for everything")
-	ok(names("Wuber/UI/Bird.lua"):find("v3_bird/", 1, true), "a file of the addon brings the part's own folder")
+	ok(names("Rideshard/UI/Bird.lua"):find("v3_bird/", 1, true), "a file of the addon brings the part's own folder")
 end)

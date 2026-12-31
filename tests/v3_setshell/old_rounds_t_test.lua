@@ -11,13 +11,13 @@ local function client(loc, opts0)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Rideshard = { languageTest = true } }
 		local prep = opts.prepare
 		opts.prepare = function(env) env.GetLocale = function() return loc end if prep then prep(env) end end
 	end
 	local c = w:addClient(opts.name or "Lockale", opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Rideshard shows")
 	return w, c
 end
 

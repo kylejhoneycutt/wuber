@@ -161,7 +161,7 @@ test("helper nudge: nothing about the Helper comes by itself: not at login, what
 		for i = 1, 4 do W.Fire("DRIVE_PAID", "Rider " .. i, 5000, 0, nil, true, "t", 5000) end
 		for i = 1, 3 do W.AddTrip({ id = "ride-" .. i, at = r.env.time() + i, driver = "Mia Runner", driverKey = "mia runner", dest = "Orgrimmar", price = 5000 }) end
 		w:advance(120)
-		for _, name in ipairs({ "WuberHelperNudgeCard", "WuberGetHelperCard", "WuberHelperCopyBox" }) do eq(r.env[name], nil, status .. ": " .. name .. " is not made") end
+		for _, name in ipairs({ "WuberHelperNudgeCard", "WuberGetHelperCard", "RideshardHelperCopyBox" }) do eq(r.env[name], nil, status .. ": " .. name .. " is not made") end
 		eq(#w.errors, 0, table.concat(w.errors, "\n"))
 		T.clean(w)
 	end
@@ -184,9 +184,9 @@ test("helper nudge: the copy box closes on hide/page/MAYOPEN_CLOSED/Escape, and 
 		end
 		local inSpecial = false
 		for _, name in ipairs(r.env.UISpecialFrames or {}) do
-			if name == "WuberHelperCopyBox" then inSpecial = true end
+			if name == "RideshardHelperCopyBox" then inSpecial = true end
 		end
-		ok(inSpecial, "WuberHelperCopyBox registered in UISpecialFrames for Escape")
+		ok(inSpecial, "RideshardHelperCopyBox registered in UISpecialFrames for Escape")
 		W.Fire("MAYOPEN_CLOSED", "combat")
 		ok(not H.visible(box), "copy box closes on MAYOPEN_CLOSED")
 		W.UI.ShowHelperCopy()
@@ -197,7 +197,7 @@ test("helper nudge: the copy box closes on hide/page/MAYOPEN_CLOSED/Escape, and 
 		ok(H.visible(box), "copy box shown a third time")
 		W.UI.Toggle(false)
 		w:advance(0.5)
-		ok(not H.visible(box), "copy box closes when Wuber window hides")
+		ok(not H.visible(box), "copy box closes when Rideshard window hides")
 		T.clean(w)
 	end
 end)

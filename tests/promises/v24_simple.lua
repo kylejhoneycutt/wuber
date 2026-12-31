@@ -3,7 +3,7 @@
 -- The hunt's harness starts every window in ADVANCED (tests/harness.lua: a window starts in
 -- Advanced unless opts.simple), the game starts in Simple: a promise that is about Simple sets ctx.clientOpts.simple = true in its pre.
 return function(Hunt)
-	local NOTE = "Wuber is simpler now"
+	local NOTE = "Rideshard is simpler now"
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
 
 	local function simplePre(ctx) ctx.clientOpts.simple = true end
@@ -25,7 +25,7 @@ return function(Hunt)
 		Hunt.promise(p)
 	end
 
-	local function frame(ctx) return ctx.me.env.WuberFrame end
+	local function frame(ctx) return ctx.me.env.RideshardFrame end
 	local function shown(ctx) local f = frame(ctx) return f and f:IsShown() end
 	local function openWin(ctx)
 		if not shown(ctx) then ctx.W.UI.Toggle(true) end
@@ -57,7 +57,7 @@ return function(Hunt)
 		end
 		return false
 	end
-	local function slashAdv(ctx) ctx.me:slash("/wuber advanced") ctx:advance(1) end
+	local function slashAdv(ctx) ctx.me:slash("/rideshard advanced") ctx:advance(1) end
 
 	-- a deep copy of the saved table as one sorted text, minus the keys the switch itself may write
 	local SKIP = { advanced = true, simpleNote = true }
@@ -80,7 +80,7 @@ return function(Hunt)
 	end
 	local function snap(ctx)
 		local out = {}
-		ser(ctx.me.env.WuberDB, "db", out, 0)
+		ser(ctx.me.env.RideshardDB, "db", out, 0)
 		return out
 	end
 	local function diff(a, b)
@@ -99,16 +99,16 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	promise{
 		id = "simple.fresh_start",
-		text = "On a fresh install Wuber starts in Simple mode, shows no 'simpler now' note, and the window is phone-sized.",
-		source = "CHANGELOG 2.4.0 (Wuber starts in Simple mode; Simple is always phone-sized; the note is only for a returning player)",
+		text = "On a fresh install Rideshard starts in Simple mode, shows no 'simpler now' note, and the window is phone-sized.",
+		source = "CHANGELOG 2.4.0 (Rideshard starts in Simple mode; Simple is always phone-sized; the note is only for a returning player)",
 		needs = { session = "first", coach = "not_done" },
 		check = function(ctx)
-			if ctx.W.Advanced() ~= false then ctx:fail("You install Wuber for the first time and it starts in Advanced mode.") end
-			local db = ctx.me.env.WuberDB
+			if ctx.W.Advanced() ~= false then ctx:fail("You install Rideshard for the first time and it starts in Advanced mode.") end
+			local db = ctx.me.env.RideshardDB
 			if db.advanced ~= false then ctx:fail("A fresh install does not save the mode as Simple.", tostring(db.advanced)) end
-			if db.simpleNote ~= nil then ctx:fail("A fresh install has the 'Wuber is simpler now' note waiting.") end
+			if db.simpleNote ~= nil then ctx:fail("A fresh install has the 'Rideshard is simpler now' note waiting.") end
 			openWin(ctx)
-			if noteShown(ctx) then ctx:fail("A brand new player is told 'Wuber is simpler now'.") end
+			if noteShown(ctx) then ctx:fail("A brand new player is told 'Rideshard is simpler now'.") end
 			local w = frame(ctx):GetWidth()
 			if math.abs(w - 360) > 1 then ctx:fail("A fresh install's window is not phone-sized.", "width " .. tostring(w)) end
 		end,
@@ -116,11 +116,11 @@ return function(Hunt)
 
 	promise{
 		id = "simple.returning_note_once",
-		text = "A returning player is told once 'Wuber is simpler now. Everything else is in Settings: Advanced mode.', keeps every saved value, and never sees the note again (after closing, reopening or a /reload).",
-		source = "CHANGELOG 2.4.0 (If you used Wuber before, it tells you once)",
+		text = "A returning player is told once 'Rideshard is simpler now. Everything else is in Settings: Advanced mode.', keeps every saved value, and never sees the note again (after closing, reopening or a /reload).",
+		source = "CHANGELOG 2.4.0 (If you used Rideshard before, it tells you once)",
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
-			local db = ctx.me.env.WuberDB
+			local db = ctx.me.env.RideshardDB
 			if db.simpleNote ~= true then ctx:na("the saved data is not from before (no note waiting)") end
 			if ctx.W.Advanced() then ctx:na("the saved data brought Advanced mode") end
 			if ctx.W.InCombat and ctx.W.InCombat() then ctx:na("in combat: the note waits for the fight to end (simple.note_waits_through_combat)") end
@@ -129,23 +129,23 @@ return function(Hunt)
 			openWin(ctx)
 			ctx:advance(1)
 			local n = 0
-			if noteShown(ctx) then n = n + 1 else ctx:fail("A returning player opens Wuber and is not told it got simpler.") end
+			if noteShown(ctx) then n = n + 1 else ctx:fail("A returning player opens Rideshard and is not told it got simpler.") end
 			ctx:advance(8)
 			if db.simpleNote ~= nil then ctx:fail("The 'simpler now' note was shown but is still marked to show again.") end
 			ctx.W.UI.Toggle(false) ctx:advance(1)
 			ctx.W.UI.Toggle(true) ctx:advance(1)
-			if noteShown(ctx) then ctx:fail("The 'Wuber is simpler now' note shows a second time after closing and reopening.") end
+			if noteShown(ctx) then ctx:fail("The 'Rideshard is simpler now' note shows a second time after closing and reopening.") end
 			ctx:reload()
 			ctx:advance(2)
 			openWin(ctx)
-			if noteShown(ctx) then ctx:fail("The 'Wuber is simpler now' note shows again after a /reload.") end
+			if noteShown(ctx) then ctx:fail("The 'Rideshard is simpler now' note shows again after a /reload.") end
 			local after = snap(ctx)
 			local d = diff(before, after)
 			-- opening the window may note a first-open guide; only values that existed before must be unchanged
 			for _, line in ipairs(d) do
 				local k = line:match("^(.-):")
 				if before[k] ~= nil and not k:find("seen") and not k:find("coach") and not k:find("tip") and not k:find("pos") and not k:find("fold") then
-					ctx:fail("A returning player's saved setting changed by itself when Wuber became simple.", line)
+					ctx:fail("A returning player's saved setting changed by itself when Rideshard became simple.", line)
 				end
 			end
 		end,
@@ -153,12 +153,12 @@ return function(Hunt)
 
 	promise{
 		id = "simple.note_waits_through_combat",
-		text = "If a returning player first opens Wuber in combat, the 'simpler now' note is not lost: it still comes once after the fight, and not twice.",
+		text = "If a returning player first opens Rideshard in combat, the 'simpler now' note is not lost: it still comes once after the fight, and not twice.",
 		source = "CHANGELOG 2.4.0 (it tells you once); Window.lua maybeSimpleNote",
 		needs = { combat = "no" },
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
-			local db = ctx.me.env.WuberDB
+			local db = ctx.me.env.RideshardDB
 			if db.simpleNote ~= true then ctx:na("no note waiting") end
 			if ctx.W.Advanced() then ctx:na("Advanced from the saved data") end
 			ctx.w:enterCombat(ctx.me)
@@ -169,7 +169,7 @@ return function(Hunt)
 			ctx:advance(3)
 			ctx.W.UI.Toggle(false) ctx:advance(1)
 			ctx.W.UI.Toggle(true) ctx:advance(2)
-			if not noteShown(ctx) and db.simpleNote == nil then ctx:fail("The returning player opened Wuber in combat and was never told it got simpler.") end
+			if not noteShown(ctx) and db.simpleNote == nil then ctx:fail("The returning player opened Rideshard in combat and was never told it got simpler.") end
 		end,
 	}
 
@@ -184,11 +184,11 @@ return function(Hunt)
 			local s0 = snap(ctx)
 			local start = ctx.W.Advanced()
 			slashAdv(ctx)
-			if ctx.W.Advanced() == start then ctx:fail("/wuber advanced does not switch the mode.") end
+			if ctx.W.Advanced() == start then ctx:fail("/rideshard advanced does not switch the mode.") end
 			ctx:advance(2)
 			slashAdv(ctx)
 			ctx:advance(2)
-			if ctx.W.Advanced() ~= start then ctx:fail("Typing /wuber advanced twice does not bring you back to where you were.") end
+			if ctx.W.Advanced() ~= start then ctx:fail("Typing /rideshard advanced twice does not bring you back to where you were.") end
 			local d = diff(s0, snap(ctx))
 			if #d > 0 then ctx:fail("You switch Advanced mode on and off and a saved setting is different afterwards.", table.concat(d, "; ")) end
 			slashAdv(ctx)
@@ -273,7 +273,7 @@ return function(Hunt)
 		check = function(ctx)
 			openWin(ctx)
 			ctx:advance(3) -- the big summon button settles into its place (a moment after the window opens) before the first reading
-			local btn = ctx.me.env.WuberDriveButton
+			local btn = ctx.me.env.RideshardDriveButton
 			local function sig(f)
 				if not f then return "none" end
 				local ok, p, rel, rp, x, y = pcall(f.GetPoint, f, 1)
@@ -284,7 +284,7 @@ return function(Hunt)
 			ctx.w:enterCombat(ctx.me)
 			ctx:advance(1)
 			slashAdv(ctx)
-			if ctx.W.Advanced() == start then ctx:fail("/wuber advanced does nothing in combat.") end
+			if ctx.W.Advanced() == start then ctx:fail("/rideshard advanced does nothing in combat.") end
 			ctx:advance(1)
 			slashAdv(ctx)
 			ctx:advance(1)
@@ -355,11 +355,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			s.Wuber = s.Wuber or {}
-			s.Wuber.updateNotes = false
+			s.Rideshard = s.Rideshard or {}
+			s.Rideshard.updateNotes = false
 		end,
 		check = function(ctx)
-			local db = ctx.me.env.WuberDB
+			local db = ctx.me.env.RideshardDB
 			if db.updateNotes ~= false then ctx:na("the saved data did not keep updateNotes = false") end
 			local DR = ctx.W.Drive
 			local o = DR.opts()
@@ -370,18 +370,18 @@ return function(Hunt)
 			ctx.W.UI.Show("settings") ctx:advance(1)
 			slashAdv(ctx) slashAdv(ctx)
 			ctx:reload() ctx:advance(3)
-			if ctx.me.env.WuberDB.updateNotes ~= false then ctx:fail("You had 'Tell me about updates' off and Wuber turned it back on.") end
+			if ctx.me.env.RideshardDB.updateNotes ~= false then ctx:fail("You had 'Tell me about updates' off and Rideshard turned it back on.") end
 			for k, v in pairs(was) do
 				if ctx.W.Drive.opts()[k] ~= v then ctx:fail("A driver switch that left Settings changed by itself (" .. k .. ").", tostring(v) .. " -> " .. tostring(ctx.W.Drive.opts()[k])) end
 			end
-			ctx.me:slash("/wuber updates on") ctx:advance(0.5)
-			if ctx.me.env.WuberDB.updateNotes == false then ctx:fail("/wuber updates on does not turn update notes on.") end
-			ctx.me:slash("/wuber updates off") ctx:advance(0.5)
-			if ctx.me.env.WuberDB.updateNotes ~= false then ctx:fail("/wuber updates off does not turn update notes off.") end
-			ctx.me:slash("/wuber drive away off") ctx:advance(0.5)
-			if ctx.W.Drive.opts().awayGuard ~= false then ctx:fail("/wuber drive away off does not turn the away pause off.") end
-			ctx.me:slash("/wuber drive away on") ctx:advance(0.5)
-			if ctx.W.Drive.opts().awayGuard ~= true then ctx:fail("/wuber drive away on does not turn the away pause on.") end
+			ctx.me:slash("/rideshard updates on") ctx:advance(0.5)
+			if ctx.me.env.RideshardDB.updateNotes == false then ctx:fail("/rideshard updates on does not turn update notes on.") end
+			ctx.me:slash("/rideshard updates off") ctx:advance(0.5)
+			if ctx.me.env.RideshardDB.updateNotes ~= false then ctx:fail("/rideshard updates off does not turn update notes off.") end
+			ctx.me:slash("/rideshard drive away off") ctx:advance(0.5)
+			if ctx.W.Drive.opts().awayGuard ~= false then ctx:fail("/rideshard drive away off does not turn the away pause off.") end
+			ctx.me:slash("/rideshard drive away on") ctx:advance(0.5)
+			if ctx.W.Drive.opts().awayGuard ~= true then ctx:fail("/rideshard drive away on does not turn the away pause on.") end
 		end,
 	}
 
@@ -403,7 +403,7 @@ return function(Hunt)
 			for _, b in ipairs(st.find.items or {}) do
 				if ctx:visible(b) and b.m and b.m.label == "Request words" then hit = b end
 			end
-			if not hit then ctx:fail("You type 'request words' in Settings search in Simple mode and Wuber finds nothing, although the setting exists in Advanced.") end
+			if not hit then ctx:fail("You type 'request words' in Settings search in Simple mode and Rideshard finds nothing, although the setting exists in Advanced.") end
 			local where = hit.where and hit.where:GetText() or ""
 			if not where:find("Advanced", 1, true) then ctx:fail("A search result for an Advanced setting does not say 'Advanced' in Simple mode.", where) end
 			ctx.me:click(hit) ctx:advance(1)
@@ -468,7 +468,7 @@ return function(Hunt)
 
 	promise{
 		id = "simple.title_ladder",
-		text = "A driver's title is Learner, Cabbie at 10, Black Cab at 50, Chauffeur at 250 and Has The Knowledge at 1,000 verified summons, and Wuber says how many are left to the next.",
+		text = "A driver's title is Learner, Cabbie at 10, Black Cab at 50, Chauffeur at 250 and Has The Knowledge at 1,000 verified summons, and Rideshard says how many are left to the next.",
 		source = "CHANGELOG 2.4.0 (Titles for drivers)",
 		simple = false,
 		check = function(ctx)
@@ -476,7 +476,7 @@ return function(Hunt)
 			local want = { [0] = "Learner", [9] = "Learner", [10] = "Cabbie", [49] = "Cabbie", [50] = "Black Cab", [249] = "Black Cab",
 				[250] = "Chauffeur", [999] = "Chauffeur", [1000] = "Has The Knowledge", [1999] = "Has The Knowledge",
 				[2000] = "Been Busy, Mate?", [3000] = "2 Mins Away", [4000] = "Free Mints", [4999] = "Free Mints",
-				[5000] = "Knows a Shortcut", [10000] = "Card Machine's Broken", [20000] = "High Mileage", [30000] = "Epic Wuber Driver",
+				[5000] = "Knows a Shortcut", [10000] = "Card Machine's Broken", [20000] = "High Mileage", [30000] = "Epic Rideshard Driver",
 				[40000] = "The Dispatcher", [50000] = "Lord of the Rift", [75000] = "Cosmic Cabbie",
 				[99999] = "Literally Uber", [100000] = "Literally Uber" }
 			for n, t in pairs(want) do
@@ -495,7 +495,7 @@ return function(Hunt)
 
 	promise{
 		id = "simple.title_counts_once",
-		text = "A summon that really arrives through Wuber adds exactly one to your count, the same ride reported again adds nothing, and the count is still there after a /reload.",
+		text = "A summon that really arrives through Rideshard adds exactly one to your count, the same ride reported again adds nothing, and the count is still there after a /reload.",
 		source = "CHANGELOG 2.4.0 (A summon is verified when ... once per rider a day; the count starts at zero)",
 		needs = { role = "warlock", ride = "arrived" },
 		simple = false,
@@ -504,7 +504,7 @@ return function(Hunt)
 			local n = DR.RankCount()
 			if n ~= 1 then
 				if n == 0 then ctx:na("the built ride was not a verified summon (count 0)") end
-				ctx:fail("One summon through Wuber arrived and your count is " .. n .. ".")
+				ctx:fail("One summon through Rideshard arrived and your count is " .. n .. ".")
 			end
 			local rk = ctx.facts.riderName and key(ctx.facts.riderName)
 			local c = rk and DR.customers[rk]
@@ -521,11 +521,11 @@ return function(Hunt)
 		end,
 	}
 	-- The author's call (FOR-TESTCHAR, 22 Nov): on the FIRST open of a session with login tips on, Wuber moves a phone that opens on
-	-- Drive to the Ride screen so the login tip can show (Wuber/UI/Tips.lua:525; pinned on purpose by tests/r32/r32_f2_tipwait_test.lua:41,
-	-- a decision of round 26). Whether a typed /wuber drive should be exempt is not decided, so this promise starts after that first open.
+	-- Drive to the Ride screen so the login tip can show (Rideshard/UI/Tips.lua:525; pinned on purpose by tests/r32/r32_f2_tipwait_test.lua:41,
+	-- a decision of round 26). Whether a typed /rideshard drive should be exempt is not decided, so this promise starts after that first open.
 	promise{
 		id = "simple.show_drive_stays",
-		text = "After the first open of the session (or with login tips off), a Warlock who types /wuber drive (or taps Drive) lands on the Drive screen and stays there, in Simple or Advanced.",
+		text = "After the first open of the session (or with login tips off), a Warlock who types /rideshard drive (or taps Drive) lands on the Drive screen and stays there, in Simple or Advanced.",
 		source = "CHANGELOG 2.4.0 (The Drive tab shows to Warlocks); tests/v24/rem_simple_shell_test.lua (UI.Show('drive') opens Drive)",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -533,20 +533,20 @@ return function(Hunt)
 			ctx:advance(1)
 			-- the first open of the session (the author's call, see above): open Wuber, let the login tip settle, close it again
 			ctx.W.UI.Toggle(true)
-			ctx:note("open Wuber once")
+			ctx:note("open Rideshard once")
 			ctx:advance(6)
 			ctx.W.UI.Toggle(false)
-			ctx:note("close Wuber")
+			ctx:note("close Rideshard")
 			ctx:advance(1)
 			if shown(ctx) then ctx:cannot("the window would not close again") end
 			local ok = ctx.W.UI.Show("drive")
-			ctx:note("/wuber drive")
+			ctx:note("/rideshard drive")
 			if not shown(ctx) then ctx:cannot("the window did not open") end
 			local first = ctx.W.UI.state.tab
 			ctx:advance(4)
 			local tab = ctx.W.UI.state.tab
 			if ok == true and tab ~= "Drive" then
-				ctx:fail("You type /wuber drive as a Warlock: the Drive screen shows for a moment and the window falls back to the Ride screen.", "tab " .. tostring(first) .. " at once, " .. tostring(tab) .. " after 4 s; Advanced " .. tostring(ctx.W.Advanced()))
+				ctx:fail("You type /rideshard drive as a Warlock: the Drive screen shows for a moment and the window falls back to the Ride screen.", "tab " .. tostring(first) .. " at once, " .. tostring(tab) .. " after 4 s; Advanced " .. tostring(ctx.W.Advanced()))
 			end
 		end,
 	}
@@ -558,11 +558,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			s.Wuber = s.Wuber or {}
-			s.Wuber.chars = s.Wuber.chars or {}
+			s.Rideshard = s.Rideshard or {}
+			s.Rideshard.chars = s.Rideshard.chars or {}
 			local k = key(ctx.name)
-			s.Wuber.chars[k] = s.Wuber.chars[k] or {}
-			s.Wuber.chars[k].rank = { n = 9, seen = {} }
+			s.Rideshard.chars[k] = s.Rideshard.chars[k] or {}
+			s.Rideshard.chars[k].rank = { n = 9, seen = {} }
 		end,
 		check = function(ctx)
 			local n = ctx.W.Drive.RankCount()

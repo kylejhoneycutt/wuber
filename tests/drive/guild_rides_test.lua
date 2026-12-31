@@ -64,7 +64,7 @@ local WAYS = {
 	end },
 	{ "added by hand", function(s) s.DR.Request(DAN, "manual") end },
 	{ "in the group, never asked", function(s) s.w:group({ LOCK, DAN }) end },
-	{ "a Wuber booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wuber = true },
+	{ "a Rideshard booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wuber = true },
 }
 
 local function join(s, how)
@@ -137,7 +137,7 @@ local function mineToDecide(s, what)
 	ok(blocked(s), what .. ": blocks them, by the driver's click")
 end
 
-local HINT = "Guildie: free with Wuber"
+local HINT = "Guildie: free with Rideshard"
 
 local function wasBlocked(s, what)
 	local b = blocked(s)
@@ -294,7 +294,7 @@ for _, roster in ipairs({ "empty", "stale" }) do
 			eq(s.DR.Due(c), 0, "nothing due")
 			onTheHouse(s, "landed")
 			if s.r then
-				eq(s.r.W.ride.guildRide, true, "the rider's Wuber is told it is a guild ride")
+				eq(s.r.W.ride.guildRide, true, "the rider's Rideshard is told it is a guild ride")
 				eq(s.r.W.ride.price, 0, "with nothing to pay")
 			end
 			leave(s)
@@ -334,14 +334,14 @@ local function roster(s, c, load)
 end
 
 for _, state in ipairs({ "empty", "stale" }) do
-	test("guild rides: the guild roster is " .. state .. ": Wuber asks the game for it, and the fare is gone before the summon", function()
+	test("guild rides: the guild roster is " .. state .. ": Rideshard asks the game for it, and the fare is gone before the summon", function()
 		local s = scene({ roster = state, wuber = true })
 		roster(s, s.d, function() s.rosterLoads(true) end)
 		local c = join(s, WAYS[6])
 		eq(s.asked, 1, "asked for once")
 		eq(s.DR.Due(c), 0, "nothing due")
 		eq(c.guildHouse, true, "a guild ride")
-		eq(s.r.W.ride.guildRide, true, "the rider's Wuber is told")
+		eq(s.r.W.ride.guildRide, true, "the rider's Rideshard is told")
 		cast(s)
 		land(s)
 		s.w:advance(30)
@@ -525,7 +525,7 @@ end)
 local function crew(whoTicks, danGuild, whisper)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
+		return { Rideshard = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
 			captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA) })

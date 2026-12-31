@@ -273,7 +273,7 @@ end)
 test("ui.rider.flightmap: the switch Explore says what is so, also to whoever had the tips off; Off takes the row away, On brings it back, neither opens anything", function()
 	for _, seen in ipairs({ false, true }) do
 		local w = T.newWorld()
-		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { Wuber = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
+		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { Rideshard = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
 			hints = { flightPaths = seen or nil } } } })
 		T.settle(w)
 		w:advance(30)
@@ -365,7 +365,7 @@ if H.exists(LAB_DIR .. "/AutoLayout2.lua") then
 		local passed, err = pcall(function()
 			local w = T.newWorld()
 			local c = w:addClient("Watcher", { spot = "Stormwind", faction = "Alliance", class = "WARLOCK", money = 100000,
-				addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+				addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 			T.settle(w)
 			c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 			local L = c.ns.WuberLab

@@ -21,7 +21,7 @@ test("alert character: a long alert wraps inside the banner so its whole text sh
 	wub.env.UIParent:SetSize(1024, 768)
 	wub.W.Drive.BellAlert("Anita: Summon Dan")
 	w:advance(1)
-	local b = wub.env.WuberBell
+	local b = wub.env.RideshardBell
 	ok(b and b:IsShown(), "control: the banner is up")
 	local baseH = b:GetHeight()
 	ok(baseH > 0 and b.text:IsTruncated() ~= true, "a short alert fits in the base banner (" .. tostring(baseH) .. ")")

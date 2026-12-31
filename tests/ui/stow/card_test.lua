@@ -130,11 +130,11 @@ test("stow card: with the switch off there is no shelf, no page and no toast", f
 	T.clean(w)
 end)
 
-test("stow card: no note in a Stowaway's zone with Wuber shut (3.0.0), whatever was said before", function()
+test("stow card: no note in a Stowaway's zone with Rideshard shut (3.0.0), whatever was said before", function()
 	for _, said in ipairs({ false, true }) do
 		local w, c, S = L.load()
 		L.spots(S, { { id = "c1", place = "The Barrens" } })
-		local db = c.env.WuberDB
+		local db = c.env.RideshardDB
 		db.coach = true
 		if said then db.stow = db.stow or {} db.stow.toast = true end
 		c.W.UI.Toggle(false)

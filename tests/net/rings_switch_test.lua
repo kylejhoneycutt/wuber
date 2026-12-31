@@ -42,7 +42,7 @@ end
 -- (iii) names passed on with K between three clients
 local function sceneGossip(w, co)
 	local dan = R.driver(w, "Dan Driver", co)
-	local olive = R.rider(w, "Olive Rider", { rewrite = co.rewrite, saved = { Wuber = { favs = { ["newt rider"] = true } } } })
+	local olive = R.rider(w, "Olive Rider", { rewrite = co.rewrite, saved = { Rideshard = { favs = { ["newt rider"] = true } } } })
 	local newt = R.rider(w, "Newt Rider", { rewrite = co.rewrite, channelCopy = "realm5" })
 	T.settle(w)
 	T.goOnline(dan)
@@ -78,7 +78,7 @@ local function sceneRide(w, co)
 	states[#states + 1] = r.W.ride and r.W.ride.state
 	r.W.Rate(5)
 	w:advance(3)
-	return { requested = ride ~= nil, states = states, trips = r.env.WuberDB.rides and #r.env.WuberDB.rides or 0 }
+	return { requested = ride ~= nil, states = states, trips = r.env.RideshardDB.rides and #r.env.RideshardDB.rides or 0 }
 end
 
 -- (v) a driver who closes, a driver who logs out without closing, and a rider's whisper that bounces
@@ -111,7 +111,7 @@ local function sceneReaders(w, co)
 	T.goOnline(d)
 	w:advance(20)
 	local open = r.W.DriverList.OpenFor(d.W.Me and d.W.Dest and d.W.Dest() or "Ratchet", 1000000)
-	local api = r.env.WuberAPI and r.env.WuberAPI.Drivers and r.env.WuberAPI.Drivers() or {}
+	local api = r.env.RideshardAPI and r.env.RideshardAPI.Drivers and r.env.RideshardAPI.Drivers() or {}
 	local pin, why = r.W.Bounty.Pin("Ratchet", 10000)
 	local pin2, why2 = r.W.Bounty.Pin("Orgrimmar", 10000)
 	local watch = r.W.ToggleWatch("Ratchet")
@@ -179,10 +179,10 @@ test("rings switch: no setting, slash command or saved value changes it", functi
 	T.settle(w)
 	for _, cmd in ipairs({ "rings", "rings off", "ringsoff", "rings 0", "RINGS_ON false" }) do
 		pcall(c.W.SlashCommand, cmd)
-		eq(c.W.RINGS_ON, true, "still on after /wuber " .. cmd)
+		eq(c.W.RINGS_ON, true, "still on after /rideshard " .. cmd)
 	end
 	w:advance(5)
-	for k in pairs(c.env.WuberDB) do
+	for k in pairs(c.env.RideshardDB) do
 		ok(not tostring(k):lower():find("ringso", 1, true) and tostring(k):lower() ~= "rings", "no saved key " .. tostring(k))
 	end
 end)
@@ -194,21 +194,21 @@ test("rings helpers: R.on switches the client on, and fails loudly unless the de
 	eq(c.W.Mod("Net.Rings").on(), true, "Net.Rings.on() says so")
 	T.clean(w)
 	local text = "line\nW.RINGS_ON = false -- x\nmore\n"
-	eq(R.on("Wuber", "Core\\Base.lua", text), "line\nW.RINGS_ON = true -- x\nmore\n", "the one line, nothing else")
-	eq(R.on("Wuber", "Net/Inbox.lua", text), text, "another file is left alone")
+	eq(R.on("Rideshard", "Core\\Base.lua", text), "line\nW.RINGS_ON = true -- x\nmore\n", "the one line, nothing else")
+	eq(R.on("Rideshard", "Net/Inbox.lua", text), text, "another file is left alone")
 	eq(R.on("Moo", "Core/Base.lua", text), text, "another addon is left alone")
-	ok(not pcall(R.on, "Wuber", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
-	ok(not pcall(R.on, "Wuber", "Core/Base.lua", text .. text), "two definition lines: an error")
-	ok(not pcall(R.on, "Wuber", "Core/Base.lua", "  W.RINGS_ON = false\n"), "an indented line is not the definition")
+	ok(not pcall(R.on, "Rideshard", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
+	ok(not pcall(R.on, "Rideshard", "Core/Base.lua", text .. text), "two definition lines: an error")
+	ok(not pcall(R.on, "Rideshard", "Core/Base.lua", "  W.RINGS_ON = false\n"), "an indented line is not the definition")
 end)
 
 test("rings helpers: R.onAll turns on every switch definition, R.onLists is the same", function()
 	local text = "a\nW.RINGS_ON = false -- one\nW.RINGS_LISTS_ON = false\nb\n"
-	eq(R.onAll("Wuber", "Core/Base.lua", text), "a\nW.RINGS_ON = true -- one\nW.RINGS_LISTS_ON = true\nb\n", "both lines")
+	eq(R.onAll("Rideshard", "Core/Base.lua", text), "a\nW.RINGS_ON = true -- one\nW.RINGS_LISTS_ON = true\nb\n", "both lines")
 	eq(R.onLists, R.onAll, "the alias")
-	eq(R.onAll("Wuber", "Net/Inbox.lua", text), text, "another file is left alone")
-	ok(not pcall(R.onAll, "Wuber", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
-	eq(R.onAll("Wuber", "Core/Base.lua", "if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = false\n"),
+	eq(R.onAll("Rideshard", "Net/Inbox.lua", text), text, "another file is left alone")
+	ok(not pcall(R.onAll, "Rideshard", "Core/Base.lua", "nothing here\n"), "no definition line: an error")
+	eq(R.onAll("Rideshard", "Core/Base.lua", "if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = false\n"),
 		"if W.RINGS_ON then X() end -- rings\n  W.RINGS_ON = false\nW.RINGS_ON = true\n", "only whole definition lines")
 	local w = T.newWorld()
 	local c = R.rider(w, TESTCHAR, { rewrite = R.onAll })
@@ -217,14 +217,14 @@ test("rings helpers: R.onAll turns on every switch definition, R.onLists is the 
 end)
 
 test("rings helpers: R.strip empties the ring files and blanks hook lines, and keeps line numbers and the definition", function()
-	for _, f in ipairs(R.RING_FILES) do eq(R.strip("Wuber", f:gsub("/", "\\"), "local x = 1"), "", f .. " is an empty chunk") end
+	for _, f in ipairs(R.RING_FILES) do eq(R.strip("Rideshard", f:gsub("/", "\\"), "local x = 1"), "", f .. " is an empty chunk") end
 	local text = "a\nif W.RINGS_ON then X() end -- rings\nb\n\tif W.RINGS_ON and Y() then return end -- rings\nc"
-	eq(R.strip("Wuber", "Net/Inbox.lua", text), "a\n\nb\n\nc", "hook lines blank, the others stay")
+	eq(R.strip("Rideshard", "Net/Inbox.lua", text), "a\n\nb\n\nc", "hook lines blank, the others stay")
 	local base = "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\nif W.RINGS_ON then X() end -- rings\nlocal y = W.RINGS_ON\nz = 1"
-	eq(R.strip("Wuber", "Core/Base.lua", base), "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\n\n\nz = 1",
+	eq(R.strip("Rideshard", "Core/Base.lua", base), "W.RINGS_ON = false -- the definition\nW.RINGS_LISTS_ON = false\n\n\nz = 1",
 		"Core/Base.lua keeps its definition lines and loses every other line naming a switch")
 	eq(R.strip("Moo", "Net/Rings.lua", "x"), "x", "another addon is left alone")
-	eq(R.compose(R.strip, R.on)("Wuber", "Net/Inbox.lua", "if W.RINGS_ON then X() end -- rings"), "", "R.compose applies in order")
+	eq(R.compose(R.strip, R.on)("Rideshard", "Net/Inbox.lua", "if W.RINGS_ON then X() end -- rings"), "", "R.compose applies in order")
 	local w = T.newWorld()
 	local c = R.rider(w, TESTCHAR, { rewrite = R.strip })
 	eq(c.W.Mod("Net.Rings").on, nil, "a stripped client has no ring module")
@@ -431,7 +431,7 @@ test("rings off = unchanged: the proof sees a message that only one run sent (fi
 	-- and a difference in saved data alone
 	local function saved(w, co)
 		local res = sceneOpen(w, co)
-		if not co.stripped then w.clients[2].env.WuberDB.somethingNew = true end
+		if not co.stripped then w.clients[2].env.RideshardDB.somethingNew = true end
 		return res
 	end
 	local s2 = R.same(saved)
@@ -479,7 +479,7 @@ local function reloadWithout(which)
 	for _, f in ipairs(which or R.RING_FILES) do gone[f] = true end
 	return function(addon, file, text)
 		text = R.onAll(addon, file, text)
-		if addon == "Wuber" and gone[(file:gsub("\\", "/"))] then return "" end
+		if addon == "Rideshard" and gone[(file:gsub("\\", "/"))] then return "" end
 		return text
 	end
 end
@@ -527,7 +527,7 @@ test("rings reload: no Lua error on login, a message in, a tick and a flush; the
 	w:advance(60)
 	ok(r.W.drivers["anita lift"] ~= nil, "the rider still sees the driver")
 	local said = toastOnLogin(r, w)
-	eq(said, "Restart the game to finish updating Wuber.", "the existing restart text")
+	eq(said, "Restart the game to finish updating Rideshard.", "the existing restart text")
 	r.W.RequestRide("anita lift")
 	w:advance(30)
 	T.clean(w)

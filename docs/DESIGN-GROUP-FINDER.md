@@ -42,7 +42,7 @@ can taint the listing tab's state so Blizzard's Post is refused, as LFG Forever 
 (the Group Finder key or the minimap eye). A one-click opener (a secure button that clicks Blizzard's eye button) is a
 follow-up once the Lab probe has the frame's name and proves the Post still works after it.
 
-## How it works (API contract, `Wuber/Net/GroupFinder.lua`, module `Net.GroupFinder`)
+## How it works (API contract, `Rideshard/Net/GroupFinder.lua`, module `Net.GroupFinder`)
 - Setting `W.db.groupFinder` (default `false`), Settings toggle row (draft label). Off: every handler returns at once,
   no C_LFGList call at all, the screens look exactly as in 2.4.2.
 - `GF.On()` -> boolean.
@@ -78,7 +78,7 @@ listed in the Group Finder". Settings: "Group Finder (preview)" / "Find and be f
    leader of his group. Watch Blizzard's eye and Wuber's status during one real ride.
 
 ## What was built and how it is tested
-- `Wuber/Net/GroupFinder.lua` (module `Net.GroupFinder`, API above, plus `GF.Pending()`), the setting `groupFinder`
+- `Rideshard/Net/GroupFinder.lua` (module `Net.GroupFinder`, API above, plus `GF.Pending()`), the setting `groupFinder`
   (Settings, Driving), the driver console's Group Finder card and its sheet, and the rider's search row, card line
   and count line (Home). Going offline by a click on the Open pill or the mini console's Close also removes the listing.
 - A fake Group Finder in the test game (`tests/lib/fake_lfglist.lua`): Search refused without a hardware click,

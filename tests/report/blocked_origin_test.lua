@@ -15,11 +15,11 @@ end
 -- the stack of a Wuber call that is no longer on the stack when the block event arrives
 local function stackAt(file, line)
 	return "[string \"=[C]\"]: in function 'x'\n" ..
-		"Interface\\AddOns\\Wuber\\Core\\Runtime.lua:99: in function 'Crumb'\n" ..
-		"Interface\\AddOns\\Wuber\\" .. file .. ":" .. line .. ": in function 'go'\n" ..
+		"Interface\\AddOns\\Rideshard\\Core\\Runtime.lua:99: in function 'Crumb'\n" ..
+		"Interface\\AddOns\\Rideshard\\" .. file .. ":" .. line .. ": in function 'go'\n" ..
 		"Interface\\AddOns\\Other\\Thing.lua:9: in main chunk"
 end
-local EVENT_STACK = "[string \"=[C]\"]: in function 'x'\nInterface\\AddOns\\Wuber\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Wuber\\Core\\Runtime.lua:470>"
+local EVENT_STACK = "[string \"=[C]\"]: in function 'x'\nInterface\\AddOns\\Rideshard\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Rideshard\\Core\\Runtime.lua:470>"
 
 local function client()
 	local w = T.newWorld()
@@ -29,15 +29,15 @@ local function client()
 	return w, r
 end
 
-test("blocked origin: an UNKNOWN() block right after a Wuber call names that call's file:line in the report", function()
+test("blocked origin: an UNKNOWN() block right after a Rideshard call names that call's file:line in the report", function()
 	local w, r = client()
 	r.env.debugstack = function() return stackAt("Drive/Invite.lua", 212) end
 	r.W.Crumb("invite")
 	r.env.debugstack = function() return EVENT_STACK end -- the event itself carries no Wuber frame
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	eq(#w.errors, 0, table.concat(w.errors, "\n"))
 	local text = r.W.UI.Bug.Report("x")
-	ok(text:find("UNKNOWN() from Drive/Invite.lua:212", 1, true), "the block names the Wuber line: " .. text)
+	ok(text:find("UNKNOWN() from Drive/Invite.lua:212", 1, true), "the block names the Rideshard line: " .. text)
 	ok(text:find("invite from Drive/Invite.lua:212", 1, true), "the breadcrumb list shows the call")
 	-- the frame is "Interface\AddOns\Other\Thing.lua:9"; the word "Other" alone is also in #78's "Other addons:" line
 	ok(not text:find("Thing.lua", 1, true) and not text:find("AddOns\\Other", 1, true), "no other addon's frame")
@@ -50,13 +50,13 @@ test("blocked origin: with no recent breadcrumb the report says unknown", functi
 	r.W.Crumb("invite")
 	w:advance(10) -- long ago: not the call that was blocked
 	r.env.debugstack = function() return EVENT_STACK end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	local text = r.W.UI.Bug.Report("x")
 	ok(text:find("UNKNOWN() from unknown", 1, true), "honest: " .. text)
 	ok(not text:find("UNKNOWN() from Drive", 1, true), "an old call is not blamed")
 	local w2, r2 = client()
 	r2.env.debugstack = function() return EVENT_STACK end
-	r2:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r2:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	ok(r2.W.UI.Bug.Report("x"):find("UNKNOWN() from unknown", 1, true), "no breadcrumb at all")
 end)
 
@@ -93,13 +93,13 @@ test("blocked origin: a click on the secure Request button leaves a crumb with i
 	r.env.debugstack = realStack
 	T.openConfirm(r, d.W.myKey)
 	w:advance(1)
-	r:click(r.env.WuberRequestButton)
+	r:click(r.env.RideshardRequestButton)
 	local found
 	for _, c in ipairs(r.W.crumbs) do
-		if c.tag == "click WuberRequestButton" then found = c end
+		if c.tag == "click RideshardRequestButton" then found = c end
 	end
 	ok(found, "a crumb for the click")
-	ok(found and found.where and found.where:find("^UI/Secure%.lua:%d+$"), "its Wuber file:line: " .. tostring(found and found.where) .. "\nlast stack:\n" .. tostring(lastStack))
+	ok(found and found.where and found.where:find("^UI/Secure%.lua:%d+$"), "its Rideshard file:line: " .. tostring(found and found.where) .. "\nlast stack:\n" .. tostring(lastStack))
 end)
 
 test("blocked origin: changing the driver button's secure attribute leaves a crumb with its Button.lua line, an unchanged plan none", function()
@@ -118,7 +118,7 @@ test("blocked origin: changing the driver button's secure attribute leaves a cru
 	local real = DR.Plan
 	DR.Plan = function() local p = real() p.type, p.macrotext = "macro", "/wave" return p end
 	DR.Button.Refresh()
-	eq(d.env.WuberDriveButton:GetAttribute("macrotext"), "/wave", "the attribute really changed")
+	eq(d.env.RideshardDriveButton:GetAttribute("macrotext"), "/wave", "the attribute really changed")
 	local c = W.crumbs[#W.crumbs]
 	ok(c and c.tag == "secure attribute" and c.where and c.where:find("^Drive/Button%.lua:%d+$"), "a crumb: " .. tostring(c and c.where) .. "\nlast stack:\n" .. tostring(lastStack))
 	local n = #W.crumbs
@@ -132,30 +132,30 @@ test("blocked origin: the report lists the crumbs and tags a guessed origin; wit
 	r.env.debugstack = function() return stackAt("Drive/Invite.lua", 212) end
 	r.W.Crumb("invite")
 	r.env.debugstack = function() return EVENT_STACK end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	local text = r.W.UI.Bug.Report("x")
 	ok(text:find("\nWuber's calls it may refuse: invite from ", 1, true), "the section: " .. text)
-	ok(text:find("(a guess: the last Wuber call before it)", 1, true), "the guess is tagged")
+	ok(text:find("(a guess: the last Rideshard call before it)", 1, true), "the guess is tagged")
 	local w2, r2 = client()
 	r2.env.debugstack = function() return EVENT_STACK end
-	r2:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	r2:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()")
 	local t2 = r2.W.UI.Bug.Report("x")
 	ok(t2:find("\nWuber's calls it may refuse: none recorded", 1, true), "none recorded: " .. t2)
-	ok(not t2:find("the last Wuber call before it", 1, true), "no guess without a crumb")
+	ok(not t2:find("the last Rideshard call before it", 1, true), "no guess without a crumb")
 end)
 
 -- every shape a stack line takes: the suite's relative chunk names, absolute, the live client's own, nested folders
 local SHAPES = {
-	{ "relative (the suite)", "stack traceback:\n\tWuber/Core/Runtime.lua:493: in function 'Crumb'\n\tWuber/UI/Secure.lua:279: in function <Wuber/UI/Secure.lua:278>", "UI/Secure.lua:279" },
-	{ "relative, no tab", "Wuber/Drive/Button.lua:651: in function 'apply'", "Drive/Button.lua:651" },
-	{ "absolute with /", "x\n\tF:/work/Wuber-tree/Wuber/Drive/Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
-	{ "game, backslashes", "Interface\\AddOns\\Wuber\\Drive\\Invite.lua:212: in function 'go'", "Drive/Invite.lua:212" },
-	{ "game, forward slashes", "Interface/AddOns/Wuber/Net/Beacons.lua:30: in function 'x'", "Net/Beacons.lua:30" },
-	{ "[string] form", "[string \"@Wuber/UI/Secure.lua\"]:279: in function 'x'", "UI/Secure.lua:279" },
-	{ "nested Wuber folders", "x\n\tF:\\copy\\Wuber\\Wuber\\Drive\\Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
-	{ "another addon is not Wuber's", "Interface\\AddOns\\MyWuber\\Thing.lua:9: in main chunk", nil },
+	{ "relative (the suite)", "stack traceback:\n\tRideshard/Core/Runtime.lua:493: in function 'Crumb'\n\tRideshard/UI/Secure.lua:279: in function <Rideshard/UI/Secure.lua:278>", "UI/Secure.lua:279" },
+	{ "relative, no tab", "Rideshard/Drive/Button.lua:651: in function 'apply'", "Drive/Button.lua:651" },
+	{ "absolute with /", "x\n\tF:/work/Rideshard-tree/Rideshard/Drive/Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
+	{ "game, backslashes", "Interface\\AddOns\\Rideshard\\Drive\\Invite.lua:212: in function 'go'", "Drive/Invite.lua:212" },
+	{ "game, forward slashes", "Interface/AddOns/Rideshard/Net/Beacons.lua:30: in function 'x'", "Net/Beacons.lua:30" },
+	{ "[string] form", "[string \"@Rideshard/UI/Secure.lua\"]:279: in function 'x'", "UI/Secure.lua:279" },
+	{ "nested Rideshard folders", "x\n\tF:\\copy\\Rideshard\\Rideshard\\Drive\\Invite.lua:12: in function 'go'", "Drive/Invite.lua:12" },
+	{ "another addon is not Rideshard's", "Interface\\AddOns\\MyWuber\\Thing.lua:9: in main chunk", nil },
 }
-test("blocked origin: the Wuber file:line is found in every shape of a stack line", function()
+test("blocked origin: the Rideshard file:line is found in every shape of a stack line", function()
 	local w, r = client()
 	for _, s in ipairs(SHAPES) do
 		r.W.crumbs = {}

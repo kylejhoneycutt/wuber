@@ -13,7 +13,7 @@ local SHIPPED = H.FORBIDDEN
 -- a world with Wuber and the probe addon; hits are attributed by file, so the probe gets its name
 local function probeWorld()
 	local w = T.newWorld({ clubs = true })
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber", "ForbidProbe" },
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Rideshard", "ForbidProbe" },
 		addonDirs = { ForbidProbe = PROBE } })
 	local seen = {}
 	local f = c.env.CreateFrame("Frame")
@@ -33,7 +33,7 @@ local function sandbox(body)
 	return a, b
 end
 
-test("forbidden list (sandbox): an addon that swallows the error still fails its test; Wuber's own code too", function()
+test("forbidden list (sandbox): an addon that swallows the error still fails its test; Rideshard's own code too", function()
 	local inner
 	local passed, why = sandbox(function()
 		return T.runOne(function()
@@ -70,9 +70,9 @@ test("forbidden list (sandbox): an addon that swallows the error still fails its
 			end)
 		end)
 	end)
-	eq(passedW, false, "Wuber's swallowed hit fails the test")
+	eq(passedW, false, "Rideshard's swallowed hit fails the test")
 	ok(tostring(whyW):find("COMBAT_LOG_EVENT_UNFILTERED", 1, true), tostring(whyW))
-	eq(inner.seen[1], "Wuber UNKNOWN()", "named for Wuber")
+	eq(inner.seen[1], "Rideshard UNKNOWN()", "named for Rideshard")
 	inner.w.violations = {}
 
 	-- a test that expects the hit clears it on purpose, and then passes; so does a clean one

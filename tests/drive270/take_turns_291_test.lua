@@ -25,7 +25,7 @@ local function setup(opts)
 		if me ~= BEA then crew[#crew + 1] = { name = BEA, role = "lock", app = true } end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = opts.anaShards or 5, saved = saved(ANA) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = opts.beaShards or 12, saved = saved(BEA) })
@@ -190,7 +190,7 @@ test("2.9.1 take turns: what was heard goes when she leaves the crew", function(
 end)
 
 -- (c2 lift) non-Wuber Warlock (-1 shards), chosen-list tie-break, and 3-Warlock mixed 2.9.0/2.9.1 fallback
-test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and before 0; tie-break by chosen order)", function()
+test("2.9.1 take turns: chosen list + non-Rideshard Warlock (-1 sorts after >0 and before 0; tie-break by chosen order)", function()
 	local CAL = "Cal Brown"
 	local w = H.NewWorld({})
 	w.helperEvents = false
@@ -201,7 +201,7 @@ test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and b
 		crew[#crew + 1] = { name = CAL, role = "lock", app = false }
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true, summoners = mine and summoners or nil } } } }
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true, summoners = mine and summoners or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 5, saved = saved(ANA, { CAL, BEA, ANA }) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = saved(BEA) })
@@ -216,7 +216,7 @@ test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and b
 	ana.W.Drive.Do("ADD", DAN)
 	w:advance(1.5)
 	-- Off: non-Wuber chosen[1] (-1) stays first
-	eq(ana.W.Drive.CastOrder()[1], key(CAL), "off: non-Wuber chosen[1] (-1) stays first")
+	eq(ana.W.Drive.CastOrder()[1], key(CAL), "off: non-Rideshard chosen[1] (-1) stays first")
 	eq(bea.W.Drive.CastOrder()[1], key(CAL), "same on crew client")
 	-- On: >0 (Ana 5), then -1 (Cal), then 0 (Bea 0)
 	ana.W.Drive.SetOpt("takeTurns", true)
@@ -247,7 +247,7 @@ test("2.9.1 take turns: 3-Warlock crew with one 2.9.0 peer falls back to captain
 		end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 5, saved = saved(ANA) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = saved(BEA) })

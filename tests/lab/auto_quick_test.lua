@@ -1,5 +1,5 @@
 -- Lab Auto Quick Mode: verifies login clean, main window open/close, touched-scenes filtering (< 3 min),
--- one-line PASS/FAIL output, WuberLabDB.autoCheck fields, WuberDB exact restoration, zero network traffic,
+-- one-line PASS/FAIL output, WuberLabDB.autoCheck fields, RideshardDB exact restoration, zero network traffic,
 -- /lab auto all full tour, and Lab bar Auto check / Full Auto check wiring.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -42,7 +42,7 @@ end
 
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -78,7 +78,7 @@ local function sentDuring(w, name, marks, endAt)
 end
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -119,7 +119,7 @@ local function screenIds(ac)
 	return set, list
 end
 
-test("auto_quick: clean quick run checks login, window open/close, touched scenes, estimate < 180 s, restores WuberDB, zero network", function()
+test("auto_quick: clean quick run checks login, window open/close, touched scenes, estimate < 180 s, restores RideshardDB, zero network", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
@@ -152,7 +152,7 @@ test("auto_quick: clean quick run checks login, window open/close, touched scene
 	eq(table.concat(ids, ","), "console_open,home", "walked only quick scenes")
 	eq(sentDuring(w, "Anita Lift", sentAt, endAt), 0, "zero network traffic sent")
 	noClock(W)
-	eq(dbText(c), before, "WuberDB restored identically")
+	eq(dbText(c), before, "RideshardDB restored identically")
 end)
 
 test("auto_quick: emits PASS line cleanly when login, window, and screen checks all pass", function()
@@ -194,23 +194,23 @@ test("auto_quick: login clean FAILS on session Lua error, ignores other addons",
 	w1:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c1 = client(w1)
 	local L1 = c1.ns.WuberLab
-	L1.LuaError("Interface/AddOns/Wuber/Core/Base.lua:10: injected boom", "handler")
+	L1.LuaError("Interface/AddOns/Rideshard/Core/Base.lua:10: injected boom", "handler")
 	c1.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac1 = runAuto(c1, w1, { mode = "quick" })
-	eq(ac1.loginClean.ok, false, "Wuber Lua error fails loginClean")
+	eq(ac1.loginClean.ok, false, "Rideshard Lua error fails loginClean")
 	ok(ac1.loginClean.count >= 1, "error count recorded")
 	eq(ac1.verdict, "FAIL", "overall verdict is FAIL")
 	ok(ac1.summaryLine:find("^Auto check %(quick%): FAIL — ") and ac1.summaryLine:find("Lua error"), "FAIL summary cites Lua error: " .. tostring(ac1.summaryLine))
 	ok(chatHas(c1, "Auto check %(quick%): FAIL — "), "FAIL line emitted to chat")
 end)
 
-test("auto_quick: only saved errors of this session and this Wuber version fail login clean, old ones are shown as old", function()
+test("auto_quick: only saved errors of this session and this Rideshard version fail login clean, old ones are shown as old", function()
 	local w = newWorld()
 	local c = client(w)
 	local L = c.ns.WuberLab
-	local BOOM = "Interface/AddOns/Wuber/Core/Base.lua:10: injected boom"
+	local BOOM = "Interface/AddOns/Rideshard/Core/Base.lua:10: injected boom"
 	local now, ver = L.Epoch(), L.RunWuberVersion()
-	ok(ver ~= "none", "Wuber is loaded: " .. tostring(ver))
+	ok(ver ~= "none", "Rideshard is loaded: " .. tostring(ver))
 	local function check(errors)
 		L.db.errors = errors
 		return L.AutoErrorCount()
@@ -237,7 +237,7 @@ test("auto_quick: only saved errors of this session and this Wuber version fail 
 	eq(r.count, 1, "counted once")
 	eq(check({ { at = now, list = { { msg = BOOM, last = now + 1 } } } }).ok, false, "a session record with an error of this session fails")
 	r = check({ { msg = BOOM, at = now + 1, wuber = "0.0.1" } })
-	eq(r.ok, true, "an error of another Wuber version does not fail")
+	eq(r.ok, true, "an error of another Rideshard version does not fail")
 	eq(r.old, 1, "it is old")
 	r = check({ { msg = "Interface/AddOns/OtherAddon/Foo.lua:1: x", at = now + 1 } })
 	eq(r.ok and r.old == 0, true, "another addon's error is neither")

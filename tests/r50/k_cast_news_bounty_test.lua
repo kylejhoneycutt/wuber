@@ -19,7 +19,7 @@ local function castSetup()
 	lock.W.Listen("DRIVE_RITUAL", function(name, phase, data)
 		if phase == "h" and type(data) == "table" then helped[#helped + 1] = tostring(data.helperName or data.helper) end
 	end)
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.RideshardDriveButton
 	assert(b and H.visible(b), "the big button is not shown")
 	lock:click(b)
 	w:advance(1)

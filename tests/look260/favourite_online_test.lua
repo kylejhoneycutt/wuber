@@ -61,7 +61,7 @@ test("favourite online 1: one quiet toast with the driver's name and a Ride butt
 		r:clickOn(ride)
 		w:advance(1)
 		local ui = r.W.UI.state
-		ok(ui.win and ui.win:IsShown(), "the Ride click opened Wuber")
+		ok(ui.win and ui.win:IsShown(), "the Ride click opened Rideshard")
 		eq(ui.confirmKey, KEY, "on that driver, to book")
 		eq(r:findText("Anita.-online")[1], nil, "the toast went away")
 	end

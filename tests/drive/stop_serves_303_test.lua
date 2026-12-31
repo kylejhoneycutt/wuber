@@ -12,7 +12,7 @@ local FARE = 16000
 local function k(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[k(name)] end
 local function state(c, name) return row(c, name) and row(c, name).state end
-local function button(c) return c.env.WuberDriveButton end
+local function button(c) return c.env.RideshardDriveButton end
 local function title(c) return button(c).title:GetText() or "" end
 local function sub(c) return button(c).sub:GetText() or "" end
 local function press(c) c:clickOn(button(c)) c.world:advance(2) end
@@ -39,7 +39,7 @@ local function scene(o)
 			for _, m in ipairs(crew) do
 				if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = o.windows or nil } end
 			end
-			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { Wuber = { chars = { [k(n)] = {
+			s.cl[n] = w:addClient(n, { spot = HERE, class = class[n], shards = class[n] == "WARLOCK" and 10 or 0, saved = { Rideshard = { chars = { [k(n)] = {
 				crew = mates, captain = n == ANA and "" or ANA, wizard = true, price = FARE } } } } })
 		else
 			w:addBot(n, { spot = HERE, class = class[n] })
@@ -145,7 +145,7 @@ test("stop serves 303: three riders in the group at the Stop are all served by t
 	T.clean(w)
 end)
 
-test("stop serves 303: a rider who asks while the rest is served is refused, and other Wubers see no driver", function()
+test("stop serves 303: a rider who asks while the rest is served is refused, and other Rideshards see no driver", function()
 	local s = scene({ app = true })
 	local w = s.w
 	stop(s)
@@ -269,7 +269,7 @@ local function openIn(s, tab)
 	end
 	W.UI.Toggle(true) W.UI.Toggle(false)
 	s.w:advance(1)
-	return s.a.env.WuberDriveMini.close
+	return s.a.env.RideshardDriveMini.close
 end
 for _, tab in ipairs({ true, false }) do
 	test("stop serves 303: opening again midway is one click " .. (tab and "in the Drive tab" or "on the floating bar") .. ", and takes riders again", function()
@@ -551,7 +551,7 @@ test("stop serves 303: in that rest the Open buttons work at once, and a Stop wi
 		s.w:advance(1)
 		rests(s, "control")
 		if tab then ok(b:IsShown(), "the button in the tab") end
-		s.a:clickOn(tab and b or s.a.env.WuberDriveMini.close)
+		s.a:clickOn(tab and b or s.a.env.RideshardDriveMini.close)
 		s.w:advance(0.3)
 		eq(s.DR.IsOpen(), true, "open at once: " .. (tab and "the Drive tab" or "the floating bar"))
 		s.w:advance(1)

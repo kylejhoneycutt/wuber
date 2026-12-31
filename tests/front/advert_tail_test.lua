@@ -2,8 +2,8 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local NEW_TAIL = ". Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too."
-local OLD_TAIL = ". Pay after you land. /w me or use my Wuber addon (on curse), you can also set it up and become a driver"
+local NEW_TAIL = ". Pay after you land. /w me or get the Rideshard addon. Warlocks: it sells for you too."
+local OLD_TAIL = ". Pay after you land. /w me or use my Rideshard addon (on curse), you can also set it up and become a driver"
 
 test("advert tail: W.AdvertText ends with the new Warlocks line", function()
 	local w = T.newWorld()

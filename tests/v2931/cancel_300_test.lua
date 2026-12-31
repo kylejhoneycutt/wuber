@@ -31,7 +31,7 @@ local function scene(o)
 	local w = H.NewWorld({})
 	local function own(name, opts)
 		local ver = o.dirs and o.dirs[name]
-		opts.addonDirs = ver and { Wuber = assert(release("v" .. ver)) } or nil
+		opts.addonDirs = ver and { Rideshard = assert(release("v" .. ver)) } or nil
 		opts.allowMissing = ver and true or nil
 		opts.version = not ver and "3.0.0" or nil
 		local c = w:addClient(name, opts)
@@ -238,12 +238,12 @@ test("cancel 300: out of the group once, and never again after they come back by
 		local calls, real = 0, r.env.C_PartyInfo.LeaveParty
 		r.env.C_PartyInfo.LeaveParty = function(...) calls = calls + 1 return real(...) end
 		w:advance(90)
-		eq(calls, 0, how .. ": Wuber does not leave a second time")
+		eq(calls, 0, how .. ": Rideshard does not leave a second time")
 		T.clean(w)
 	end
 end)
 
-test("cancel 300: out by hand and back again at once, faster than Wuber would leave: they stay", function()
+test("cancel 300: out by hand and back again at once, faster than Rideshard would leave: they stay", function()
 	local w, d, r = joined()
 	r.W.db.autoAccept = false
 	cancel(r)

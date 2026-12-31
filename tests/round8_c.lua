@@ -87,7 +87,7 @@ test("r8 c: confirm - the dial with its words, the route header, all inside the 
 	ok(H.visible(s.route) and s.route.from.wuberText == "Orgrimmar" and s.route.to.wuberText == "Undercity", "the route header")
 	ok(apart(R(s.route), R(s.back)), "clear of the back button")
 	ok(inside(R(s.dial), R(s.column)), "the dial inside the page")
-	ok(H.visible(r.env.WuberRequestButton), "the secure Request button over its pill")
+	ok(H.visible(r.env.RideshardRequestButton), "the secure Request button over its pill")
 	-- no flying data: the old look
 	r.W.FlightCost = function() return nil end
 	r.W.TravelSaved = function() return nil end
@@ -567,15 +567,15 @@ local function same(a, b, what)
 end
 
 -- screen units per window unit (the window's scale), and the side pane's left edge on screen
-local function unit(r) return R(r.env.WuberFrame).w / r.env.WuberFrame:GetWidth() end
-local function sideLeft(r) return R(r.env.WuberFrame).l + 360 * unit(r) end
+local function unit(r) return R(r.env.RideshardFrame).w / r.env.RideshardFrame:GetWidth() end
+local function sideLeft(r) return R(r.env.RideshardFrame).l + 360 * unit(r) end
 local function errs(w, r)
 	return " [errors: " .. table.concat(w.errors or {}, " / ") .. ((r and r.W.lastError) and (" / last: " .. r.W.lastError) or "") .. "]"
 end
 
 -- the left (primary) pane of the window: x from its left edge to 360
 local function inLeft(r, f)
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.RideshardFrame)
 	local a = R(f)
 	return a.l >= win.l - 0.5 and a.l + a.w <= sideLeft(r) + 0.5
 end
@@ -593,15 +593,15 @@ test("r8 c: unfolded ride - drivers left from y 16, Home's map in the side pane 
 	ok(not UI.Fold.IsUnfolded(), "folded (its choice)")
 	local clipF = R(s.clip) -- (3.0.0: folded, the drivers have the whole page and there is no map strip over them)
 	ok(not (s.map and H.visible(s.map)), "no map strip folded")
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.RideshardFrame)
 	UI.Fold.Toggle()
 	w:advance(1)
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(r.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(r.env.RideshardFrame:GetWidth(), 720, "720 wide")
 	ok(s.holder and s.map:GetParent() == s.holder, "Home's map is in the side pane" .. errs(w, r))
 	-- (3.0.0: the map lies on a card of its own in the pane, with the page's own margin at the window's edge)
 	local mapR, u = R(s.map), unit(r)
-	local left, right = (mapR.l - sideLeft(r)) / u, (win.l + R(r.env.WuberFrame).w - mapR.l - mapR.w) / u
+	local left, right = (mapR.l - sideLeft(r)) / u, (win.l + R(r.env.RideshardFrame).w - mapR.l - mapR.w) / u
 	ok(left >= 0 and left <= 24 and right >= 8 and right <= 24, ("the map stands clear in its pane: %.1f and %.1f beside it"):format(left, right))
 	ok(s.map:GetWidth() >= 328 and s.map:GetHeight() >= 450, ("the map fills the pane: %.0f x %.0f"):format(s.map:GetWidth(), s.map:GetHeight()))
 	ok(R(s.map).l >= sideLeft(r) - 0.5, "on the right")
@@ -638,7 +638,7 @@ test("r8 c: unfolded confirm - the map and About this driver right, Request left
 	ok(not H.visible(s.about) or inLeft(r, s.about), "About this driver left, not over the map")
 	ok(H.visible(s.again) and s.again.label:GetText() == "2nd ride with Mia", "rides with you, under the driver")
 	eq(about(), "No clickers needed", "no fare line with fewer than 3 drivers")
-	ok(H.visible(r.env.WuberRequestButton) and inLeft(r, r.env.WuberRequestButton) and inLeft(r, s.request), "Request stays left")
+	ok(H.visible(r.env.RideshardRequestButton) and inLeft(r, r.env.RideshardRequestButton) and inLeft(r, s.request), "Request stays left")
 	ok(inLeft(r, s.card) and inLeft(r, s.column), "the booking page left")
 	-- (round 9, S9) the line stays under the verdict as folded (no separate pill); one header row
 	-- (back + route); no grab handle in two panes

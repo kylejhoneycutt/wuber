@@ -7,7 +7,7 @@ One tile every 1/fps seconds (default every half second, 16 tiles: 8 s of a Flow
 of the frame scaled to --size px, laid out --cols by --rows. The same ffmpeg filter as the convert plan:
 fps=2,crop=ih:ih,scale=160:160,tile=8x2 (here the square is min(iw, ih), so a tall clip works too).
 Tile n (counting from 0, row by row) starts at n / fps seconds.
-Needs ffmpeg on PATH. Tool only: it writes nothing into Wuber/.
+Needs ffmpeg on PATH. Tool only: it writes nothing into Rideshard/.
 """
 import argparse
 import os

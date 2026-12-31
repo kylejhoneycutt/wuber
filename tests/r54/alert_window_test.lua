@@ -66,7 +66,7 @@ test("alert window: own driver accepted when on", function()
 	-- Also works when own driver is known via crew/captain
 	local w2 = T.newWorld()
 	local ana2 = T.driver(w2, T.ANA, { spot = "Undercity", class = "WARLOCK" })
-	local savedCrew = { Wuber = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
+	local savedCrew = { Rideshard = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
 	local wub2 = T.rider(w2, T.BOB, { spot = "Orgrimmar", class = "MAGE", saved = savedCrew })
 	T.settle(w2)
 	ana2.W.Drive.BellSet(T.BOB)

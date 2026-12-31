@@ -69,7 +69,7 @@ test("reach row: shown while the big button is docked over the slot", function()
 	local v = D.ui.console
 	DR.Button = DR.Button or {}
 	DR.Button.Docked = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	T.H.state[DR.button].shown = true
 	D.RefreshNow()
 	w:advance(1)
@@ -113,8 +113,8 @@ test("reach row: a tap opens the check sheet, Check again redraws, Escape closes
 	local s = W.UI.drive.screens.reach
 	ok(s and s.frame.open, "it is the check sheet")
 	ok(has(a, "Can riders see you?"), "its title")
-	ok(has(a, "Wuber only says yes when it has heard proof."), "its caption")
-	for _, label in ipairs({ "Listed for riders", "Seats riders see", "Riders' channel", "Your messages come back", "Other Wuber heard", "A rider asked you", "Fix first" }) do
+	ok(has(a, "Rideshard only says yes when it has heard proof."), "its caption")
+	for _, label in ipairs({ "Listed for riders", "Seats riders see", "Riders' channel", "Your messages come back", "Other Rideshard heard", "A rider asked you", "Fix first" }) do
 		ok(has(a, label), label)
 	end
 	ok(has(a, "Check again") and has(a, "Close"), "its two buttons")

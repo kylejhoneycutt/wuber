@@ -344,7 +344,7 @@ for _, order in ipairs({ "real", "closeMoneyLine" }) do
 			s.w:advance(after)
 			s.w:tradeAccept(s.d)
 			for _ = 1, 20 do
-				s.d:clickOn(s.d.env.WuberDriveButton)
+				s.d:clickOn(s.d.env.RideshardDriveButton)
 				s.w:advance(0.1)
 			end
 			for _, n in ipairs(s.notes) do eq(n:find("without paying", 1, true), nil, "said of a rider who paid: " .. n) end
@@ -380,7 +380,7 @@ end)
 
 -- an older Wuber in the crew
 for _, old in ipairs({ BEA, CAL }) do
-	test("v300 paid after leaving: " .. old .. " of the crew still has the Wuber before this one: nobody blocks the rider who paid", function()
+	test("v300 paid after leaving: " .. old .. " of the crew still has the Rideshard before this one: nobody blocks the rider who paid", function()
 		X.withOld(function()
 			local s = crew("warlocks", { all = "new", [old] = "old" })
 			eq(s.w:clientOf(old).side, "old", "control: the older window")

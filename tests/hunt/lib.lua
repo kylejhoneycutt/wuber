@@ -275,14 +275,14 @@ function Hunt.init(opts)
 		if not ok then error("the hunt could not load tests/harness.lua: " .. tostring(h), 0) end
 		H, S = h, h.state
 		Hunt.H = H
-		Hunt.defaultAddon = H.ADDONS.Wuber
+		Hunt.defaultAddon = H.ADDONS.Rideshard
 	end
 	if opts.addon then
 		local dir = norm(opts.addon)
-		if not Hunt.exists(dir .. "/Wuber.toc") then error("--addon: no Wuber.toc in " .. dir, 0) end
-		H.ADDONS.Wuber = dir
+		if not Hunt.exists(dir .. "/Rideshard.toc") then error("--addon: no Rideshard.toc in " .. dir, 0) end
+		H.ADDONS.Rideshard = dir
 	end
-	Hunt.addonDir = H.ADDONS.Wuber
+	Hunt.addonDir = H.ADDONS.Rideshard
 	if not Hunt.loaded then
 		Hunt.loaded = true
 		Hunt.loadAll()
@@ -310,7 +310,7 @@ function Hunt.addonInfo()
 	local dir = Hunt.addonDir or "?"
 	local base = Hunt.readFile(dir .. "/Core/Base.lua") or ""
 	local ver = base:match('W%.VERSION%s*=%s*"([^"]+)"') or "?"
-	local toc = Hunt.readFile(dir .. "/Wuber.toc") or ""
+	local toc = Hunt.readFile(dir .. "/Rideshard.toc") or ""
 	local n = 0
 	for line in toc:gmatch("[^\r\n]+") do if line:match("%.lua%s*$") then n = n + 1 end end
 	return ("%s (W.VERSION %s, %d files in the TOC, TOC %s)"):format(norm(dir), ver, n, Hunt.hex(toc))
@@ -719,8 +719,8 @@ end
 
 local function savedOf(c)
 	local saved = {}
-	for _, addon in ipairs(c.allAddons or c.addons or { "Wuber" }) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+	for _, addon in ipairs(c.allAddons or c.addons or { "Rideshard" }) do
+		local sv = addon == "Rideshard" and "RideshardDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = plain(v)
@@ -809,7 +809,7 @@ function Hunt.closeCards(ctx, withBug)
 		ctx:advance(0.8)
 		closed = true
 	end
-	local tip = env and rawget(env, "WuberTipCard")
+	local tip = env and rawget(env, "RideshardTipCard")
 	if tip and tip.IsShown and tip:IsShown() then
 		local x = tip.close
 		if x and ctx:visible(x) then pcall(function() ctx.me:clickOn(x) end) end

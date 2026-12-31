@@ -30,7 +30,7 @@ local function setup(worldOpts)
 	DR.opts().helpSeen = lock.W.Build()
 	local c = DR.Find("Dan Moss")
 	ok(c and c.state == "joined", "Dan is in the group, ready to summon: " .. tostring(c and c.state))
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	return w, lock, DR, c, b
 end
@@ -45,7 +45,7 @@ local function ends(w)
 	return table.concat(out, ",")
 end
 
-test("v24 f3 e shard proof: two quick helpers without Wuber, nobody heard, but the shard went: the summon is reported sent", function()
+test("v24 f3 e shard proof: two quick helpers without Rideshard, nobody heard, but the shard went: the summon is reported sent", function()
 	local w, lock, DR, c, b = setup()
 	local shards = w:player(ANITA).shards
 	lock:click(b)
@@ -53,7 +53,7 @@ test("v24 f3 e shard proof: two quick helpers without Wuber, nobody heard, but t
 	eq(c.state, "summoning", "the ritual runs")
 	eq(w:player(ANITA).shards, shards, "the shard is still there mid-channel")
 	ok(w:clickPortal("Bob Helper"), "Bob clicks the portal")
-	ok(w:clickPortal("Bo Second"), "Bo clicks at once: neither held it for 2 s, neither has Wuber")
+	ok(w:clickPortal("Bo Second"), "Bo clicks at once: neither held it for 2 s, neither has Rideshard")
 	w:advance(2.5)
 	eq(#w.summons, 1, "the summon went out")
 	eq(w:player(ANITA).shards, shards - 1, "and its shard is gone")

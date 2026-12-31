@@ -91,7 +91,7 @@ test("wuberhour: clock boundaries 4:19 / 4:20 / 5:19 / 5:20 and skewed PC clock"
 	-- Raid mode never discounts or activates WUBER HOUR
 	W.Char().price = 10000
 	DR.SetMode("raid")
-	eq(DR.WuberHourActive(), false, "raid mode disables WUBER HOUR")
+	eq(DR.WuberHourActive(), false, "raid mode disables RIDESHARD HOUR")
 	eq(DR.EffectivePrice(), 10000, "raid mode does not discount")
 	DR.SetMode("sell")
 
@@ -153,7 +153,7 @@ test("wuberhour: beacon field 33 emitted only when active, list ranking never pu
 	eq(bOn.wuberHour, true, "beacon wuberHour true at 16:20")
 	eq(bOn.price, 6700, "beacon price capped at 67s")
 	local argsOn = { BeaconsMod.beaconArgs(bOn) }
-	eq(#argsOn, 33, "WUBER HOUR beacon emits 33 fields")
+	eq(#argsOn, 33, "RIDESHARD HOUR beacon emits 33 fields")
 	eq(argsOn[33], "1", "field 33 is '1'")
 
 	-- Rider list ranking (clean world): WUBER HOUR first within same bucket, never paused above open
@@ -167,30 +167,30 @@ test("wuberhour: beacon field 33 emitted only when active, list ranking never pu
 	injectBeacon(w2, "Busy WH", { price = 6700, state = "busy", wuberHour = true })
 
 	local ds = r.W.DriversSorted()
-	eq(ds[1].name, "Open WH", "DriversSorted: open WUBER HOUR ranks first")
+	eq(ds[1].name, "Open WH", "DriversSorted: open RIDESHARD HOUR ranks first")
 	-- Paused WH must NEVER rank above Open Cheap
 	local idxOpenCheap, idxPausedWH
 	for i, x in ipairs(ds) do
 		if x.name == "Open Cheap" then idxOpenCheap = i end
 		if x.name == "Paused WH" then idxPausedWH = i end
 	end
-	ok(idxOpenCheap < idxPausedWH, "DriversSorted: open driver ranks above paused WUBER HOUR")
+	ok(idxOpenCheap < idxPausedWH, "DriversSorted: open driver ranks above paused RIDESHARD HOUR")
 
 	local ready = r.W.DriverList.Sorted("ready")
-	eq(ready[1].name, "Open WH", "DL.Sorted(ready): open WUBER HOUR first")
+	eq(ready[1].name, "Open WH", "DL.Sorted(ready): open RIDESHARD HOUR first")
 	eq(ready[2].name, "Open Cheap", "DL.Sorted(ready): open normal second")
-	eq(ready[3].name, "Busy WH", "DL.Sorted(ready): busy WUBER HOUR before busy normal")
+	eq(ready[3].name, "Busy WH", "DL.Sorted(ready): busy RIDESHARD HOUR before busy normal")
 	eq(ready[4].name, "Busy Normal", "DL.Sorted(ready): busy normal fourth")
-	eq(ready[5].name, "Paused WH", "DL.Sorted(ready): paused WUBER HOUR last")
+	eq(ready[5].name, "Paused WH", "DL.Sorted(ready): paused RIDESHARD HOUR last")
 
 	local best = r.W.DriverList.Sorted("best")
-	eq(best[1].name, "Open WH", "DL.Sorted(best): open WUBER HOUR first")
+	eq(best[1].name, "Open WH", "DL.Sorted(best): open RIDESHARD HOUR first")
 	eq(best[2].name, "Open Cheap", "DL.Sorted(best): open normal second")
-	eq(best[5].name, "Paused WH", "DL.Sorted(best): paused WUBER HOUR never above open/busy")
+	eq(best[5].name, "Paused WH", "DL.Sorted(best): paused RIDESHARD HOUR never above open/busy")
 
 	local uiList = r.W.UI.Drivers()
-	eq(uiList[1].name, "Open WH", "UI.Drivers: open WUBER HOUR first")
-	eq(uiList[5].name, "Paused WH", "UI.Drivers: paused WUBER HOUR last")
+	eq(uiList[1].name, "Open WH", "UI.Drivers: open RIDESHARD HOUR first")
+	eq(uiList[5].name, "Paused WH", "UI.Drivers: paused RIDESHARD HOUR last")
 
 	T.clean(w2)
 	T.clean(w)
@@ -266,20 +266,20 @@ test("wuberhour: advert gap respected at 16:20 (no waiver), combat-deferred 4:20
 	-- keeps [Wuber] tag and WUBER HOUR, no BALLER/GLOW UP/VIP, and passes W.AdvertOwnText
 	local locales = { "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 	local longDest = "Eastern Plaguelands Chapel North" -- 32 bytes
-	local wantLong = "[Wuber] It's gone 4:20pm, it's WUBER HOUR! Summons to " .. longDest .. " 67s"
+	local wantLong = "[Wuber] It's gone 4:20pm, it's RIDESHARD HOUR! Summons to " .. longDest .. " 67s"
 	for _, loc in ipairs(locales) do
 		local wL = T.newWorld()
 		local cL = T.driver(wL, "Loc Lock", { locale = loc, price = 10000, dest = longDest })
 		local WL = cL.W
 		local line = WL.AdvertText(longDest, 6700, true)
-		eq(line, wantLong, loc .. " exact English WUBER HOUR advert line (67s)")
+		eq(line, wantLong, loc .. " exact English RIDESHARD HOUR advert line (67s)")
 		ok(#line <= 200, loc .. " advert <= 200 bytes (got " .. #line .. ")")
 		ok(not line:find("BALLER", 1, true) and not line:find("GLOW UP", 1, true) and not line:find("VIP", 1, true), loc .. " has no BALLER/GLOW UP/VIP")
 		local own, why = WL.AdvertOwnText(line)
 		ok(own ~= nil, loc .. " passes AdvertOwnText (why=" .. tostring(why) .. "): " .. line)
 		-- Lower driver price (50s) keeps 50s in exact English format
 		local lowLine = WL.AdvertText("Undercity", 5000, true)
-		eq(lowLine, "[Wuber] It's gone 4:20pm, it's WUBER HOUR! Summons to Undercity 50s", loc .. " lower price 50s exact English line")
+		eq(lowLine, "[Wuber] It's gone 4:20pm, it's RIDESHARD HOUR! Summons to Undercity 50s", loc .. " lower price 50s exact English line")
 		T.clean(wL)
 	end
 
@@ -334,7 +334,7 @@ test("wuberhour: channel echo safety, shades-hidden U <id> 1 0 25000, and forged
 	T.clean(w)
 end)
 
-test("wuberhour: guild rides on the house are unchanged by WUBER HOUR", function()
+test("wuberhour: guild rides on the house are unchanged by RIDESHARD HOUR", function()
 	local w = T.newWorld()
 	local d = makeDriver(w, "Guild Lock", { price = 10000, dest = "Undercity" })
 	local r = makeRider(w, "Guild Rider")
@@ -351,7 +351,7 @@ test("wuberhour: guild rides on the house are unchanged by WUBER HOUR", function
 	w:advance(6)
 
 	local okReq = r.W.RequestRide(W.Key("Guild Lock"))
-	ok(okReq, "guild rider requested ride during WUBER HOUR")
+	ok(okReq, "guild rider requested ride during RIDESHARD HOUR")
 	w:advance(2)
 
 	local c = DR.customers[W.Key("Guild Rider")]
@@ -364,7 +364,7 @@ test("wuberhour: guild rides on the house are unchanged by WUBER HOUR", function
 	T.clean(w)
 end)
 
-test("wuberhour: Drive tab shows effective 67s price with WUBER HOUR tag while editor keeps base price", function()
+test("wuberhour: Drive tab shows effective 67s price with RIDESHARD HOUR tag while editor keeps base price", function()
 	local w = T.newWorld()
 	local d = makeDriver(w, "Fare Lock", { price = 10000, dest = "Undercity" })
 	local W, DR, D = d.W, d.W.Drive, d.W.Driver
@@ -386,27 +386,27 @@ test("wuberhour: Drive tab shows effective 67s price with WUBER HOUR tag while e
 	D.RefreshNow()
 	local txtBefore = v.fare.text:GetText() or ""
 	ok(txtBefore:find("1g", 1, true) ~= nil, "16:19 fare shows 1g: " .. txtBefore)
-	eq(txtBefore:find("WUBER HOUR", 1, true) ~= nil, false, "16:19 fare has no WUBER HOUR tag")
+	eq(txtBefore:find("RIDESHARD HOUR", 1, true) ~= nil, false, "16:19 fare has no RIDESHARD HOUR tag")
 
 	-- 16:20: shows 67s + WUBER HOUR tag; saved price and D.kit.Price() stay 10000 (1g)
 	setRealmClock(d, 16, 20, srv, srv)
 	D.RefreshNow()
 	local txtActive = v.fare.text:GetText() or ""
 	ok(txtActive:find("67s", 1, true) ~= nil, "16:20 fare shows 67s: " .. txtActive)
-	ok(txtActive:find("WUBER HOUR", 1, true) ~= nil, "16:20 fare shows WUBER HOUR tag: " .. txtActive)
+	ok(txtActive:find("RIDESHARD HOUR", 1, true) ~= nil, "16:20 fare shows RIDESHARD HOUR tag: " .. txtActive)
 	eq(W.Char().price, 10000, "saved DR.char().price stays 10000")
 	eq(D.kit.Price(), 10000, "price editor D.kit.Price() stays 10000")
 
 	-- Open header also shows 67s while active
 	local hdr = D.OpenHeaderState()
-	ok(hdr ~= nil and hdr.title:find("67s", 1, true) ~= nil, "OpenHeaderState shows 67s during WUBER HOUR")
+	ok(hdr ~= nil and hdr.title:find("67s", 1, true) ~= nil, "OpenHeaderState shows 67s during RIDESHARD HOUR")
 
 	-- 17:20: returns to 1g, tag gone
 	setRealmClock(d, 17, 20, srv + 3600, srv + 3600)
 	D.RefreshNow()
 	local txtAfter = v.fare.text:GetText() or ""
 	ok(txtAfter:find("1g", 1, true) ~= nil, "17:20 fare returns to 1g: " .. txtAfter)
-	eq(txtAfter:find("WUBER HOUR", 1, true) ~= nil, false, "17:20 fare has no WUBER HOUR tag")
+	eq(txtAfter:find("RIDESHARD HOUR", 1, true) ~= nil, false, "17:20 fare has no RIDESHARD HOUR tag")
 
 	T.clean(w)
 end)
@@ -456,7 +456,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	W.UI.SelectTab("Drive")
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or d.env.WuberDriveButton
+	DR.button = DR.button or d.env.RideshardDriveButton
 	if DR.button then T.H.state[DR.button].shown = true end
 	D.UpdateMini()
 	r.W.UI.Toggle(true)
@@ -471,7 +471,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	ok(v ~= nil and v.fare ~= nil and v.advert ~= nil, "driver console built")
 	ok(mini ~= nil and mini:IsShown() and mini.openHeader ~= nil, "floating mini console shown with openHeader")
 	ok((v.fare.text:GetText() or ""):find("2g", 1, true) ~= nil, "16:14 Drive fare starts at 2g")
-	eq((v.fare.text:GetText() or ""):find("WUBER HOUR", 1, true) ~= nil, false, "16:14 no WUBER HOUR tag")
+	eq((v.fare.text:GetText() or ""):find("RIDESHARD HOUR", 1, true) ~= nil, false, "16:14 no RIDESHARD HOUR tag")
 	eq(v.advert.whFlash and v.advert.whFlash:IsShown() or false, false, "16:14 no gold Advertise flash")
 	ok((mini.openHeader.title:GetText() or ""):find("2g", 1, true) ~= nil, "16:14 mini openHeader starts at 2g")
 	eq(r.W.UI.Drivers()[1].name, "Cheap Lock", "16:14 cheaper normal driver ranks first")
@@ -480,7 +480,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	local events, nudges, beacons, cfgs = {}, {}, {}, {}
 	W.Listen("WUBER_HOUR_CHANGED", function(old, new) events[#events + 1] = { old = old, new = new } end)
 	W.Listen("DRIVE_ALERT", function(text, kind)
-		if kind == "advert" and type(text) == "string" and text:find("WUBER HOUR", 1, true) then
+		if kind == "advert" and type(text) == "string" and text:find("RIDESHARD HOUR", 1, true) then
 			nudges[#nudges + 1] = text
 		end
 	end)
@@ -518,7 +518,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	eq(events[2].new, "active", "16:20 new is 'active'")
 	local txtOn = v.fare.text:GetText() or ""
 	ok(txtOn:find("67s", 1, true) ~= nil, "16:20 Drive fare auto-updates to 67s within 1 tick: " .. txtOn)
-	ok(txtOn:find("WUBER HOUR", 1, true) ~= nil, "16:20 Drive fare auto-shows WUBER HOUR tag: " .. txtOn)
+	ok(txtOn:find("RIDESHARD HOUR", 1, true) ~= nil, "16:20 Drive fare auto-shows RIDESHARD HOUR tag: " .. txtOn)
 	ok(v.openHeader and v.openHeader.title and (v.openHeader.title:GetText() or ""):find("67s", 1, true) ~= nil, "16:20 Drive openHeader auto-updates to 67s within 1 tick")
 	ok((mini.openHeader.title:GetText() or ""):find("67s", 1, true) ~= nil, "16:20 Mini console openHeader auto-updates to 67s within 1 tick")
 	ok(v.advert.whFlash ~= nil and v.advert.whFlash:IsShown(), "16:20 Advertise gold flash auto-starts within 1 tick")
@@ -544,7 +544,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	eq(listOn[1].wuberHour, true, "16:20 rider sees wuberHour=true")
 	local rCards = r.W.Mod("UI.Kit").ui and r.W.Mod("UI.Kit").ui.cards
 	local autoCard = rCards and rCards[d.W.myKey]
-	ok(autoCard ~= nil and autoCard.subText:find("WUBER HOUR", 1, true) ~= nil and autoCard.cardKind == "gold" and autoCard.card:IsShown(), "16:20 rider Home row shows WUBER HOUR chip automatically")
+	ok(autoCard ~= nil and autoCard.subText:find("RIDESHARD HOUR", 1, true) ~= nil and autoCard.cardKind == "gold" and autoCard.card:IsShown(), "16:20 rider Home row shows RIDESHARD HOUR chip automatically")
 	ok(autoCard.price and (autoCard.price:GetText() or ""):find("67s", 1, true) ~= nil, "16:20 rider Home row shows 67s automatically")
 
 	-- 3) Cross 17:20 ("active" -> nil): 1 tick, no manual refresh
@@ -556,7 +556,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	eq(events[3].new, nil, "17:20 new is nil")
 	local txtOff = v.fare.text:GetText() or ""
 	ok(txtOff:find("2g", 1, true) ~= nil, "17:20 Drive fare auto-reverts to 2g within 1 tick: " .. txtOff)
-	eq(txtOff:find("WUBER HOUR", 1, true) ~= nil, false, "17:20 Drive fare removes WUBER HOUR tag within 1 tick")
+	eq(txtOff:find("RIDESHARD HOUR", 1, true) ~= nil, false, "17:20 Drive fare removes RIDESHARD HOUR tag within 1 tick")
 	ok((v.openHeader.title:GetText() or ""):find("2g", 1, true) ~= nil, "17:20 Drive openHeader auto-reverts to 2g")
 	ok((mini.openHeader.title:GetText() or ""):find("2g", 1, true) ~= nil, "17:20 Mini console openHeader auto-reverts to 2g within 1 tick")
 	eq(v.advert.whFlash:IsShown(), false, "17:20 Advertise gold flash auto-stops within 1 tick")
@@ -573,7 +573,7 @@ test("wuberhour: auto-refresh across 16:15, 16:20, 17:20 updates Drive console, 
 	eq(#cfgs, 2, "17:20 no duplicate CFG over next 6s")
 	eq(r.W.UI.Drivers()[1].name, "Cheap Lock", "17:20 rider list auto-reverts Cheap Lock to #1")
 	local autoCardOff = rCards and rCards[d.W.myKey]
-	ok(autoCardOff ~= nil and not autoCardOff.subText:find("WUBER HOUR", 1, true) and not (autoCardOff.card and autoCardOff.card:IsShown()), "17:20 rider Home row hides WUBER HOUR chip automatically")
+	ok(autoCardOff ~= nil and not autoCardOff.subText:find("RIDESHARD HOUR", 1, true) and not (autoCardOff.card and autoCardOff.card:IsShown()), "17:20 rider Home row hides RIDESHARD HOUR chip automatically")
 	ok(autoCardOff.price and (autoCardOff.price:GetText() or ""):find("2g", 1, true) ~= nil, "17:20 rider Home row restores 2g automatically")
 
 	W.SendChannel = origSendChannel
@@ -585,7 +585,7 @@ end)
 test("wuberhour: all 9 locales define and translate the words of the 4:15 question", function()
 	local locales = { "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 	local keys = {
-		"WUBER HOUR at 4:20",
+		"RIDESHARD HOUR at 4:20",
 		"67s summons for an hour, and riders see you first.",
 		"Join today",
 		"Not today",
@@ -604,7 +604,7 @@ test("wuberhour: all 9 locales define and translate the words of the 4:15 questi
 	end
 end)
 
-test("wuberhour: /reload during active WUBER HOUR starts active with 0 spurious transitions and reverts cleanly at 17:20", function()
+test("wuberhour: /reload during active RIDESHARD HOUR starts active with 0 spurious transitions and reverts cleanly at 17:20", function()
 	local w = T.newWorld()
 	-- Set harness clock so native GetGameTime() returns 16:25 before login and across /reload
 	w.time = 76080
@@ -622,9 +622,9 @@ test("wuberhour: /reload during active WUBER HOUR starts active with 0 spurious 
 	-- Rider locks a real WUBER HOUR ride in "arrived" state before /reload
 	r.W.db.coach = true
 	r.W.Char().frontDoor = true
-	ok(r.W.RequestRide(d.W.myKey), "rider requested WUBER HOUR ride before /reload")
+	ok(r.W.RequestRide(d.W.myKey), "rider requested RIDESHARD HOUR ride before /reload")
 	w:advance(2)
-	ok(r.W.ride ~= nil and r.W.ride.wuberHour == true, "ride locked to WUBER HOUR before /reload")
+	ok(r.W.ride ~= nil and r.W.ride.wuberHour == true, "ride locked to RIDESHARD HOUR before /reload")
 	w:inject("Reload Lock", "S~1~" .. r.W.ride.id .. "~arrived", "WHISPER", r)
 	w:advance(0.5)
 	eq(r.W.ride.state, "arrived", "ride persisted in arrived state before /reload")
@@ -651,7 +651,7 @@ test("wuberhour: /reload during active WUBER HOUR starts active with 0 spurious 
 	local v2 = d2.W.Driver.ui and d2.W.Driver.ui.console
 	ok(v2 ~= nil and v2.fare ~= nil, "d2 console built after /reload")
 	local fareReload = v2.fare.text:GetText() or ""
-	ok(fareReload:find("67s", 1, true) ~= nil and fareReload:find("WUBER HOUR", 1, true) ~= nil, "d2 Drive tab starts at 67s + WUBER HOUR after /reload: " .. fareReload)
+	ok(fareReload:find("67s", 1, true) ~= nil and fareReload:find("RIDESHARD HOUR", 1, true) ~= nil, "d2 Drive tab starts at 67s + RIDESHARD HOUR after /reload: " .. fareReload)
 	ok(v2.advert.whFlash ~= nil and v2.advert.whFlash:IsShown(), "d2 gold Advertise flash active after /reload")
 	local bRel = d2.W.DriverBeacon()
 	eq(bRel.price, 6700, "d2 beacon price 6700 after /reload")
@@ -677,7 +677,7 @@ test("wuberhour: /reload during active WUBER HOUR starts active with 0 spurious 
 	eq(whEventsD[1].old, "active", "d2 old is 'active'")
 	eq(whEventsD[1].new, nil, "d2 new is nil")
 	local fareEnd = v2.fare.text:GetText() or ""
-	ok(fareEnd:find("1g", 1, true) ~= nil and not fareEnd:find("WUBER HOUR", 1, true), "d2 Drive tab auto-reverts to 1g at 17:20 after /reload: " .. fareEnd)
+	ok(fareEnd:find("1g", 1, true) ~= nil and not fareEnd:find("RIDESHARD HOUR", 1, true), "d2 Drive tab auto-reverts to 1g at 17:20 after /reload: " .. fareEnd)
 	eq(v2.advert.whFlash:IsShown(), false, "d2 gold flash auto-stops at 17:20 after /reload")
 	eq(bBtn2.whFlash:IsShown(), false, "r2 BALLER flash auto-stops at 17:20 after /reload")
 	eq(#beaconAfter, 1, "d2 resends beacon once at 17:20 after /reload")

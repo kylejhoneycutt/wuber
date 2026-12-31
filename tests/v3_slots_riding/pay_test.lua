@@ -181,7 +181,7 @@ test("v3 riding pay: far too much typed is said in red under the trade, and gone
 	T.clean(w)
 end)
 
-test("v3 riding pay: Wuber never puts gold into a trade, never presses Trade, and says so in no word", function()
+test("v3 riding pay: Rideshard never puts gold into a trade, never presses Trade, and says so in no word", function()
 	local w = T.newWorld()
 	local d, r = S.landed(w)
 	ok(w:openTrade(d, r), "the trade")

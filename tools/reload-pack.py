@@ -10,7 +10,7 @@ first half of the ride with the released code itself, so the packs hold it: test
 A pack is one text file (no archive, so git can compare two versions and a reader can search them):
   wuber-pack 1
   version <x.y.z>
-  text <lines> <path>     then that many lines: Wuber.toc, Bindings.xml and each code file, in .toc order.
+  text <lines> <path>     then that many lines: Rideshard.toc, Bindings.xml and each code file, in .toc order.
                           Comments are blanked (same line numbers, the same byte code: --check compiles both).
   empty <path>            a language file: the proof plays in English, where they only register themselves
   file <blob> <path>      any other file of the addon (pictures, sounds, fonts): its name is what the game knew
@@ -28,12 +28,22 @@ def git(*args, text=True):
     return out.decode("utf-8") if text else out
 
 
+def folder(ref):
+    """the addon's folder in that commit: Wuber up to 4.2.0, Rideshard after it"""
+    return "Rideshard" if git("ls-tree", ref, "Rideshard").strip() else "Wuber"
+
+
+def toc_text(pack):
+    """the .toc a pack holds, under the name its release had"""
+    return pack["text"].get("Rideshard.toc") or pack["text"]["Wuber.toc"]
+
+
 def blobs(ref):
-    """path under Wuber/ -> blob id"""
+    """path under the addon's folder -> blob id"""
     out = {}
-    for line in git("ls-tree", "-r", ref, "Wuber").splitlines():
+    for line in git("ls-tree", "-r", ref, folder(ref)).splitlines():
         meta, path = line.split("\t", 1)
-        out[path[len("Wuber/"):]] = meta.split()[2]
+        out[path.split("/", 1)[1]] = meta.split()[2]
     return out
 
 
@@ -93,7 +103,8 @@ def tidy(src):
 def build(version):
     ref = "v" + version
     tree = blobs(ref)
-    toc = git("show", ref + ":Wuber/Wuber.toc")
+    name = folder(ref)
+    toc = git("show", "%s:%s/%s.toc" % (ref, name, name))
     out = ["wuber-pack 1", "version " + version]
 
     def put(path, text):
@@ -103,17 +114,17 @@ def build(version):
         out.append("text %d %s" % (len(lines), path))
         out.extend(lines)
 
-    put("Wuber.toc", toc)
+    put(name + ".toc", toc)
     if "Bindings.xml" in tree:
-        put("Bindings.xml", git("show", ref + ":Wuber/Bindings.xml"))
+        put("Bindings.xml", git("show", ref + ":" + folder(ref) + "/Bindings.xml"))
     listed = toc_files(toc)
     for path in listed:
         if path.startswith("Locales/"):
             out.append("empty " + path)
         else:
-            put(path, tidy(blank_comments(git("show", ref + ":Wuber/" + path))))
+            put(path, tidy(blank_comments(git("show", ref + ":" + folder(ref) + "/" + path))))
     for path in sorted(tree):
-        if path not in listed and path not in ("Wuber.toc", "Bindings.xml"):
+        if path not in listed and path not in (name + ".toc", "Bindings.xml"):
             out.append("file %s %s" % (tree[path][:12], path))
     return "\n".join(out) + "\n"
 
@@ -127,7 +138,7 @@ def same_code(version, pack):
         names = [p for p in files if p.endswith(".lua")]
         for i, p in enumerate(names):
             with open(os.path.join(tmp, "a%d" % i), "wb") as f:
-                f.write(git("show", "v%s:Wuber/%s" % (version, p), text=False))
+                f.write(git("show", "v%s:%s/%s" % (version, folder("v" + version), p), text=False))
             with open(os.path.join(tmp, "b%d" % i), "wb") as f:
                 f.write(files[p].encode("utf-8"))
         with open(os.path.join(tmp, "cmp.lua"), "w") as f:
@@ -176,12 +187,12 @@ def read_pack(path):
 
 def report():
     here = blobs("HEAD")
-    code_now = toc_files(git("show", "HEAD:Wuber/Wuber.toc"))
+    code_now = toc_files(git("show", "HEAD:Rideshard/Rideshard.toc"))
     for v in packs():
         d = read_pack(pack_path(v))
-        old_code = set(toc_files(d["text"]["Wuber.toc"]))
+        old_code = set(toc_files(toc_text(d)))
         new_code = [p for p in code_now if p not in old_code]
-        other = {p: b for p, b in here.items() if p not in code_now and p not in ("Wuber.toc", "Bindings.xml")}
+        other = {p: b for p, b in here.items() if p not in code_now and p not in ("Rideshard.toc", "Bindings.xml")}
         new = sorted(p for p in other if p not in d["file"])
         changed = sorted(p for p, b in other.items() if p in d["file"] and not b.startswith(d["file"][p]))
         print("from %s: %d new code files, %d new pictures and other files, %d changed ones" % (v, len(new_code), len(new), len(changed)))
@@ -219,11 +230,11 @@ def check(new_later=False):
             bad += 1
         if got == want and not differ:
             print("reload-pack: %s is exactly v%s" % (v, v))
-    lists = {tuple(toc_files(read_pack(pack_path(v))["text"]["Wuber.toc"])) for v in have}
+    lists = {tuple(toc_files(toc_text(read_pack(pack_path(v))))) for v in have}
     for tag in git("tag", "--list", "v*").split():
         m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
         if m and tuple(map(int, m.groups())) >= FIRST:
-            if tuple(toc_files(git("show", tag + ":Wuber/Wuber.toc"))) not in lists:
+            if tuple(toc_files(git("show", "%s:%s/%s.toc" % (tag, folder(tag), folder(tag))))) not in lists:
                 print("reload-pack: %s has a file list no pack covers: python tools/reload-pack.py --add %s" % (tag, tag[1:]))
                 bad += 0 if new_later else 1
     return 1 if bad else 0

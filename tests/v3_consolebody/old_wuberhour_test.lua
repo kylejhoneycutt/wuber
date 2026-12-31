@@ -49,7 +49,7 @@ test("wuberhour: 4:15 Drive-tab card (Join today / Not today)", function()
 	setRealmClock(d, 16, 15, srv, srv)
 	D.RefreshNow()
 	ok(v.wuberHourCard ~= nil and v.wuberHourCard:IsShown(), "card shown at 16:15")
-	eq(v.wuberHourCard.text:GetText(), "WUBER HOUR at 4:20", "card text")
+	eq(v.wuberHourCard.text:GetText(), "RIDESHARD HOUR at 4:20", "card text")
 	ok(v.wuberHourCard.joinBtn and v.wuberHourCard.joinBtn:IsShown(), "Join today button shown")
 	ok(v.wuberHourCard.skipBtn and v.wuberHourCard.skipBtn:IsShown(), "Not today button shown")
 

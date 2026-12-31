@@ -1,15 +1,15 @@
 # Adding a feature
 
-A new feature is one folder, `Wuber/Features/<Name>/`. It declares itself once, in `Feature.lua`; the load order, the settings rows and their search, the on/off switch, the card, the words, the test list and the documentation follow from that. You edit no other file.
+A new feature is one folder, `Rideshard/Features/<Name>/`. It declares itself once, in `Feature.lua`; the load order, the settings rows and their search, the on/off switch, the card, the words, the test list and the documentation follow from that. You edit no other file.
 
 ```
-Wuber/Features/TeaTime/
+Rideshard/Features/TeaTime/
   Feature.lua            the declaration: data only, no code
   Tea.lua                the code
   tests/tea_test.lua     its tests (never shipped to players)
 ```
 
-When the folder is there, or its `files` changed, run `lua5.1 tools/features.lua --write`. It writes two generated lists, the end of `Wuber/Wuber.toc` and `W.FEATURE_PARTS` in `Wuber/Core/Registry.lua`; commit them with the folder. If two branches that each add a feature clash there, run it again on the merged tree and the clash is gone. `lua5.1 tools/check.lua` fails while the lists are behind.
+When the folder is there, or its `files` changed, run `lua5.1 tools/features.lua --write`. It writes two generated lists, the end of `Rideshard/Rideshard.toc` and `W.FEATURE_PARTS` in `Rideshard/Core/Registry.lua`; commit them with the folder. If two branches that each add a feature clash there, run it again on the merged tree and the clash is gone. `lua5.1 tools/check.lua` fails while the lists are behind.
 
 ## The declaration
 
@@ -32,11 +32,11 @@ W.Feature({
 
 | Field | What it is |
 |---|---|
-| `id` | Small letters and digits. The name its saved switch and `/wuber feature <id>` use: never change it. |
+| `id` | Small letters and digits. The name its saved switch and `/rideshard feature <id>` use: never change it. |
 | `folder` | The folder's name. |
 | `about` | What it does, in a sentence. This is its documentation. Name another addon it works with here. |
 | `on` | `true`: a player who never chose has it. `false`: off until they switch it on. |
-| `unfinished` | `true` in place of `on`: ships switched off, with no row in Settings. `/wuber feature <id> on` switches it on, on that PC only. If Settings was open before that, its rows come after a `/reload` (the command says so). |
+| `unfinished` | `true` in place of `on`: ships switched off, with no row in Settings. `/rideshard feature <id> on` switches it on, on that PC only. If Settings was open before that, its rows come after a `/reload` (the command says so). |
 | `files` | Its code files without `.lua`, in load order, all in the folder itself (no code in folders inside it). The first one holds every function named below. |
 | `globals` | Names of the game or of another addon that no other Wuber file reads. |
 | `switch` | Its on/off row in Settings: `page` (`riding`, `driving`, `map`, `sound` or `window`), `label`, `tip`, and if wanted `sub` (the line under the label) and `find` (more words for the search). |
@@ -60,7 +60,7 @@ W.Feature({
 `lua5.1 tools/features.lua --check` (part of `tools/check.lua`):
 
 - Nothing outside the folder names the feature, and it names no other feature. After an update with only a `/reload` the game does not load new files, so the rest of Wuber must work without it. The "Restart the game" message comes by itself. A feature starts only when all its files are there, so one that gets a second file later is off until the restart.
-- Only the feature's Settings row and `/wuber feature` switch it. Nothing another player sends can.
+- Only the feature's Settings row and `/rideshard feature` switch it. Nothing another player sends can.
 - A setting's key and a message's letter have one owner. Only the declaration registers a message; a letter that is taken stays with its owner in the game too.
 - Nothing runs while its files load, and it changes no other part of Wuber. (The check follows `local d = W.db` and the like. It can't follow a table kept in a local that another function fills, or one passed to a function, so a reviewer still reads for that.)
 - Every text is there in nine languages and fits its English. An unfinished feature may still lack some, and may still hold plain English.

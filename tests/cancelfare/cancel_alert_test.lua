@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, RIDER, KEY = T.ANITA, "Dana Miller", "dana miller"
 local ONE, TWO, FAR = "Hayley Clicks", "Farra Clicks", "Perry Faraway"
-local SAYS = "cancelled their Wuber ride."
+local SAYS = "cancelled their Rideshard ride."
 
 -- the driver with two clickers and one player far away in the group, the rider asked and joined (o.away: asked, not in the group yet)
 local function setup(o)

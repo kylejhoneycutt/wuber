@@ -9,7 +9,7 @@ local WUB, POPUP = "Wuber Rocks", "WUBER_ALERT_WINDOW"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function asks(c) return c.env.StaticPopup_FindVisible(POPUP) ~= nil end
 local function question(c) return asks(c) and c.env.StaticPopupDialogs[POPUP].text or "" end
-local function banner(c) local f = c.env.WuberBell return f and f:IsShown() and f.lastText or nil end
+local function banner(c) local f = c.env.RideshardBell return f and f:IsShown() and f.lastText or nil end
 local function hello(c, from) c:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~Taxi~" .. key(from) .. "~Swap Here~2.9.6", "WHISPER", from) end
 local function alert(c, from, text) c:fire("CHAT_MSG_ADDON", "WUBERT", "BE~1~Swap Here~" .. text, "WHISPER", from) end
 local function yes(c)
@@ -28,7 +28,7 @@ end
 local function paired()
 	local w = T.newWorld()
 	local c = T.rider(w, WUB, { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { drive = { bell = { name = "", team = { key(T.ANA) }, lead = "Ana Smith", service = "Taxi", count = 0 } } } } })
+		saved = { Rideshard = { drive = { bell = { name = "", team = { key(T.ANA) }, lead = "Ana Smith", service = "Taxi", count = 0 } } } } })
 	c.answersAlert = false
 	T.settle(w)
 	return w, c
@@ -51,8 +51,8 @@ test("298 alert question: Escape does not end a saved pair, with the alert windo
 	end
 end)
 
-test("298 alert question: a card of Wuber's or the map left open does not hold it back", function()
-	for _, name in ipairs({ "WuberTipCard", "WuberRealmAskCard", "WorldMapFrame" }) do
+test("298 alert question: a card of Rideshard's or the map left open does not hold it back", function()
+	for _, name in ipairs({ "RideshardTipCard", "WuberRealmAskCard", "WorldMapFrame" }) do
 		local w, c = paired()
 		local f = c.env[name] or c.env.CreateFrame("Frame", name, c.env.UIParent)
 		f:Show()

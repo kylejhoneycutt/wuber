@@ -22,7 +22,7 @@ local function places(groups)
 	return table.concat(out, ", ")
 end
 
-test("v3 engine: place groups: somebody open first, then WUBER HOUR, more open drivers, the lower fare, the name", function()
+test("v3 engine: place groups: somebody open first, then RIDESHARD HOUR, more open drivers, the lower fare, the name", function()
 	local w, W = world()
 	local groups = W.DriverList.PlaceGroups({
 		driver("shut one", "Everlook", "paused", 5000, { wuberHour = true }),
@@ -39,7 +39,7 @@ test("v3 engine: place groups: somebody open first, then WUBER HOUR, more open d
 	eq(by.Ratchet.count, 3, "every driver of the place is counted")
 	eq(by.Ratchet.openCount, 2, "the open ones too")
 	eq(by.Ratchet.minPrice, 9000, "the lowest fare of the open drivers, never a busy one's")
-	eq(by.Gadgetzan.wuberHour, true, "an open driver in WUBER HOUR marks the place")
+	eq(by.Gadgetzan.wuberHour, true, "an open driver in RIDESHARD HOUR marks the place")
 	eq(by.Everlook.wuberHour, false, "a paused one does not")
 	eq(by.Everlook.openCount, 0, "nobody open there")
 	eq(by.Everlook.minPrice, 5000, "the fare they asked")
@@ -79,7 +79,7 @@ end)
 test("v3 engine: a place group's fare is a driver's own fare: never made lower, and never 0 when it is not known", function()
 	local w, W = world()
 	local groups = W.DriverList.PlaceGroups({ driver("dear one", "Ratchet", "open", 100000, { wuberHour = true }) })
-	eq(groups[1].minPrice, 100000, "what she asks, though WUBER HOUR is 67s at most: a click would ask her for that")
+	eq(groups[1].minPrice, 100000, "what she asks, though RIDESHARD HOUR is 67s at most: a click would ask her for that")
 	groups = W.DriverList.PlaceGroups({ driver("a one", "Ratchet", "open", nil), driver("b two", "Ratchet", "open", 8000), driver("c three", "Everlook", "open", nil) })
 	eq(groups[1].minPrice, 8000, "the fare that is known")
 	eq(groups[2].place, "Everlook", "the place with no known fare after it")

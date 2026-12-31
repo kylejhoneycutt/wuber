@@ -4,17 +4,17 @@
 -- tests/layout/extra_screens.lua. The Lab's Auto check has its own copy of each in AutoLayout2.lua (same ids and titles).
 local X = {}
 
-local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
-local KEPT = "Wuber isn't on its channel. It keeps trying; whispers still work."
+local FULL = "Too many chat channels for Rideshard. Leave one: type /leave and its number."
+local KEPT = "Rideshard isn't on its channel. It keeps trying; whispers still work."
 
 -- { id, the screen it stands on, side, title, the line }
 local SCENES = {
-	{ "where_channel_full", "where_to_empty", "rider", "Simple Home Where to?: too many chat channels for Wuber's own", FULL },
-	{ "where_channel_kept", "where_to_three", "rider", "Simple Home Where to? with drivers open: kept off Wuber's channel", KEPT },
-	{ "home_channel_full", "home", "rider", "Rider home, the drivers' list: too many chat channels for Wuber's own", FULL },
-	{ "home_channel_empty", "home_empty", "rider", "Rider home, nobody online: kept off Wuber's channel", KEPT },
-	{ "console_channel_full", "console_open", "driver", "Driver console, open: too many chat channels for Wuber's own", FULL },
-	{ "console_channel_kept", "console_closed", "driver", "Driver console, closed: kept off Wuber's channel", KEPT },
+	{ "where_channel_full", "where_to_empty", "rider", "Simple Home Where to?: too many chat channels for Rideshard's own", FULL },
+	{ "where_channel_kept", "where_to_three", "rider", "Simple Home Where to? with drivers open: kept off Rideshard's channel", KEPT },
+	{ "home_channel_full", "home", "rider", "Rider home, the drivers' list: too many chat channels for Rideshard's own", FULL },
+	{ "home_channel_empty", "home_empty", "rider", "Rider home, nobody online: kept off Rideshard's channel", KEPT },
+	{ "console_channel_full", "console_open", "driver", "Driver console, open: too many chat channels for Rideshard's own", FULL },
+	{ "console_channel_kept", "console_closed", "driver", "Driver console, closed: kept off Rideshard's channel", KEPT },
 }
 
 function X.install(L, W)

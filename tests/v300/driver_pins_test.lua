@@ -71,7 +71,7 @@ test("driver pins: the same on OpenMap's map of the whole world", function()
 	T.clean(w)
 end)
 
-test("driver pins: every place Wuber knows gives such a driver a pin", function()
+test("driver pins: every place Rideshard knows gives such a driver a pin", function()
 	local w, r = rider()
 	local Base, n = r.W.Mod("UI.Map.Base"), 0
 	for _, p in ipairs(r.W.PLACES) do
@@ -201,7 +201,7 @@ test("driver pins: you and another driver on the same spot: both are seen, the o
 	T.clean(w)
 end)
 
-test("driver pins: Wuber's own map has a pin for every place with a driver, however many there are, and is drawn quickly", function()
+test("driver pins: Rideshard's own map has a pin for every place with a driver, however many there are, and is drawn quickly", function()
 	local w, r = rider()
 	r.W.Bounty.Demand = function() return {} end
 	local n, want = 0, {}

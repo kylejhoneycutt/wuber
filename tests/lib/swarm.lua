@@ -197,7 +197,7 @@ Swarm.NET_FOLDERS = { Core = true, Net = true }
 
 function Swarm.lightRewrite(addon, file, text)
 	local top = file:match("^([^\\/]+)[\\/]")
-	if addon == "Wuber" and top and Swarm.NET_FOLDERS[top] then return text end
+	if addon == "Rideshard" and top and Swarm.NET_FOLDERS[top] then return text end
 	return ""
 end
 
@@ -598,7 +598,7 @@ end
 function Swarm.assertClean(w)
 	local errs, blocked = {}, 0
 	for _, e in ipairs(w.errors) do
-		if tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then blocked = blocked + 1
+		if tostring(e):find("errorhandler: Rideshard: the game blocked ", 1, true) then blocked = blocked + 1
 		else errs[#errs + 1] = tostring(e):match("^[^\n]*") end
 	end
 	for _, v in ipairs(w.violations) do errs[#errs + 1] = "violation: " .. tostring(v) end
@@ -694,7 +694,7 @@ function Swarm.switchRewrite(set)
 	end
 	local tail = "\n" .. table.concat(lines, "\n") .. "\n"
 	return function(addon, file, text)
-		if addon == "Wuber" and file:gsub("\\", "/") == "Core/Base.lua" then return text .. tail end
+		if addon == "Rideshard" and file:gsub("\\", "/") == "Core/Base.lua" then return text .. tail end
 		return text
 	end
 end
@@ -1082,7 +1082,7 @@ function Swarm.scenario(opts)
 		local old = p.oldShare > 0 and p.oldDir ~= nil and rng.float() < p.oldShare
 		local hears = rng.float() >= p.noChannel
 		local dirs
-		if old then dirs = { Wuber = p.oldDir } elseif p.addonDir then dirs = { Wuber = p.addonDir } end
+		if old then dirs = { Rideshard = p.oldDir } elseif p.addonDir then dirs = { Rideshard = p.addonDir } end
 		local c = Swarm.addClient(w, name, { light = p.light, driver = warlock, addonDirs = dirs, rewrite = newRewrite(old) })
 		if o.hears ~= nil then hears = o.hears end
 		if not hears then
@@ -1711,7 +1711,7 @@ function Swarm.metrics(scn)
 	M.crashed = scn.crashed
 	local blocked = 0
 	for _, e in ipairs(scn.w.errors) do
-		if tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then blocked = blocked + 1 end
+		if tostring(e):find("errorhandler: Rideshard: the game blocked ", 1, true) then blocked = blocked + 1 end
 	end
 	M.blockedErrors = blocked
 	local qs = scn.queueSamples

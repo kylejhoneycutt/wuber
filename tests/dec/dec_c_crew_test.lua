@@ -165,7 +165,7 @@ local function raidPick(crewN)
 	w:addBot(LEA, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	w:addBot(WAR, { spot = "Blackrock Mountain", class = "WARLOCK" }) -- a Warlock with no Wuber
 	local dru = w:addClient(DRU, { spot = "Blackrock Mountain", class = "DRUID",
-		saved = { Wuber = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
+		saved = { Rideshard = { chars = { [key(DRU)] = { crew = crew, captain = "", wizard = true } } } } })
 	local names = { LEA, DRU, WAR }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -181,7 +181,7 @@ local function raidPick(crewN)
 	local s = dru.W.UI.drive.screens.raidpick
 	local row
 	for _, r in ipairs(s.rows.list) do if r:IsShown() and r.p and r.p.key == key(WAR) then row = r end end
-	ok(row, "control: the Warlock without Wuber is listed")
+	ok(row, "control: the Warlock without Rideshard is listed")
 	return w, dru, row
 end
 

@@ -1,4 +1,4 @@
--- Design round 1, group I: the pictures. Six new glyphs in Wuber/Media; Settings home gives each section its own;
+-- Design round 1, group I: the pictures. Six new glyphs in Rideshard/Media; Settings home gives each section its own;
 -- the Help headings carry no picture; "Get Wuber" / "Invite to Wuber" use the speech bubble, not the bell.
 -- Loaded by tests/run.lua with its helper table T (the folder list near its end).
 local T = ...
@@ -26,8 +26,8 @@ local function walk(f, fn)
 	if f.GetChildren then for _, c in ipairs({ f:GetChildren() }) do walk(c, fn) end end
 end
 
-test("d1 i: the six new glyphs are in Wuber/Media (atlas or TGA) at 64 px", function()
-	local tokens = assert(io.open(T.dir .. "/../Wuber/Theme/Tokens.lua", "rb")):read("*a")
+test("d1 i: the six new glyphs are in Rideshard/Media (atlas or TGA) at 64 px", function()
+	local tokens = assert(io.open(T.dir .. "/../Rideshard/Theme/Tokens.lua", "rb")):read("*a")
 	local atlas = assert(loadstring("return " .. assert(tokens:match("T%.ATLAS%s*=%s*(%b{})"))))()
 	for _, n in ipairs(NEW) do
 		if atlas[n] then
@@ -35,7 +35,7 @@ test("d1 i: the six new glyphs are in Wuber/Media (atlas or TGA) at 64 px", func
 			eq(math.floor((c[2] - c[1]) * 512 + 0.5), 64, n .. " is 64 wide in atlas")
 			eq(math.floor((c[4] - c[3]) * 512 + 0.5), 64, n .. " is 64 high in atlas")
 		else
-			local f = io.open(T.dir .. "/../Wuber/Media/" .. n .. ".tga", "rb")
+			local f = io.open(T.dir .. "/../Rideshard/Media/" .. n .. ".tga", "rb")
 			ok(f, n .. ".tga exists")
 			if f then
 				local head = f:read(18)
@@ -92,14 +92,14 @@ test("d1 i: the Help headings carry no ring, bars or tick", function()
 	end
 end)
 
-test("d1 i: Get Wuber and Invite to Wuber use the speech bubble, not the bell", function()
-	local f = io.open(T.dir .. "/../Wuber/UI/Driver/Rows.lua", "rb")
+test("d1 i: Get Rideshard and Invite to Rideshard use the speech bubble, not the bell", function()
+	local f = io.open(T.dir .. "/../Rideshard/UI/Driver/Rows.lua", "rb")
 	local rows = f:read("*a")
 	f:close()
 	-- (3.0.0: Options has the invite; the row shows it only while it waits, with a tick)
 	ok(not rows:find('"bell"', 1, true), "no bell left in the queue chips")
-	f = io.open(T.dir .. "/../Wuber/UI/Driver/Sheets.lua", "rb") -- (3.0.0: the row's menu is one of the sheets)
+	f = io.open(T.dir .. "/../Rideshard/UI/Driver/Sheets.lua", "rb") -- (3.0.0: the row's menu is one of the sheets)
 	local sheets = f:read("*a")
 	f:close()
-	ok(sheets:find('theirs("getapp", more.getapp, more.getapp.foot, "chat")', 1, true), "the row sheet's Send Get Wuber is the bubble")
+	ok(sheets:find('theirs("getapp", more.getapp, more.getapp.foot, "chat")', 1, true), "the row sheet's Send Get Rideshard is the bubble")
 end)

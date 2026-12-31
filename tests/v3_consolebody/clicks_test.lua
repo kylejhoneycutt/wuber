@@ -71,8 +71,8 @@ test("v3 clicks: the second click of a double click never reaches the riders und
 	local cases = {
 		{ "the last leaver, Dismiss", leaver, function(v) return v.leftEarly.rows[1].dismiss end, "dismiss cal rider" },
 		{ "the last leaver, Block", leaver, function(v) return v.leftEarly.rows[1].block end, "block cal rider" },
-		{ "WUBER HOUR, Not today", function() return { hour = true } end, function(v) return v.wuberHourCard.skipBtn end, "hour no" },
-		{ "WUBER HOUR, Join today", function() return { hour = true } end, function(v) return v.wuberHourCard.joinBtn end, "hour yes" },
+		{ "RIDESHARD HOUR, Not today", function() return { hour = true } end, function(v) return v.wuberHourCard.skipBtn end, "hour no" },
+		{ "RIDESHARD HOUR, Join today", function() return { hour = true } end, function(v) return v.wuberHourCard.joinBtn end, "hour yes" },
 		{ "after the raid, Not now", function() return { raidCard = true } end, function(v) return v.raidCard.skipBtn end, "raid no" },
 		{ "after the raid, Open for 15 minutes", function() return { raidCard = true, closed = true } end, function(v) return v.raidCard.openBtn end, "raid yes" },
 		{ "the listing, Remove", function() return { finder = "listed" } end, function(v) return v.gf.remove end, "delist" },

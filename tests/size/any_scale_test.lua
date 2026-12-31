@@ -33,7 +33,7 @@ local function client(w, name, class, loc, scale, more)
 	local saved = { coach = true, sizeAsked = true, tipsOn = false, scale = scale, scaleV = 2 }
 	for k, v in pairs(more or {}) do saved[k] = v end
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
+		saved = { Rideshard = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
@@ -69,7 +69,7 @@ local function setupProbeOn(w, d, scale, step, wide)
 	local wz = W.Driver.ui.subs.wizard
 	ok(wz and H.visible(wz.frame), "the setup shows")
 	local ui = W.Mod("UI.Kit").ui
-	local out = { hits = {}, text = plain(wz.title:GetText()), winScale = d.env.WuberFrame:GetScale() }
+	local out = { hits = {}, text = plain(wz.title:GetText()), winScale = d.env.RideshardFrame:GetScale() }
 	local title = box(wz.title)
 	-- the words' own box: the title's left edge and the width the game draws them at (in the label's units, so times its
 	-- effective scale for screen pixels); two lines: the label's own width
@@ -144,7 +144,7 @@ local function labelAt(scale, size)
 	local W = r.W
 	W.UI.Toggle(true)
 	w:advance(3)
-	local win = r.env.WuberFrame
+	local win = r.env.RideshardFrame
 	ok(math.abs(win:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
 	local fs = W.Theme.Text(win, size, "white", "LEFT", "bold")
 	fs:SetPoint("TOPLEFT", win, "TOPLEFT", 20, -80)
@@ -163,7 +163,7 @@ test("any size: T.FitWidth is the game's width at the window's own size, not the
 				r.W.db.scale = scale
 				r.W.Fire("SETTINGS", "scale")
 				w:advance(0.5)
-				ok(math.abs(r.env.WuberFrame:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
+				ok(math.abs(r.env.RideshardFrame:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
 			end
 			for _, words in ipairs(WORDS) do
 				fs:SetWidth(400)
@@ -172,7 +172,7 @@ test("any size: T.FitWidth is the game's width at the window's own size, not the
 				ok(game > 0, "the game measures '" .. words .. "'")
 				-- for the label itself, for words measured before any label has them (`at`: a frame of the window), and for words
 				-- measured with no frame named at all (the phone's window is the size they are for)
-				for how, got in pairs({ label = Th.FitWidth(fs, words), at = Th.FitWidth(nil, words, "caption", "bold", r.env.WuberFrame), window = Th.FitWidth(nil, words, "caption", "bold") }) do
+				for how, got in pairs({ label = Th.FitWidth(fs, words), at = Th.FitWidth(nil, words, "caption", "bold", r.env.RideshardFrame), window = Th.FitWidth(nil, words, "caption", "bold") }) do
 					ok(got >= game - 0.01, ("at %s the width given for '%s' (%s) holds what the game draws there: %.2f of %.2f"):format(scale, words, how, got, game))
 				end
 				ok(Th.GameWidth(fs, words) >= game - 0.01, "T.GameWidth says what the game draws at " .. scale .. ": '" .. words .. "'")
@@ -233,7 +233,7 @@ for _, case in ipairs({ { 1.0, 0.8, "Small picked in the size card", "small" }, 
 				W.Fire("SETTINGS", "scale")
 			end
 			w:advance(1)
-			ok(math.abs(r.env.WuberFrame:GetScale() - case[2]) < 0.001, "the window is drawn at " .. case[2])
+			ok(math.abs(r.env.RideshardFrame:GetScale() - case[2]) < 0.001, "the window is drawn at " .. case[2])
 			ok(not fs:IsTruncated(), ("'%s' is whole at %s (room %s, the game needs %.1f at full size): fitted again, size %s of %s"):format(tight.words, case[2], tight.room, tight.there, tostring(fs.wuberPx), tostring(fs.wuberBase)))
 			ok(fs.wuberPx < fs.wuberBase, "by a smaller size, as a label fitted at that size from the start")
 			-- and back: the room holds the words at full size again

@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 350499119,
 	seen = "You close the Get OpenMap hint and it is still there.",
 	situation = { net = "layers", role = "friend", saved = "acct3_rider" },
-	text = "Close the Get OpenMap hint and Wuber does not show it again, not even after a /reload.",
+	text = "Close the Get OpenMap hint and Rideshard does not show it again, not even after a /reload.",
 }))

@@ -102,11 +102,11 @@ os.exit(Hunt.repro({
 		{ args = { how = "minimap" }, id = "phone" },
 		{ args = { loading = false, spot = "Ratchet" }, id = "zone" },
 		{ args = { enter = true }, id = "combat" },
-		{ args = { key = "||WuberMinimapButton", ord = 1 }, id = "click" },
+		{ args = { key = "||RideshardMinimapButton", ord = 1 }, id = "click" },
 		{ args = { key = "Options|Options|Rows.lua:397 more", ord = 1 }, id = "click" },
 		{
 			args = {
-				key = "Already uses Wuber No need to tell them about it|Get Wuber|Sheets.lua:475(Forms.lua) Button",
+				key = "Already uses Rideshard No need to tell them about it|Get Rideshard|Sheets.lua:475(Forms.lua) Button",
 				ord = 1,
 			},
 			id = "click",
@@ -114,7 +114,7 @@ os.exit(Hunt.repro({
 		{ args = { delta = -3, ord = 1 }, id = "scroll" },
 		{ args = { join = false, role = "rider" }, id = "party" },
 		{ args = { key = "Pause|Pause|Build.lua:419(Widgets.lua) pause", ord = 1 }, id = "click" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{ args = { secs = 1 }, id = "wait" },
 		{
 			args = {
@@ -123,12 +123,12 @@ os.exit(Hunt.repro({
 			},
 			id = "click",
 		},
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{ args = {}, id = "peer_request" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { secs = 1 }, id = "wait" },
 		{ args = {}, id = "relog" },
-		{ args = { key = "||WuberMinimapButton", ord = 1 }, id = "click" },
+		{ args = { key = "||RideshardMinimapButton", ord = 1 }, id = "click" },
 		{
 			args = {
 				key = "Undercity · 60g · open|You're listed as a driver|Home.lua:654(Widgets.lua) own",
@@ -142,7 +142,7 @@ os.exit(Hunt.repro({
 		{ args = { scale = 1.25 }, id = "scale" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { key = "|Close|Window.lua:751(Widgets.lua) Button", ord = 1 }, id = "click" },
-		{ args = { key = "||WuberMinimapButton", ord = 1 }, id = "click" },
+		{ args = { key = "||RideshardMinimapButton", ord = 1 }, id = "click" },
 		{ args = { n = 11 }, id = "slash" },
 		{ args = {}, id = "escape" },
 		{ args = { secs = 1 }, id = "wait" },
@@ -150,7 +150,7 @@ os.exit(Hunt.repro({
 		{ args = {}, id = "reload" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { secs = 10 }, id = "wait" },
-		{ args = { key = "||WuberMinimapButton", ord = 1 }, id = "click" },
+		{ args = { key = "||RideshardMinimapButton", ord = 1 }, id = "click" },
 		{ args = { n = 9 }, id = "slash" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { key = "You|You, as a driver|HomeMap.lua:218 Button", ord = 1 }, id = "click" },
@@ -166,7 +166,7 @@ os.exit(Hunt.repro({
 			},
 			id = "click",
 		},
-		{ args = { key = "||WuberMinimapButton", ord = 1 }, id = "click" },
+		{ args = { key = "||RideshardMinimapButton", ord = 1 }, id = "click" },
 		{ args = { tip = "Unfold" }, id = "fold" },
 		{ args = {}, id = "relog" },
 		{
@@ -267,7 +267,7 @@ os.exit(Hunt.repro({
 		{ args = { key = "Close|Close|Mini.lua:196(Widgets.lua) close", ord = 1 }, id = "click" },
 		{
 			args = {
-				key = "Wuber tip for Kim (chat box) click, then press Enter to send it|The big button|WuberDriveButton",
+				key = "Rideshard tip for Kim (chat box) click, then press Enter to send it|The big button|RideshardDriveButton",
 				ord = 1,
 			},
 			id = "click",
@@ -342,7 +342,7 @@ os.exit(Hunt.repro({
 		{ args = { tab = "Drive" }, id = "tab" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = {}, id = "peer_request" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{ args = { secs = 1 }, id = "wait" },
 		{
 			args = { key = "D Dan  · is here (no ride)|Dan Miller|Rows.lua:376 rows.1", ord = 1 },
@@ -409,7 +409,7 @@ os.exit(Hunt.repro({
 		{ args = { secs = 1 }, id = "wait" },
 		{ args = { secs = 10 }, id = "wait" },
 		{ args = { secs = 1 }, id = "wait" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{
 			args = {
 				key = "75s|Sam Tate · summon to Thunder Bluff · 30 sec · costing |cfff9c53e75s|r. Flying: about 3 min.|FlightPins.lua:229 Button",
@@ -419,7 +419,7 @@ os.exit(Hunt.repro({
 		},
 		{ args = { tab = "Trips" }, id = "tab" },
 		{ args = { secs = 1 }, id = "wait" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{
 			args = {
 				key = "50s|Max Dunn · summon to Crossroads · 30 sec · costing |cfff9c53e50s|r|FlightPins.lua:229 Button",
@@ -498,7 +498,7 @@ os.exit(Hunt.repro({
 		{ args = { n = 20 }, id = "slash" },
 		{ args = { delta = 1, ord = 6 }, id = "scroll" },
 		{ args = { tab = "Trips" }, id = "tab" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{
 			args = {
 				key = "75s|Sam Tate · summon to Thunder Bluff · 30 sec · costing |cfff9c53e75s|r|FlightPins.lua:229 Button",
@@ -544,10 +544,10 @@ os.exit(Hunt.repro({
 		{ args = { kind = "trade", role = "rider" }, id = "peer_invite" },
 		{ args = { tab = "Ride" }, id = "tab" },
 		{ args = { secs = 1 }, id = "wait" },
-		{ args = { key = "|Close Wuber|Phone.lua:451 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:451 Button", ord = 1 }, id = "click" },
 		{
 			args = {
-				key = "Sam is a favourite. We'll tell you when they're online.|Wuber|Toasts.lua:346 Button",
+				key = "Sam is a favourite. We'll tell you when they're online.|Rideshard|Toasts.lua:346 Button",
 				ord = 1,
 			},
 			id = "click",
@@ -587,5 +587,5 @@ os.exit(Hunt.repro({
 		{ args = {}, id = "peer_request" },
 		{ args = { key = "75g to Undercity|Price and place|Build.lua:91 Button", ord = 1 }, id = "click" },
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

@@ -58,7 +58,7 @@ local function closeAnswering(ctx, act)
 	local sells = W.Driver and W.Driver.Role and W.Driver.Role() == "driver" and not (okm and mode == "raid")
 	act()
 	if env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and Wuber asks a question first.")
+		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and Rideshard asks a question first.")
 	elseif sells and W.Drive.IsOpen and W.Drive.IsOpen() then
 		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and you are still open.")
 	end
@@ -115,7 +115,7 @@ end
 		id = "crew.offer_card",
 		area = "Crew",
 		text = "When you add a player by name on the Crew screen, they get a card asking to join your crew with Yes and No thanks, and you are told the offer went.",
-		source = "tooltip (Add by name: Sends a crew offer to this player. They tap Yes in their Wuber); Crew screen",
+		source = "tooltip (Add by name: Sends a crew offer to this player. They tap Yes in their Rideshard); Crew screen",
 		kind = "scenario",
 		needs = { phone = "drive_crew", role = "warlock" },
 		check = function(ctx)
@@ -143,7 +143,7 @@ end
 		id = "crew.yes_joins",
 		area = "Crew",
 		text = "When the player you invited taps Yes, they are in your crew on both windows and on your Crew screen, and no longer a Just you.",
-		source = "Crew screen; tooltip (Add: Sends them a crew offer. They tap Yes in their Wuber)",
+		source = "Crew screen; tooltip (Add: Sends them a crew offer. They tap Yes in their Rideshard)",
 		kind = "scenario",
 		needs = { phone = "drive_crew", role = "warlock" },
 		check = function(ctx)
@@ -288,7 +288,7 @@ end
 		when = function(sit) return sit.role == "friend" or sit.role == "crew" end,
 		check = function(ctx)
 			if ctx.me.player.class == "WARLOCK" then ctx:na("a Warlock") end
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.RideshardDriveButton
 			if not b then ctx:na("no big button on this window") end
 			local macro = tostring(b:GetAttribute("macrotext") or "") .. tostring(b:GetAttribute("macrotext1") or "") .. tostring(b:GetAttribute("spell") or "")
 			if macro:find("Ritual of Summoning", 1, true) then
@@ -309,7 +309,7 @@ end
 	Hunt.promise{
 		id = "cut.ledger_counts",
 		area = "Cut",
-		gap = "bots that click the portal send the caster's window no channel event, so a friend without Wuber is never named and never counted",
+		gap = "bots that click the portal send the caster's window no channel event, so a friend without Rideshard is never named and never counted",
 		text = "After one summon the fair split counts one cast for the Warlock who cast and one click for each friend who clicked the portal.",
 		source = "tooltip (This shift: Who cast and who clicked the portal since you opened); Drive.Cut header",
 		kind = "scenario",
@@ -424,7 +424,7 @@ end
 				if r.casts > 0 then casters = casters + r.share end
 				if r.clicks > 0 then anyClick = true end
 			end
-			if not anyClick then ctx:na("nobody clicked (a friend without Wuber cannot be seen by the fake game)") end
+			if not anyClick then ctx:na("nobody clicked (a friend without Rideshard cannot be seen by the fake game)") end
 			local anyCast = false
 			for _, r in ipairs(rows) do if r.casts > 0 then anyCast = true end end
 			if not anyCast then ctx:na("this window counted no cast (cut.ledger_counts reports that)") end
@@ -479,7 +479,7 @@ end
 			ctx:advance(5)
 			if dr(ctx).IsOpen and dr(ctx).IsOpen() then ctx:na("the shop would not close") end
 			ctx:note("close the shop")
-			if ctx:visible(ctx.me.env.WuberFrame) then pcall(ctx.me.clickText, ctx.me, "^Nice$", { pattern = true }) end
+			if ctx:visible(ctx.me.env.RideshardFrame) then pcall(ctx.me.clickText, ctx.me, "^Nice$", { pattern = true }) end
 			D.SetOnline(true)
 			ctx:advance(5)
 			ctx:note("open the shop again")
@@ -765,7 +765,7 @@ end
 	Hunt.promise{
 		id = "danger.closed_no_warning",
 		area = "Danger",
-		text = "When you are closed, Wuber watches nothing for PvP: no warning on your console and no hot-drop level for riders.",
+		text = "When you are closed, Rideshard watches nothing for PvP: no warning on your console and no hot-drop level for riders.",
 		source = "Drive.Danger header (Only while open (selling): closed, nothing is listened to and my level is 0)",
 		kind = "scenario",
 		needs = { phone = "drive", role = "warlock", enemies = "near" },

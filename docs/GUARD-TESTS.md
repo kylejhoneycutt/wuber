@@ -17,7 +17,7 @@ Write against **player or module promises**, not private implementation details:
 - Drive the public API, slash commands, events, or UI frames in `tests/harness.lua` (`T.newWorld()`, `T.driver()`, `T.rider()`, `T.clean(w)`).
 - Do not assert internal helper names or private upvalues unless they are part of the module's documented contract.
 - Add a comment immediately above each test naming every line it guards:
-  `-- guards Wuber/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)`
+  `-- guards Rideshard/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)`
 
 ## Proving both halves
 
@@ -39,7 +39,7 @@ python tools/audit/prove_mutant.py . mutants.json 75 "mutation b2 mail: normal m
 From `tests/mutation/google_b2_mail_guards_test.lua`:
 
 ```lua
--- guards Wuber/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
+-- guards Rideshard/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
 test("mutation b2 mail: normal mail is still read when issecretvalue is not defined", function()
 	local w, c, DR = setupClient()
 	local orig = c.env.issecretvalue
@@ -54,7 +54,7 @@ test("mutation b2 mail: normal mail is still read when issecretvalue is not defi
 end)
 ```
 
-When `Wuber/Drive/Mail.lua:75` flips `~=` to `==`, `MailScan` treats normal mail as secret and skips it, so `DR.MailNote("Dan Miller")` is `nil` and the test fails (`KILLED`).
+When `Rideshard/Drive/Mail.lua:75` flips `~=` to `==`, `MailScan` treats normal mail as secret and skips it, so `DR.MailNote("Dan Miller")` is `nil` and the test fails (`KILLED`).
 
 ## What to skip (and why)
 

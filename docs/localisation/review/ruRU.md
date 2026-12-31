@@ -1,6 +1,6 @@
 # Russian (`ruRU`) Localisation Review
 
-- **Locale file:** `Wuber/Locales/ruRU.lua`
+- **Locale file:** `Rideshard/Locales/ruRU.lua`
 - **Changed keys:** 78
 - **Keys added / removed / renamed:** 0
 
@@ -85,7 +85,7 @@
 | 75 | `"Get Wuber" queued` | `«Get Wuber» в очереди` | `«Получить Wuber» в очереди` | Translate untranslated action name "Get Wuber" consistently as "Получить Wuber". |
 | 76 | `"Get Wuber" goes with your next big-button click.` | `«Get Wuber» уйдёт при следующем нажатии большой кнопки.` | `«Получить Wuber» уйдёт при следующем нажатии большой кнопки.` | Translate untranslated action name "Get Wuber" consistently as "Получить Wuber". |
 | 77 | `SUMMON PORTAL` | `ПРИЗВАТЬ ПОРТАЛ` | `ПОРТАЛ ПРИЗЫВА` | Fix mistranslation: in UI/Bug.lua this is an event noun phrase ("summoning portal"), not an imperative command ("summon a portal"). |
-| 78 | `Tips are on.` | `Чаевые включены.` | `Подсказки включены.` | Fix mistranslation: in UI/Commands.lua (/wuber tips) "Tips" means UI hint cards ("Подсказки"), not gratuities ("Чаевые"). |
+| 78 | `Tips are on.` | `Чаевые включены.` | `Подсказки включены.` | Fix mistranslation: in UI/Commands.lua (/rideshard tips) "Tips" means UI hint cards ("Подсказки"), not gratuities ("Чаевые"). |
 
 ## Missing / Intentionally Untranslated Keys
 

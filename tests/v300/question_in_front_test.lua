@@ -62,7 +62,7 @@ local function driver(map)
 	if map then
 		s.env.WorldMapFrame:Show()
 		s.w:advance(1)
-		eq(s.env.WuberFrame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the open map lifted the window")
+		eq(s.env.RideshardFrame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the open map lifted the window")
 	end
 	return s
 end
@@ -77,7 +77,7 @@ for _, a in ipairs(ASKS) do
 	for _, map in ipairs({ false, true }) do
 		test("v300 question in front: " .. a.name .. (map and ", the map open" or ", no map"), function()
 			local s = driver(map)
-			local pop, win = s.pop, s.env.WuberFrame
+			local pop, win = s.pop, s.env.RideshardFrame
 			pop:SetFrameStrata("DIALOG")
 			local had = copy(pop)
 			a.ask(s)

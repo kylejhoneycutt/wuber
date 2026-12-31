@@ -14,7 +14,7 @@ local function shot(texts)
 	local win = env.CreateFrame("Frame", nil, env.UIParent)
 	win:SetPoint("BOTTOMLEFT", env.UIParent, "BOTTOMLEFT", 100, 100)
 	win:SetSize(600, 600)
-	S[win].lcTag = "Wuber"
+	S[win].lcTag = "Rideshard"
 	for i, s in ipairs(texts) do
 		local fs = win:CreateFontString(nil, "OVERLAY")
 		fs:SetFont("Fonts\\FRIZQT__.TTF", 12)

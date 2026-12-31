@@ -68,7 +68,7 @@ test("r51 h: the tooltip's never-situations each send nothing, and the open case
 end)
 
 -- F004 (issue 17): the short line a player reads says "never in combat"; the maintainer approved these exact words
-test("r51 h: the short line of 'What Wuber sends' says never in combat, in the approved words", function()
+test("r51 h: the short line of 'What Rideshard sends' says never in combat, in the approved words", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

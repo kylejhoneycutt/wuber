@@ -111,7 +111,7 @@ test("v3 eats name: no gold \"Eats\" of its own is drawn on the Eats tab or on R
 	local function none(c, frame, what)
 		local list = Drawn.wordsOn(c, frame)
 		ok(#list > 0, "control: " .. what .. " has words")
-		for _, t in ipairs(list) do ok(not t[1]:find("Wuber |cff%x+Eats"), what .. ": " .. t[1]) end
+		for _, t in ipairs(list) do ok(not t[1]:find("Rideshard |cff%x+Eats"), what .. ": " .. t[1]) end
 	end
 	b.W.UI.Show("home")
 	w:advance(3)

@@ -7,10 +7,10 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 test("v292 pi Drive.Net: PassHeard triggers beacon check on non-captain driver window", function()
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = "", wizard = true } } } } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = ANA, wizard = true } } } } })
 	local pia = w:addClient(PIA, { spot = "Orgrimmar", class = "PRIEST" })

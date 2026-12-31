@@ -88,7 +88,7 @@ test("rider bridge: every driver on 2.6.4: a rider never joins WuberNet, and sta
 	for _ = 1, 240 do w:advance(0.5) o.look() end
 	ok(not o.onOld, "never on WuberNet (" .. select(2, ours(r)) .. ")" .. diag(r))
 	eq(r.W.CHANNEL, chan(r).Name(1), "her LIVE is her faction's first name")
-	ok(o.most <= 2, "never three Wuber names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Rideshard names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	ok(not o.oldPlace, "WuberNet never a place")
 	-- (a 2.6.4 driver she knows by name still answers a whispered question)
@@ -121,7 +121,7 @@ test("rider bridge: mixed drivers: a rider lists every driver from 2.6.5 on with
 		.. tostring(lists(r, ANA)) .. ", bea " .. tostring(lists(r, BEA)) .. ", anita " .. tostring(lists(r, ANITA))
 		.. ", bob " .. tostring(lists(r, BOB)) .. "; " .. select(2, ours(r)) .. ")" .. diag(r))
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
-	ok(o.most <= 2, "never three Wuber names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Rideshard names (" .. o.most .. ": " .. o.mostNames .. ")")
 	ok(not o.oldLive, "WuberNet never her LIVE")
 	T.clean(w)
 end)
@@ -150,7 +150,7 @@ test("rider bridge: a 2.6.4 driver about, then gone: a rider is never on WuberNe
 	end
 	ok(lists(r, ANITA), "she still lists the driver")
 	ok(not o.onOld, "never on WuberNet" .. diag(r))
-	ok(o.most <= 2, "never three Wuber names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(o.most <= 2, "never three Rideshard names (" .. o.most .. ": " .. o.mostNames .. ")")
 	T.clean(w)
 end)
 

@@ -31,7 +31,7 @@ local function landed(how, place)
 	end
 	w:advance(2)
 	eq(DR.Button.Docked() == true, place == "docked", "control: the card is " .. place)
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	local function still(what)
 		if how == "closed" then eq(DR.IsOpen(), false, what .. ": not opened") else eq(DR.IsPaused(), true, what .. ": not resumed") end
 	end

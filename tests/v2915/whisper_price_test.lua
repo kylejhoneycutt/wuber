@@ -151,7 +151,7 @@ test("v2915 whisper: only when the invite would come: never for a stranger's rai
 		ask(w, "Dan Miller")
 		eq(heard(w, "Dan Miller"), 0, assist and "an assistant" or "a plain member")
 		eq(back(w, a, "Dan Miller"), 16000, "control: listed when they ask")
-		eq(invited(w, "Dan Miller"), 0, "control: Wuber invites nobody into somebody else's raid")
+		eq(invited(w, "Dan Miller"), 0, "control: Rideshard invites nobody into somebody else's raid")
 		T.clean(w)
 	end
 end)
@@ -246,11 +246,11 @@ test("v2915 whisper: the told price is for one ride, and holds in the app too", 
 	eq(select(2, heard(w, T.TESTCHAR)), line("1g 60s"))
 	DR.char().price = TWO
 	w:advance(200)
-	ok(r.W.RequestRide(key(ANITA)), "they book in Wuber")
+	ok(r.W.RequestRide(key(ANITA)), "they book in Rideshard")
 	w:advance(3)
 	local c = DR.customers[key(T.TESTCHAR)]
 	eq(c and c.price, 16000, "the price they were told")
-	eq(r.W.ride and r.W.ride.price, 16000, "and their Wuber says so")
+	eq(r.W.ride and r.W.ride.price, 16000, "and their Rideshard says so")
 	DR.SetState(c, "paid")
 	DR.SetState(c, "done")
 	DR.ResetRide(c)
@@ -258,7 +258,7 @@ test("v2915 whisper: the told price is for one ride, and holds in the app too", 
 	T.clean(w)
 end)
 
-test("v2915 whisper: WUBER HOUR: its price, also for who answers just after it", function()
+test("v2915 whisper: RIDESHARD HOUR: its price, also for who answers just after it", function()
 	local w, a, DR = world({ price = TWO })
 	DR.WuberHourActive = function() return true end
 	ask(w, "Dan Miller")
@@ -340,7 +340,7 @@ local function crewOfThree(raid, hour, words)
 	for i, n in ipairs(names) do
 		local crew = {}
 		for j, m in ipairs(names) do if j ~= i then crew[#crew + 1] = { name = m, role = "lock", app = true } end end
-		cs[i] = T.driver(w, n, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+		cs[i] = T.driver(w, n, { spot = "Orgrimmar", saved = { Rideshard = { chars = {
 			[key(n)] = { crew = crew, captain = i > 1 and ANITA or "", wizard = true } } } } })
 	end
 	w:group(names).raid = raid
@@ -386,7 +386,7 @@ test("v2915 whisper: the same crew in a party", function()
 	crewOfThree(false)
 end)
 
-test("v2915 whisper: the same crew in WUBER HOUR", function()
+test("v2915 whisper: the same crew in RIDESHARD HOUR", function()
 	crewOfThree(true, true)
 end)
 
@@ -601,7 +601,7 @@ test("v2915 whisper: every place in every language: under 255 bytes, the price a
 	end
 end)
 
-test("v2915 whisper: another driver's Wuber takes it for no request and no advert, in any language", function()
+test("v2915 whisper: another driver's Rideshard takes it for no request and no advert, in any language", function()
 	local w, a, DR = world({ price = TWO })
 	DR.SetOpt("skipLowOffers", false)
 	DR.SetLowestPrice(15000)
@@ -632,7 +632,7 @@ end)
 
 test("v2915 whisper: the settings say an instance, not a raid, in every language", function()
 	local TIP = "Whispers once to a clear public request for your place. Once an hour per person; never in combat, an instance or a ride."
-	local NOTE = "Wuber won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride."
+	local NOTE = "Rideshard won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride."
 	local LINE = 'I\'m in %s and can summon you here for %s. Whisper me "summon %s".'
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Orgrimmar" })

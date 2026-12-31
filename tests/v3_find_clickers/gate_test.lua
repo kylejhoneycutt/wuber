@@ -9,7 +9,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- the build switch off in a client's copy of Net/Clickers.lua (the hotfix line)
 local function buildOff(addon, file, text)
-	if addon == "Wuber" and file:gsub("\\", "/") == "Net/Clickers.lua" then
+	if addon == "Rideshard" and file:gsub("\\", "/") == "Net/Clickers.lua" then
 		local out, n = text:gsub("local BUILD_ON = true", "local BUILD_ON = false")
 		assert(n == 1, "the build switch line is in Net/Clickers.lua")
 		return out
@@ -24,7 +24,7 @@ local function setup(opts)
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } }, rewrite = opts.anaOff and buildOff or nil })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = chars } }, rewrite = opts.anaOff and buildOff or nil })
 	a.crewRule = true
 	local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE", rewrite = opts.danOff and buildOff or nil })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
@@ -58,7 +58,7 @@ test("v3 find clickers, gate: SetOpen, CrewShort, AutoPauseReason and NetBeacon 
 		{ name = DAV, role = "helper", app = false }, { name = EVE, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL, DAV, EVE }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)

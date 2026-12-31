@@ -9,7 +9,7 @@ local K = key(DAN)
 local function scene()
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local function saved(me, list, cap) return { Wuber = { chars = { [key(me)] = { crew = list, captain = cap, wizard = true } } } } end
+	local function saved(me, list, cap) return { Rideshard = { chars = { [key(me)] = { crew = list, captain = cap, wizard = true } } } } end
 	local cam = { name = CAM, role = "helper", app = false }
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 9, saved = saved(ANA, { { name = BEA, role = "lock", app = true }, cam }, "") })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 9, saved = saved(BEA, { { name = ANA, role = "lock", app = true }, cam }, ANA) })

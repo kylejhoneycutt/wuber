@@ -223,7 +223,7 @@ return function(H, World, Client)
 		local function vec(x, y) return { x = x, y = y, GetXY = function() return x, y end } end
 		-- Enum.FlightPathState of a slot's type word (TaxiMapDocumentation.lua)
 		local STATE = { CURRENT = 0, REACHABLE = 1 }
-		-- C_TaxiMap (the real client has it: WuberDB.flightNodes.H holds 27 node ids read from it): the
+		-- C_TaxiMap (the real client has it: RideshardDB.flightNodes.H holds 27 node ids read from it): the
 		-- open map's nodes when they carry ids (H.realTaxi's lists do) and uiMapID is their continent;
 		-- else an empty list. Hand-made node lists have no ids, so older tests see nothing new.
 		api.C_TaxiMap = {

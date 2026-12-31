@@ -4,7 +4,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- Minimal valid arguments for events whose handlers expect non-nil parameters.
 local ARGS = {
-	ADDON_LOADED = { "Wuber" },
+	ADDON_LOADED = { "Rideshard" },
 	CHAT_MSG_ADDON = { "WUBER", "PING", "WHISPER", "Mia Runner" },
 	CHAT_MSG_CHANNEL = { "hello", "Mia Runner", "", "", "", "", 0, 1, "General" },
 	CHAT_MSG_CHANNEL_NOTICE = { "YOU_JOINED", "", "", "", "", "", 0, 1, "General" },
@@ -34,7 +34,7 @@ local ARGS = {
 	UNIT_SPELLCAST_SUCCEEDED = { "player", "cast1", 698 },
 }
 
-test("fakegame b7: every H.KNOWN_EVENTS event Wuber listens to runs its handler when fired", function()
+test("fakegame b7: every H.KNOWN_EVENTS event Rideshard listens to runs its handler when fired", function()
 	local w = T.newWorld()
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -60,8 +60,8 @@ test("fakegame b7: every H.KNOWN_EVENTS event Wuber listens to runs its handler 
 		end
 	end
 
-	ok(#listened > 30, "Wuber listens to >30 H.KNOWN_EVENTS (got " .. #listened .. ")")
-	ok(#notListened > 0, "some H.KNOWN_EVENTS are not listened to by Wuber (" .. #notListened .. ")")
+	ok(#listened > 30, "Rideshard listens to >30 H.KNOWN_EVENTS (got " .. #listened .. ")")
+	ok(#notListened > 0, "some H.KNOWN_EVENTS are not listened to by Rideshard (" .. #notListened .. ")")
 
 	local fired = {}
 	local hooked = {}

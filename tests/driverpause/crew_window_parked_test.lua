@@ -29,8 +29,8 @@ local function setup(runnerClass, extra)
 	local w = T.newWorld()
 	local ach = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "lock", app = false } } }
 	for k, v in pairs(extra or {}) do ach[k] = v end
-	local a = w:addClient(ANA, { spot = SPOT, class = runnerClass, crewRule = true, saved = { Wuber = { coach = true, chars = { [key(ANA)] = ach } } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { chars = {
+	local a = w:addClient(ANA, { spot = SPOT, class = runnerClass, crewRule = true, saved = { Rideshard = { coach = true, chars = { [key(ANA)] = ach } } } })
+	local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Rideshard = { chars = {
 		[key(BEA)] = { captain = ANA, wizard = true, crew = { { name = ANA, role = runnerClass == "WARLOCK" and "lock" or "helper", app = true }, { name = CAL, role = "lock", app = false } } } } } } })
 	w:addBot(CAL, { spot = SPOT, class = "WARLOCK" })
 	T.settle(w)

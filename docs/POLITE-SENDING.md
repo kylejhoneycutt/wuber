@@ -6,75 +6,75 @@ Every limit on what Wuber sends to other players, in plain sentences, each with 
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A round of whispered Q asks at most this many names. | `NETK.ROUND_MAX` | 8 | `Wuber/Net/Discovery.lua` |
-| Whispered Qs in a round go this many seconds apart. | `NETK.ROUND_STEP` | 1 | `Wuber/Net/Discovery.lua` |
-| A round runs at most this often (seconds) while the Wuber window is open. | `NETK.OPEN_EVERY` | 60 | `Wuber/Net/Discovery.lua` |
-| ... and this often (seconds) while it is closed (favourites every 300 s, other drivers every 600 s, all every 300 s while a place is watched). | `NETK.CLOSED_EVERY` | 300 | `Wuber/Net/Discovery.lua` |
-| While the window is closed, non-favourite drivers wait this many seconds between whispered Qs (unless a place is watched). | `NETK.CLOSED_OTHERS` | 600 | `Wuber/Net/Discovery.lua` |
-| After a channel ping with no other player heard on the channel, a rider asks for a rejoin after this many seconds, only if its own ping did not come back on the channel either; Net.Base refuses it. (2.6.5: no whisper round any more: a looking rider asks open drivers in turn.) | `NETK.SILENT_AFTER` | 75 | `Wuber/Net/Discovery.lua` |
-| A channel rejoin is asked for at most once per this many seconds, and never by a client that has heard its own message or another player on the channel since it joined; Net.Base refuses it, so the channel is not left. | `NETK.REJOIN_GAP` | 300 | `Wuber/Net/Discovery.lua` |
-| At most one whispered Q to the same driver per this many seconds. | `NETK.Q_GAP` | 45 | `Wuber/Net/Discovery.lua` |
-| At most this many whispered Qs in any 60 seconds, except the one opening round of at most 40, at most once per 120 s, and a rider's confirm turn (up to 2 above it: RingRider `K.CONFIRM_MAX`). (2.9.21) Five table questions in 70 s go whatever plain questions have left (RingRider `K.OWN_ROOM`). (2.9.14) In the minute of an opening round the questions of `NETK.REACH_PING_GAP` may use what is left of that round's 40. (2.9.15) A rider's questions for VIG proofs come on top (`NETK.VIG_OWN`). | `NETK.Q_CAP` | 16 | `Wuber/Net/Discovery.lua` |
-| Opening the Wuber window asks at most this many known drivers at once. | `NETK.OPEN_MAX` | 40 | `Wuber/Net/Discovery.lua` |
-| An opening burst runs at most once per this many seconds. | `NETK.OPEN_BURST_GAP` | 120 | `Wuber/Net/Discovery.lua` |
-| A driver heard on the channel this recently (seconds) gets no whispered Q. | `NETK.CHANNEL_FRESH` | 90 | `Wuber/Net/Discovery.lua` |
-| After "No player named", no Q to that player for this many seconds. | `NETK.OFFLINE_FOR` | 300 | `Wuber/Net/Discovery.lua` |
-| ... for a built-in starter name that is not a founder's, this many seconds; also for any player whose name bounces a second time in a row. | `NETK.OFFLINE_FOUNDER` | 1800 | `Wuber/Net/Discovery.lua` |
-| ... from the third bounce in a row on (a built-in name: the second), this many seconds. While it runs, no Q, K, D, X, list, "booked" note or bounty is whispered to that player; a ride's own messages still go. Any whisper from that player ends it. | `NETK.OFFLINE_AGAIN` | 3600 | `Wuber/Net/Discovery.lua` |
-| A saved driver last heard more than this many seconds ago (not a favourite, not last seen at a watched place, not one who is usually on at this hour) is not asked by the rounds of a closed window, and is left alone after her first "No player named" as long as after a second one: 1800 s, then 3600 s. | `NETK.SEEN_STALE` | 86400 | `Wuber/Net/Base.lua` |
-| A driver heard only by whisper is asked one Q this many seconds before her row would lapse (inside the cap below), if the window is open, she is a favourite or at a watched place, or this is a founder's client. | `NETK.KEEP_ASK` | 90 | `Wuber/Net/Discovery.lua` |
-| At most this many known drivers are asked (when the Wuber Helper list is loaded, its drivers join the pool 40 at a time, newest first, and any that answered or backed off make room for the next). | `NETK.KNOWN_MAX` | 40 | `Wuber/Net/Discovery.lua` |
-| (3.0.0) The driver of a ride in the last so many seconds is asked first, with the favourites: they may speak on a channel the rider does not hear. The caps stay: this only says who is asked first. | `NETK.RODE_FOR` | 86400 | `Wuber/Net/Discovery.lua` |
-| ... at most this many of them, the latest. | `NETK.RODE_MAX` | 6 | `Wuber/Net/Discovery.lua` |
-| When a rider picks a place, at most this many of them get one more question, inside `NETK.Q_CAP`. | `NETK.RODE_ASK` | 3 | `Wuber/Net/Discovery.lua` |
-| ... each at most once in this many seconds. | `NETK.RODE_GAP` | 60 | `Wuber/Net/Discovery.lua` |
-| At most this many starter-list seeds are kept in KnownDrivers (the list's own order, newest seen first, in blocks of 8, each block in the client's own order; a seed that bounced, or did not answer for `NETK.SEED_SILENT`, goes to the back, so the whole list is walked 8 at a time). | `NETK.SEEDS_KNOWN` | 8 | `Wuber/Net/Discovery.lua` |
-| At most this many starter-list seeds are asked in one whisper round (while the rider lists no driver at all: every kept seed, `NETK.SEEDS_KNOWN`; the round's own cap `NETK.ROUND_MAX` and `NETK.Q_CAP` still hold). | `NETK.SEEDS_PER_ROUND` | 2 | `Wuber/Net/Discovery.lua` |
-| A starter name that did not answer our question goes to the back of the kept seeds for this many seconds. | `NETK.SEED_SILENT` | 1800 | `Wuber/Net/Discovery.lua` |
-| Of the kept seeds, this many come from the client's own place in the list past its first 8, in place of the first block's last (oldest-seen) names, which follow the second block: with the list's head offline a new rider still reaches open drivers further down in her first round. Same number of questions. | `NETK.SEEDS_OWN` | 3 | `Wuber/Net/Discovery.lua` |
-| At most this many unconfirmed names are asked to confirm. | `NETK.UNCONFIRMED_MAX` | 60 | `Wuber/Net/Discovery.lua` |
-| ... on a founder's client (the hub), this many. | `NETK.UNCONFIRMED_FOUNDER` | 150 | `Wuber/Net/Discovery.lua` |
-| An unconfirmed name gets at most this many Qs before it is dropped. | `NETK.UNCONFIRMED_TRIES` | 2 | `Wuber/Net/Discovery.lua` |
-| The sender of a "[Wuber]" advert line is asked for this many seconds. | `NETK.ADVERT_FRESH` | 120 | `Wuber/Net/Discovery.lua` |
-| A name that says "wuber" in public chat gets one hidden Q per this many seconds. | `NETK.MENTION_GAP` | 3600 | `Wuber/Net/Discovery.lua` |
-| ... at most this many such Qs in any hour. | `NETK.MENTION_CAP` | 12 | `Wuber/Net/Discovery.lua` |
-| ... at most one per this many seconds. | `NETK.MENTION_STEP` | 10 | `Wuber/Net/Discovery.lua` |
-| ... at most this many wait to be sent. | `NETK.MENTION_QUEUE` | 5 | `Wuber/Net/Discovery.lua` |
-| ... none in the first this many seconds after login or reload. | `NETK.MENTION_QUIET` | 60 | `Wuber/Net/Discovery.lua` |
-| At most this many contacts are kept. | `NETK.PEERS_MAX` | 30 | `Wuber/Net/Discovery.lua` |
-| A community member list seeds at most this many whispered asks. | `CX.SEEDS_MAX` | 10 | `Wuber/Net/Community.lua` |
-| A gossip K names at most this many drivers. | `NETK.GOSSIP_NAMES` | 8 | `Wuber/Net/Discovery.lua` |
-| Only drivers heard directly in the last this many seconds are passed on. | `NETK.GOSSIP_FRESH` | 1800 | `Wuber/Net/Discovery.lua` |
-| At most one K to the same contact per this many seconds. | `NETK.GOSSIP_PEER_GAP` | 600 | `Wuber/Net/Discovery.lua` |
-| At most this many Ks in any 60 seconds. | `NETK.GOSSIP_CAP` | 6 | `Wuber/Net/Discovery.lua` |
-| Fewer live names than this: recently seen ones follow. | `NETK.GOSSIP_LIVE_MIN` | 6 | `Wuber/Net/Discovery.lua` |
-| ... at most this many recently seen names follow. | `NETK.GOSSIP_SEEN` | 4 | `Wuber/Net/Discovery.lua` |
-| A K goes to a contact only when it holds a name that contact has not had from us, nor told us itself, in the last this many seconds. | `NETK.GOSSIP_TOLD_KEEP` | 1800 | `Wuber/Net/Discovery.lua` |
-| A name another player passes on as "seen N minutes ago" is asked only when N is under this many minutes, and not at all while its own whisper from here bounced and that player has not been heard since. | `NETK.GOSSIP_AGED_ASK` | 10 | `Wuber/Net/Discovery.lua` |
-| (2.9.18) No K goes to an open driver of this version or newer whose own last beacon says that they hear others on the channel, and an open driver sends none to an asker of this version or newer whose question says so. A founder's client still sends them. | `K.TABLES_VER` | "2.6.5" | `Wuber/Net/Rings.lua` |
-| A founder's client passes on a name of its directory only when it still lists that driver from their own message, or heard them in the last this many seconds, and they have not said they closed since and a whisper to them did not bounce. A driver whose whisper bounced, or who said she closed, is in nobody's K until she is heard again. | `NETK.DIRECTORY_FRESH` | 600 | `Wuber/Net/Discovery.lua` |
-| A driver announces itself to a founder at most once per this many seconds. | `NETK.ANNOUNCE_EVERY` | 900 | `Wuber/Net/Discovery.lua` |
-| ... to at most this many founders. | `NETK.ANNOUNCE_MAX` | 4 | `Wuber/Net/Discovery.lua` |
+| A round of whispered Q asks at most this many names. | `NETK.ROUND_MAX` | 8 | `Rideshard/Net/Discovery.lua` |
+| Whispered Qs in a round go this many seconds apart. | `NETK.ROUND_STEP` | 1 | `Rideshard/Net/Discovery.lua` |
+| A round runs at most this often (seconds) while the Wuber window is open. | `NETK.OPEN_EVERY` | 60 | `Rideshard/Net/Discovery.lua` |
+| ... and this often (seconds) while it is closed (favourites every 300 s, other drivers every 600 s, all every 300 s while a place is watched). | `NETK.CLOSED_EVERY` | 300 | `Rideshard/Net/Discovery.lua` |
+| While the window is closed, non-favourite drivers wait this many seconds between whispered Qs (unless a place is watched). | `NETK.CLOSED_OTHERS` | 600 | `Rideshard/Net/Discovery.lua` |
+| After a channel ping with no other player heard on the channel, a rider asks for a rejoin after this many seconds, only if its own ping did not come back on the channel either; Net.Base refuses it. (2.6.5: no whisper round any more: a looking rider asks open drivers in turn.) | `NETK.SILENT_AFTER` | 75 | `Rideshard/Net/Discovery.lua` |
+| A channel rejoin is asked for at most once per this many seconds, and never by a client that has heard its own message or another player on the channel since it joined; Net.Base refuses it, so the channel is not left. | `NETK.REJOIN_GAP` | 300 | `Rideshard/Net/Discovery.lua` |
+| At most one whispered Q to the same driver per this many seconds. | `NETK.Q_GAP` | 45 | `Rideshard/Net/Discovery.lua` |
+| At most this many whispered Qs in any 60 seconds, except the one opening round of at most 40, at most once per 120 s, and a rider's confirm turn (up to 2 above it: RingRider `K.CONFIRM_MAX`). (2.9.21) Five table questions in 70 s go whatever plain questions have left (RingRider `K.OWN_ROOM`). (2.9.14) In the minute of an opening round the questions of `NETK.REACH_PING_GAP` may use what is left of that round's 40. (2.9.15) A rider's questions for VIG proofs come on top (`NETK.VIG_OWN`). | `NETK.Q_CAP` | 16 | `Rideshard/Net/Discovery.lua` |
+| Opening the Wuber window asks at most this many known drivers at once. | `NETK.OPEN_MAX` | 40 | `Rideshard/Net/Discovery.lua` |
+| An opening burst runs at most once per this many seconds. | `NETK.OPEN_BURST_GAP` | 120 | `Rideshard/Net/Discovery.lua` |
+| A driver heard on the channel this recently (seconds) gets no whispered Q. | `NETK.CHANNEL_FRESH` | 90 | `Rideshard/Net/Discovery.lua` |
+| After "No player named", no Q to that player for this many seconds. | `NETK.OFFLINE_FOR` | 300 | `Rideshard/Net/Discovery.lua` |
+| ... for a built-in starter name that is not a founder's, this many seconds; also for any player whose name bounces a second time in a row. | `NETK.OFFLINE_FOUNDER` | 1800 | `Rideshard/Net/Discovery.lua` |
+| ... from the third bounce in a row on (a built-in name: the second), this many seconds. While it runs, no Q, K, D, X, list, "booked" note or bounty is whispered to that player; a ride's own messages still go. Any whisper from that player ends it. | `NETK.OFFLINE_AGAIN` | 3600 | `Rideshard/Net/Discovery.lua` |
+| A saved driver last heard more than this many seconds ago (not a favourite, not last seen at a watched place, not one who is usually on at this hour) is not asked by the rounds of a closed window, and is left alone after her first "No player named" as long as after a second one: 1800 s, then 3600 s. | `NETK.SEEN_STALE` | 86400 | `Rideshard/Net/Base.lua` |
+| A driver heard only by whisper is asked one Q this many seconds before her row would lapse (inside the cap below), if the window is open, she is a favourite or at a watched place, or this is a founder's client. | `NETK.KEEP_ASK` | 90 | `Rideshard/Net/Discovery.lua` |
+| At most this many known drivers are asked (when the Wuber Helper list is loaded, its drivers join the pool 40 at a time, newest first, and any that answered or backed off make room for the next). | `NETK.KNOWN_MAX` | 40 | `Rideshard/Net/Discovery.lua` |
+| (3.0.0) The driver of a ride in the last so many seconds is asked first, with the favourites: they may speak on a channel the rider does not hear. The caps stay: this only says who is asked first. | `NETK.RODE_FOR` | 86400 | `Rideshard/Net/Discovery.lua` |
+| ... at most this many of them, the latest. | `NETK.RODE_MAX` | 6 | `Rideshard/Net/Discovery.lua` |
+| When a rider picks a place, at most this many of them get one more question, inside `NETK.Q_CAP`. | `NETK.RODE_ASK` | 3 | `Rideshard/Net/Discovery.lua` |
+| ... each at most once in this many seconds. | `NETK.RODE_GAP` | 60 | `Rideshard/Net/Discovery.lua` |
+| At most this many starter-list seeds are kept in KnownDrivers (the list's own order, newest seen first, in blocks of 8, each block in the client's own order; a seed that bounced, or did not answer for `NETK.SEED_SILENT`, goes to the back, so the whole list is walked 8 at a time). | `NETK.SEEDS_KNOWN` | 8 | `Rideshard/Net/Discovery.lua` |
+| At most this many starter-list seeds are asked in one whisper round (while the rider lists no driver at all: every kept seed, `NETK.SEEDS_KNOWN`; the round's own cap `NETK.ROUND_MAX` and `NETK.Q_CAP` still hold). | `NETK.SEEDS_PER_ROUND` | 2 | `Rideshard/Net/Discovery.lua` |
+| A starter name that did not answer our question goes to the back of the kept seeds for this many seconds. | `NETK.SEED_SILENT` | 1800 | `Rideshard/Net/Discovery.lua` |
+| Of the kept seeds, this many come from the client's own place in the list past its first 8, in place of the first block's last (oldest-seen) names, which follow the second block: with the list's head offline a new rider still reaches open drivers further down in her first round. Same number of questions. | `NETK.SEEDS_OWN` | 3 | `Rideshard/Net/Discovery.lua` |
+| At most this many unconfirmed names are asked to confirm. | `NETK.UNCONFIRMED_MAX` | 60 | `Rideshard/Net/Discovery.lua` |
+| ... on a founder's client (the hub), this many. | `NETK.UNCONFIRMED_FOUNDER` | 150 | `Rideshard/Net/Discovery.lua` |
+| An unconfirmed name gets at most this many Qs before it is dropped. | `NETK.UNCONFIRMED_TRIES` | 2 | `Rideshard/Net/Discovery.lua` |
+| The sender of a "[Wuber]" advert line is asked for this many seconds. | `NETK.ADVERT_FRESH` | 120 | `Rideshard/Net/Discovery.lua` |
+| A name that says "wuber" in public chat gets one hidden Q per this many seconds. | `NETK.MENTION_GAP` | 3600 | `Rideshard/Net/Discovery.lua` |
+| ... at most this many such Qs in any hour. | `NETK.MENTION_CAP` | 12 | `Rideshard/Net/Discovery.lua` |
+| ... at most one per this many seconds. | `NETK.MENTION_STEP` | 10 | `Rideshard/Net/Discovery.lua` |
+| ... at most this many wait to be sent. | `NETK.MENTION_QUEUE` | 5 | `Rideshard/Net/Discovery.lua` |
+| ... none in the first this many seconds after login or reload. | `NETK.MENTION_QUIET` | 60 | `Rideshard/Net/Discovery.lua` |
+| At most this many contacts are kept. | `NETK.PEERS_MAX` | 30 | `Rideshard/Net/Discovery.lua` |
+| A community member list seeds at most this many whispered asks. | `CX.SEEDS_MAX` | 10 | `Rideshard/Net/Community.lua` |
+| A gossip K names at most this many drivers. | `NETK.GOSSIP_NAMES` | 8 | `Rideshard/Net/Discovery.lua` |
+| Only drivers heard directly in the last this many seconds are passed on. | `NETK.GOSSIP_FRESH` | 1800 | `Rideshard/Net/Discovery.lua` |
+| At most one K to the same contact per this many seconds. | `NETK.GOSSIP_PEER_GAP` | 600 | `Rideshard/Net/Discovery.lua` |
+| At most this many Ks in any 60 seconds. | `NETK.GOSSIP_CAP` | 6 | `Rideshard/Net/Discovery.lua` |
+| Fewer live names than this: recently seen ones follow. | `NETK.GOSSIP_LIVE_MIN` | 6 | `Rideshard/Net/Discovery.lua` |
+| ... at most this many recently seen names follow. | `NETK.GOSSIP_SEEN` | 4 | `Rideshard/Net/Discovery.lua` |
+| A K goes to a contact only when it holds a name that contact has not had from us, nor told us itself, in the last this many seconds. | `NETK.GOSSIP_TOLD_KEEP` | 1800 | `Rideshard/Net/Discovery.lua` |
+| A name another player passes on as "seen N minutes ago" is asked only when N is under this many minutes, and not at all while its own whisper from here bounced and that player has not been heard since. | `NETK.GOSSIP_AGED_ASK` | 10 | `Rideshard/Net/Discovery.lua` |
+| (2.9.18) No K goes to an open driver of this version or newer whose own last beacon says that they hear others on the channel, and an open driver sends none to an asker of this version or newer whose question says so. A founder's client still sends them. | `K.TABLES_VER` | "2.6.5" | `Rideshard/Net/Rings.lua` |
+| A founder's client passes on a name of its directory only when it still lists that driver from their own message, or heard them in the last this many seconds, and they have not said they closed since and a whisper to them did not bounce. A driver whose whisper bounced, or who said she closed, is in nobody's K until she is heard again. | `NETK.DIRECTORY_FRESH` | 600 | `Rideshard/Net/Discovery.lua` |
+| A driver announces itself to a founder at most once per this many seconds. | `NETK.ANNOUNCE_EVERY` | 900 | `Rideshard/Net/Discovery.lua` |
+| ... to at most this many founders. | `NETK.ANNOUNCE_MAX` | 4 | `Rideshard/Net/Discovery.lua` |
 
 ## Drivers (what a driver sends, and to whom)
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A beacon goes out every this many seconds ... | `NETK.BEACON_EVERY` | 60 | `Wuber/Net/Base.lua` |
-| ... plus or minus this many seconds of jitter. | `NETK.BEACON_JITTER` | 10 | `Wuber/Net/Base.lua` |
-| A change is beaconed at most once per this many seconds. | `NETK.BEACON_GAP` | 5 | `Wuber/Net/Base.lua` |
-| (3.0.0) An open driver under whose name another player speaks on the channel (another server may have a player of that name) and says something else than "open" says the own beacon again, as a change, at most once per this many seconds. Never because of the other one's open beacon, so two of one name do not answer each other. | `NETK.AGAIN_GAP` | 30 | `Wuber/Net/Beacons.lua` |
-| A driver answers at most one Q in this many seconds. | `NETK.Q_QUIET` | 15 | `Wuber/Net/Base.lua` |
-| A rider who whispered a Q is told when the driver opens or closes, for this many seconds, once each, after every waiting answer. A change while open (busy, price, destination) is not sent: they hear it when they ask again. | `NETK.RIDER_KEEP` | 330 | `Wuber/Net/Beacons.lua` |
-| ... memory cap of remembered askers (oldest go first; drained at most one a second). | `NETK.PUSH_MAX` | 600 | `Wuber/Net/Beacons.lua` |
-| One whispered answer per rider per this many seconds (same beacon). A rider's own question after that gets the beacon again, also when the words are the same as last time. | `NETK.REPLY_QUIET` | 5 | `Wuber/Net/Beacons.lua` |
-| A rider who booked with us gets no answers or pushes for this many seconds. | `NETK.BOOKED_FOR` | 600 | `Wuber/Net/Beacons.lua` |
-| The same request heard again is answered this often for one rider. | ASKS.again (rule) | 3, then one per 8 s | `Wuber/Net/Requests.lua` |
-| New rides one rider asks for one after the other are taken this often; the ride they have stays. | ASKS.ride (rule) | 4, then one per 15 s | `Wuber/Net/Requests.lua` |
-| Portal answers to public requests (inside the 30/hr whisper limit). | DR.PORTAL_REPLY_HOURLY | 10 / hr | `Wuber/Drive/AutoReply.lua` |
-| A relayed public summon request is answered by the leader inside the same 1/hr/person and 30/hr whisper limits. | DR.REPLY_HOURLY | 30 / hr | `Wuber/Drive/AutoReply.lua` |
-| Manual Reply button on a chat lead: one whisper per click inside the same 30/hr and 8 s limits, re-allowed after a newer public request with this floor (seconds). | DR.REPLY_AGAIN | 10 s | `Wuber/Drive/AutoReply.lua` |
-| A clicker on your own window forwards at most one heard chat line (HRD, bulk lane, info only) every this many seconds. | DR.HEARD_GAP | 5 s | `Wuber/Drive/Leads.lua` |
+| A beacon goes out every this many seconds ... | `NETK.BEACON_EVERY` | 60 | `Rideshard/Net/Base.lua` |
+| ... plus or minus this many seconds of jitter. | `NETK.BEACON_JITTER` | 10 | `Rideshard/Net/Base.lua` |
+| A change is beaconed at most once per this many seconds. | `NETK.BEACON_GAP` | 5 | `Rideshard/Net/Base.lua` |
+| (3.0.0) An open driver under whose name another player speaks on the channel (another server may have a player of that name) and says something else than "open" says the own beacon again, as a change, at most once per this many seconds. Never because of the other one's open beacon, so two of one name do not answer each other. | `NETK.AGAIN_GAP` | 30 | `Rideshard/Net/Beacons.lua` |
+| A driver answers at most one Q in this many seconds. | `NETK.Q_QUIET` | 15 | `Rideshard/Net/Base.lua` |
+| A rider who whispered a Q is told when the driver opens or closes, for this many seconds, once each, after every waiting answer. A change while open (busy, price, destination) is not sent: they hear it when they ask again. | `NETK.RIDER_KEEP` | 330 | `Rideshard/Net/Beacons.lua` |
+| ... memory cap of remembered askers (oldest go first; drained at most one a second). | `NETK.PUSH_MAX` | 600 | `Rideshard/Net/Beacons.lua` |
+| One whispered answer per rider per this many seconds (same beacon). A rider's own question after that gets the beacon again, also when the words are the same as last time. | `NETK.REPLY_QUIET` | 5 | `Rideshard/Net/Beacons.lua` |
+| A rider who booked with us gets no answers or pushes for this many seconds. | `NETK.BOOKED_FOR` | 600 | `Rideshard/Net/Beacons.lua` |
+| The same request heard again is answered this often for one rider. | ASKS.again (rule) | 3, then one per 8 s | `Rideshard/Net/Requests.lua` |
+| New rides one rider asks for one after the other are taken this often; the ride they have stays. | ASKS.ride (rule) | 4, then one per 15 s | `Rideshard/Net/Requests.lua` |
+| Portal answers to public requests (inside the 30/hr whisper limit). | DR.PORTAL_REPLY_HOURLY | 10 / hr | `Rideshard/Drive/AutoReply.lua` |
+| A relayed public summon request is answered by the leader inside the same 1/hr/person and 30/hr whisper limits. | DR.REPLY_HOURLY | 30 / hr | `Rideshard/Drive/AutoReply.lua` |
+| Manual Reply button on a chat lead: one whisper per click inside the same 30/hr and 8 s limits, re-allowed after a newer public request with this floor (seconds). | DR.REPLY_AGAIN | 10 s | `Rideshard/Drive/AutoReply.lua` |
+| A clicker on your own window forwards at most one heard chat line (HRD, bulk lane, info only) every this many seconds. | DR.HEARD_GAP | 5 s | `Rideshard/Drive/Leads.lua` |
 
 One driver answers a public request, however many hear it: each works out from the beacons whose turn it is. (2.9.9) When that driver's beacon tells of a ride on the way, the next open driver in line answers in their place, inside the same limits. Both must be on 2.9.9 or newer, and the one who stands in must have heard of that ride on the channel name they speak on themselves (one who came there after it was told: from that driver's whisper), be heard there for 15 s or more, and have the lowest number of all who may stand in; when that is not sure, nobody stands in and the person hears from a driver when they ask again. Everybody who hears a request remembers for the hour whose it was (kept over a reload), so a person who asks again hears from the same driver, not from both. One driver never whispers the same person twice in an hour by themselves. Two drivers can, in this and in every older version, because nobody hears another driver's whisper: when the person asks again after the first driver closed, went off the list or says busy, or after another driver opened. From 2.9.9 on that can also happen when the one who stands in opened, or came back, after the first request.
 
@@ -86,35 +86,35 @@ GLOW UP adds no message: its bars are one character on the beacon, and only a ch
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A rider sends Q at most once per this many seconds. | `NETK.PING_GAP` | 20 | `Wuber/Net/Base.lua` |
-| A channel driver with no realm type gets at most one reachability Q whisper per this many seconds. (2.9.14) So does one who says another type than mine, listed while mine is in doubt. For as long after a driver bounced ("No player named") who had just been heard, so does every other listed driver nothing vouches for: my own type not known or in doubt, or only picked. A name that bounced gets the next one for its own word on the channel: at once when it had been silent for 11 minutes (`NETK.REACH_SILENT`), else 45 s, then 5, then 30 minutes after its bounces in a row (`NETK.REACH_AGAIN`; only a bounce of such a question counts). All of them count in `NETK.Q_CAP`: the last ones up to all of it, the others up to 4 less. | `NETK.REACH_PING_GAP` | 1800 | `Wuber/Net/Beacons.lua` |
-| (2.9.15) A driver known from another driver's word alone gets one such question before they are listed, after everybody heard first-hand: at most this many in any 70 seconds, and only while these and all other whispered Qs together stay 4 below `NETK.Q_CAP`; in the minute of an opening round (2.9.18) more, as long as fewer than `NETK.REACH_OPEN` 28 whispered Qs in all went in that minute. A question to somebody heard first-hand does not wait for them. After a bounce the name is left alone as above, 5 minutes at least. | `NETK.REACH_TOLD` | 12 | `Wuber/Net/Beacons.lua` |
-| (2.9.18) In the minute of an opening round a question to such a driver above the 12 goes only while fewer whispered Qs than this went in all. | `NETK.REACH_OPEN` | 28 | `Wuber/Net/Beacons.lua` |
-| (2.9.18) Of the questions to such drivers at most this many wait in the outbox at a time (one that has not left after 20 s counts no longer): who speaks up on the channel meanwhile is not asked. | `NETK.REACH_QUEUE` | 4 | `Wuber/Net/Beacons.lua` |
-| (2.9.21) Of the questions to such drivers the first this many in any 70 seconds go ahead of the rider's waiting questions to drivers of other days (`toldFirst` in Net.Beacons), as long as fewer than three of them (`NETK.REACH_MOSTLY`) were reached: once three are, all the others are listed at once, and they waited up to 7 s behind names of which most are not online. So does the question to a name that bounced on another day and was just heard on the channel. Never ahead of a favourite, of anybody listed first-hand, or of a table question. The number of messages stays the same. | `NETK.REACH_FIRST` | 4 | `Wuber/Net/Beacons.lua` |
-| After the driver's note that the summon is under way or finishing, a rider whose game has not asked them for it says "no summon here" (kind V, word nosummon), once per note; nothing is repeated. | `NETK.OFFER_WAIT` | 20 | `Wuber/Net/Base.lua` |
-| R is sent once more after this many seconds without A or N. | `NETK.RESEND_AFTER` | 8 | `Wuber/Net/Base.lua` |
-| A booking asks at most this many open drivers one after another. | `NETK.BOOK_MAX` | 3 | `Wuber/Net/Base.lua` |
-| A booking moves on to the next driver after this many seconds of silence (each ask may resend R once after 8 s). | `NETK.BOOK_STEP` | 20 | `Wuber/Net/Base.lua` |
-| A shared flight price goes out at most once per this many seconds. | `NETK.FLY_GAP` | 60 | `Wuber/Net/Flights.lua` |
-| At most this many shared flight messages in the cap window. | `NETK.FLY_CAP` | 4 | `Wuber/Net/Flights.lua` |
-| A shared flight price goes out unasked only when nothing else waits to be sent, and never to an open driver. An asked price is answered. | (rule) | | `Wuber/Net/Flights.lua` |
-| A flight price naming a 2.7.0 town goes unasked only to a peer known to be 2.7.0 or later (older copies drop it). The new towns add town pairs to share, so a 2.7.0 peer can get messages for longer; the limits on these rows do not change. | (rule) | | `Wuber/Net/Flights.lua` |
-| Shared flight prices go to at most this many peers. | `NETK.FLY_PEER_MAX` | 10 | `Wuber/Net/Flights.lua` |
-| A flight message holds at most this many entries. | `NETK.FLY_ENTRIES` | 6 | `Wuber/Net/Flights.lua` |
-| A flight message is at most this many bytes. | `NETK.FLY_BYTES` | 250 | `Wuber/Net/Flights.lua` |
-| Incoming flight messages accepted: at most this many in the cap window. | `NETK.FLY_IN_CAP` | 3 | `Wuber/Net/Flights.lua` |
-| A flight-price ask names at most this many flights. | `NETK.FLY_WANTS` | 8 | `Wuber/Net/Flights.lua` |
-| A listed driver's channel beacon is answered with a shared flight price at most this many times a session. | `NETK.FLY_CHAN_MAX` | 1 | `Wuber/Net/Flights.lua` |
-| A flight-price reply to a channel beacon waits at least this many seconds. | `NETK.FLY_CHAN_MIN` | 10 | `Wuber/Net/Flights.lua` |
-| A flight-price reply to a channel beacon waits at most this many seconds. | `NETK.FLY_CHAN_MAX_DELAY` | 180 | `Wuber/Net/Flights.lua` |
-| At most this many flight-price messages wait in the send queue. | `NETK.FLY_QUEUED` | 3 | `Wuber/Net/Transport.lua` |
-| A "no summon here" (kind V) from a rider is taken at most this many times for one ride. | `NO_SUMMON.MAX` | 3 | `Wuber/Net/Requests.lua` |
-| A Mage sends at most one Scroll Hop ask (kind J) to the same driver per this many seconds. | `W.SCROLL_HOP_GAP` | 15 | `Wuber/Drive/ScrollHop.lua` |
-| A rider whispers a thank-you to the same driver at most once per this many seconds. | `W.THANK_GAP` | 600 | `Wuber/Net/Rides.lua` |
-| A rider sends at most this many thank-you whispers in any hour. | `W.THANK_PER_HOUR` | 6 | `Wuber/Net/Rides.lua` |
+| A rider sends Q at most once per this many seconds. | `NETK.PING_GAP` | 20 | `Rideshard/Net/Base.lua` |
+| A channel driver with no realm type gets at most one reachability Q whisper per this many seconds. (2.9.14) So does one who says another type than mine, listed while mine is in doubt. For as long after a driver bounced ("No player named") who had just been heard, so does every other listed driver nothing vouches for: my own type not known or in doubt, or only picked. A name that bounced gets the next one for its own word on the channel: at once when it had been silent for 11 minutes (`NETK.REACH_SILENT`), else 45 s, then 5, then 30 minutes after its bounces in a row (`NETK.REACH_AGAIN`; only a bounce of such a question counts). All of them count in `NETK.Q_CAP`: the last ones up to all of it, the others up to 4 less. | `NETK.REACH_PING_GAP` | 1800 | `Rideshard/Net/Beacons.lua` |
+| (2.9.15) A driver known from another driver's word alone gets one such question before they are listed, after everybody heard first-hand: at most this many in any 70 seconds, and only while these and all other whispered Qs together stay 4 below `NETK.Q_CAP`; in the minute of an opening round (2.9.18) more, as long as fewer than `NETK.REACH_OPEN` 28 whispered Qs in all went in that minute. A question to somebody heard first-hand does not wait for them. After a bounce the name is left alone as above, 5 minutes at least. | `NETK.REACH_TOLD` | 12 | `Rideshard/Net/Beacons.lua` |
+| (2.9.18) In the minute of an opening round a question to such a driver above the 12 goes only while fewer whispered Qs than this went in all. | `NETK.REACH_OPEN` | 28 | `Rideshard/Net/Beacons.lua` |
+| (2.9.18) Of the questions to such drivers at most this many wait in the outbox at a time (one that has not left after 20 s counts no longer): who speaks up on the channel meanwhile is not asked. | `NETK.REACH_QUEUE` | 4 | `Rideshard/Net/Beacons.lua` |
+| (2.9.21) Of the questions to such drivers the first this many in any 70 seconds go ahead of the rider's waiting questions to drivers of other days (`toldFirst` in Net.Beacons), as long as fewer than three of them (`NETK.REACH_MOSTLY`) were reached: once three are, all the others are listed at once, and they waited up to 7 s behind names of which most are not online. So does the question to a name that bounced on another day and was just heard on the channel. Never ahead of a favourite, of anybody listed first-hand, or of a table question. The number of messages stays the same. | `NETK.REACH_FIRST` | 4 | `Rideshard/Net/Beacons.lua` |
+| After the driver's note that the summon is under way or finishing, a rider whose game has not asked them for it says "no summon here" (kind V, word nosummon), once per note; nothing is repeated. | `NETK.OFFER_WAIT` | 20 | `Rideshard/Net/Base.lua` |
+| R is sent once more after this many seconds without A or N. | `NETK.RESEND_AFTER` | 8 | `Rideshard/Net/Base.lua` |
+| A booking asks at most this many open drivers one after another. | `NETK.BOOK_MAX` | 3 | `Rideshard/Net/Base.lua` |
+| A booking moves on to the next driver after this many seconds of silence (each ask may resend R once after 8 s). | `NETK.BOOK_STEP` | 20 | `Rideshard/Net/Base.lua` |
+| A shared flight price goes out at most once per this many seconds. | `NETK.FLY_GAP` | 60 | `Rideshard/Net/Flights.lua` |
+| At most this many shared flight messages in the cap window. | `NETK.FLY_CAP` | 4 | `Rideshard/Net/Flights.lua` |
+| A shared flight price goes out unasked only when nothing else waits to be sent, and never to an open driver. An asked price is answered. | (rule) | | `Rideshard/Net/Flights.lua` |
+| A flight price naming a 2.7.0 town goes unasked only to a peer known to be 2.7.0 or later (older copies drop it). The new towns add town pairs to share, so a 2.7.0 peer can get messages for longer; the limits on these rows do not change. | (rule) | | `Rideshard/Net/Flights.lua` |
+| Shared flight prices go to at most this many peers. | `NETK.FLY_PEER_MAX` | 10 | `Rideshard/Net/Flights.lua` |
+| A flight message holds at most this many entries. | `NETK.FLY_ENTRIES` | 6 | `Rideshard/Net/Flights.lua` |
+| A flight message is at most this many bytes. | `NETK.FLY_BYTES` | 250 | `Rideshard/Net/Flights.lua` |
+| Incoming flight messages accepted: at most this many in the cap window. | `NETK.FLY_IN_CAP` | 3 | `Rideshard/Net/Flights.lua` |
+| A flight-price ask names at most this many flights. | `NETK.FLY_WANTS` | 8 | `Rideshard/Net/Flights.lua` |
+| A listed driver's channel beacon is answered with a shared flight price at most this many times a session. | `NETK.FLY_CHAN_MAX` | 1 | `Rideshard/Net/Flights.lua` |
+| A flight-price reply to a channel beacon waits at least this many seconds. | `NETK.FLY_CHAN_MIN` | 10 | `Rideshard/Net/Flights.lua` |
+| A flight-price reply to a channel beacon waits at most this many seconds. | `NETK.FLY_CHAN_MAX_DELAY` | 180 | `Rideshard/Net/Flights.lua` |
+| At most this many flight-price messages wait in the send queue. | `NETK.FLY_QUEUED` | 3 | `Rideshard/Net/Transport.lua` |
+| A "no summon here" (kind V) from a rider is taken at most this many times for one ride. | `NO_SUMMON.MAX` | 3 | `Rideshard/Net/Requests.lua` |
+| A Mage sends at most one Scroll Hop ask (kind J) to the same driver per this many seconds. | `W.SCROLL_HOP_GAP` | 15 | `Rideshard/Drive/ScrollHop.lua` |
+| A rider whispers a thank-you to the same driver at most once per this many seconds. | `W.THANK_GAP` | 600 | `Rideshard/Net/Rides.lua` |
+| A rider sends at most this many thank-you whispers in any hour. | `W.THANK_PER_HOUR` | 6 | `Rideshard/Net/Rides.lua` |
 
-### Asking in turn (2.6.5, Wuber/Net/RingRider.lua section C and Wuber/Net/RingList.lua)
+### Asking in turn (2.6.5, Rideshard/Net/RingRider.lua section C and Rideshard/Net/RingList.lua)
 
 These limits live in the constants tables of the two ring files (their `K`), so they are written here as sentences, not table rows.
 
@@ -143,24 +143,24 @@ These limits live in the constants tables of the two ring files (their `K`), so 
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| Crew offers that may go out at once. | `OFFERS.BURST` | 4 | `Wuber/Drive/Team.lua` |
-| After that, one crew offer goes each this many seconds. | `OFFERS.EVERY` | 1 | `Wuber/Drive/Team.lua` |
+| Crew offers that may go out at once. | `OFFERS.BURST` | 4 | `Rideshard/Drive/Team.lua` |
+| After that, one crew offer goes each this many seconds. | `OFFERS.EVERY` | 1 | `Rideshard/Drive/Team.lua` |
 
-A crew window whose button says that another Warlock of the crew summons a rider asks that Warlock's window, when no cast comes, whether it has the rider on its list (TURN): one group message 10 s after the line appeared (`DR.TURN_ASK` in Wuber/Drive/Queue.lua), the next after 20 s more, then 40 s, each time twice as long. The asked window answers only when it knows more, with one message (2.9.13).
+A crew window whose button says that another Warlock of the crew summons a rider asks that Warlock's window, when no cast comes, whether it has the rider on its list (TURN): one group message 10 s after the line appeared (`DR.TURN_ASK` in Rideshard/Drive/Queue.lua), the next after 20 s more, then 40 s, each time twice as long. The asked window answers only when it knows more, with one message (2.9.13).
 
 A driver who hands gold to a player in a trade tells the other crew windows so once (BACK): one group message for each such trade, and only while a crew window is in the group or that player had paid early (3.0.0).
 
 A character Wuber already knows is offline (the group, the friends list or the guild roster says so) gets no crew whisper.
 
-A captain who comes to a group where a crew member already is sends the crew's settings there by themselves: two group messages (CFG and SVC), once for each time the two meet, 5 s after the first hello heard from a crew member (`SETTINGS_WAIT` in Wuber/Drive/Team.lua), never again on later hellos, and not at all when a whole sync that was asked for has already carried them. They go through the crew's own send budget like everything else.
+A captain who comes to a group where a crew member already is sends the crew's settings there by themselves: two group messages (CFG and SVC), once for each time the two meet, 5 s after the first hello heard from a crew member (`SETTINGS_WAIT` in Rideshard/Drive/Team.lua), never again on later hellos, and not at all when a whole sync that was asked for has already carried them. They go through the crew's own send budget like everything else.
 
 A crew member taken with "Add anyway" whose Wuber says hello in the group after all gets one crew offer by itself: once a session for each member (a /reload does not start a new session), at least a minute after the last offer to them (`OFFER_SHOWN`), never in raid summons and never for another captain's crew member. A window in no crew that hears itself in a captain's crew list as a helper without Wuber answers with one group hello, once for each captain.
 
-A crew member who stands in the group and whose window has said nothing at all may be one whose game sends nothing. For them the captain's window says the crew list (CRW) once in the group, 5 s after they came (`LOOK_AFTER` in Wuber/Drive/Team.lua), and while the captain is open the settings (CFG) with it: again only when they left or went offline and came back. While the captain is open they also get the ordinary crew offer once by itself: one whisper a session for each member, never after another offer to them, never in raid summons, never for somebody blocked and never for another captain's crew member. These messages leave one at a time, at least 1 s apart (`LOOK_STEP`) and only while six could leave at once (`LOOK_ROOM`), so a ride's own never wait for them. A crew whose windows are linked gets none of this.
+A crew member who stands in the group and whose window has said nothing at all may be one whose game sends nothing. For them the captain's window says the crew list (CRW) once in the group, 5 s after they came (`LOOK_AFTER` in Rideshard/Drive/Team.lua), and while the captain is open the settings (CFG) with it: again only when they left or went offline and came back. While the captain is open they also get the ordinary crew offer once by itself: one whisper a session for each member, never after another offer to them, never in raid summons, never for somebody blocked and never for another captain's crew member. These messages leave one at a time, at least 1 s apart (`LOOK_STEP`) and only while six could leave at once (`LOOK_ROOM`), so a ride's own never wait for them. A crew whose windows are linked gets none of this.
 
-A window asked by the captain it already has saved answers yes by itself: one whisper for one ask (Wuber/Drive/Team.lua `rejoin`), and in the captain's group one hello that asks for the crew's settings.
+A window asked by the captain it already has saved answers yes by itself: one whisper for one ask (Rideshard/Drive/Team.lua `rejoin`), and in the captain's group one hello that asks for the crew's settings.
 
-A yes the captain can't use (the offer ran out, was taken back or was forgotten by a /reload) is answered with one "you are not in the crew" whisper: at most one in 10 s for each player (`LATE_EVERY` in Wuber/Drive/Team.lua).
+A yes the captain can't use (the offer ran out, was taken back or was forgotten by a /reload) is answered with one "you are not in the crew" whisper: at most one in 10 s for each player (`LATE_EVERY` in Rideshard/Drive/Team.lua).
 
 ## The channel and public chat
 
@@ -176,13 +176,13 @@ A rider who lists no driver asks on her channel name (ChannelSlots `K.COLD_TRIES
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A "[Wuber]" advert is posted at most once per this many seconds. | `W.ADVERT_GAP` | 900 | `Wuber/Net/Outreach.lua` |
-| An advert line is at most this many bytes. | `NETK.ADVERT_MAX` | 200 | `Wuber/Net/Outreach.lua` |
-| A periodic D goes to the community this many seconds after the last copy. | `CX.EVERY` | 80 | `Wuber/Net/Community.lua` |
-| A rider's Q copy to the community goes at most this often (seconds). | `CX.Q_GAP` | 60 | `Wuber/Net/Community.lua` |
-| (2.8.2) A player still wearing BALLER MODE's Gold Aviator Shades (3 days after a paid BALLER ride) tells the channel at most once per this many seconds, with the time left (kind U "4"), plus once about 30 s after logging in; never with "Show my BALLER shades" off (turning it off sends one "3"), never in combat, in an instance or while this account cannot send (that one is skipped, the next comes at its time). A player who is not driving sends every U on the channel inside the side window that H, W and E share (Net.ChannelSlots `K.SIDE_MAX` = 4 in `K.SIDE_WINDOW` = 60 s), only while Wuber is in use. | `W.BALLER_SHADES_EVERY` | 1200 | `Wuber/Core/Base.lua` |
+| A "[Wuber]" advert is posted at most once per this many seconds. | `W.ADVERT_GAP` | 900 | `Rideshard/Net/Outreach.lua` |
+| An advert line is at most this many bytes. | `NETK.ADVERT_MAX` | 200 | `Rideshard/Net/Outreach.lua` |
+| A periodic D goes to the community this many seconds after the last copy. | `CX.EVERY` | 80 | `Rideshard/Net/Community.lua` |
+| A rider's Q copy to the community goes at most this often (seconds). | `CX.Q_GAP` | 60 | `Rideshard/Net/Community.lua` |
+| (2.8.2) A player still wearing BALLER MODE's Gold Aviator Shades (3 days after a paid BALLER ride) tells the channel at most once per this many seconds, with the time left (kind U "4"), plus once about 30 s after logging in; never with "Show my BALLER shades" off (turning it off sends one "3"), never in combat, in an instance or while this account cannot send (that one is skipped, the next comes at its time). A player who is not driving sends every U on the channel inside the side window that H, W and E share (Net.ChannelSlots `K.SIDE_MAX` = 4 in `K.SIDE_WINDOW` = 60 s), only while Wuber is in use. | `W.BALLER_SHADES_EVERY` | 1200 | `Rideshard/Core/Base.lua` |
 
-Channel slots (Wuber/Net/ChannelSlots.lua; these live in its constants table `K`, so they are written as sentences):
+Channel slots (Rideshard/Net/ChannelSlots.lua; these live in its constants table `K`, so they are written as sentences):
 
 - (3.0.0) A rider who heard fewer than five drivers (`K.FEW`) asks on the own channel name once after the window opened, though somebody is listed: one driver's word just before the first question kept that rider from asking the others. Not again on that name for 660 s (`K.ASKED_LIVE`), no second try, never on a ride; while others are heard asking there (10 s, `K.PUBLIC_NEAR`) only after 15 s (`K.FEW_WAIT`), as the answers to them serve everybody. A full first name that gives nothing back is found out by it too, so with room for one name WuberNet is visited then as well, once an hour.
 - (2.9.20) One rider still asks on WuberNet (`W.CHANNEL_OLD_ASK`): the one whom the first name does not let in (refused, or full and silent), whose window is open and who has listed nobody for 15 s (`K.RIDER_OLD_WAIT`). One question that a few drivers answer by whisper; 6 s and 15 s after it, while nobody has answered, one that every driver there answers with a D (`K.VISIT_PLAIN`: one D in 15 s each, for all who are there, `K.OLD_ANSWER_GAP`), as the few give 6 whispers a minute (`K.COLD_BUDGET`) and say nothing there after that; 22 s for an answer (`K.VISIT_STAY`; 40 s in all, `K.VISIT_MAX`), then WuberNet is left, at once when a driver is listed. Not again before 5 minutes (`K.VISIT_REST`: a driver who opens later is found by then, for about 6 joins an hour more than 2.9.19 made), with one free place an hour (`K.VISIT_REST_ONE`); with two, 30 s after a visit cut short because the window was shut before an answer (`K.VISIT_CUT`; 3.0.0: or, also with one free place, because a ride began before the question went), three times in ten minutes at most (`K.VISIT_CUTS`), and 6 hours after WuberNet refused the rider. Why: an open driver of 2.6.5 to 2.9.19 who heard a 2.6.4 client speaks on the first name and on WuberNet only, so that rider shares no name with them. It can go once those versions are rare. (2.9.21) With room for one Wuber name a rider who lists fewer than five drivers heard first-hand (`K.FEW`) counts as one who lists nobody, for the visit and for its second question: one stray row kept that rider from every driver there. Never for that reason while a ride is asked for or on; one asked for in the visit ends it. Price: the own name is left for at most about 26 s, once an hour, with 2 more joins and 3 or 4 messages; the visit ends at the fifth driver (one that began with nobody listed at the first, as before).
@@ -194,7 +194,7 @@ Channel slots (Wuber/Net/ChannelSlots.lua; these live in its constants table `K`
 - (2.6.6) A 2.6.5 driver whose saved world heard a 2.6.4 client in the last 7 days looks at WuberNet once a session, at the start of her first shift, for 60 s (`K.OLD_LOOK`), in NEXT's slot. She sends nothing there in it; a 2.6.4 client heard there starts the bridge, whose sends are counted as before. A driver whose world never heard a 2.6.4 client takes no look.
 - (2.6.6) A rider with room for one Wuber name swaps it to WuberNet 6 s (`K.SWAP_NOD`) after her first cold Q on her faction name went, came back, and no driver answered it (else after 15 s, `K.RIDER_OLD_WAIT`). Nothing more is sent for it: her one Q on WuberNet, as before.
 
-### Both channel names (2.9.11, Wuber/Net/ChannelScale.lua, its constants table `K`)
+### Both channel names (2.9.11, Rideshard/Net/ChannelScale.lua, its constants table `K`)
 
 Some clients get nothing on the first channel name, so drivers and riders of one world can end up on two. A driver holds the next name beside their own as before (no channel more), and while nobody speaks or asks on it nothing here is sent.
 
@@ -205,7 +205,7 @@ Some clients get nothing on the first channel name, so drivers and riders of one
 - A rider leaves a name only on proof that it gives them nothing: their own question there did not come back, or two drivers name it and nothing came for `K.DEAF_WAIT` 600 s (ChannelSlots; an open driver speaks at least every 540 s). After `K.DEAF_FIRST` 300 s, when drivers still name it, the rider tries it beside the name that works: two questions there, 2 s apart (3.0.0). An echo takes the rider there; without one the name is left for `K.DEAF_KEEP` 1,800 s. When neither question is taken there within `K.TRIAL_MAX` 30 s, the rider leaves it and tries it again after `K.DEAF_FIRST`. A rider with room for one name only is in it again instead and, when it stays silent for 90 s, asks one question there.
 - A driver who had to leave the first name tests it again after 90 s, then 3 minutes, then every 5 minutes (Channels `CHK.LOOK_BACK`, `CHK.LOOK_DOWN`; 2.9.17, up to 30 minutes before): one join and, only when the game lets the driver in, one beacon each time, out of the tests' allowance. After a login or a new shift that passed over a name which refused this player in the last 6 hours (`CHK.REFUSED_KEEP`) the first look comes 3 s after the start. A later name that stayed silent once takes its turn in the same looks. A driver the game refused a name says one more beacon on the next name, 9 to 12 s after the refusal (`CHK.AWAY_AGAIN`), for the drivers who take that name as their second one later; once, whatever the number of refusals. Nothing is sent on a name before the game has answered the join (Net.Base `ANSWER_MAX` 3 s at most), and from the third refusal in a row the joins are `CHK.JOIN_GAP` 4 s apart.
 
-### The stops (2.9.9, Wuber/Net/ChannelSpread.lua; its constants table `K`)
+### The stops (2.9.9, Rideshard/Net/ChannelSpread.lua; its constants table `K`)
 
 A second set of channel names, for clients the first ones do not work for, or bring nobody to. Every open driver waits on a few of them (3.0.0); a rider who books inside 90 s on a day with no trouble sends and joins nothing here.
 
@@ -222,51 +222,51 @@ A second set of channel names, for clients the first ones do not work for, or br
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| While Delivering is on, a Mage's courier beacon goes out every this many seconds (and on a fee change; never while it is off; nothing is posted to public chat when it goes on). | `EATS.BEACON_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| A Mage has this many seconds to answer an order; no answer counts as busy and nothing is resent. | `EATS.ANSWER_WAIT` | 45 | `Wuber/Eats/Net.lua` |
-| After a cancel, a buyer waits this many seconds before the next order. (An order the Mage had not answered yet: only before the next one to the same Mage.) | `EATS.CANCEL_WAIT` | 30 | `Wuber/Eats/Net.lua` |
-| A buyer sends at most this many orders in any 10 minutes (3.0.0: not counting one that reached nobody, "No player named"). | `EATS.ORDERS_PER_10MIN` | 4 | `Wuber/Eats/Net.lua` |
-| (3.0.0) An order that reached nobody goes on to the next Mage with the same goods, for no more than the fee the buyer has read, at most this many times for one press (never in combat, never after an accept). | `EATS.PASS_ON` | 5 | `Wuber/Eats/Net.lua` |
-| At most this many orders wait on one Mage. | `EATS.WAITING_PER_MAGE` | 3 | `Wuber/Eats/Net.lua` |
-| A buyer has at most this many live orders. | `EATS.LIVE_ORDERS_PER_BUYER` | 1 | `Wuber/Eats/Net.lua` |
-| Only after the accept, and only to the order's other party, a position goes at most once per this many seconds (never saved; it stops at once on cancel, delivery or timeout). | `EATS.POSITION_EVERY` | 15 | `Wuber/Eats/Net.lua` |
-| At most this many positions per order, each way. | `EATS.POSITIONS_PER_ORDER` | 40 | `Wuber/Eats/Net.lua` |
-| The Mage pin fades after this many seconds without a position ... | `EATS.PIN_FADE` | 45 | `Wuber/Eats/Net.lua` |
-| ... and is hidden after this many. | `EATS.PIN_HIDE` | 180 | `Wuber/Eats/Net.lua` |
-| After orders to this many different Mages with no answer, a buyer is told orders are not getting through (nothing is resent in a loop). | `EATS.SILENT_MAGES` | 3 | `Wuber/Eats/Net.lua` |
-| (2.8.3) A buyer who comes to the Eats tab or presses something of Wuber Eats, or whose window opens on that tab with no Mage listed, sends one "any Mages?" ask on the channel at most once in this many seconds (never for a Mage, never in an instance or with an order on the go). | `EATS.ASK_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| (2.8.3) ... it is tried this long after the first try while the channel name is still being joined, then given up until the next opening. | `EATS.ASK_TRY` | 20 | `Wuber/Eats/Net.lua` |
-| An ask on the channel is answered by at most this many Delivering Mages, however many there are: those who have been silent on the channel longest (2.9.14 and older: by all of them) ... | `EATS.ASK_TOP` | 3 | `Wuber/Eats/Net.lua` |
-| ... the first of them answers with her normal beacon over the channel, at most once in this many seconds ... | `EATS.ASK_ANSWER_GAP` | 15 | `Wuber/Eats/Net.lua` |
-| ... the others only when their last beacon there is this many seconds old. Whoever has spoken too lately for that whispers it to the asker alone, by addon whisper. | `EATS.ASK_CALM` | 45 | `Wuber/Eats/Net.lua` |
-| ... so does everybody while another Mage's beacon went over the channel less than this many seconds ago. | `EATS.ASK_HUSH` | 3 | `Wuber/Eats/Net.lua` |
-| (Beacons this many seconds apart or less count as one moment: then the name decides who comes first.) | `EATS.ASK_TIE` | 2 | `Wuber/Eats/Net.lua` |
-| The direct ask, beside the channel: a buyer whose window stays open asks the Mages she knows and does not hear on the channel, by addon whisper, and her guild and group, from this many seconds after the first ask of this opening of the window, a press or the Ride page's own (never in combat; the channel ask's other rules hold). | `EATS.DIRECT_AFTER` | 8 | `Wuber/Eats/Net.lua` |
-| ... whispers go in one round in this many seconds at most. | `EATS.DIRECT_EVERY` | 60 | `Wuber/Eats/Net.lua` |
-| ... to at most this many known Mages a round (a name that bounced is left alone, as for a driver). | `EATS.DIRECT_MAX` | 5 | `Wuber/Eats/Net.lua` |
-| ... among them a listed Mage who has not been heard for this many seconds, or who did not answer the last ask on the channel (3.0.0: so that the list does not go on showing somebody who left; on a healthy channel nobody is asked). | `EATS.MISSED_AFTER` | 75 | `Wuber/Eats/Net.lua` |
-| ... the guild gets one such message, the group one, and a known Mage who did not answer one whisper, in this many seconds (guild and group only with that setting on; one answer each by whisper, from Delivering Mages only). | `EATS.MATES_EVERY` | 300 | `Wuber/Eats/Net.lua` |
-| A client keeps at most this many known Mages. | `EATS.MAGES_KEPT` | 10 | `Wuber/Eats/Net.lua` |
-| A Mage who was asked directly tells that player when she starts, pauses and stops, for this many seconds. | `EATS.ASKER_KEEP` | 330 | `Wuber/Eats/Net.lua` |
-| ... at most this many players. | `EATS.ASKERS_MAX` | 10 | `Wuber/Eats/Net.lua` |
-| ... and whispers at most this many "I deliver" beacons in any 60 seconds (one player at most one in `ASK_ANSWER_GAP` seconds; the whispered answers to asks on the channel count too). | `EATS.ANSWERS_PER_MIN` | 20 | `Wuber/Eats/Net.lua` |
+| While Delivering is on, a Mage's courier beacon goes out every this many seconds (and on a fee change; never while it is off; nothing is posted to public chat when it goes on). | `EATS.BEACON_EVERY` | 60 | `Rideshard/Eats/Net.lua` |
+| A Mage has this many seconds to answer an order; no answer counts as busy and nothing is resent. | `EATS.ANSWER_WAIT` | 45 | `Rideshard/Eats/Net.lua` |
+| After a cancel, a buyer waits this many seconds before the next order. (An order the Mage had not answered yet: only before the next one to the same Mage.) | `EATS.CANCEL_WAIT` | 30 | `Rideshard/Eats/Net.lua` |
+| A buyer sends at most this many orders in any 10 minutes (3.0.0: not counting one that reached nobody, "No player named"). | `EATS.ORDERS_PER_10MIN` | 4 | `Rideshard/Eats/Net.lua` |
+| (3.0.0) An order that reached nobody goes on to the next Mage with the same goods, for no more than the fee the buyer has read, at most this many times for one press (never in combat, never after an accept). | `EATS.PASS_ON` | 5 | `Rideshard/Eats/Net.lua` |
+| At most this many orders wait on one Mage. | `EATS.WAITING_PER_MAGE` | 3 | `Rideshard/Eats/Net.lua` |
+| A buyer has at most this many live orders. | `EATS.LIVE_ORDERS_PER_BUYER` | 1 | `Rideshard/Eats/Net.lua` |
+| Only after the accept, and only to the order's other party, a position goes at most once per this many seconds (never saved; it stops at once on cancel, delivery or timeout). | `EATS.POSITION_EVERY` | 15 | `Rideshard/Eats/Net.lua` |
+| At most this many positions per order, each way. | `EATS.POSITIONS_PER_ORDER` | 40 | `Rideshard/Eats/Net.lua` |
+| The Mage pin fades after this many seconds without a position ... | `EATS.PIN_FADE` | 45 | `Rideshard/Eats/Net.lua` |
+| ... and is hidden after this many. | `EATS.PIN_HIDE` | 180 | `Rideshard/Eats/Net.lua` |
+| After orders to this many different Mages with no answer, a buyer is told orders are not getting through (nothing is resent in a loop). | `EATS.SILENT_MAGES` | 3 | `Rideshard/Eats/Net.lua` |
+| (2.8.3) A buyer who comes to the Eats tab or presses something of Wuber Eats, or whose window opens on that tab with no Mage listed, sends one "any Mages?" ask on the channel at most once in this many seconds (never for a Mage, never in an instance or with an order on the go). | `EATS.ASK_EVERY` | 60 | `Rideshard/Eats/Net.lua` |
+| (2.8.3) ... it is tried this long after the first try while the channel name is still being joined, then given up until the next opening. | `EATS.ASK_TRY` | 20 | `Rideshard/Eats/Net.lua` |
+| An ask on the channel is answered by at most this many Delivering Mages, however many there are: those who have been silent on the channel longest (2.9.14 and older: by all of them) ... | `EATS.ASK_TOP` | 3 | `Rideshard/Eats/Net.lua` |
+| ... the first of them answers with her normal beacon over the channel, at most once in this many seconds ... | `EATS.ASK_ANSWER_GAP` | 15 | `Rideshard/Eats/Net.lua` |
+| ... the others only when their last beacon there is this many seconds old. Whoever has spoken too lately for that whispers it to the asker alone, by addon whisper. | `EATS.ASK_CALM` | 45 | `Rideshard/Eats/Net.lua` |
+| ... so does everybody while another Mage's beacon went over the channel less than this many seconds ago. | `EATS.ASK_HUSH` | 3 | `Rideshard/Eats/Net.lua` |
+| (Beacons this many seconds apart or less count as one moment: then the name decides who comes first.) | `EATS.ASK_TIE` | 2 | `Rideshard/Eats/Net.lua` |
+| The direct ask, beside the channel: a buyer whose window stays open asks the Mages she knows and does not hear on the channel, by addon whisper, and her guild and group, from this many seconds after the first ask of this opening of the window, a press or the Ride page's own (never in combat; the channel ask's other rules hold). | `EATS.DIRECT_AFTER` | 8 | `Rideshard/Eats/Net.lua` |
+| ... whispers go in one round in this many seconds at most. | `EATS.DIRECT_EVERY` | 60 | `Rideshard/Eats/Net.lua` |
+| ... to at most this many known Mages a round (a name that bounced is left alone, as for a driver). | `EATS.DIRECT_MAX` | 5 | `Rideshard/Eats/Net.lua` |
+| ... among them a listed Mage who has not been heard for this many seconds, or who did not answer the last ask on the channel (3.0.0: so that the list does not go on showing somebody who left; on a healthy channel nobody is asked). | `EATS.MISSED_AFTER` | 75 | `Rideshard/Eats/Net.lua` |
+| ... the guild gets one such message, the group one, and a known Mage who did not answer one whisper, in this many seconds (guild and group only with that setting on; one answer each by whisper, from Delivering Mages only). | `EATS.MATES_EVERY` | 300 | `Rideshard/Eats/Net.lua` |
+| A client keeps at most this many known Mages. | `EATS.MAGES_KEPT` | 10 | `Rideshard/Eats/Net.lua` |
+| A Mage who was asked directly tells that player when she starts, pauses and stops, for this many seconds. | `EATS.ASKER_KEEP` | 330 | `Rideshard/Eats/Net.lua` |
+| ... at most this many players. | `EATS.ASKERS_MAX` | 10 | `Rideshard/Eats/Net.lua` |
+| ... and whispers at most this many "I deliver" beacons in any 60 seconds (one player at most one in `ASK_ANSWER_GAP` seconds; the whispered answers to asks on the channel count too). | `EATS.ANSWERS_PER_MIN` | 20 | `Rideshard/Eats/Net.lua` |
 
 Every Eats message is under 80 bytes and goes through the shared send budget below; order messages go by addon whisper only, to one player.
 
-(3.0.0) Ride home, Trips and Drive never ask. A window that opens on the Eats tab asks by itself, once, at a random moment within a second, and not when a Mage is already listed nor during a ride or a booking. That ask goes only when nothing of the player's waits in the outbox or left it in the last second and at most 3 of the channel's 6 messages a minute are used, so it never delays a ride or a bounty; without such a moment within 30 seconds it goes as soon as the channel has room, and after a minute not at all. Somebody else's ask does not replace it: the Mages may have answered that player by whisper. A player who comes to the tab or presses something of Wuber Eats asks at once (Wuber/UI/Eats/Card.lua).
+(3.0.0) Ride home, Trips and Drive never ask. A window that opens on the Eats tab asks by itself, once, at a random moment within a second, and not when a Mage is already listed nor during a ride or a booking. That ask goes only when nothing of the player's waits in the outbox or left it in the last second and at most 3 of the channel's 6 messages a minute are used, so it never delays a ride or a bounty; without such a moment within 30 seconds it goes as soon as the channel has room, and after a minute not at all. Somebody else's ask does not replace it: the Mages may have answered that player by whisper. A player who comes to the tab or presses something of Wuber Eats asks at once (Rideshard/UI/Eats/Card.lua).
 
-Two more limits of the order flow (Wuber/Eats/Order.lua, in Eats.TUNE): a client answers a message about an order it no longer knows (a /reload forgets orders) with one cancel per order id, at most 20 such answers in a session (answeredMax); and an accepted order ends by itself after 30 minutes (orderMax), with one cancel to the other side.
+Two more limits of the order flow (Rideshard/Eats/Order.lua, in Eats.TUNE): a client answers a message about an order it no longer knows (a /reload forgets orders) with one cancel per order id, at most 20 such answers in a session (answeredMax); and an accepted order ends by itself after 30 minutes (orderMax), with one cancel to the other side.
 
 ## Guild and group (the hidden question to your guild and group; one message per route, in the shared send budget)
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| The first guild or group ask goes out this many seconds after login (plus up to 30). | `NETK.GROUP_FIRST` | 60 | `Wuber/Net/GroupRoute.lua` |
-| Then one ask per route goes out every this many seconds ... | `NETK.GROUP_EVERY` | 600 | `Wuber/Net/GroupRoute.lua` |
-| ... plus up to this many seconds of jitter. | `NETK.GROUP_JITTER` | 60 | `Wuber/Net/GroupRoute.lua` |
-| A K (driver names) goes on the same route at most once per this many seconds; a Q goes in between. | `NETK.GROUP_K_EVERY` | 1800 | `Wuber/Net/GroupRoute.lua` |
-| A roster change with a stranger in the group, or opening a driver shift while in a guild, brings the next ask on that route to this many seconds from now ... | `NETK.GROUP_SOON` | 10 | `Wuber/Net/GroupRoute.lua` |
-| ... at most once per this many seconds. | `NETK.GROUP_SOON_GAP` | 120 | `Wuber/Net/GroupRoute.lua` |
+| The first guild or group ask goes out this many seconds after login (plus up to 30). | `NETK.GROUP_FIRST` | 60 | `Rideshard/Net/GroupRoute.lua` |
+| Then one ask per route goes out every this many seconds ... | `NETK.GROUP_EVERY` | 600 | `Rideshard/Net/GroupRoute.lua` |
+| ... plus up to this many seconds of jitter. | `NETK.GROUP_JITTER` | 60 | `Rideshard/Net/GroupRoute.lua` |
+| A K (driver names) goes on the same route at most once per this many seconds; a Q goes in between. | `NETK.GROUP_K_EVERY` | 1800 | `Rideshard/Net/GroupRoute.lua` |
+| A roster change with a stranger in the group, or opening a driver shift while in a guild, brings the next ask on that route to this many seconds from now ... | `NETK.GROUP_SOON` | 10 | `Rideshard/Net/GroupRoute.lua` |
+| ... at most once per this many seconds. | `NETK.GROUP_SOON_GAP` | 120 | `Rideshard/Net/GroupRoute.lua` |
 
 Nothing goes out in combat or in an instance, with "Share drivers with my guild and group" off, or to a group of only your crew or your own characters. A driver who hears the ask answers by whisper under the answer limits above.
 
@@ -274,31 +274,31 @@ Nothing goes out in combat or in an instance, with "Share drivers with my guild 
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A driver's ask for clickers, or a player's "I can click", lasts this many seconds. | `CL.LIFE` | 1800 | `Wuber/Net/Clickers.lua` |
-| Each is sent again every this many seconds ... | `CL.EVERY` | 300 | `Wuber/Net/Clickers.lua` |
-| ... at most this many times (only into an empty send queue, so a D is never delayed). | `CL.SENDS` | 6 | `Wuber/Net/Clickers.lua` |
-| Never more than one H (ask, available or an end) per this many seconds. | `CL.GAP` | 60 | `Wuber/Net/Clickers.lua` |
-| An end message (E or W) waits at most this many seconds for an empty queue. | `CL.END_TRY` | 60 | `Wuber/Net/Clickers.lua` |
-| A place name in an ask or an "I can click" is at most this many bytes. | `CL.PLACE` | 32 | `Wuber/Net/Clickers.lua` |
-| One offer to click per driver per this many seconds (both sides). | `CL.OFFER_GAP` | 60 | `Wuber/Net/Clickers.lua` |
-| A driver keeps at most this many offers. | `CL.MAX_OFFERS` | 10 | `Wuber/Net/Clickers.lua` |
-| Each list (drivers asking, clickers available) keeps at most this many rows. | `CL.MAX_ROWS` | 20 | `Wuber/Net/Clickers.lua` |
-| A row goes this many seconds after its sender's last message. | `CL.ROW_KEEP` | 360 | `Wuber/Net/Clickers.lua` |
-| One message per sender is counted per this many seconds. | `CL.SENDER_GAP` | 60 | `Wuber/Net/Clickers.lua` |
+| A driver's ask for clickers, or a player's "I can click", lasts this many seconds. | `CL.LIFE` | 1800 | `Rideshard/Net/Clickers.lua` |
+| Each is sent again every this many seconds ... | `CL.EVERY` | 300 | `Rideshard/Net/Clickers.lua` |
+| ... at most this many times (only into an empty send queue, so a D is never delayed). | `CL.SENDS` | 6 | `Rideshard/Net/Clickers.lua` |
+| Never more than one H (ask, available or an end) per this many seconds. | `CL.GAP` | 60 | `Rideshard/Net/Clickers.lua` |
+| An end message (E or W) waits at most this many seconds for an empty queue. | `CL.END_TRY` | 60 | `Rideshard/Net/Clickers.lua` |
+| A place name in an ask or an "I can click" is at most this many bytes. | `CL.PLACE` | 32 | `Rideshard/Net/Clickers.lua` |
+| One offer to click per driver per this many seconds (both sides). | `CL.OFFER_GAP` | 60 | `Rideshard/Net/Clickers.lua` |
+| A driver keeps at most this many offers. | `CL.MAX_OFFERS` | 10 | `Rideshard/Net/Clickers.lua` |
+| Each list (drivers asking, clickers available) keeps at most this many rows. | `CL.MAX_ROWS` | 20 | `Rideshard/Net/Clickers.lua` |
+| A row goes this many seconds after its sender's last message. | `CL.ROW_KEEP` | 360 | `Rideshard/Net/Clickers.lua` |
+| One message per sender is counted per this many seconds. | `CL.SENDER_GAP` | 60 | `Rideshard/Net/Clickers.lua` |
 
 ## Wishes (kind W, the rider's pinned bounty and the driver's wanted list)
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A wish lasts this many seconds (30 minutes), then it ends. | `BK.LIFE` | 1800 | `Wuber/Net/Bounty.lua:47` |
-| A wish is sent again every this many seconds while it is active. | `BK.EVERY` | 300 | `Wuber/Net/Bounty.lua:48` |
-| A wish is sent at most this many times. | `BK.SENDS` | 6 | `Wuber/Net/Bounty.lua:49` |
-| Never more than one wish send a minute (the send waits a second longer than this, for the clock's whole seconds). | `BK.GAP` | 60 | `Wuber/Net/Bounty.lua:50` |
-| Each wish send goes by whisper to at most this many drivers from the rider's whisper round. | `BK.WHISPERS` | 6 | `Wuber/Net/Bounty.lua:55` |
-| Driver: one counted wish per sender is kept per this many seconds. | `BK.SENDER_GAP` | 60 | `Wuber/Net/Bounty.lua:51` |
-| Driver: a changed wish (another place or price) from the same sender counts after this many seconds instead. | `BK.CHANGE_GAP` | 30 | `Wuber/Net/Bounty.lua:52` |
-| Driver: at most this many senders' wishes are kept. | `BK.MAX_SENDERS` | 200 | `Wuber/Net/Bounty.lua:54` |
-| Driver: a pledge over this many times the median is left out of the price range. | `BK.OUTLIER` | 3 | `Wuber/Net/Bounty.lua:56` |
+| A wish lasts this many seconds (30 minutes), then it ends. | `BK.LIFE` | 1800 | `Rideshard/Net/Bounty.lua:47` |
+| A wish is sent again every this many seconds while it is active. | `BK.EVERY` | 300 | `Rideshard/Net/Bounty.lua:48` |
+| A wish is sent at most this many times. | `BK.SENDS` | 6 | `Rideshard/Net/Bounty.lua:49` |
+| Never more than one wish send a minute (the send waits a second longer than this, for the clock's whole seconds). | `BK.GAP` | 60 | `Rideshard/Net/Bounty.lua:50` |
+| Each wish send goes by whisper to at most this many drivers from the rider's whisper round. | `BK.WHISPERS` | 6 | `Rideshard/Net/Bounty.lua:55` |
+| Driver: one counted wish per sender is kept per this many seconds. | `BK.SENDER_GAP` | 60 | `Rideshard/Net/Bounty.lua:51` |
+| Driver: a changed wish (another place or price) from the same sender counts after this many seconds instead. | `BK.CHANGE_GAP` | 30 | `Rideshard/Net/Bounty.lua:52` |
+| Driver: at most this many senders' wishes are kept. | `BK.MAX_SENDERS` | 200 | `Rideshard/Net/Bounty.lua:54` |
+| Driver: a pledge over this many times the median is left out of the price range. | `BK.OUTLIER` | 3 | `Rideshard/Net/Bounty.lua:56` |
 
 ## VIG marks (kind VG, 2.9.6)
 
@@ -306,28 +306,28 @@ A driver who shows the mark proves it with a VG; a rider asks for a missing one 
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| A rider asks the same driver for the proof at most this many times a session. A question the driver answered with "I hold one" while the proof did not come (lost in a crowd) is not counted. | `NETK.VIG_ASKS` | 3 | `Wuber/Net/Vig.lua` |
-| ... and with those at most this many times, whatever the answers. | `NETK.VIG_ASKS_ALL` | 6 | `Wuber/Net/Vig.lua` |
-| ... with at least this many seconds between two questions. (2.9.15) A driver who says they hold a proof is asked the second time after 65 s and the third time 180 s after that (`NETK.VIG_AGAIN`), then after 180 s times the questions that were not counted. | `NETK.VIG_ASK_GAP` | 180 | `Wuber/Net/Vig.lua` |
-| (2.9.15) Questions of their own for proofs, to all drivers together, in any 70 seconds. | `NETK.VIG_OWN` | 6 | `Wuber/Net/Vig.lua` |
-| A driver's proof follows her D on the channel at most once in this many seconds. | `NETK.VIG_CHANNEL` | 300 | `Wuber/Net/Vig.lua` |
-| (2.9.19) When riders wait for it, an open driver's proof goes to the channel instead of a whisper to each, at most once in this many seconds. It counts among her six channel messages a minute; when they are used up, her D goes first for 10 s. | `NETK.VIG_PUBLIC` | 30 | `Wuber/Net/Vig.lua` |
-| ... when at least this many wait (one alone gets a whisper; one who could not be whispered for 10 s is enough). | `NETK.VIG_WAITERS` | 2 | `Wuber/Net/Vig.lua` |
-| ... and who waited for one and asks again within this many seconds gets a whisper. | `NETK.VIG_SERVED` | 600 | `Wuber/Net/Vig.lua` |
-| The proof is whispered to the same player at most once in this many seconds, and only to one who asks (or, by a rider, to the driver being booked). | `NETK.VIG_REPLY` | 60 | `Wuber/Net/Vig.lua` |
-| ... and to all players together at most this many times in 60 seconds. | `NETK.VIG_PER_MIN` | 12 | `Wuber/Net/Vig.lua` |
+| A rider asks the same driver for the proof at most this many times a session. A question the driver answered with "I hold one" while the proof did not come (lost in a crowd) is not counted. | `NETK.VIG_ASKS` | 3 | `Rideshard/Net/Vig.lua` |
+| ... and with those at most this many times, whatever the answers. | `NETK.VIG_ASKS_ALL` | 6 | `Rideshard/Net/Vig.lua` |
+| ... with at least this many seconds between two questions. (2.9.15) A driver who says they hold a proof is asked the second time after 65 s and the third time 180 s after that (`NETK.VIG_AGAIN`), then after 180 s times the questions that were not counted. | `NETK.VIG_ASK_GAP` | 180 | `Rideshard/Net/Vig.lua` |
+| (2.9.15) Questions of their own for proofs, to all drivers together, in any 70 seconds. | `NETK.VIG_OWN` | 6 | `Rideshard/Net/Vig.lua` |
+| A driver's proof follows her D on the channel at most once in this many seconds. | `NETK.VIG_CHANNEL` | 300 | `Rideshard/Net/Vig.lua` |
+| (2.9.19) When riders wait for it, an open driver's proof goes to the channel instead of a whisper to each, at most once in this many seconds. It counts among her six channel messages a minute; when they are used up, her D goes first for 10 s. | `NETK.VIG_PUBLIC` | 30 | `Rideshard/Net/Vig.lua` |
+| ... when at least this many wait (one alone gets a whisper; one who could not be whispered for 10 s is enough). | `NETK.VIG_WAITERS` | 2 | `Rideshard/Net/Vig.lua` |
+| ... and who waited for one and asks again within this many seconds gets a whisper. | `NETK.VIG_SERVED` | 600 | `Rideshard/Net/Vig.lua` |
+| The proof is whispered to the same player at most once in this many seconds, and only to one who asks (or, by a rider, to the driver being booked). | `NETK.VIG_REPLY` | 60 | `Rideshard/Net/Vig.lua` |
+| ... and to all players together at most this many times in 60 seconds. | `NETK.VIG_PER_MIN` | 12 | `Rideshard/Net/Vig.lua` |
 
 ## Everything that leaves the addon (the shared send budget)
 
 | Limit | Constant | Value | Where |
 |---|---|---|---|
-| Messages that may go out at once. | `NETK.BURST` | 4 | `Wuber/Net/Base.lua` |
-| Messages a second after that. | `NETK.RATE` | 1 | `Wuber/Net/Base.lua` |
-| At most this many messages wait in the queue. | `NETK.MAX_QUEUE` | 40 | `Wuber/Net/Base.lua` |
-| A message is at most this many bytes. | `NETK.MAX_BYTES` | 255 | `Wuber/Net/Base.lua` |
-| At most this many whisper-fallback messages (D, X, Q, K) wait. A K waits behind the others; when the line is full a new K is dropped, and anything else takes the place of the newest waiting K. | `NETK.MAX_LOW` | 12 | `Wuber/Net/Transport.lua` |
-| The same D, X or K is not whispered to the same player twice within this many seconds, unasked. A D the player asks for is held back only for `NETK.REPLY_QUIET`. | `NETK.SAME_QUIET` | 15 | `Wuber/Net/Transport.lua` |
-| After this many channel sends in a row are refused with "not in that channel" (or at once when a join is refused), the channel is given up: left once, and joined again after 10 min, then 30 min, then hourly, until a channel send is accepted. | `NETK.LOST_AFTER` | 2 | `Wuber/Net/Base.lua` |
-| After "can't send", probe again no sooner than this many seconds. | `NETK.CANT_SEND_PROBE` | 300 | `Wuber/Net/Transport.lua` |
+| Messages that may go out at once. | `NETK.BURST` | 4 | `Rideshard/Net/Base.lua` |
+| Messages a second after that. | `NETK.RATE` | 1 | `Rideshard/Net/Base.lua` |
+| At most this many messages wait in the queue. | `NETK.MAX_QUEUE` | 40 | `Rideshard/Net/Base.lua` |
+| A message is at most this many bytes. | `NETK.MAX_BYTES` | 255 | `Rideshard/Net/Base.lua` |
+| At most this many whisper-fallback messages (D, X, Q, K) wait. A K waits behind the others; when the line is full a new K is dropped, and anything else takes the place of the newest waiting K. | `NETK.MAX_LOW` | 12 | `Rideshard/Net/Transport.lua` |
+| The same D, X or K is not whispered to the same player twice within this many seconds, unasked. A D the player asks for is held back only for `NETK.REPLY_QUIET`. | `NETK.SAME_QUIET` | 15 | `Rideshard/Net/Transport.lua` |
+| After this many channel sends in a row are refused with "not in that channel" (or at once when a join is refused), the channel is given up: left once, and joined again after 10 min, then 30 min, then hourly, until a channel send is accepted. | `NETK.LOST_AFTER` | 2 | `Rideshard/Net/Base.lua` |
+| After "can't send", probe again no sooner than this many seconds. | `NETK.CANT_SEND_PROBE` | 300 | `Rideshard/Net/Transport.lua` |
 
 Other limits are not listed because the code already states them next to the number: for example the 250-byte addon message rule in AGENTS.md. The tables hold 126 limits.

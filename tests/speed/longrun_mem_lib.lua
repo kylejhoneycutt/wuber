@@ -157,7 +157,7 @@ local function injectMinuteTraffic(w, c, role, minute, proto, idleProbe)
 	elseif role == "mage_eats" then
 		if minute % 5 == 0 then
 			local buyer = CHATTER_NAMES[ci]
-			w:inject(buyer, "Wuber Eats: can I grab 2 stacks of water?", "WHISPER", c)
+			w:inject(buyer, "Rideshard Eats: can I grab 2 stacks of water?", "WHISPER", c)
 		end
 	elseif role == "rider" then
 		if minute % 5 == 0 then
@@ -202,7 +202,7 @@ function M.run(T, role)
 		money = 1000000,
 		screenW = 1920,
 		screenH = 1080,
-		addons = { "Wuber" },
+		addons = { "Rideshard" },
 	})
 
 	-- Fixed bot pool so harness memory does not grow across 6 hours

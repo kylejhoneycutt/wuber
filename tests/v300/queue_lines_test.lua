@@ -14,7 +14,7 @@ local function crew()
 	for i, n in ipairs(names) do
 		local list = {}
 		for j, m in ipairs(names) do if m ~= n then list[#list + 1] = { name = m, role = class[j] == "MAGE" and "helper" or "lock", app = true } end end
-		cs[i] = w:addClient(n, { spot = SPOT, class = class[i], shards = 10, saved = { Wuber = { chars = { [key(n)] = { crew = list, captain = n == ANA and "" or ANA, wizard = true } } } } })
+		cs[i] = w:addClient(n, { spot = SPOT, class = class[i], shards = 10, saved = { Rideshard = { chars = { [key(n)] = { crew = list, captain = n == ANA and "" or ANA, wizard = true } } } } })
 	end
 	w:addBot(DAN, { spot = "Orgrimmar" })
 	w:group({ ANA, BEA, CAL, DAN })

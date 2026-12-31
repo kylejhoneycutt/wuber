@@ -70,7 +70,7 @@ test("v3 crew setup data: short words under each name; Add only for who is not t
 	end
 	local d = wiz(a)
 	eq(rows(d), "Hal Birch: Joined; Ida Fern: Joined; Ben Oak: Summons and clicks; Cal Brown: Clicks the portal; Dan Pike: Rider? [Add];"
-		.. " Eve Moss: No Wuber?; Fay Reed: Said no [Add]; Gus Pike: Waiting")
+		.. " Eve Moss: No Rideshard?; Fay Reed: Said no [Add]; Gus Pike: Waiting")
 	eq(T.list(d.main.arg, ","), "ben oak,cal brown,eve moss,gus pike", "and Start takes exactly those without a button")
 	eq(d.people[5].offer.act, "take") eq(d.people[5].offer.arg.key, "dan pike") eq(d.people[7].offer.act, "take")
 	T.clean(w)
@@ -125,7 +125,7 @@ test("v3 wizard data: who summons, alone: she is the main caster, nothing to ord
 	T.clean(w)
 end)
 
-test("v3 wizard data: who summons, with a crew: the order in words, the arrows, no Wuber, not heard, not ticked", function()
+test("v3 wizard data: who summons, with a crew: the order in words, the arrows, no Rideshard, not heard, not ticked", function()
 	local w, a, W, DR = C.driver({ shards = 2 })
 	DR.SetOpt("chooseCaster", true)
 	C.stubCrew(a, { { name = "Bea Jones", role = "lock", shards = 1 }, { name = "Cal Brown", role = "lock", app = false, shards = 4 },
@@ -137,7 +137,7 @@ test("v3 wizard data: who summons, with a crew: the order in words, the arrows, 
 	local want = {
 		{ "Bea Jones", "summons first" .. DOT .. "1 shard", 1, false, true },
 		{ "You (Anita Lift)", "summons second" .. DOT .. "2 shards", 2, true, true },
-		{ "Cal Brown", "summons third" .. DOT .. "no Wuber", 3, true, true },
+		{ "Cal Brown", "summons third" .. DOT .. "no Rideshard", 3, true, true },
 		{ "Dan Pike", "summons 4th" .. DOT .. "not heard lately", 4, true, false },
 		{ "Amy Lark", "not heard lately", nil, false, false },
 		{ "Zoe Hart", "Tick to summon", nil, false, false },
@@ -150,7 +150,7 @@ test("v3 wizard data: who summons, with a crew: the order in words, the arrows, 
 	end
 	eq(d.summoners[2].up.label, "Earlier") eq(d.summoners[2].up.arg.by, -1) eq(d.summoners[2].up.arg.past, "bea jones")
 	eq(d.summoners[2].down.label, "Later") eq(d.summoners[2].down.arg.past, "cal brown")
-	ok(d.summoners[3].tip:find("^Your Wuber can't hear theirs: when it's their turn, your big button asks them")) ok(d.summoners[1].tip:find("^A Warlock with Wuber"))
+	ok(d.summoners[3].tip:find("^Your Rideshard can't hear theirs: when it's their turn, your big button asks them")) ok(d.summoners[1].tip:find("^A Warlock with Rideshard"))
 	eq(d.anyone.label, "Whoever clicks first") eq(d.anyone.on, false) eq(d.anyone.arg.on, true)
 	W.Char().caster = "-"
 	eq(wiz(a).anyone.on, true) eq(wiz(a).anyone.arg.on, false)

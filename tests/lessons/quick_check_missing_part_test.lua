@@ -31,7 +31,7 @@ local seq = 0
 local function sh(cmd)
 	seq = seq + 1
 	local base = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
-	local path = base .. "/wuber-qc-missing-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = base .. "/rideshard-qc-missing-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -57,7 +57,7 @@ local function put(path, text)
 end
 
 local function makeRepo(tag)
-	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/wuber-qc-repo-" .. tag .. "-" .. os.time()
+	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/rideshard-qc-repo-" .. tag .. "-" .. os.time()
 	sh('rm -rf "' .. d .. '" && mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/r56"')
 	sh('cp "' .. root() .. '/tools/quick-check.sh" "' .. d .. '/tools/quick-check.sh"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { tools = true }\n")

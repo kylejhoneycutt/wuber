@@ -60,10 +60,10 @@ class UploadHosts(unittest.TestCase):
 
     def make_zip(self, toc=TOC, extra=(), licence=True):
         with zipfile.ZipFile(self.zip, "w") as z:
-            z.writestr("Wuber/Wuber.toc", toc)
-            z.writestr("Wuber/Core/Base.lua", "-- code\n")
+            z.writestr("Rideshard/Rideshard.toc", toc)
+            z.writestr("Rideshard/Core/Base.lua", "-- code\n")
             if licence:
-                z.writestr("Wuber/LICENSE", "GPL\n")
+                z.writestr("Rideshard/LICENSE", "GPL\n")
             for name in extra:
                 z.writestr(name, "x")
 
@@ -75,7 +75,7 @@ class UploadHosts(unittest.TestCase):
 
     # the zip checks: nothing is sent when one fails
     def test_zip_with_lab_or_tests_is_refused(self):
-        for bad in ("lab/WuberLab/WuberLab.toc", "Wuber/tests/x_test.lua", "Wuber/tools/x.py", "site/index.html"):
+        for bad in ("lab/WuberLab/WuberLab.toc", "Rideshard/tests/x_test.lua", "Rideshard/tools/x.py", "site/index.html"):
             self.make_zip(extra=[bad])
             code, out = self.run_main(env={"CF_API_KEY": "t"})
             self.assertEqual(code, 1, bad)

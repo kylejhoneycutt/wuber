@@ -237,7 +237,7 @@ local function light(row)
 	return most
 end
 for _, view in ipairs({ "list", "where" }) do
-	test("v3 explore row: Wuber opens on Home: no solid light over the row's words, a soft one under the mouse (" .. view .. ")", function()
+	test("v3 explore row: Rideshard opens on Home: no solid light over the row's words, a soft one under the mouse (" .. view .. ")", function()
 		local w, r, W = rider({ spots = M.day() })
 		W.UI.Toggle(false)
 		w:advance(1)
@@ -272,7 +272,7 @@ end
 
 -- (the same light was as good as solid: white under white words at night, dark under dark words in Daylight)
 for _, theme in ipairs({ "classic", "daylight" }) do
-	test("v3 explore row: Wuber opens on Home in " .. theme .. ": the row's words read at 4.5 to 1, over night and over snow", function()
+	test("v3 explore row: Rideshard opens on Home in " .. theme .. ": the row's words read at 4.5 to 1, over night and over snow", function()
 		local w, r, W = rider({ spots = M.day(), shut = true })
 		local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 		local Wear = dofile(T.dir .. "/gallery/wear.lua")

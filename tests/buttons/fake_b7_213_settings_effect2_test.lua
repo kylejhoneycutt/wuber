@@ -46,7 +46,7 @@ local function reloadKeep(w, c, locale)
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(c.allAddons or c.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Rideshard" and "RideshardDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = v
@@ -59,7 +59,7 @@ local function reloadKeep(w, c, locale)
 	return n
 end
 
-test("fake b7 213 settings effect: Show Wuber in English, clicked on a German client, shows English after a /reload and German after the next", function()
+test("fake b7 213 settings effect: Show Rideshard in English, clicked on a German client, shows English after a /reload and German after the next", function()
 	local w = T.newWorld()
 	local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", allowMissing = not T.HAVE_UI, prepare = prepareLocale("deDE") })
 	T.settle(w)
@@ -71,7 +71,7 @@ test("fake b7 213 settings effect: Show Wuber in English, clicked on a German cl
 	eq(sw.on, true, "the switch is on")
 	eq(c.W.Locale.Code(), "deDE", "the words change at the /reload, not half-way")
 	c = reloadKeep(w, c, "deDE")
-	eq(c.W.Locale.Code(), "enUS", "after the /reload Wuber shows English")
+	eq(c.W.Locale.Code(), "enUS", "after the /reload Rideshard shows English")
 	eq(c.W.Locale.Active(), false, "and is no translated client now")
 	st = openSection(c, w, "window", false)
 	sw = st.controls.showEnglish
@@ -79,7 +79,7 @@ test("fake b7 213 settings effect: Show Wuber in English, clicked on a German cl
 	click(c, w, sw, "showEnglish off")
 	eq(sw.on, false, "the switch is off")
 	c = reloadKeep(w, c, "deDE")
-	eq(c.W.Locale.Code(), "deDE", "after the next /reload Wuber shows German again")
+	eq(c.W.Locale.Code(), "deDE", "after the next /reload Rideshard shows German again")
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))
 	T.clean(w)
 end)
@@ -88,7 +88,7 @@ end)
 -- starter
 ---------------------------------------------------------------------------
 
-test("fake b7 213 settings effect: List me in Wuber's starter list off makes other Wubers hear the driver as unlisted; on lists him again", function()
+test("fake b7 213 settings effect: List me in Rideshard's starter list off makes other Rideshards hear the driver as unlisted; on lists him again", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)

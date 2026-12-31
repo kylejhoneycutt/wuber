@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "help.signal_bars_open_it--phone-home--ride-summoning--size-1920x1080_1",
 	promise = "help.signal_bars_open_it",
 	seed = 1910387451,
-	seen = "You tap the signal bars at the top of the phone (Few drivers? Tap to see how Wuber finds them) and the help page does not open.",
+	seen = "You tap the signal bars at the top of the phone (Few drivers? Tap to see how Rideshard finds them) and the help page does not open.",
 	situation = { phone = "home", ride = "summoning", size = "1920x1080@1" },
-	text = "Tapping the signal bars at the top of the phone opens How Wuber finds drivers (its tooltip says: Few drivers? Tap to see how Wuber finds them).",
+	text = "Tapping the signal bars at the top of the phone opens How Rideshard finds drivers (its tooltip says: Few drivers? Tap to see how Rideshard finds them).",
 }))

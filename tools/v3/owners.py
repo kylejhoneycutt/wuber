@@ -190,17 +190,17 @@ class Reach:
     test uses them. Nor does it count as another part that a test names one of the shared parts there (the window, the kit)."""
 
     def __init__(self, rules, files):
-        """files = {path under Wuber/: text}"""
+        """files = {path under Rideshard/: text}"""
         self.names, twice = {}, set()
         for path, text in files.items():
-            if not path.endswith(".lua") or path.startswith("Wuber/Locales/"):
+            if not path.endswith(".lua") or path.startswith("Rideshard/Locales/"):
                 continue
             part = rules.owner(path) or "joiner"
             head = re.match(r"(?:--[^\n]*\n)*", text.replace("\r", "")).group(0)
             m = re.search(r"-- Module:\s*([\w.]+)", head)
             api = re.search(r"-- API:(.*?)(?=\n-- [A-Z]\w+:|\Z)", head, re.S)
             found = [m.group(1)] if m else []
-            found += [path[len("Wuber/"):]] + re.findall(r"\b(?:UI|D|DR|Net|FX|Eats|T|Drive|Map)\.[A-Za-z]\w*", api.group(1) if api else "")
+            found += [path[len("Rideshard/"):]] + re.findall(r"\b(?:UI|D|DR|Net|FX|Eats|T|Drive|Map)\.[A-Za-z]\w*", api.group(1) if api else "")
             for name in found:
                 if self.names.get(name, part) != part:
                     twice.add(name)
@@ -211,7 +211,7 @@ class Reach:
     def of(self, text):
         """the parts a test looks at, the shared ones among them"""
         said = set(re.findall(r'"([\w.]+)"', text)) | set(re.findall(r"(?=\b(\w+\.\w+))", text))
-        said |= {re.sub(r"^.*?Wuber/", "", f).lstrip("/") for f in re.findall(r"[\w/]+\.lua", text)}
+        said |= {re.sub(r"^.*?Rideshard/", "", f).lstrip("/") for f in re.findall(r"[\w/]+\.lua", text)}
         return {self.names[s] for s in said if s in self.names}
 
 
@@ -624,7 +624,7 @@ def self_check(repo):
             wrong.append("part %s has no 'does' line" % p.name)
         for g in p.owns:
             # (a whole folder may still be empty: another branch brings it)
-            if not g.endswith("/**") and not any(pattern(g).match(f) for f in files) and g.startswith("Wuber/"):
+            if not g.endswith("/**") and not any(pattern(g).match(f) for f in files) and g.startswith("Rideshard/"):
                 wrong.append("part %s owns %s, and there is no such file" % (p.name, g))
         if p.turn and p.turn != "nobody" and rules.part_of(p.turn) != p.name:
             wrong.append("the turn of part %s is given to %s, a branch of another part" % (p.name, p.turn))
@@ -639,7 +639,7 @@ def self_check(repo):
         if not any(pattern(g).match(f) for f in files):
             wrong.append("%s is in %s, and there is no such file" % (g, RULES))
     for f in files:
-        if f.startswith("Wuber/") and rules.owner(f) in (None, "joiner"):
+        if f.startswith("Rideshard/") and rules.owner(f) in (None, "joiner"):
             wrong.append("%s: no part owns this addon file" % f)
         if f.startswith(OWN_TESTS) and rules.owner(f) is None:
             wrong.append("%s: there is no part of that name" % f)

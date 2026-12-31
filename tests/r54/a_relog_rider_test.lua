@@ -40,7 +40,7 @@ local function sorryTo(w, name)
 end
 
 local function buttonTitle(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	return b and b.title and b.title:GetText() or ""
 end
 

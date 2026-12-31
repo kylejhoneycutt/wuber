@@ -19,7 +19,7 @@ local function world(o)
 		for _, m in ipairs(s[2] or {}) do ch.crew[#ch.crew + 1] = { name = m, role = "lock", app = true } end
 		for k, v in pairs(s[4] or {}) do ch[k] = v end
 		cs[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-			saved = { Wuber = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
+			saved = { Rideshard = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
 	end
 	for _, n in ipairs({ A, B, C }) do
 		if o.saved[n] then
@@ -58,7 +58,7 @@ end
 local function unasked(cs, sent, when)
 	eq(sent.TO, nil, when .. ": questions")
 	for n, c in pairs(cs) do
-		local f = rawget(c.env, "WuberCrewOffer")
+		local f = rawget(c.env, "RideshardCrewOffer")
 		ok(not (f and f:IsVisible()), when .. ": no card at " .. n)
 	end
 end
@@ -75,7 +75,7 @@ local function rides(w, cs, cap, who)
 		for _, n in ipairs(who) do eq(title(n), want, n .. "'s button") end
 		for _ = 1, 8 do
 			if w.rituals and w.rituals[by] then break end
-			local b = cs[by].env.WuberDriveButton
+			local b = cs[by].env.RideshardDriveButton
 			if b and H.visible(b) then cs[by]:clickOn(b) end
 			w:advance(0.8)
 		end
@@ -180,7 +180,7 @@ end)
 local function friends(knows)
 	return { [A] = { nil, { B }, knows.ana and { [key(C)] = "mine" } }, [B] = { A, { A }, { [key(C)] = "mine" } }, [C] = { B, { B }, knows.cal and { [key(A)] = "seen" } } }
 end
-local function asked(c) local f = rawget(c.env, "WuberCrewOffer") return f ~= nil and f:IsVisible() and next(c.W.Drive.pendingOffers) ~= nil end
+local function asked(c) local f = rawget(c.env, "RideshardCrewOffer") return f ~= nil and f:IsVisible() and next(c.W.Drive.pendingOffers) ~= nil end
 
 for _, o in ipairs({
 	{ "and never was in Ana's", {} },
@@ -345,7 +345,7 @@ local function comesLater(do_)
 	eq(captain(cs[A]), OLD, "Ana waits for him: she did not leave")
 	do_(w, cs)
 	cs[OLD] = w:addClient(OLD, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-		saved = { Wuber = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
+		saved = { Rideshard = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
 	w:advance(1) w:join(w:player(A), w:player(OLD)) w:advance(25)
 	return w, cs, sent
 end
@@ -434,7 +434,7 @@ test("crew rings: both asked and both said yes, and the other window is older: o
 	for i, with in ipairs({ {}, { PAT, PAM }, { PAT, PAM } }) do
 		local w, cs, sent = world({ saved = { [A] = {} }, late = A })
 		w:addBot(B, { spot = "Undercity", class = "WARLOCK" })
-		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
+		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Rideshard = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
 		w:advance(1) w:group({ B, A, unpack(with) }) w:advance(5)
 		local DR = cs[A].W.Drive
 		DR.OnTeamAddon("WUBERT", "HI~1~2.9.14~20~1~0~0~L~WARLOCK~Undercity~1458~~~1", "PARTY", B)

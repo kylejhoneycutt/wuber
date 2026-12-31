@@ -8,15 +8,15 @@ local function closed(o)
 	local s = X.console(o)
 	s.d.W.UI.Toggle(true)
 	s.w:advance(2)
-	ok(s.d.env.WuberFrame:IsShown(), "control: the window is there")
+	ok(s.d.env.RideshardFrame:IsShown(), "control: the window is there")
 	local open = s.d.W.Drive.IsOpen()
 	s.d:clickOn(s.d.W.UI.state.close)
 	s.w:advance(1)
-	eq(s.d.env.WuberFrame:IsShown(), false, "one click closes the window")
+	eq(s.d.env.RideshardFrame:IsShown(), false, "one click closes the window")
 	eq(s.d.W.Drive.IsOpen(), open, "and changes nothing else")
 	return s
 end
-local function big(s) local b = s.d.env.WuberDriveButton return b ~= nil and H.visible(b) end
+local function big(s) local b = s.d.env.RideshardDriveButton return b ~= nil and H.visible(b) end
 
 test("the X: one click closes an open driver's window, they stay open, and the big button is there", function()
 	local s = closed({ open = true })

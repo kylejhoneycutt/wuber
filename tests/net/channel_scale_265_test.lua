@@ -296,7 +296,7 @@ end)
 
 -- (failing first, the second PC's review of #832: a D over the Wuber community took the walk channel heard before it, a
 -- channel row life and a change counted on LIVE)
-test("channel scale 265: v4 a D heard over the Wuber community is no walk channel's: no channel life from it", function()
+test("channel scale 265: v4 a D heard over the Rideshard community is no walk channel's: no channel life from it", function()
 	local w = newWorld(3, true)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)

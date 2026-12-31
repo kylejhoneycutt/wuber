@@ -97,7 +97,7 @@ os.exit(Hunt.repro({
 		},
 		{
 			args = {
-				key = "We'll tell you when a driver to Undercity comes online|Wuber|Toasts.lua:314 Button",
+				key = "We'll tell you when a driver to Undercity comes online|Rideshard|Toasts.lua:314 Button",
 				ord = 1,
 			},
 			id = "click",
@@ -118,7 +118,7 @@ os.exit(Hunt.repro({
 		{ args = { how = "slash" }, id = "phone" },
 		{
 			args = {
-				key = "We'll tell you when a driver to Ratchet comes online|Wuber|Toasts.lua:314 Button",
+				key = "We'll tell you when a driver to Ratchet comes online|Rideshard|Toasts.lua:314 Button",
 				ord = 1,
 			},
 			id = "click",
@@ -137,7 +137,7 @@ os.exit(Hunt.repro({
 			args = { key = "Show a tip|Show a tip|Panel.lua:833(Widgets.lua) Button", ord = 1 },
 			id = "click",
 		},
-		{ args = { key = "|Close Wuber|Phone.lua:432 Button", ord = 1 }, id = "click" },
+		{ args = { key = "|Close Rideshard|Phone.lua:432 Button", ord = 1 }, id = "click" },
 		{ args = {}, id = "peer_request" },
 		{ args = { n = 12 }, id = "slash" },
 		{ args = {}, id = "new_day" },
@@ -164,5 +164,5 @@ os.exit(Hunt.repro({
 		{ args = { key = "Test|Test the alert|Rows.lua:221(Widgets.lua) Button", ord = 1 }, id = "click" },
 		{ args = { tab = "Drive" }, id = "tab" },
 	},
-	text = "Every control Wuber shows has a tooltip.",
+	text = "Every control Rideshard shows has a tooltip.",
 }))

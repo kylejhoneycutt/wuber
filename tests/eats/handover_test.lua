@@ -1,4 +1,4 @@
--- Wuber Eats E4, the hand-over by hand and the delivery proof (Wuber/Eats/Handover.lua, Wuber/UI/Eats/Handover.lua), two
+-- Wuber Eats E4, the hand-over by hand and the delivery proof (Rideshard/Eats/Handover.lua, Rideshard/UI/Eats/Handover.lua), two
 -- windows with the trade events in the "real" order: the by-hand lines on both sides (the Mage: "Right-click %s's
 -- portrait, then Trade."; the buyer: "Type %s" with the fee; Wuber never touches the money box), the ticks for the rows
 -- the trade window can read, the delivery proof (the trade with the order's other party completed by the game's own

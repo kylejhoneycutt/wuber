@@ -4,7 +4,7 @@
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, S = T.test, T.eq, T.ok, T.S
-local NAME = "LeaPlusCustomIcon_WuberMinimapButton"
+local NAME = "LeaPlusCustomIcon_RideshardMinimapButton"
 
 -- a LibDBIcon with the three things Wuber asks of it; old: one from before it told others about new buttons
 local function library(env, old)
@@ -32,7 +32,7 @@ end
 -- a client whose game has the library before Wuber's first file is read
 local function with(w, name, fn)
 	local made = false
-	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" }, rewrite = function(_, _, text)
+	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Rideshard" }, rewrite = function(_, _, text)
 		if not made then
 			made = true
 			fn(w.clients[#w.clients].env)
@@ -44,7 +44,7 @@ local function with(w, name, fn)
 	return r
 end
 local function tip(c)
-	local card, out = c.env.WuberTip, {}
+	local card, out = c.env.RideshardTip, {}
 	if card and card:IsShown() then
 		out[1] = card.title:GetText()
 		for _, fs in ipairs(card.lines or {}) do if fs:IsShown() then out[#out + 1] = fs:GetText() end end
@@ -56,8 +56,8 @@ local function hover(b, on)
 	if f then f(b) end
 end
 
-for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, with an older library", early = true } }) do
-	test("minimap stand-in: another addon's button in place of Wuber's shows Wuber's own tip, with the count of open drivers: " .. o[1], function()
+for _, o in ipairs({ { "made 6 s after login" }, { "there before Rideshard looked, with an older library", early = true } }) do
+	test("minimap stand-in: another addon's button in place of Rideshard's shows Rideshard's own tip, with the count of open drivers: " .. o[1], function()
 		local w = T.newWorld()
 		local lib, b
 		local r = with(w, T.TESTCHAR, function(env)
@@ -75,15 +75,15 @@ for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, w
 		r.env.GameTooltip:HookScript("OnHide", function() gone = gone + 1 end)
 		hover(b, true)
 		local own = tip(r)
-		ok(own:find("Wuber", 1, true) == 1 and own:find("1 driver open now", 1, true), "Wuber's own tip: " .. own)
+		ok(own:find("Rideshard", 1, true) == 1 and own:find("1 driver open now", 1, true), "Rideshard's own tip: " .. own)
 		eq(gone, 1, "the other one is gone")
 		hover(b, false)
 		w:advance(1)
 		eq(tip(r), "", "and it goes with the mouse")
 		-- the same words as on Wuber's own button
-		hover(r.env.WuberMinimapButton, true)
-		eq(tip(r), own, "as on Wuber's button")
-		hover(r.env.WuberMinimapButton, false)
+		hover(r.env.RideshardMinimapButton, true)
+		eq(tip(r), own, "as on Rideshard's button")
+		hover(r.env.RideshardMinimapButton, false)
 		T.clean(w)
 	end)
 end
@@ -98,7 +98,7 @@ test("minimap stand-in: without that addon nothing is asked and nothing changes;
 	local b = lib.make("LeaPlusCustomIcon_Other")
 	w:advance(20)
 	hover(b, true)
-	eq(tip(c), "", "not Wuber's button")
+	eq(tip(c), "", "not Rideshard's button")
 	eq(c.env.GameTooltip:IsShown(), true, "its own tip stays")
 	eq(c.W.Mod("UI.Minimap").standIn, nil, "nothing taken")
 	T.clean(w)

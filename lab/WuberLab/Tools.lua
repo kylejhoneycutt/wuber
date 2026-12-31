@@ -81,7 +81,7 @@ end
 function L.FakesOn()
 	local W = W_()
 	if not W then
-		L.Log("tool", "fake drivers: Wuber isn't loaded")
+		L.Log("tool", "fake drivers: Rideshard isn't loaded")
 		return false
 	end
 	L.fakesOn = true
@@ -245,7 +245,7 @@ end
 -- A fake asked for from Wuber's own Request button: no macro was armed (so no whisper), so the
 -- request goes out locally here, right after the button's own PostClick.
 local function hookRequestButton()
-	local b = rawget(_G, "WuberRequestButton")
+	local b = rawget(_G, "RideshardRequestButton")
 	if type(b) ~= "table" or b.wuberLabHooked or L.InCombat() or type(b.HookScript) ~= "function" then return end
 	b.wuberLabHooked = true
 	pcall(b.HookScript, b, "PostClick", function(_, _, down)
@@ -407,7 +407,7 @@ end
 -- clears them, so "First Ride" can be tested. Refused while a backup exists or a ride runs.
 function L.FreshRiderNow()
 	local W = W_()
-	if not W or type(W.db) ~= "table" then return false, "Wuber isn't loaded" end
+	if not W or type(W.db) ~= "table" then return false, "Rideshard isn't loaded" end
 	if not L.db then return false, "not ready" end
 	if type(L.db.riderBackup) == "table" then return false, "a backup is already kept: Restore rider first" end
 	if type(W.RideActive) == "function" and call(W.RideActive) then return false, "a ride is under way" end
@@ -425,7 +425,7 @@ end
 
 function L.RestoreRiderNow()
 	local W = W_()
-	if not W or type(W.db) ~= "table" then return false, "Wuber isn't loaded" end
+	if not W or type(W.db) ~= "table" then return false, "Rideshard isn't loaded" end
 	local b = L.db and L.db.riderBackup
 	if type(b) ~= "table" or type(b.data) ~= "table" then return false, "no backup kept" end
 	local tested = type(W.db.rides) == "table" and #W.db.rides or 0
@@ -458,14 +458,14 @@ end
 L.Say = say
 
 function L.FreshRider()
-	confirm("Wuber Lab: back up and clear this rider's trips, milestones and level?", function()
+	confirm("Rideshard Lab: back up and clear this rider's trips, milestones and level?", function()
 		local ok, why = L.FreshRiderNow()
 		say(ok and "Fresh rider ready. Restore rider puts the history back." or ("Fresh rider: " .. tostring(why)))
 	end)
 end
 
 function L.RestoreRider()
-	confirm("Wuber Lab: put the backed-up trips and milestones back? Test trips since then are dropped.", function()
+	confirm("Rideshard Lab: put the backed-up trips and milestones back? Test trips since then are dropped.", function()
 		local ok, why = L.RestoreRiderNow()
 		say(ok and "Rider history restored." or ("Restore rider: " .. tostring(why)))
 	end)

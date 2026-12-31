@@ -16,7 +16,7 @@ local function scene(gap)
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", l, b)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Rideshard"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -96,7 +96,7 @@ local function withButton(dimAlpha)
 	btn:SetPoint("BOTTOMLEFT", win, "BOTTOMLEFT", 20, 120)
 	btn:SetSize(120, 30)
 	btn:EnableMouse(true)
-	S[btn].lcTag = "Wuber"
+	S[btn].lcTag = "Rideshard"
 	local sheetFrame
 	for _, f in ipairs(c.widgets) do if S[f] and rawget(f, "dim") then sheetFrame = f end end
 	sheetFrame.card:EnableMouse(true)

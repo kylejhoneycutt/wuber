@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 2139827368,
 	seen = "You asked for a summon, then joined another group, and the ride screen never tells you to leave it so the driver can invite you.",
 	situation = { ride = "requested" },
-	text = "While your ride waits for the driver's invite and you are in another group, Wuber tells you to leave that group.",
+	text = "While your ride waits for the driver's invite and you are in another group, Rideshard tells you to leave that group.",
 }))

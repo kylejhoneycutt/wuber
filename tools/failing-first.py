@@ -185,14 +185,16 @@ def make_scratch(target, repo, base, scratch, base_tools=False):
         rel = os.path.relpath(d, target).replace("\\", "/")
         skip = {".git", "node_modules"}
         if rel == ".":
-            skip |= {"Wuber", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
+            skip |= {"Rideshard", "Wuber", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
         if rel == "tests":
             skip |= {"out"}
         return [n for n in names if n in skip]
     shutil.copytree(target, scratch, ignore=ign)
-    r = subprocess.run(["git", "-C", repo, "archive", base, "Wuber"], capture_output=True)
+    old = subprocess.run(["git", "-C", repo, "cat-file", "-e", base + ":Rideshard"], capture_output=True).returncode != 0
+    folder = "Wuber" if old else "Rideshard"  # the addon was called Wuber up to 4.2.0
+    r = subprocess.run(["git", "-C", repo, "archive", base, folder], capture_output=True)
     if r.returncode != 0:
-        raise RuntimeError("git archive %s Wuber failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
+        raise RuntimeError("git archive %s %s failed: %s" % (base, folder, r.stderr.decode(errors="replace")[:300]))
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
         tf.extractall(scratch)
     if base_tools:  # tools/ and tests/lib/ from the base; tests/run.lua and the test files stay the target's

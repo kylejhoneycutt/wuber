@@ -25,7 +25,7 @@ local function run(hidden, castSecs)
 	w:group({ ANITA, "Dan Moss", "Bo Helper", "Bi Helper" })
 	w:advance(1)
 	local DR = lock.W.Drive
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	lock:click(b)
 	w:advance(castSecs + 3)            -- the channel has run 3 s

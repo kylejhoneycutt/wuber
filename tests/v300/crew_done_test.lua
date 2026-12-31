@@ -27,7 +27,7 @@ local function world(o)
 		elseif o.link == "half" and me == ANA then add(BEA, "lock", true) end
 		add(BOB, "helper", false)
 		add(CAM, "helper", false)
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = o.link == "crew" and me == BEA and ANA or "", wizard = true,
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = o.link == "crew" and me == BEA and ANA or "", wizard = true,
 			caster = o.link == "crew" and me == ANA and "-" or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA) })
@@ -69,7 +69,7 @@ local function says(c, title, sub, why)
 	ok(not offers(c), tostring(why) .. ": no second summon on the button")
 end
 local function castOn(w, c, name) c:setTarget(w:player(name)) w:cast(c, w.ritualName) end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.RideshardDriveButton) end
 local function clickers(w) w:clickPortal(BOB) w:clickPortal(CAM) end
 local function summonsOf(w, name) local n = 0 for _, s in ipairs(w.summons) do if s.to == name then n = n + 1 end end return n end
 -- Seconds until the rider is offered again (looked at every half second), or nil within `most`.
@@ -522,9 +522,9 @@ test("crew done: raid summons: a raider another Warlock is casting on is not cas
 	local DRU, WES, RA = "Dru Oak", "Wes Other", "Ra Raider"
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Rideshard = { chars = { [key(DRU)] = {
 		crew = { { name = BEA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(BEA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot(CAM, { spot = SPOT })

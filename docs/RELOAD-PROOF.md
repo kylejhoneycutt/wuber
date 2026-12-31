@@ -97,6 +97,6 @@ After a release with a new or removed code file (`docs/RELEASING.md`): `python t
 released file list has no pack. `--report` lists what this tree adds to each packed release, pictures too.
 The hosted checks say so on every pull request and fail on a release branch.
 
-A new picture: name it in `NEWEST_PICTURE` (`Wuber/UI/Commands.lua`), one name for all pictures of the release. A new code file has to be named in `W.MissingParts` (`Wuber/UI/Commands.lua`), and no old file may need it or ask for it: what old
+A new picture: name it in `NEWEST_PICTURE` (`Rideshard/UI/Commands.lua`), one name for all pictures of the release. A new code file has to be named in `W.MissingParts` (`Rideshard/UI/Commands.lua`), and no old file may need it or ask for it: what old
 files use stays in old files. The `message`, `needs` and `clicks` tests turn red otherwise. No code file is ever new to the .toc without a restart being asked of the player, so a
 change that many players should get by `/reload` stays inside the old files.

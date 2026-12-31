@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "A layout problem (overlap): Home.lua:642(Tokens.lua) label \"Why can't I see anyone?\".",
 	situation = { day = "month_end_soon", net = "none", saved = "acct3_rider" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

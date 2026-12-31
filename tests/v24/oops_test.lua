@@ -22,7 +22,7 @@ local function countMap(tbl)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.RideshardDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	c.W.Drive.Button.Refresh() -- (its words first: a click does only what they say)
 	return c:click(b)
@@ -79,7 +79,7 @@ test("v24 oops: CanOops is true for auto-invited rows and false for manual adds,
 	w:botWhisper(GIL, a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
 	local gil = DR.customers[key(GIL)]
-	eq(DR.CanOops(gil), false, "CanOops false for Wuber app request line")
+	eq(DR.CanOops(gil), false, "CanOops false for Rideshard app request line")
 
 	-- paid and done auto rows -> CanOops is false
 	local paidRow = { key = "x y", name = "X Y", state = "paid", auto = "whisper", autoMsg = "summon pls" }
@@ -231,7 +231,7 @@ test("v24 oops: learning turns the same player and the same words into leads, le
 	eq(v4, "invite", "unlearned player and words -> invite")
 
 	local vApp = DR.Careful("WTB summon to Orgrimmar for 50s", "whisper", DAN)
-	eq(vApp, "invite", "Wuber app request line is never affected")
+	eq(vApp, "invite", "Rideshard app request line is never affected")
 
 	-- end to end: Dan whispers again -> lead, not invited
 	w:botWhisper(DAN, a, "summ pls")
@@ -266,7 +266,7 @@ test("v24 oops: learning turns the same player and the same words into leads, le
 	eq(DR.Oops({ key = key(GIL), name = GIL, state = "queued", auto = "whisper", autoMsg = "inv pls" }), true, "learn Gil")
 	w:botWhisper(GIL, a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
-	eq(invitesTo(w, GIL), 1, "Wuber app whisper line still invites a learned player")
+	eq(invitesTo(w, GIL), 1, "Rideshard app whisper line still invites a learned player")
 	T.clean(w)
 end)
 

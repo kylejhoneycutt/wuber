@@ -6,7 +6,7 @@ test("r34 n3: Test the alert on the alert character itself shows the banner and 
 	local w = T.newWorld()
 	local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
-	c:slash("/wuber drive bell Wuber Rocks")
+	c:slash("/rideshard drive bell Wuber Rocks")
 	w:advance(3)
 	local U = c.W.UI
 	local toasts = {}
@@ -21,7 +21,7 @@ test("r34 n3: Test the alert on the alert character itself shows the banner and 
 	fn(b, "LeftButton")
 	w:advance(1)
 	U.Toast = old
-	local b2 = c.env.WuberBell
+	local b2 = c.env.RideshardBell
 	ok(b2 and b2:IsShown(), "control: the banner shows on this window")
 	for _, t in ipairs(toasts) do ok(t ~= "Test sent", "no 'Test sent' note on the alert character itself") end
 	T.clean(w)

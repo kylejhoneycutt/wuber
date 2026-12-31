@@ -15,12 +15,12 @@ H.ADDONS.WuberLab = LAB_DIR
 local function autoRun(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local L, W = c.ns.WuberLab, c.W
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber", "WuberLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Rideshard", "WuberLab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	-- the fake game has no GetCurrentKeyBoardFocus: the visible EditBox that has the keyboard, else nil
@@ -51,7 +51,7 @@ local function rows(last)
 	return out
 end
 
-test("lab keys: KEYS-SETTINGS passes on the current Wuber, from Ride and from Drive", function()
+test("lab keys: KEYS-SETTINGS passes on the current Rideshard, from Ride and from Drive", function()
 	local last, c, w = autoRun()
 	local r = rows(last)
 	eq(#r, 2, "one result per origin: " .. table.concat(r, " | "))
@@ -64,7 +64,7 @@ end)
 test("lab keys: KEYS-SETTINGS says look when a press outside the box no longer lets go", function()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Settings/Find.lua", 1, true) then return text end
+		if addon ~= "Rideshard" or not f:gsub("\\", "/"):find("UI/Settings/Find.lua", 1, true) then return text end
 		local find = "if event == \"PLAYER_REGEN_DISABLED\" or eb:HasFocus() and not pressedInside() then release() end"
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in Find.lua") end

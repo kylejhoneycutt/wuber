@@ -29,16 +29,16 @@ Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) th
 - **Only `[Wuber]` drivers appear as drivers** in the rider's list. A line tagged `[Wuber]` is another driver's advert, never a buyer. Sellers heard in public chat may be shown only in the separate "Heard in chat" block (off unless the player turns it on), never as drivers: never in `W.drivers`, on a map, in a count or in a ride record.
 - **Founder status is locked** to EU-PvE and `W.CREATOR` (`Core/Base.lua`: `W.FOUNDER_RULESET`, `W.IsCreator`). Do not loosen it or add another way to become a founder.
 - **Mages get only Wuber Eats deliveries:** no Mage portals. The Scroll of Liminal Passage (item 213548, spell 434752) is allowed only as (a) driver protection, on by default, and (b) an opt-in Wuber-to-Wuber hop route behind `W.SCROLL_HOP_ON` (off); neither lets a Mage sell portals.
-- **Public names never change** (`W.*`, `UI.*`, `DR.*`, `D.*`, `T.*`, `FX.*`, `W.Map.*`, `WuberAPI.*`): they keep name and behaviour even if you move the code.
+- **Public names never change** (`W.*`, `UI.*`, `DR.*`, `D.*`, `T.*`, `FX.*`, `W.Map.*`, `RideshardAPI.*`): they keep name and behaviour even if you move the code.
 - **New files need a full game restart** (a `/reload` does not find them); say so in the pull request. The other steps for a new file: `CODE-RULES.md`, "Add a new module".
 - **Generated files** (`ARCHITECTURE.md`, the seed and flight blocks) are regenerated only by the maintainer or lead after the last merge, never on a feature branch.
 
 ## Where things are
 | What | Where |
 |---|---|
-| The addon | `Wuber/{Core,Net,Theme,FX,UI,Drive}/` (`Wuber/Wuber.toc` is the load order) |
+| The addon | `Wuber/{Core,Net,Theme,FX,UI,Drive}/` (`Rideshard/Rideshard.toc` is the load order) |
 | Module map (generated) | `ARCHITECTURE.md`; hand-written intro `tools/architecture-intro.md` |
-| Adding a feature (one folder, `Wuber/Features/<Name>/`) | `docs/FEATURES.md` |
+| Adding a feature (one folder, `Rideshard/Features/<Name>/`) | `docs/FEATURES.md` |
 | Tests and fake game | `tests/`, `tests/run.lua`, `tests/harness.lua`; the fake game: `tests/README.md` (when to run what: only "Testing gate" below) |
 | Every limit on what Wuber sends to other players (checked by a test) | `docs/POLITE-SENDING.md` |
 | Every helper script and its options | `tools/README.md` |

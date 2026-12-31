@@ -66,7 +66,7 @@ return function(H)
 		debug.sethook(function()
 			local i = debug.getinfo(2, lines and "Sl" or "S")
 			local src = i and i.source
-			if own[src] == nil and src then own[src] = src:gsub("\\", "/"):find("Wuber/", 1, true) ~= nil end
+			if own[src] == nil and src then own[src] = src:gsub("\\", "/"):find("Rideshard/", 1, true) ~= nil end
 			if own[src] then
 				steps = steps + every
 				if lines then
@@ -87,7 +87,7 @@ return function(H)
 			local fn = s and s.scripts.OnUpdate
 			if fn and H.visible(f) then
 				local src = tostring(debug.getinfo(fn, "S").source):gsub("\\", "/")
-				if src:find("Wuber/", 1, true) and (not path or src:find(path, 1, true)) then n = n + 1 end
+				if src:find("Rideshard/", 1, true) and (not path or src:find(path, 1, true)) then n = n + 1 end
 			end
 		end
 		return n

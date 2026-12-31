@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "universal.no_banned_words--phone-bug--ride-summoning-7aa390",
 	promise = "universal.no_banned_words",
 	seed = 799466566,
-	seen = "On the phone screen Wuber says \"Wuber bug report Wuber 2.3.3-dev Game build: 1.60.1, build 70938, interface 16001 UI scale\" (the old summoning addon (\"ritual\")).",
+	seen = "On the phone screen Rideshard says \"Rideshard bug report Rideshard 2.3.3-dev Game build: 1.60.1, build 70938, interface 16001 UI scale\" (the old summoning addon (\"ritual\")).",
 	situation = { phone = "bug", ride = "summoning" },
-	text = "Wuber never says anything the author forbade: no free claims, no one-click payment, no old addon, no test addon.",
+	text = "Rideshard never says anything the author forbade: no free claims, no one-click payment, no old addon, no test addon.",
 }))

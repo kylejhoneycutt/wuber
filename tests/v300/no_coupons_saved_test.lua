@@ -6,9 +6,9 @@ local test, ok, eq = T.test, T.ok, T.eq
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local DAY = 86400
 
-test("v300 no coupons: the saved books of an older Wuber are gone after a login, the rest stays, and nothing is said", function()
+test("v300 no coupons: the saved books of an older Rideshard are gone after a login, the rest stays, and nothing is said", function()
 	local w = T.newWorld()
-	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { Wuber = {
+	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { Rideshard = {
 		coupons = { list = { ["dan miller"] = { state = "available", name = "Dan Miller" } } },
 		rainchecks = { abcd1234 = { state = "active", driverKey = "bob stone", cover = 10000, expires = 1 } },
 		rcFailed = { ABCDEF = { driverKey = "bob stone" } },

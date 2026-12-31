@@ -7,7 +7,7 @@ local R = H.clickOnly
 
 -- code run as Wuber's own (the fake game knows an addon by its file)
 local function asWuber(c, code)
-	local chunk = assert(loadstring(code, "@" .. H.ADDONS.Wuber .. "/Drive/Probe.lua"))
+	local chunk = assert(loadstring(code, "@" .. H.ADDONS.Rideshard .. "/Drive/Probe.lua"))
 	setfenv(chunk, c.env)
 	return chunk
 end
@@ -49,7 +49,7 @@ test("restricted: the list is the client's own, name for name", function()
 	for n in pairs(R.LIST.own) do ok(known[n], n .. ": a rule of its own, and on the list") end
 end)
 
-test("restricted: every one of them, called by Wuber outside a click, is refused with the event and no error", function()
+test("restricted: every one of them, called by Rideshard outside a click, is refused with the event and no error", function()
 	local w, c, seen = world()
 	local tried, not_there = 0, {}
 	local function try(full, fn)
@@ -71,7 +71,7 @@ test("restricted: every one of them, called by Wuber outside a click, is refused
 		try(full, type(c.env[ns]) == "table" and c.env[ns][fn] or nil)
 	end
 	ok(tried > #R.LIST.globals, "the C_ ones of the fake game's namespaces too: " .. tried)
-	eq(seen[1], "Wuber UNKNOWN()", "the game names the addon, never the function")
+	eq(seen[1], "Rideshard UNKNOWN()", "the game names the addon, never the function")
 	eq(#w.violations, tried, "a broken rule each")
 	w.violations = {}
 end)
@@ -108,16 +108,16 @@ test("restricted: a swallowed refusal still fails its test; the test's own calls
 	T.clean(w)
 end)
 
-test("restricted: each one Wuber names is answered by the fake game, so a call from an event cannot stay unseen", function()
+test("restricted: each one Rideshard names is answered by the fake game, so a call from an event cannot stay unseen", function()
 	local _, c = world()
 	local names, missing, named = {}, {}, {}
 	for _, n in ipairs(R.LIST.globals) do names[#names + 1] = { name = n } end
 	for _, n in ipairs(R.LIST.namespaced) do names[#names + 1] = { name = n:match("%.(.+)$"), full = n } end
 	local full = {}
 	for _, n in ipairs(names) do full[n.name] = n.full or n.name end
-	for _, rel in ipairs(H.tocFiles("Wuber")) do
+	for _, rel in ipairs(H.tocFiles("Rideshard")) do
 		if rel:find("%.lua$") and not rel:find("Locales", 1, true) then
-			local f = assert(io.open(H.ADDONS.Wuber .. "/" .. rel, "rb"))
+			local f = assert(io.open(H.ADDONS.Rideshard .. "/" .. rel, "rb"))
 			local src = f:read("*a")
 			f:close()
 			for _, hit in ipairs(T.CHECK.scanForbidden(src, names)) do
@@ -137,5 +137,5 @@ test("restricted: each one Wuber names is answered by the fake game, so a call f
 	for k in pairs(missing) do out[#out + 1] = k end
 	table.sort(out)
 	eq(table.concat(out, "\n"), "", "add these to the fake game (tests/harness.lua or a file in tests/lib)")
-	eq(named.SetRaidTarget, nil, "SetRaidTarget is not named in Wuber at all")
+	eq(named.SetRaidTarget, nil, "SetRaidTarget is not named in Rideshard at all")
 end)

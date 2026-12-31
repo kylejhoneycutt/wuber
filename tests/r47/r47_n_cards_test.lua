@@ -6,7 +6,7 @@ local function mkcard(r, extra)
 	return row, it.view, host
 end
 
-test("r47 n: AUD-164 the card menu stays on screen after Wuber is closed with Escape", function()
+test("r47 n: AUD-164 the card menu stays on screen after Rideshard is closed with Escape", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:advance(15)
@@ -18,9 +18,9 @@ test("r47 n: AUD-164 the card menu stays on screen after Wuber is closed with Es
 	local fs = r:findText("Block driver")[1]
 	ok(fs and H.visible(fs), "control: the card menu is open")
 	r:pressEscape() w:advance(1)
-	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed Wuber")
+	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed Rideshard")
 	r:fire("PLAYER_STARTED_MOVING")
-	ok(not H.visible(fs), "Wuber is closed but the Favourite / Block driver menu still floats on screen")
+	ok(not H.visible(fs), "Rideshard is closed but the Favourite / Block driver menu still floats on screen")
 	T.clean(w)
 end)
 

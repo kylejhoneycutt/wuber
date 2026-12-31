@@ -110,7 +110,7 @@ end)
 end
 
 do
--- W.ValidBadge (Wuber/Net/Base.lua): validates and normalises badge IDs against W.BADGE_BY_ID, returning "" for anything invalid.
+-- W.ValidBadge (Rideshard/Net/Base.lua): validates and normalises badge IDs against W.BADGE_BY_ID, returning "" for anything invalid.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

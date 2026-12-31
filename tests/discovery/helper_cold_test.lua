@@ -56,7 +56,7 @@ local function coldScene(withHelper)
 	local open = {}
 	for i = 25, 27 do
 		local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
-		d:slash("/wuber drive on")
+		d:slash("/rideshard drive on")
 		open[#open + 1] = d
 	end
 	local entries = {}
@@ -100,7 +100,7 @@ test("helper cold start: a cold start in a joined, silent channel asks the same 
 		for i = 25, 27 do -- (open drivers who are on no channel: it stays silent)
 			local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
 			d.refuseJoins = 99
-			d:slash("/wuber drive on")
+			d:slash("/rideshard drive on")
 		end
 		local entries = {} -- (one age step each, so the order is the Helper's and not a draw)
 		for i = 25, 27 do entries[#entries + 1] = { seeds[i], BASE - 600 * (i - 25) } end

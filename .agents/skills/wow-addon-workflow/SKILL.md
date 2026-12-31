@@ -29,7 +29,7 @@ AGENTS.md, "Hard rules", and CODE-RULES.md, "Hard rules for code". They hold for
 
 ## 2b. Safe parallelism
 - Before a multi-step job or wave, check the file lists: run disjoint `Wuber/` modules in parallel, and start read-only previews and Lab probes early.
-- Never have two Lua writers on the same files, and only one `Wuber/Locales/` writer at a time. When steps collide on locales, build their code and tests first without touching `Wuber/Locales/*.lua`, then add the nine languages and open the pull request once that folder is free.
+- Never have two Lua writers on the same files, and only one `Rideshard/Locales/` writer at a time. When steps collide on locales, build their code and tests first without touching `Rideshard/Locales/*.lua`, then add the nine languages and open the pull request once that folder is free.
 - Pacing for a swarm's pull requests: `GEMINI.md`, "Swarm pacing".
 - **Swarm models:** Use **Gemini Helium** (`gemini-helium-medium`) for smaller tasks (running tests, writing small code changes, or very small tasks); **Gemini 4 Neon** (`gemini-4-neon-medium`) otherwise; and **Carbon** only when the maintainer specifically names it for a job.
 

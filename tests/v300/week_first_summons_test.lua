@@ -36,7 +36,7 @@ end)
 
 test("v300 first week: whoever had summons before the week keeps only this week's", function()
 	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { chars = { [T.ANITA:lower()] = { rank = { n = 42, seen = {} } } } } } })
+	local d = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Rideshard = { chars = { [T.ANITA:lower()] = { rank = { n = 42, seen = {} } } } } } })
 	w:advance(5)
 	eq(d.W.Drive.RankCount(), 42, "control")
 	land(d)

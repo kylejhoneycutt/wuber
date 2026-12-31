@@ -9,7 +9,7 @@ local f = io.open(lib, "rb")
 if f then f:close() else lib = "tests/hunt/lib.lua" end
 local Hunt = dofile(lib)
 os.exit(Hunt.repro({
-	addon = "Wuber",
+	addon = "Rideshard",
 	after = "leads.c119_reset_pos_in_combat",
 	found = "pairs-s1-addon (pairs) after leads.c119_reset_pos_in_combat",
 	id = "universal.layout--combat-after--phone-settings_win--pos-corner--size-2662x2089_1-fb52d1-5045cc",
@@ -17,5 +17,5 @@ os.exit(Hunt.repro({
 	seed = 962272811,
 	seen = "Text is cut off: Rows.lua:1129(Tokens.lua) label \"Reset\".",
 	situation = { combat = "after", phone = "settings_window", pos = "corner", size = "2662x2089@1.5" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

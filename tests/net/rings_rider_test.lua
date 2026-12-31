@@ -358,7 +358,7 @@ end)
 -- row does not keep it.)
 -- (2.6.5, Net/Discovery.lua W.DirectoryNames: a founder's client passes on the name of a driver it still lists. It is a send: a told
 -- row does not count.)
--- (2.6.5, /wuber netreport: Net/Base.lua's once-a-second sample and UI/Bug.lua's "rings: told=" count only count the rows
+-- (2.6.5, /rideshard netreport: Net/Base.lua's once-a-second sample and UI/Bug.lua's "rings: told=" count only count the rows
 -- listed, told ones among them, for a report the player copies: nothing is sent, saved, picked or booked.)
 -- (2.6.5 channel power: Net/ChannelSlots.lua's voice check skips told rows; Net/Inbox.lua's order check only asks whether
 -- a row is held, to keep its number longer: neither toasts, saves, sends, counts, auto-picks or books)

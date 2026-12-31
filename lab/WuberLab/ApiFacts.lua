@@ -95,7 +95,7 @@ local CHECKS = {
 		run = function()
 			local fn = tfn("C_ChatInfo", "RegisterAddonMessagePrefix")
 			local isReg = tfn("C_ChatInfo", "IsAddonMessagePrefixRegistered")
-			local regState = isReg and firstShape(isReg, "Wuber") or "no IsAddonMessagePrefixRegistered"
+			local regState = isReg and firstShape(isReg, "Rideshard") or "no IsAddonMessagePrefixRegistered"
 			return ("RegisterAddonMessagePrefix=%s, WuberRegistered=%s"):format(type(fn), regState),
 				{ present = type(fn) == "function", wuberRegistered = regState }
 		end,
@@ -626,7 +626,7 @@ local CHECKS = {
 		end,
 	},
 	{
-		id = "chat_hide_channel: join Wuber channel and verify it is hidden from ChatFrame1",
+		id = "chat_hide_channel: join Rideshard channel and verify it is hidden from ChatFrame1",
 		title = "ChatFrameUtil.RemoveChannel",
 		run = function() return fnPresence("ChatFrameUtil.RemoveChannel", tfn("ChatFrameUtil", "RemoveChannel")) end,
 	},
@@ -660,10 +660,10 @@ local CHECKS = {
 		id = "test_build_marker: install a test build and check that it sends the version with -dev after it",
 		title = "C_AddOns.GetAddOnMetadata",
 		run = function()
-			local r, err = ask(tfn("C_AddOns", "GetAddOnMetadata"), "Wuber", "X-Wuber-Test-Build")
+			local r, err = ask(tfn("C_AddOns", "GetAddOnMetadata"), "Rideshard", "X-Rideshard-Test-Build")
 			local s = r and shape(r[1]) or err
 			local marked = r ~= nil and not secret(r[1]) and r[1] == "1"
-			return ("C_AddOns.GetAddOnMetadata(Wuber, X-Wuber-Test-Build)=%s, marked=%s"):format(s, tostring(marked)),
+			return ("C_AddOns.GetAddOnMetadata(Rideshard, X-Rideshard-Test-Build)=%s, marked=%s"):format(s, tostring(marked)),
 				{ shape = s, marked = marked }
 		end,
 	},
@@ -679,8 +679,8 @@ local CHECKS = {
 		id = "nameplate_addon_detect: check Plater/TidyPlates detection in game",
 		title = "C_AddOns.IsAddOnLoaded",
 		run = function()
-			local s = firstShape(tfn("C_AddOns", "IsAddOnLoaded"), "Wuber")
-			return "C_AddOns.IsAddOnLoaded(Wuber)=" .. s, { loaded = s }
+			local s = firstShape(tfn("C_AddOns", "IsAddOnLoaded"), "Rideshard")
+			return "C_AddOns.IsAddOnLoaded(Rideshard)=" .. s, { loaded = s }
 		end,
 	},
 	{

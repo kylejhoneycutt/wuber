@@ -1,4 +1,4 @@
--- Version 3, UI.Bug: the sheets of Bug report (/wuber bug, improve, netreport) and Send feedback. Mod.Data for every state (the
+-- Version 3, UI.Bug: the sheets of Bug report (/rideshard bug, improve, netreport) and Send feedback. Mod.Data for every state (the
 -- window is never built), Mod.Acts, and what the one drawing makes of them. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -67,7 +67,7 @@ end)
 test("v3 sheets data: Send feedback: off with a reason until something is typed, and the line after it was kept", function()
 	local w, _, _, _, Mod = start()
 	local d = Mod.Data({ mode = "feedback", note = "" })
-	eq(d.title, "Send feedback") eq(d.ask, "What would make Wuber better?") eq(d.step1, nil) eq(d.step2, nil) eq(d.other, nil) eq(d.report, nil) eq(d.sent, nil)
+	eq(d.title, "Send feedback") eq(d.ask, "What would make Rideshard better?") eq(d.step1, nil) eq(d.step2, nil) eq(d.other, nil) eq(d.report, nil) eq(d.sent, nil)
 	has(d.under, "The Wuber Helper sends it after you log out or /reload.")
 	eq(d.main.label, "Send") eq(d.main.off, "Type something first.")
 	d = Mod.Data({ mode = "feedback", note = " \n\t " }, d)
@@ -84,13 +84,13 @@ end)
 test("v3 sheets data: the same answer twice, nothing changed and nothing sent", function()
 	local w, c, W, UI, Mod = start(true)
 	W.NetCount("s", "D")
-	local before, db, net = sent(w), dump(c.env.WuberDB), dump(W.net)
+	local before, db, net = sent(w), dump(c.env.RideshardDB), dump(W.net)
 	for _, mode in ipairs({ "bug", "feedback" }) do
 		local one = dump(Mod.Data({ mode = mode, note = "x", report = "y" }))
 		eq(dump(Mod.Data({ mode = mode, note = "x", report = "y" })), one, mode .. ": the same again")
 	end
 	eq(UI.Bug.Report(), UI.Bug.Report(), "the text: the same again")
-	eq(sent(w), before, "nothing sent") eq(dump(c.env.WuberDB), db, "nothing saved") eq(dump(W.net), net, "the figures are as they were")
+	eq(sent(w), before, "nothing sent") eq(dump(c.env.RideshardDB), db, "nothing saved") eq(dump(W.net), net, "the figures are as they were")
 	T.clean(w)
 end)
 
@@ -101,9 +101,9 @@ end)
 test("v3 sheets acts: send keeps the words, says no to none; the network report counts the drivers heard until now", function()
 	local w, c, W, UI, Mod = start()
 	local yes, why = UI.Act(Mod, "send", "  ")
-	eq(yes, false) eq(why, "empty") eq(#(c.env.WuberDB.feedback or {}), 0)
+	eq(yes, false) eq(why, "empty") eq(#(c.env.RideshardDB.feedback or {}), 0)
 	eq(UI.Act(Mod, "send", " More maps "), true)
-	eq(c.env.WuberDB.feedback[1].text, "More maps")
+	eq(c.env.RideshardDB.feedback[1].text, "More maps")
 	local n, real = 0, W.NetSample
 	W.NetSample = function() n = n + 1 return real() end
 	UI.Bug.OpenFeedback() eq(n, 0)
@@ -315,7 +315,7 @@ test("v3 sheets: feedback: Send is off and says why, on once typed, and after it
 	ok(not f.send.inactive, "typed: on")
 	w:advance(1)
 	c:clickOn(f.send)
-	eq(#c.env.WuberDB.feedback, 1, "kept once") eq(f.note:Text(), "") ok(H.visible(f.status), "the line shows")
+	eq(#c.env.RideshardDB.feedback, 1, "kept once") eq(f.note:Text(), "") ok(H.visible(f.status), "the line shows")
 	eq(#toasts, 0, "and no toast: " .. tostring(toasts[1]))
 	ok(f.send.inactive, "off again")
 	ok(H.rect(f.card).h > low.h, "the sheet made room for the line")

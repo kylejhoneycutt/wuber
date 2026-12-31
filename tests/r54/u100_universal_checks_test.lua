@@ -21,12 +21,12 @@ end
 
 test("a button that closes the window with a zoom-out counts as doing something (#100)", function()
 	local status, line, out = probe("close_window")
-	ok(status == "pass", "universal.button_does_something passes for Close Wuber on trips (it said: " .. tostring(line or out:sub(-400)) .. ")")
+	ok(status == "pass", "universal.button_does_something passes for Close Rideshard on trips (it said: " .. tostring(line or out:sub(-400)) .. ")")
 end)
 
 test("a button that does nothing still fails universal.button_does_something (#100)", function()
 	local status, line, out = probe("dead_close_window")
-	ok(status == "fail" and tostring(line):find("nothing happens", 1, true) ~= nil, "a dead Close Wuber is caught (it said: " .. tostring(status) .. " " .. tostring(line or out:sub(-400)) .. ")")
+	ok(status == "fail" and tostring(line):find("nothing happens", 1, true) ~= nil, "a dead Close Rideshard is caught (it said: " .. tostring(status) .. " " .. tostring(line or out:sub(-400)) .. ")")
 end)
 
 test("universal.reload_same does not compare the big button's words read in combat (#100)", function()

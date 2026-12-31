@@ -128,9 +128,9 @@ test("attacks list: every change of tests/attacks/breaks.lua still fits the addo
 end)
 
 test("attacks list: version 3 is not released with a known red", function()
-	local toc = T.readFile(H.ADDONS.Wuber .. "/Wuber.toc")
+	local toc = T.readFile(H.ADDONS.Rideshard .. "/Rideshard.toc")
 	local major, rest = toc:match("## Version:%s*(%d+)%.([^\r\n]*)")
-	ok(major, "the version in Wuber.toc")
+	ok(major, "the version in Rideshard.toc")
 	if tonumber(major) >= 3 and not rest:find("%a") then eq(next(A.red), nil, "known reds left in " .. major .. "." .. rest) end
 end)
 

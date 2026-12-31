@@ -21,7 +21,7 @@ Not covered, still a person (or a fix job): code, docs and the language files; `
   scripts). So each clone runs `python tools/merge-drivers/setup.py` once: it copies the drivers into its git folder,
   writes the config and the same merge= lines into `info/attributes`, so every worktree and every branch, old or new,
   gets them (`--check` says whether it is done; rerun it after a driver changes). `tools/premerge.py` runs it itself.
-- git calls `sh '<git dir>/wuber-merge-drivers/run.sh' <kind> %O %A %B %L %P`, which runs `merge_driver.py` (Python 3.8+, standard
+- git calls `sh '<git dir>/rideshard-merge-drivers/run.sh' <kind> %O %A %B %L %P`, which runs `merge_driver.py` (Python 3.8+, standard
   library). Fail safe: when Python is missing or the driver cannot read a side, run.sh leaves an ordinary conflict with
   markers, exactly what git does without a driver.
 - GitHub merges on its own servers and never runs these drivers, so a pull request still shows CONFLICTING there.

@@ -123,7 +123,7 @@ test("regulars rides 4: a ride on the house, a stranger's gold and a guild ride 
 	T.clean(w)
 end)
 
-test("regulars rides 5: old log lines go by the clock as before, and a new line is read by an older Wuber", function()
+test("regulars rides 5: old log lines go by the clock as before, and a new line is read by an older Rideshard", function()
 	local w, d = world()
 	local DR, l = d.W.Drive, d.W.Drive.Log()
 	local t = d.env.time() - 90000
@@ -143,7 +143,7 @@ test("regulars rides 5: old log lines go by the clock as before, and a new line 
 	T.clean(w)
 end)
 
-test("regulars rides 6: in WUBER HOUR a regular never pays more than everybody else", function()
+test("regulars rides 6: in RIDESHARD HOUR a regular never pays more than everybody else", function()
 	local w, d = world()
 	local DR = d.W.Drive
 	for i = 1, 3 do DR.Log().rides[i] = table.concat({ d.env.time() - i * 86400, 20000, "Dan Miller", "Ratchet", "t", 20000 }, ",") end
@@ -189,10 +189,10 @@ test("regulars rides 8: a regular invited by hand costs the same in every crew w
 		local w = T.newWorld()
 		local names, cs = { ANITA, T.BOB }, {}
 		for i, n in ipairs(names) do
-			cs[i] = T.driver(w, n, { spot = "Ratchet", saved = { Wuber = { chars = { [key(n)] = {
+			cs[i] = T.driver(w, n, { spot = "Ratchet", saved = { Rideshard = { chars = { [key(n)] = {
 				crew = { { name = names[3 - i], role = "lock", app = true }, { name = "Cam Helper", role = "helper", app = true } }, captain = i == 2 and ANITA or "", wizard = true, price = 2 * GOLD } } } } })
 		end
-		local mage = w:addClient("Cam Helper", { spot = "Ratchet", class = "MAGE", saved = { Wuber = { chars = { [key("Cam Helper")] = {
+		local mage = w:addClient("Cam Helper", { spot = "Ratchet", class = "MAGE", saved = { Rideshard = { chars = { [key("Cam Helper")] = {
 			crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true, price = GOLD } } } } })
 		w:group({ names[lead], names[3 - lead], "Cam Helper" })
 		T.settle(w)

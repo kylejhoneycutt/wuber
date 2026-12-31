@@ -61,14 +61,14 @@ L.TRAIL_C = C
 
 -- Wuber's top-level frames: { global name, what the tester calls it }
 local ROOTS = {
-	{ "WuberFrame", "window" },
-	{ "WuberDriveMini", "mini bar" },
-	{ "WuberDriveButton", "floating button" },
-	{ "WuberDriveFrame", "drive window" },
-	{ "WuberBell", "bell" },
-	{ "WuberCrewOffer", "crew offer" },
-	{ "WuberMinimapButton", "minimap button", quiet = true }, -- its clicks only
-	{ "WuberBug", "bug report" },
+	{ "RideshardFrame", "window" },
+	{ "RideshardDriveMini", "mini bar" },
+	{ "RideshardDriveButton", "floating button" },
+	{ "RideshardDriveFrame", "drive window" },
+	{ "RideshardBell", "bell" },
+	{ "RideshardCrewOffer", "crew offer" },
+	{ "RideshardMinimapButton", "minimap button", quiet = true }, -- its clicks only
+	{ "RideshardBug", "bug report" },
 	{ "WorldMapFrame", "map", map = true }, -- the game's map (Wuber's pins): open/close only
 }
 L.TRAIL_ROOTS = ROOTS
@@ -459,17 +459,17 @@ end
 
 local function rootShown(name, label, on)
 	if not TR.wired or TR.paused or not label then return end
-	if name == "WuberDriveButton" then
+	if name == "RideshardDriveButton" then
 		label = bigButtonLabel()
 		if not label then return end
 	end
 	if on then
 		note("open " .. label, "open", { bare = true, label = "open " .. label })
-		if name == "WuberFrame" then checkScreen() end
+		if name == "RideshardFrame" then checkScreen() end
 		screenAndScan()
 	else
 		note("close " .. label, "close", { label = "close " .. label })
-		if name == "WuberFrame" then TR.screen = nil end
+		if name == "RideshardFrame" then TR.screen = nil end
 	end
 end
 
@@ -733,7 +733,7 @@ local function wire(why)
 	if not TR.paused then
 		for _, r in ipairs(ROOTS) do
 			local f = TR.roots[r[1]]
-			local label = r[1] == "WuberDriveButton" and bigButtonLabel() or r[2]
+			local label = r[1] == "RideshardDriveButton" and bigButtonLabel() or r[2]
 			if f and label and not r.quiet and shownNow(f) then
 				note("open " .. label .. " (already open)", "open", { bare = true, label = "open " .. label })
 			end
@@ -769,7 +769,7 @@ end
 
 function L.TrailStatus()
 	if not isOn() then
-		return "usage trail is off (/lab trail on: every Wuber window, tab, screen, click, hover and setting with the clock time, for the report's Struggles)"
+		return "usage trail is off (/lab trail on: every Rideshard window, tab, screen, click, hover and setting with the clock time, for the report's Struggles)"
 	end
 	local t = tdb()
 	return ("usage trail is on: %d lines since it started (%d clicks, %d hovers), %d controls watched, %d Huh; window %s; %d lines kept%s"):format(
@@ -807,7 +807,7 @@ end
 local function summary(back)
 	if not TR.wired then
 		local scr = screenNow()
-		return "trail off; " .. (scr and ("screen " .. scr) or "Wuber's window shut")
+		return "trail off; " .. (scr and ("screen " .. scr) or "Rideshard's window shut")
 	end
 	local now = L.Now()
 	local clicks, hovers, tabs, screens, sets, opens = {}, 0, {}, {}, {}, {}

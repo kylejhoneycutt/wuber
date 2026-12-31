@@ -14,7 +14,7 @@ local function setup(screenH)
 		class = "WARLOCK",
 		level = 60,
 		money = 100000,
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Rideshard", "WuberLab" },
 	})
 	settle(w)
 	if screenH then

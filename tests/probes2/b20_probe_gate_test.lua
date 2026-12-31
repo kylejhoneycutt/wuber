@@ -1,5 +1,5 @@
 -- Gate test for Settings coverage (merged with google_b2_settings_probe_test.lua) and post-2.4.5
--- dynamic screens (ListBar, HeardRows, WuberDriveMini), reading the single control registry in
+-- dynamic screens (ListBar, HeardRows, RideshardDriveMini), reading the single control registry in
 -- tests/buttons/effects.lua (E.settings, E.groups, E.screenRules).
 -- Tour-screen button coverage lives in tests/buttons/google_b4_button_gate_test.lua.
 -- Includes self-checks proving a synthetic unprobed button or Settings control/row fails the single gate.
@@ -264,7 +264,7 @@ local function scanDynamicPost245Controls()
 	end
 	collectFrom(ctx2, "home_heard", { ["HeardRows.lua"] = true })
 
-	-- (c) WuberDriveMini (Main window pill)
+	-- (c) RideshardDriveMini (Main window pill)
 	local ctx3 = Lib.newWorld()
 	local w3, W3 = ctx3.w, ctx3.W
 	W3.Char().wizard = true
@@ -340,7 +340,7 @@ test("probes2 b20 gate self-check: synthetic unprobed button and Settings row ca
 	synBtn:SetText("Synthetic Unprobed Action")
 	synBtn:EnableMouse(true)
 	synBtn:Show()
-	S[synBtn].lcTag = "Wuber"
+	S[synBtn].lcTag = "Rideshard"
 	S[synBtn].lcSrc = "Synthetic.lua:1"
 
 	local foundSynthetic = {}

@@ -17,7 +17,7 @@ T.test("pr-scope: a new test file in an existing folder is small (fast with --mo
 	eq(r.parts[1], "mutation/b7_new_guards_test")
 end)
 
-T.test("pr-scope: a changed Markdown file outside Wuber/ is small (fast-able) and is listed for the tests that name it", function()
+T.test("pr-scope: a changed Markdown file outside Rideshard/ is small (fast-able) and is listed for the tests that name it", function()
 	local r = decide({ "M\tdocs/RUNNING-TESTS.md", "A\ttests/front/x_test.lua" })
 	eq(r.mode, "small")
 	eq(r.fastOk, true)
@@ -28,7 +28,7 @@ end)
 -- lab/ is a small change since 3 Dec 2026 (never the fast gate): tests/lessons/pr_scope_small_test.lua
 T.test("pr-scope: addon code, gate tools, CI, test machinery, changed, deleted or renamed tests all need the full gate", function()
 	local full = {
-		"M\tWuber/UI/Kit.lua", "A\tWuber/Core/New.lua", "M\tWuber/README.md", "M\ttools/check.lua",
+		"M\tRideshard/UI/Kit.lua", "A\tRideshard/Core/New.lua", "M\tRideshard/README.md", "M\ttools/check.lua",
 		"M\t.github/workflows/ci.yml", "M\ttests/harness.lua", "A\ttests/lib/helper.lua", "M\ttests/run.lua",
 		"M\ttests/mutation/old_test.lua", "D\ttests/mutation/old_test.lua", "R100\ttests/mutation/a_test.lua\ttests/mutation/b_test.lua",
 		"A\ttests/brandnew/x_test.lua", "A\ttests/ui/x_test.lua", "A\ttests/fixtures/data.txt", "A\ttests/mutation/helper.lua",
@@ -44,7 +44,7 @@ end)
 T.test("pr-scope: the layout check is skipped only when nothing it draws with changed", function()
 	eq(decide({ "M\ttools/check.lua" }).layout, false)
 	eq(decide({ "M\ttests/mutation/old_test.lua" }).layout, false)
-	for _, path in ipairs({ "Wuber/UI/Kit.lua", "Wuber/Core/Base.lua", "tools/layout-check.lua", "tests/layout/allow.lua", "tests/harness_draw.lua", "tests/lib/x.lua" }) do
+	for _, path in ipairs({ "Rideshard/UI/Kit.lua", "Rideshard/Core/Base.lua", "tools/layout-check.lua", "tests/layout/allow.lua", "tests/harness_draw.lua", "tests/lib/x.lua" }) do
 		eq(decide({ "M\t" .. path }).layout, true, path)
 	end
 end)
@@ -58,7 +58,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wuber-prgate-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/rideshard-prgate-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -83,9 +83,9 @@ local function put(path, text)
 end
 
 local function tree()
-	local d = tmpbase() .. "/wuber-prgate-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/Wuber" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
-	put(d .. "/Wuber/a.lua", "return 1\n")
+	local d = tmpbase() .. "/rideshard-prgate-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Rideshard" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cp "' .. root() .. '/tools/pr-checks.sh" "' .. root() .. '/tools/pr-scope.lua" "' .. d .. '/tools/"')
+	put(d .. "/Rideshard/a.lua", "return 1\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true,\n\tfixtures = true }\n")
 	-- the fake Lua: pr-scope.lua runs for real, everything else "passes" and leaves its arguments in calls.txt
@@ -120,7 +120,7 @@ end)
 -- the faster release workflow (the maintainer, 4 Dec 2026): changed code takes the fast gate for changed code, never a refusal
 T.test("pr-checks: --mode fast on a branch that changes addon code plans the fast gate for changed code: changed-file tests, changed screens", function()
 	local d = tree()
-	put(d .. "/Wuber/a.lua", "return 2\n")
+	put(d .. "/Rideshard/a.lua", "return 2\n")
 	local out = checks(d, "--mode fast --plan")
 	ok(not out:find("REFUSED", 1, true), out)
 	ok(out:find("plan mode=fast suite=changed-files layout=changed", 1, true), out)

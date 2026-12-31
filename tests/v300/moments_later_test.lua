@@ -37,7 +37,7 @@ end)
 
 test("v300 later: a card that goes in the middle of a drag is not taken for one that is still being dragged", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, sizeAsked = true, tipsOn = false } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true, sizeAsked = true, tipsOn = false } } })
 	w:advance(15)
 	local f = c.W.UI.Float("WuberTestCard", { near = "top", title = "Mine", width = 300, drag = true })
 	local part = c.env.CreateFrame("Frame", nil, f.column.body)

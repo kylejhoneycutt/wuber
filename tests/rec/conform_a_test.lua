@@ -373,7 +373,7 @@ test("rec: conform a: SetFont with a missing file returns false and GetFont stay
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local fs = r.env.UIParent:CreateFontString(nil, "OVERLAY")
-	eq(fs:SetFont("Interface\\AddOns\\Wuber\\Media\\Nothing.ttf", 12, ""), false, "missing file")
+	eq(fs:SetFont("Interface\\AddOns\\Rideshard\\Media\\Nothing.ttf", 12, ""), false, "missing file")
 	eq(fs:GetFont(), nil, "no font")
 	w.missingFiles = {} -- (the missing file is the point of the test, not a fault of the addon)
 	T.clean(w)

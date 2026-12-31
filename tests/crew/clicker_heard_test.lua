@@ -71,11 +71,11 @@ local function openOwnCrew(opts)
 	opts = opts or {}
 	local w = T.newWorld()
 	local clickerName = opts.clickerName or "Mia"
-	local leader = T.driver(w, T.ANITA, { spot = opts.leaderSpot or "Orgrimmar", saved = { Wuber = { chars = {
+	local leader = T.driver(w, T.ANITA, { spot = opts.leaderSpot or "Orgrimmar", saved = { Rideshard = { chars = {
 		[key(T.ANITA)] = { crew = { { name = clickerName, role = "helper", app = true } }, captain = "", wizard = true },
 	} } } })
 	leader.W.VERSION = opts.leaderVer or "2.6.3"
-	local clicker = w:addClient(clickerName, { spot = opts.clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wuber = { chars = {
+	local clicker = w:addClient(clickerName, { spot = opts.clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Rideshard = { chars = {
 		[key(clickerName)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	clicker.W.VERSION = opts.clickerVer or "2.6.3"
@@ -183,8 +183,8 @@ test("14c: information only — unclear HRD sends nothing, invites nobody, does 
 		if saved then db.drive.log.shift.seen = saved end
 		return s
 	end
-	local leaderDbBefore = dumpDbNoShiftSeen(leader.env.WuberDB)
-	local clickerDbBefore = dumpDbNoShiftSeen(clicker.env.WuberDB)
+	local leaderDbBefore = dumpDbNoShiftSeen(leader.env.RideshardDB)
+	local clickerDbBefore = dumpDbNoShiftSeen(clicker.env.RideshardDB)
 	local leaderSent = {}
 	local origLeaderSend = leader.env.C_ChatInfo.SendAddonMessage
 	leader.env.C_ChatInfo.SendAddonMessage = function(prefix, text, ch, target)
@@ -211,15 +211,15 @@ test("14c: information only — unclear HRD sends nothing, invites nobody, does 
 		eq(st, "not", "unclear HRD sets N1 reply note")
 		eq(code, "N1", "code is N1")
 	end
-	eq(dumpDbNoShiftSeen(leader.env.WuberDB), leaderDbBefore, "leader WuberDB unchanged by HRD")
-	-- Direct DR.Forward and DR.Heard calls with zero clock advance: WuberDB is strictly byte-identical on both windows
-	local exactLeaderBefore = dumpAllButLog(leader.env.WuberDB)
+	eq(dumpDbNoShiftSeen(leader.env.RideshardDB), leaderDbBefore, "leader RideshardDB unchanged by HRD")
+	-- Direct DR.Forward and DR.Heard calls with zero clock advance: RideshardDB is strictly byte-identical on both windows
+	local exactLeaderBefore = dumpAllButLog(leader.env.RideshardDB)
 	ok(LDR.Heard(clicker.W.myKey, "Info Exact", "l", "anyone doing summons to Orgrimmar?"), "direct Heard ok")
-	eq(dumpAllButLog(leader.env.WuberDB), exactLeaderBefore, "direct DR.Heard leaves leader WuberDB byte-identical")
+	eq(dumpAllButLog(leader.env.RideshardDB), exactLeaderBefore, "direct DR.Heard leaves leader RideshardDB byte-identical")
 	w:advance(6)
-	local exactClickerBefore = dumpAllButLog(clicker.env.WuberDB)
+	local exactClickerBefore = dumpAllButLog(clicker.env.RideshardDB)
 	ok(clicker.W.Drive.Forward("Info Exact 2", "anyone doing summons to Orgrimmar?", "lead", nil), "direct Forward ok")
-	eq(dumpAllButLog(clicker.env.WuberDB), exactClickerBefore, "direct DR.Forward leaves clicker WuberDB byte-identical")
+	eq(dumpAllButLog(clicker.env.RideshardDB), exactClickerBefore, "direct DR.Forward leaves clicker RideshardDB byte-identical")
 
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
@@ -530,7 +530,7 @@ test("14c: Reply button (14b) becomes live again after HRD once 10s have passed"
 	T.clean(w)
 end)
 
-test("14c: leader guards — auto-paused, blocked, held, never-rider, Wuber driver, closed, self, in-group", function()
+test("14c: leader guards — auto-paused, blocked, held, never-rider, Rideshard driver, closed, self, in-group", function()
 	local w, leader, clicker, LDR = openOwnCrew()
 
 	-- Auto-paused (AFK)
@@ -553,7 +553,7 @@ test("14c: leader guards — auto-paused, blocked, held, never-rider, Wuber driv
 	-- Another Wuber driver
 	leader.W.drivers[key("Other Lock")] = { name = "Other Lock" }
 	LDR.Heard(clicker.W.myKey, "Other Lock", "l", "anyone doing summons?")
-	eq(LDR.customers[key("Other Lock")], nil, "Wuber driver not listed")
+	eq(LDR.customers[key("Other Lock")], nil, "Rideshard driver not listed")
 
 	-- In group (clicker itself)
 	LDR.Heard(clicker.W.myKey, "Mia", "l", "anyone doing summons?")

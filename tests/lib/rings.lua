@@ -1,4 +1,4 @@
--- tests/lib/rings.lua: helpers of the rings build (Wuber/Net/Rings.lua and the Ring* files).
+-- tests/lib/rings.lua: helpers of the rings build (Rideshard/Net/Rings.lua and the Ring* files).
 -- Loaded by a test as   local R = dofile(T.dir .. "/lib/rings.lua")(T)
 --
 -- The switch:
@@ -16,7 +16,7 @@
 --   R.compose(f, g, ...)   one rewrite that applies them in order
 -- Comparing runs:
 --   R.traffic(w)            one string per addon message the world saw (time, sender, chat type, target, kind, text, result)
---   R.snapshot(w)           per client: name, sorted W.drivers keys, a digest of its saved data (WuberDB)
+--   R.snapshot(w)           per client: name, sorted W.drivers keys, a digest of its saved data (RideshardDB)
 --   R.run(scenario, rewrite, opts)    one fresh world (same seed every time), the scenario run in it
 --   R.same(scenario, opts)  the scenario twice, switches forced off and stripped; .problems is empty when the two
 --                           runs sent the same messages at the same times and ended with the same saved data
@@ -62,7 +62,7 @@ return function(T)
 
 	-- The first switch ALONE: its definition line turned on, the list switch (when there is one) off.
 	function R.on(addon, file, text)
-		if addon ~= "Wuber" or norm(file) ~= "Core/Base.lua" then return text end
+		if addon ~= "Rideshard" or norm(file) ~= "Core/Base.lua" then return text end
 		local out, count = setSwitches(text, "W%.RINGS_ON", "true")
 		if count ~= 1 then
 			error("R.on: the definition line of W.RINGS_ON is in Core/Base.lua " .. count .. " times, not once", 0)
@@ -73,7 +73,7 @@ return function(T)
 	-- Every switch definition line of Core/Base.lua turned on, or off.
 	local function all(value, who)
 		return function(addon, file, text)
-			if addon ~= "Wuber" or norm(file) ~= "Core/Base.lua" then return text end
+			if addon ~= "Rideshard" or norm(file) ~= "Core/Base.lua" then return text end
 			local out, count = setSwitches(text, "W%.RINGS_[A-Z_]*ON", value)
 			if count == 0 then error(who .. ": no switch definition line in Core/Base.lua", 0) end
 			return out
@@ -90,7 +90,7 @@ return function(T)
 
 	-- Hook lines become empty lines (the line numbers of every file stay the same); a ring file becomes an empty chunk.
 	function R.strip(addon, file, text)
-		if addon ~= "Wuber" then return text end
+		if addon ~= "Rideshard" then return text end
 		local f = norm(file)
 		if ringFile[f] then return "" end
 		-- Core/Base.lua keeps its definition lines (the guard takes nothing else there); every other file loses every hook line
@@ -220,7 +220,7 @@ return function(T)
 			local keys = {}
 			for k in pairs(c.W and c.W.drivers or {}) do keys[#keys + 1] = k end
 			table.sort(keys)
-			out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.WuberDB) }
+			out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.RideshardDB) }
 		end
 		return out
 	end
@@ -390,7 +390,7 @@ return function(T)
 			return nil
 		end, __newindex = function(_, k) say("sets the global " .. tostring(k)) end })
 		setfenv(chunk, env)
-		local ok, e = pcall(chunk, "Wuber", W)
+		local ok, e = pcall(chunk, "Rideshard", W)
 		if not ok then say("stopped at load: " .. tostring(e)) end
 		return problems
 	end
@@ -409,7 +409,7 @@ return function(T)
 
 	-- Every .lua file under Wuber/, as paths relative to it ("Net/Inbox.lua"), sorted.
 	function R.wuberFiles()
-		local root = T.H.ADDONS.Wuber
+		local root = T.H.ADDONS.Rideshard
 		local out = {}
 		local function walk(dir, rel)
 			for _, path in ipairs(T.H.listFiles(dir)) do

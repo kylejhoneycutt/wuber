@@ -19,7 +19,7 @@ test("speed: opening and closing the window runs no zoom animation, and still fa
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w, 5)
-	local win = r.env.WuberFrame
+	local win = r.env.RideshardFrame
 	for _ = 1, 2 do
 		r.W.UI.Toggle(false)
 		w:advance(1)

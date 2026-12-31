@@ -118,7 +118,7 @@ test("eats probe: a new login probes again (nothing kept from the last session)"
 	w.errors = {}
 	c.W.lastError = nil
 	local w2 = T.newWorld()
-	local c2 = E.mage(w2, T.TESTCHAR, { saved = { Wuber = c.W.db } })
+	local c2 = E.mage(w2, T.TESTCHAR, { saved = { Rideshard = c.W.db } })
 	w2:advance(6)
 	ok(type(c2.W.Eats) == "table" and c2.W.Eats.State() == "on", "the next login is on")
 	T.clean(w2)

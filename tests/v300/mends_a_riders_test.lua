@@ -85,7 +85,7 @@ test("v300 riders: the summon was sent, the connection went for a minute, and th
 	T.clean(w)
 end)
 
-test("v300 riders: with Wuber too: the ride goes on for both sides", function()
+test("v300 riders: with Rideshard too: the ride goes on for both sides", function()
 	local w, d = open()
 	local r = P.rider(w)
 	P.knows(w, r, P.DRIVER)

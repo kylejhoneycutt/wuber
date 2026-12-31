@@ -1,4 +1,4 @@
--- Wuber Eats E2, the Mage side (Wuber/Eats/Mage.lua, Wuber/UI/Eats/Console.lua), two windows: only a Mage signs up;
+-- Wuber Eats E2, the Mage side (Rideshard/Eats/Mage.lua, Rideshard/UI/Eats/Console.lua), two windows: only a Mage signs up;
 -- Delivering is off by default and nothing is beaconed then; on, the courier beacon E goes out at EATS.BEACON_EVERY with
 -- stock, fee, zone and title rank; off (or Eats switched off) stops it at once; a Mage is never a driver; the buyer's
 -- window lists the Mage in Eats.Couriers(); nothing is ever sent to a public channel. Loaded by tests/run.lua with its
@@ -126,7 +126,7 @@ test("eats mage: Delivering off, or Eats switched off, stops the beacons at once
 	Em.SetDelivering(true)
 	w:advance(5)
 	n = #beacons(w, MAGE, "1")
-	m:slash("/wuber eats off")
+	m:slash("/rideshard eats off")
 	eq(Em.Delivering(), false, "EATS off ends Delivering")
 	w:advance(5 * Em.EATS.BEACON_EVERY)
 	eq(#beacons(w, MAGE, "1"), n, "Eats off: no more beacons")

@@ -9,8 +9,8 @@ local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local S = H.state
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
-local RIDER_TIP = "Pioneer: one of Wuber's first riders"
-local DRIVER_TIP = "Pioneer Driver: one of Wuber's first drivers"
+local RIDER_TIP = "Pioneer: one of Rideshard's first riders"
+local DRIVER_TIP = "Pioneer Driver: one of Rideshard's first drivers"
 local DAN, EVE, FARRA = "Dan Rider", "Eve Night", "Farra Way"
 
 -- this client's fake lists (EU-PvE, the harness's ruleset); returns the restorer

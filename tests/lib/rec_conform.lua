@@ -65,7 +65,7 @@ local function first(list, id, usable)
 end
 
 local BOOT = { ADDON_LOADED = true, PLAYER_LOGIN = true, PLAYER_ENTERING_WORLD = true }
-local OURS = { Wuber = true, WuberRec = true, WuberLab = true, WuberLabBar = true }
+local OURS = { Rideshard = true, WuberRec = true, WuberLab = true, WuberLabBar = true }
 
 -- a boot session's kind: the scene the fake ran (fx.scene), else what its PLAYER_ENTERING_WORLD says
 local function bootKind(fx)
@@ -155,7 +155,7 @@ CF.FACTS = {
 			end
 		end
 	end },
-	-- what was there when the recorder's own file ran (session.boot: WuberRecDB, WuberDB, Wuber)
+	-- what was there when the recorder's own file ran (session.boot: WuberRecDB, RideshardDB, Wuber)
 	{ "boot:file", "equal", function(list, put)
 		for _, fx in ipairs(list) do
 			local kind = bootKind(fx)
@@ -190,7 +190,7 @@ CF.FACTS = {
 			end
 		end
 	end },
-	-- a settings snapshot (WuberDB's switches) was taken
+	-- a settings snapshot (RideshardDB's switches) was taken
 	{ "settings:known", "equal", function(list, put)
 		put("settings.known", first(list, "settings", function(d) return type(d.db) == "table" end) ~= nil)
 	end },

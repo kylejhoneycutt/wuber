@@ -63,7 +63,7 @@ test("Core.Base: Pioneers come from this ruleset's list (any spelling), a driver
 	eq(list(names.drivers), "Cal; Mia", "drivers, short, sorted")
 	eq(list(names.riders), "Bob", "riders: Mia is credited once, as a driver")
 	-- Wuber is a US driver: on an EU client that is somebody else
-	eq(W.PioneerKind(TESTCHAR), nil, "Wuber's own character on an EU client: only the EU list counts, so not here")
+	eq(W.PioneerKind(TESTCHAR), nil, "Rideshard's own character on an EU client: only the EU list counts, so not here")
 	eq(W.IsPioneer(TESTCHAR, "driver"), false, "nor as a driver")
 	W.PIONEERS = shipped
 	eq(W.PioneerKind("Mia Lift"), nil, "the shipped lists back")
@@ -79,9 +79,9 @@ test("Core.Base: on a US client only the US list counts; with no ruleset only my
 	local shipped = W.PIONEERS
 	W.PIONEERS = fake()
 	eq(W.PioneerKind(BEA), "rider", "me, on my ruleset's list")
-	eq(W.PioneerKind(TESTCHAR), "driver", "Wuber, a US driver")
+	eq(W.PioneerKind(TESTCHAR), "driver", "Rideshard, a US driver")
 	eq(W.PioneerKind("Mia Lift"), nil, "an EU name: somebody else here")
-	eq(list(W.PioneerNames().drivers), "Wuber")
+	eq(list(W.PioneerNames().drivers), "Rideshard")
 	eq(list(W.PioneerNames().riders), "Bea")
 	r.realm = "Somewhere Odd"
 	eq(W.Ruleset(), nil, "a realm name that names no ruleset")
@@ -94,7 +94,7 @@ end)
 
 test("Core.Base: saved data or a network field claiming Pioneer gives nothing; only the shipped list does", function()
 	local w = T.newWorld()
-	local saved = { WuberDB = { PIONEERS = { riders = { ["EU-PvE"] = { TESTCHAR } }, drivers = { ["EU-PvE"] = { TESTCHAR } } },
+	local saved = { RideshardDB = { PIONEERS = { riders = { ["EU-PvE"] = { TESTCHAR } }, drivers = { ["EU-PvE"] = { TESTCHAR } } },
 		pioneer = true, pioneers = { [TESTCHAR:lower()] = "driver" } } }
 	local r = T.rider(w, TESTCHAR, { saved = saved })
 	T.settle(w)

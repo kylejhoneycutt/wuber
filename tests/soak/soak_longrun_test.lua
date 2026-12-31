@@ -13,7 +13,7 @@
 --     Light and Off, the window opened and shut, reloads and relogs in between.
 -- Measured every game hour and asserted: no Lua error or rule violation; the addon's frames, widgets, animation
 -- groups, playing groups, its pending timers and its OnUpdate scripts that still run while the Wuber window is shut
--- do not grow; WuberDB grows only in history rows; the tables reachable from W and the Lua heap after a full
+-- do not grow; RideshardDB grows only in history rows; the tables reachable from W and the Lua heap after a full
 -- collect are flat (hour 1 against the last hour); every window's addon sends keep to the documented budget
 -- (docs/POLITE-SENDING.md: NETK.BURST at once, NETK.RATE a second after that); no public chat line is posted without a
 -- click and the only whispers sent by addon code are the documented ones (the public reply and the own-rider lines).
@@ -72,7 +72,7 @@ local function ser(v, seen)
 	return "{" .. table.concat(parts, ",") .. "}"
 end
 
--- byte size of every saved branch down to depth 3 (WuberDB.chars.<char>.<key>), and of the whole
+-- byte size of every saved branch down to depth 3 (RideshardDB.chars.<char>.<key>), and of the whole
 local function dbSizes(db)
 	local out = { ["*"] = #ser(db) }
 	local function walk(v, path, depth)
@@ -83,7 +83,7 @@ local function dbSizes(db)
 			walk(x, p, depth + 1)
 		end
 	end
-	walk(db, "WuberDB", 1)
+	walk(db, "RideshardDB", 1)
 	return out
 end
 
@@ -93,7 +93,7 @@ end
 local function addonFn(f)
 	local info = debug.getinfo(f, "S")
 	local src = info and info.source or ""
-	return src:find("[/\\@]Wuber[/\\]%u%w*[/\\]") ~= nil
+	return src:find("[/\\@]Rideshard[/\\]%u%w*[/\\]") ~= nil
 end
 local function reach(root)
 	local seen, tables, entries, widgets = {}, 0, 0, 0
@@ -149,7 +149,7 @@ if LONG then
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = info.source or ""
-			if src:find("[/\\@]Wuber[/\\]%u%w*[/\\]") then
+			if src:find("[/\\@]Rideshard[/\\]%u%w*[/\\]") then
 				S[g].soakMadeAt = src:match("([^/\\]+)$") .. ":" .. tostring(info.currentline)
 				break
 			end
@@ -189,7 +189,7 @@ local function stats(w, c, earlier)
 		if t.client == c and not t.cancelled then timers = timers + 1 end
 	end
 	local tabs, ents = reach(c.W)
-	local db = rawget(c.env, "WuberDB")
+	local db = rawget(c.env, "RideshardDB")
 	return { frames = #(c.frames or {}), widgets = #(c.widgets or {}), groups = #(c.animGroups or {}), playing = playing,
 		upd = upd, updNames = table.concat(updNames, ","), playNames = table.concat(playNames, ","), timers = timers, tables = tabs, entries = ents,
 		db = db and #ser(db) or 0, fx = c.W.FX and c.W.FX.Stats and c.W.FX.Stats().live or -1 }
@@ -224,7 +224,7 @@ end
 -- reads the fake's logs since the last call, then empties them (the soak would otherwise measure the fake's own
 -- memory): the documented budget (BURST at once, RATE a second) for every window's sends, in order of time
 -- budgets: the prefix's own outbox. WUBER: docs/POLITE-SENDING.md "the shared send budget" (NETK.BURST, NETK.RATE);
--- WUBERT, the crew windows' party prefix: its own outbox in Wuber/Drive/Team.lua (8 at once, one a second), which
+-- WUBERT, the crew windows' party prefix: its own outbox in Rideshard/Drive/Team.lua (8 at once, one a second), which
 -- the polite-sending page does not list.
 -- The crew outbox refills lazily (whole seconds since the last refill, counted even while it was full), so one
 -- more can follow a full burst within the second: 9 is its real burst, still under the game's 10 a prefix.
@@ -690,7 +690,7 @@ test("soak: driver day (" .. HOURS .. " h, seed " .. SEED .. ")", function()
 			local ra, rr = running(win[ANA]), running(win[RIDER])
 			w:advance(120)
 			local h = minute / 60
-			hourly[h] = { ana = stats(w, win[ANA], ra), rider = stats(w, win[RIDER], rr), dbAna = dbSizes(rawget(win[ANA].env, "WuberDB")) }
+			hourly[h] = { ana = stats(w, win[ANA], ra), rider = stats(w, win[RIDER], rr), dbAna = dbSizes(rawget(win[ANA].env, "RideshardDB")) }
 			mem[h] = memKB(w)
 			hourly[h].fake = fakeSizes(w)
 			if h > 1 then say(("SOAK driver h%d fake growth since h1: %s"):format(h, growth(hourly[1].fake, hourly[h].fake, 8))) end

@@ -131,7 +131,7 @@ test("ui.driver.messages BRIEF20 B6: a placeholder chip's tooltip never covers t
 	for _, b in ipairs(e.chips) do if b.code == "{price}" then chip = b end end
 	ok(chip, "the {price} chip exists")
 	S[chip].scripts.OnEnter(chip)
-	local card = d.env.WuberTip
+	local card = d.env.RideshardTip
 	ok(card and card:IsShown() and W.Theme.TipOwner() == chip, "its tip card shows")
 	eq(chip.wuberTip.anchor, nil, "the chip asks for no side")
 	local m = e.meter
@@ -253,7 +253,7 @@ local function openBlockedDriver(w, name, opts)
 		class = "WARLOCK",
 		money = 100000,
 		shards = 12,
-		saved = { Wuber = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
+		saved = { Rideshard = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
 		screenW = opts.screenW,
 		screenH = opts.screenH,
 		physW = opts.physW,

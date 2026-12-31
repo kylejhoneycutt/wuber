@@ -134,7 +134,7 @@ end
 ---------------------------------------------------------------------------
 local function client(w, name, ver, driver, saved)
 	local o = { light = true, driver = driver, realm = "", saved = saved }
-	if ver ~= "now" then o.addonDirs, o.version = { Wuber = (assert(release("v" .. ver))) }, ver end
+	if ver ~= "now" then o.addonDirs, o.version = { Rideshard = (assert(release("v" .. ver))) }, ver end
 	local c = Swarm.addClient(w, name, o)
 	local real = c.env.UnitGUID
 	c.env.UnitGUID = function(u) if u == "player" then return "Player-" .. MINE .. "-0A1B2C3D" end return real(u) end

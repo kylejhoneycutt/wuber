@@ -182,7 +182,7 @@ local function chanVerify(W)
 	local base = mods(W)
 	local net = W.net
 	if type(net) ~= "table" or not (base and fn(base, "barred") and fn(base, "joinRefused")) then
-		return "skip", "this Wuber does not give a refused channel up (older than 2.6.5)"
+		return "skip", "this Rideshard does not give a refused channel up (older than 2.6.5)"
 	end
 	local out = {}
 	local fb = type(W.fallback) == "table" and W.fallback or {}
@@ -199,10 +199,10 @@ local function chanVerify(W)
 	if type(net.chanSend) == "table" and str(net.chanSend.result) then said = said .. "; last send answer " .. net.chanSend.result end
 	-- NET-1: joined, and its sends taken
 	if idx and net.joined == true and not barred then
-		out[#out + 1] = result("joined", "pass", ("in the Wuber channel as channel %d%s"):format(idx,
+		out[#out + 1] = result("joined", "pass", ("in the Rideshard channel as channel %d%s"):format(idx,
 			joinedAge and (", joined " .. secs(joinedAge) .. " before this row") or ""), S.JOINED)
 	else
-		out[#out + 1] = result("joined", "look", ("not in the Wuber channel (failed joins %d%s%s)%s"):format(num(net.joinFails) or 0,
+		out[#out + 1] = result("joined", "look", ("not in the Rideshard channel (failed joins %d%s%s)%s"):format(num(net.joinFails) or 0,
 			net.locked and ", the channel has a password" or "", net.warned and ", the player was told" or "", said), S.JOINED)
 	end
 	if took == 0 and refused <= 0 then
@@ -220,7 +220,7 @@ local function chanVerify(W)
 	-- NET-2: a refused channel is left alone
 	local name = "refused channel left alone"
 	if barred and (not idx or (fn(base, "repairing") and base.repairing() == true)) then
-		out[#out + 1] = result(name, "pass", ("the game refused the channel: Wuber gave it up (%s on this login) and waits before the next try%s"):format(
+		out[#out + 1] = result(name, "pass", ("the game refused the channel: Rideshard gave it up (%s on this login) and waits before the next try%s"):format(
 			count(given, "time", "times"), said), S.REPAIR)
 	elseif barred then
 		out[#out + 1] = result(name, "look", ("the channel is given up but still listed as channel %d%s"):format(idx, said), S.REPAIR)
@@ -234,9 +234,9 @@ local function chanVerify(W)
 end
 
 screen({ id = "a_net_channel", side = "rider", noWin = true, maxWait = 3, steps = { N.STEPS.JOINED, N.STEPS.REPAIR },
-	title = "Network: the Wuber channel is joined, and a refused channel is left alone (read only)",
+	title = "Network: the Rideshard channel is joined, and a refused channel is left alone (read only)",
 	run = function(W)
-		if type(W.net) ~= "table" then return "this Wuber has no network counters: skipped" end
+		if type(W.net) ~= "table" then return "this Rideshard has no network counters: skipped" end
 		return true
 	end,
 	verify = chanVerify })
@@ -251,16 +251,16 @@ local function bounceVerify(W)
 	local fb = base and base.fb
 	if not (base and fn(base, "away") and fn(base, "backOnline") and type(fb) == "table" and type(fb.bounced) == "table"
 		and type(fb.whispered) == "table" and type(fb.offlineUntil) == "table") then
-		return "skip", "this Wuber has no bounce back-off (older than 2.6.5)"
+		return "skip", "this Rideshard has no bounce back-off (older than 2.6.5)"
 	end
 	local NETK = netk(W, base)
 	local name = N.NAME
 	local key = fn(W, "Key") and str(L.call(W.Key, name)) or nil
 	local frame = W.frame
 	local onEvent = handlerOf(frame)
-	if not key or not onEvent or not fn(W, "NotFoundName") then return "skip", "Wuber's event frame or name calls are not there" end
+	if not key or not onEvent or not fn(W, "NotFoundName") then return "skip", "Rideshard's event frame or name calls are not there" end
 	if fb.bounced[key] or fb.offlineUntil[key] or (type(W.drivers) == "table" and W.drivers[key]) or (type(fb.riders) == "table" and fb.riders[key]) then
-		return "skip", "a player with the made-up name is known to this Wuber"
+		return "skip", "a player with the made-up name is known to this Rideshard"
 	end
 	local function forget()
 		pcall(base.backOnline, key)
@@ -275,9 +275,9 @@ local function bounceVerify(W)
 	local okF, line = pcall(string.format, fmt, name)
 	local readKey = okF and str(L.call(W.Key, L.call(W.NotFoundName, line))) or nil
 	if readKey ~= key then
-		return { result("the game's line", "look", ("Wuber does not read the name back out of the game's own line for a missing player (%s)"):format(tostring(okF and line or fmt):sub(1, 120)), S) }
+		return { result("the game's line", "look", ("Rideshard does not read the name back out of the game's own line for a missing player (%s)"):format(tostring(okF and line or fmt):sub(1, 120)), S) }
 	end
-	out[#out + 1] = result("the game's line", "pass", "Wuber reads the name out of the game's own line for a missing player (ERR_CHAT_PLAYER_NOT_FOUND_S)", S)
+	out[#out + 1] = result("the game's line", "pass", "Rideshard reads the name out of the game's own line for a missing player (ERR_CHAT_PLAYER_NOT_FOUND_S)", S)
 	local sendTo = K.real(W, "SendTo")
 	local waits = { num(NETK.OFFLINE_FOR) or 300, num(NETK.OFFLINE_FOUNDER) or 1800, num(NETK.OFFLINE_AGAIN) or 3600 }
 	local names = { "first bounce", "second bounce", "third bounce" }
@@ -287,14 +287,14 @@ local function bounceVerify(W)
 		if i == 1 then
 			local hidden = fn(W, "SystemFilter") and L.call(W.SystemFilter, nil, nil, line) == true
 			out[#out + 1] = result("kept out of chat", hidden and "pass" or "look",
-				hidden and "the line about a name Wuber whispered is kept out of the chat window" or "Wuber's chat filter lets the line about a name it whispered through", S)
+				hidden and "the line about a name Rideshard whispered is kept out of the chat window" or "Rideshard's chat filter lets the line about a name it whispered through", S)
 		end
 		local okE, errE = pcall(onEvent, frame, "CHAT_MSG_SYSTEM", line)
 		local row = fb.bounced[key]
 		local wait = type(row) == "table" and num(row.till) and (row.till - t) or nil
 		local off = L.call(base.away, key, clock(base)) == true
 		if not okE then
-			out[#out + 1] = result(names[i], "look", "Wuber's handler broke on the line: " .. tostring(errE):sub(1, 160), S)
+			out[#out + 1] = result(names[i], "look", "Rideshard's handler broke on the line: " .. tostring(errE):sub(1, 160), S)
 		elseif not (type(row) == "table" and row.n == i and wait and math.abs(wait - waits[i]) <= N.TILL_SLACK and off) then
 			out[#out + 1] = result(names[i], "look", ("bounce %d: expected her left alone for %d s; found count %s, wait %s, left alone now: %s"):format(
 				i, waits[i], L.show(type(row) == "table" and row.n or nil), wait and secs(wait) or "none", tostring(off)), S)
@@ -306,7 +306,7 @@ local function bounceVerify(W)
 			if not off then
 				out[#out + 1] = result("not queued", "skip", "she is not left alone: no message was offered", S)
 			elseif type(sendTo) ~= "function" or not fn(W, "QueueLength") then
-				out[#out + 1] = result("not queued", "skip", "Wuber's W.SendTo or W.QueueLength is not there", S)
+				out[#out + 1] = result("not queued", "skip", "Rideshard's W.SendTo or W.QueueLength is not there", S)
 			else
 				local held, went, other = {}, {}, {}
 				for _, kind in ipairs({ "Q", "K", "D", "X" }) do
@@ -333,12 +333,12 @@ local function bounceVerify(W)
 	pcall(base.backOnline, key)
 	local still = L.call(base.away, key, clock(base)) == true or fb.bounced[key] ~= nil
 	out[#out + 1] = result("back online", still and "look" or "pass",
-		still and "Wuber's back-online call left the wait running" or "Wuber's back-online call (made for a whisper, a hidden message or a public line from her) ends the wait at once", S)
+		still and "Rideshard's back-online call left the wait running" or "Rideshard's back-online call (made for a whisper, a hidden message or a public line from her) ends the wait at once", S)
 	forget()
 	-- what really bounced on this login, when the network watch is on (Game facts)
 	local facts = fn(L, "NetWatchFacts") and L.NetWatchFacts() or nil
 	if type(facts) == "table" and facts.wired then
-		out[#out + 1] = result("real bounces", "info", ("on this login %d real \"No player named\" lines followed a Wuber whisper, %d of them for a name that had bounced in the 5 minutes before (a ride's own message and Leylines' second question may ask again)"):format(
+		out[#out + 1] = result("real bounces", "info", ("on this login %d real \"No player named\" lines followed a Rideshard whisper, %d of them for a name that had bounced in the 5 minutes before (a ride's own message and Leylines' second question may ask again)"):format(
 			facts.wuber or 0, facts.again or 0))
 	else
 		out[#out + 1] = result("real bounces", "info", "the network watch is off (press Game facts once a login): real bounces were not counted")
@@ -350,7 +350,7 @@ end
 screen({ id = "a_net_bounce", side = "rider", noWin = true, maxWait = 3, steps = { N.STEPS.BOUNCE },
 	title = "Network: a name that bounced is left alone 5 minutes, then 30, then an hour, and asked again once she is back (a made-up name, never whispered)",
 	run = function(W)
-		if type(W.net) ~= "table" then return "this Wuber has no network counters: skipped" end
+		if type(W.net) ~= "table" then return "this Rideshard has no network counters: skipped" end
 		return true
 	end,
 	verify = function(W)
@@ -527,15 +527,15 @@ screen({ id = "a_net_burst", side = "rider", noWin = true, maxWait = N.DRAIN_WAI
 		local base, tr = mods(W)
 		local NETK = netk(W, base)
 		if type(W.net) ~= "table" or not (tr and fn(tr, "enqueue") and fn(tr, "dropped") and num(NETK.FLY_QUEUED)) then
-			return "this Wuber's outbox is older than 2.6.5: skipped"
+			return "this Rideshard's outbox is older than 2.6.5: skipped"
 		end
 		local flush = K.real(W, "FlushQueue")
 		local me = fn(W, "Me") and str(L.call(W.Me)) or nil
-		if type(flush) ~= "function" or not fn(W, "QueueLength") then return "Wuber's outbox calls are not there: skipped" end
+		if type(flush) ~= "function" or not fn(W, "QueueLength") then return "Rideshard's outbox calls are not there: skipped" end
 		if not me or me == "?" then return "this character's name is not known yet: skipped" end
 		if W.net.cantSend then return "this account cannot send addon messages: skipped" end
 		-- (three refused sends with none ever taken make Wuber call the account listen-only: the burst never is the first to send)
-		if (num(W.net.sent) or 0) < 1 then return "Wuber has not sent a message of its own on this login yet: skipped (run /lab auto a_net_burst again later)" end
+		if (num(W.net.sent) or 0) < 1 then return "Rideshard has not sent a message of its own on this login yet: skipped (run /lab auto a_net_burst again later)" end
 		if W.RINGS_ON then
 			local okR, rb = pcall(W.Mod, "Net.RingBudget")
 			local room = okR and fn(rb, "room") and num(L.call(rb.room)) or nil
@@ -611,7 +611,7 @@ function N.counters(W)
 	if #bad > 0 then return out end
 	-- 2 what was given up adds up by kind; so do the repeats
 	if type(net.droppedBy) ~= "table" then
-		out[#out + 1] = result("given up by kind", "skip", "this Wuber does not count what it gives up by kind (older than 2.6.5)", S)
+		out[#out + 1] = result("given up by kind", "skip", "this Rideshard does not count what it gives up by kind (older than 2.6.5)", S)
 	else
 		local okKinds = total(net.droppedBy) == net.dropped
 		for k, v in pairs(net.droppedBy) do
@@ -670,7 +670,7 @@ end
 screen({ id = "a_net_counters", side = "rider", noWin = true, maxWait = 3, steps = { N.STEPS.COUNTERS },
 	title = "Network: the outbox's counters are whole, add up by kind, and it gives up little of what it is offered (read only)",
 	run = function(W)
-		if type(W.net) ~= "table" then return "this Wuber has no network counters: skipped" end
+		if type(W.net) ~= "table" then return "this Rideshard has no network counters: skipped" end
 		return true
 	end,
 	verify = function(W)
@@ -691,7 +691,7 @@ function N.cycle(W)
 	local out = {}
 	local st = fn(W, "ChannelStatus") and L.call(W.ChannelStatus) or nil
 	if type(st) ~= "table" then
-		return { result("name walk", "skip", "this Wuber has no channel name walk (before 2.6.5): skipped", S) }
+		return { result("name walk", "skip", "this Rideshard has no channel name walk (before 2.6.5): skipped", S) }
 	end
 	local line = fn(W, "ChannelStatusLine") and L.call(W.ChannelStatusLine) or "?"
 	-- the member count, where this client has a call for it (not proven in Forever: "?" otherwise)
@@ -727,7 +727,7 @@ end
 screen({ id = "a_net_cycle", side = "rider", noWin = true, maxWait = 3, steps = { N.STEPS.CYCLE },
 	title = "Network: the channel name walk: the current name, members, dead names, strikes in 24 h and the pause (read only)",
 	run = function(W)
-		if type(W.net) ~= "table" then return "this Wuber has no network counters: skipped" end
+		if type(W.net) ~= "table" then return "this Rideshard has no network counters: skipped" end
 		return true
 	end,
 	verify = function(W)

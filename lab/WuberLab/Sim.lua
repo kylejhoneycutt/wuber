@@ -267,7 +267,7 @@ local hooked
 local function hookButton()
 	if hooked then return true end
 	if L.InCombat and L.InCombat() then return false end -- (a secure button: never touched in combat)
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	if type(b) ~= "table" or type(b.HookScript) ~= "function" then return false end
 	hooked = pcall(b.HookScript, b, "PreClick", function(self, _, down)
 		if down then return end

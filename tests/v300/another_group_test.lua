@@ -7,7 +7,7 @@ local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function window(w, n, crew, captain)
-	return w:addClient(n, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(n)] = {
+	return w:addClient(n, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = { [key(n)] = {
 		crew = crew, captain = captain or "", wizard = true, price = 10000 } } } } })
 end
 

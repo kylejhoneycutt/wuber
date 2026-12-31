@@ -4,7 +4,7 @@ return function(T)
 	local E = {}
 	local H = T.H
 
-	-- every Eats file of Wuber.toc (they load last, Eats first, then its screens), as the TOC spells them
+	-- every Eats file of Rideshard.toc (they load last, Eats first, then its screens), as the TOC spells them
 	E.FILES = { "Eats\\Core.lua", "Eats\\Switch.lua", "Eats\\Probe.lua", "Eats\\Items.lua", "Eats\\Net.lua",
 		"Eats\\Mage.lua", "Eats\\Order.lua", "Eats\\Handover.lua", "Eats\\Track.lua", "Eats\\Titles.lua",
 		"Eats\\Advert.lua", "UI\\Eats\\Card.lua", "UI\\Eats\\Console.lua", "UI\\Eats\\Shop.lua",
@@ -75,7 +75,7 @@ return function(T)
 		return n, last
 	end
 
-	-- every key of WuberDB (all depths) as "a.b.c"
+	-- every key of RideshardDB (all depths) as "a.b.c"
 	function E.keys(db)
 		local out, seen = {}, {}
 		local function walk(t, path)
@@ -97,7 +97,7 @@ return function(T)
 		local keep, took = {}, {}
 		for _, e in ipairs(w.errors) do
 			local s = tostring(e):gsub("\\", "/") -- (the loader names the file as the TOC spells it)
-			if s:find("Wuber/Eats/", 1, true) or s:find("Wuber/UI/Eats/", 1, true) then took[#took + 1] = e else keep[#keep + 1] = e end
+			if s:find("Rideshard/Eats/", 1, true) or s:find("Rideshard/UI/Eats/", 1, true) then took[#took + 1] = e else keep[#keep + 1] = e end
 		end
 		w.errors = keep
 		return took

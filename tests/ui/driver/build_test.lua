@@ -155,7 +155,7 @@ test("ui.driver.build: E3b-03 Close tooltip does not promise riders their summon
 	local body = type(tip.text) == "function" and tip.text(v.open) or tip.text
 	eq(title, "Stop driving", "the tooltip starts with the button's word")
 	ok(body:find("Nobody new can join.", 1, true), "says that nobody new can join: " .. tostring(body)) -- (3.0.3: was "Stop taking riders.")
-	ok(not body:find("asks", 1, true), "Wuber does not ask first: " .. tostring(body))
+	ok(not body:find("asks", 1, true), "Rideshard does not ask first: " .. tostring(body))
 	ok(body:lower():find("you vanish from the map.", 1, true), "keeps 'you vanish from the map.': " .. tostring(body))
 	ok(not body:find("still get their summon", 1, true), "no false summon promise: " .. tostring(body))
 	v.open:GetScript("OnEnter")(v.open)
@@ -175,7 +175,7 @@ test("ui.driver.build 2.8.2: the German hold-a-name tip wraps whole onto two lin
 	local H = T.H
 	local w = T.newWorld()
 	local c = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 12,
-		saved = { Wuber = { coach = true } }, locale = "deDE", languageOn = true })
+		saved = { Rideshard = { coach = true } }, locale = "deDE", languageOn = true })
 	T.settle(w)
 	local W, DR = c.W, c.W.Drive
 	local dan = { name = "Dan Rider", key = "dan rider", state = "lead", source = "whisper", at = 0, price = 5000, paid = 0 }

@@ -18,7 +18,7 @@
 --   * a file it read, or a helper it names, or a folder it listed changed;
 --   * it measures memory, and anything at all changed in the addon (code that never runs takes room too; a test that measures only
 --     time or steps depends on the functions that ran, like any other).
--- And everything runs when: there is no map, or it is damaged; the test machinery or Wuber.toc changed; a file a
+-- And everything runs when: there is no map, or it is damaged; the test machinery or Rideshard.toc changed; a file a
 -- test looked for is there now, or one it found is gone; or a file cannot be read or cut up. (A change to this tool, the workflows or the
 -- safety list means everything too: pick.sh asks git, so that a mended tool needs no new map.)
 local self = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
@@ -477,8 +477,8 @@ function M.decide(map, root, finer)
 			end
 		end
 	end
-	for _, folder in ipairs(listDir(root .. "/Wuber/Features")) do
-		for _, f in ipairs(listDir(root .. "/Wuber/Features/" .. folder .. "/tests")) do
+	for _, folder in ipairs(listDir(root .. "/Rideshard/Features")) do
+		for _, f in ipairs(listDir(root .. "/Rideshard/Features/" .. folder .. "/tests")) do
 			if f:find("_test%.lua$") then present["features/" .. folder .. "/" .. f:gsub("%.lua$", "")] = true end
 		end
 	end

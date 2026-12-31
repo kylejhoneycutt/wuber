@@ -298,7 +298,7 @@ test("ui.driver.console: D.Build is the same tab for the same parent; the old na
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.console: Toggle opens the Wuber window on the Drive tab", function()
+test("ui.driver.console: Toggle opens the Rideshard window on the Drive tab", function()
 	local w, a, W, D = open()
 	W.UI.Toggle(false)
 	w:advance(2)
@@ -327,7 +327,7 @@ test("ui.driver.console: a class that cannot summon and drives for nobody sees t
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.console: a crew chip says You for me, the short name for others, 'no Wuber' for a Warlock without the app, and stars whose turn it is", function()
+test("ui.driver.console: a crew chip says You for me, the short name for others, 'no Rideshard' for a Warlock without the app, and stars whose turn it is", function()
 	local w, a, W, D = open()
 	local parent = D.ui.root
 	local me = { key = W.myKey, name = T.ANITA, role = "lock", shards = 7, app = true }
@@ -343,7 +343,7 @@ test("ui.driver.console: a crew chip says You for me, the short name for others,
 	ok(b.star:IsShown(), "the star shows on whose turn it is")
 	D.PaintSideChip(b, vex, W.myKey)
 	eq(plain(b.name:GetText()), "Vex Shade", "others by their whole name")
-	ok(plain(b.count:GetText()):find("^no Wuber"), "a Warlock without Wuber: nobody sees their shards")
+	ok(plain(b.count:GetText()):find("^no Rideshard"), "a Warlock without Rideshard: nobody sees their shards")
 	eq(b.turn, false, "not their turn")
 	ok(not b.star:IsShown(), "no star")
 	D.PaintSideChip(b, ann, nil)

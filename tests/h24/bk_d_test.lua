@@ -56,8 +56,8 @@ local function clear(Mod, box, what)
 	ok(not (t and overlaps(H.rect(t), H.rect(box))), what .. ": the tag is not under the window")
 end
 
--- guard: break-it, Wuber/UI/FlightPins.lua windowRect: (ui.phone or ui.win) written as ui.win only (the bezel would not count)
-test("h24 bk d: the phone's bezel counts as Wuber's window, not only the screen inside it", function()
+-- guard: break-it, Rideshard/UI/FlightPins.lua windowRect: (ui.phone or ui.win) written as ui.win only (the bezel would not count)
+test("h24 bk d: the phone's bezel counts as Rideshard's window, not only the screen inside it", function()
 	local w, r, Mod = rider()
 	local F, P = fakeWindow(r, true)
 	openMap(w, r)
@@ -70,7 +70,7 @@ test("h24 bk d: the phone's bezel counts as Wuber's window, not only the screen 
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua Mod.Refresh: lastWinKey = winRectKey(winRect) dropped (the check would refresh every second)
+-- guard: break-it, Rideshard/UI/FlightPins.lua Mod.Refresh: lastWinKey = winRectKey(winRect) dropped (the check would refresh every second)
 test("h24 bk d: a window that stays put costs no refresh in the one-second check", function()
 	local w, r, Mod = rider()
 	openMap(w, r)
@@ -80,12 +80,12 @@ test("h24 bk d: a window that stays put costs no refresh in the one-second check
 	Mod.Refresh = function(...) n = n + 1 return real(...) end
 	w:advance(5)
 	Mod.Refresh = real
-	eq(n, 0, "no refresh in 5 s while Wuber's window does not change")
+	eq(n, 0, "no refresh in 5 s while Rideshard's window does not change")
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua hookWin: the OnShow hook dropped (a window shown over a tag would wait for the one-second check)
-test("h24 bk d: Wuber's window shown over a tag moves the tag at once", function()
+-- guard: break-it, Rideshard/UI/FlightPins.lua hookWin: the OnShow hook dropped (a window shown over a tag would wait for the one-second check)
+test("h24 bk d: Rideshard's window shown over a tag moves the tag at once", function()
 	local w, r, Mod = rider()
 	local F, P = fakeWindow(r)
 	openMap(w, r)
@@ -97,7 +97,7 @@ test("h24 bk d: Wuber's window shown over a tag moves the tag at once", function
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua Mod.Refresh: hookWin() dropped (a window built after the map opened is hooked by the next refresh)
+-- guard: break-it, Rideshard/UI/FlightPins.lua Mod.Refresh: hookWin() dropped (a window built after the map opened is hooked by the next refresh)
 test("h24 bk d: a window that appears after the map opened is hooked by the next refresh", function()
 	local w, r, Mod = rider()
 	openMap(w, r)
@@ -112,7 +112,7 @@ test("h24 bk d: a window that appears after the map opened is hooked by the next
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua watch(): hookWin() dropped (a window built after the map opened is hooked by the one-second check)
+-- guard: break-it, Rideshard/UI/FlightPins.lua watch(): hookWin() dropped (a window built after the map opened is hooked by the one-second check)
 test("h24 bk d: a window that appears after the map opened is hooked by the one-second check", function()
 	local w, r, Mod = rider()
 	openMap(w, r)
@@ -126,7 +126,7 @@ test("h24 bk d: a window that appears after the map opened is hooked by the one-
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua onWinResize / hookWin: the OnSizeChanged hook dropped; winResizePending never cleared; the 0.05 s delay made 2 s
+-- guard: break-it, Rideshard/UI/FlightPins.lua onWinResize / hookWin: the OnSizeChanged hook dropped; winResizePending never cleared; the 0.05 s delay made 2 s
 test("h24 bk d: a window that grows over a tag moves it within a moment, each time it grows", function()
 	local w, r, Mod = rider()
 	local F, P = fakeWindow(r)
@@ -156,8 +156,8 @@ test("h24 bk d: a window that grows over a tag moves it within a moment, each ti
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua W.Listen("FOLD", onWinChange) dropped
-test("h24 bk d: Wuber folding or unfolding moves a tag the window now covers", function()
+-- guard: break-it, Rideshard/UI/FlightPins.lua W.Listen("FOLD", onWinChange) dropped
+test("h24 bk d: Rideshard folding or unfolding moves a tag the window now covers", function()
 	local w, r, Mod = rider()
 	local F, P = fakeWindow(r)
 	openMap(w, r)
@@ -174,8 +174,8 @@ test("h24 bk d: Wuber folding or unfolding moves a tag the window now covers", f
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua W.Listen("PAGE", onWinChange) dropped
-test("h24 bk d: Wuber changing page moves a tag the window now covers", function()
+-- guard: break-it, Rideshard/UI/FlightPins.lua W.Listen("PAGE", onWinChange) dropped
+test("h24 bk d: Rideshard changing page moves a tag the window now covers", function()
 	local w, r, Mod = rider()
 	local F, P = fakeWindow(r)
 	openMap(w, r)
@@ -192,8 +192,8 @@ test("h24 bk d: Wuber changing page moves a tag the window now covers", function
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/FlightPins.lua hookWin: { ui.top, ui.phone } written as { ui.phone } (no OnDragStop hook on the header)
-test("h24 bk d: dropping Wuber by its header over a price tag clears the tag at once", function()
+-- guard: break-it, Rideshard/UI/FlightPins.lua hookWin: { ui.top, ui.phone } written as { ui.phone } (no OnDragStop hook on the header)
+test("h24 bk d: dropping Rideshard by its header over a price tag clears the tag at once", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)

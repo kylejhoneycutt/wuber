@@ -73,7 +73,7 @@ local STRINGS = {
 	{ "s25", "Opening also posts one advert line in public chat. At most once every 15 minutes. Never in combat, never without your click. Change the words in Messages.", false, false, "UI/Settings/Panel.lua:325 (154 characters)" },
 	{ "s26", "Riders want to go here and nobody summons there. They pay your price. Ok.", false, false, "UI/Driver/Demand.lua:144 plus ' Ok.' = exactly 135 characters (the AUD-109 alert)" },
 	{ "s27", "Flying is 49c cheaper, about 3 minutes faster", false, false, "the shape of the Confirm line cut as 'Flying is 49c 50c cheaper, about 3...'" },
-	{ "s28", "Copy this (Select all, Ctrl+C) and paste it in the comments on Wuber's CurseForge page. Nothing is sent; players' names are left out.", false, false, "UI/Bug.lua:34 (133 characters)" },
+	{ "s28", "Copy this (Select all, Ctrl+C) and paste it in the comments on Rideshard's CurseForge page. Nothing is sent; players' names are left out.", false, false, "UI/Bug.lua:34 (133 characters)" },
 	{ "s29", "abcdefghijklmnopqrstuvwxyzabcdefghijklmn", false, true, "a 40-letter word, no spaces" },
 	{ "s30", "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", false, true, "40 wide letters, no spaces" },
 	{ "s31", "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii", false, true, "40 narrow letters, no spaces" },
@@ -101,7 +101,7 @@ local STRINGS = {
 	{ "s53", "first line\nsecond line", false, false, "a real newline" },
 	{ "s54", "The quick brown fox jumps over the lazy dog", false, false, "a pangram" },
 	{ "s55", "Pack my box with five dozen liquor jugs", false, false, "another" },
-	{ "s56", "Opening also posts one advert line in public chat. At most once every 15 minutes. Copy this (Select all, Ctrl+C) and paste it in the comments on Wuber's CurseForge page. Nothing is sent; players' names are left out.", false, false, "a 215-character paragraph" },
+	{ "s56", "Opening also posts one advert line in public chat. At most once every 15 minutes. Copy this (Select all, Ctrl+C) and paste it in the comments on Rideshard's CurseForge page. Nothing is sent; players' names are left out.", false, false, "a 215-character paragraph" },
 	{ "s57", "", false, false, "empty" },
 	{ "s58", " ", false, false, "one space" },
 	{ "s59", "WuberNet Wuber Rocks", false, false, "mixed case" },
@@ -137,7 +137,7 @@ local function fontList(W)
 	local T = type(W.Theme) == "table" and W.Theme or {}
 	local files = type(T.FONTS) == "table" and T.FONTS or {}
 	local scale = type(T.SCALE) == "table" and T.SCALE or { 11, 12, 14, 17, 22, 28, 40 }
-	local media = "Interface\\AddOns\\Wuber\\Media\\fonts\\"
+	local media = "Interface\\AddOns\\Rideshard\\Media\\fonts\\"
 	local inter = { regular = files.regular or media .. "Inter-Regular.ttf", medium = files.medium or media .. "Inter-Medium.ttf", bold = files.bold or media .. "Inter-Bold.ttf" }
 	local list = {}
 	local function add(key, file, size, full, obj) list[#list + 1] = { key = key, file = file, size = size, full = full, obj = obj } end
@@ -442,7 +442,7 @@ local function rulerStep(W)
 end
 
 screen({ id = "a_ruler", side = "rider", maxWait = 60, wait = 0.3,
-	title = "Text ruler: the game measures, wraps and cuts 60 strings in Wuber's fonts (for the fake game's text rules; nothing to do)",
+	title = "Text ruler: the game measures, wraps and cuts 60 strings in Rideshard's fonts (for the fake game's text rules; nothing to do)",
 	run = runOf("home"),
 	ready = function(W) return rulerStep(W) end,
 	verify = function(W)

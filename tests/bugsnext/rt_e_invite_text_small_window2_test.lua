@@ -15,8 +15,8 @@ local function pick(sw, sh)
 	w:advance(3)
 	UI.OpenSettings()
 	w:advance(2)
-	local s = r.env.WuberFrame:GetScale()
-	local width = r.env.WuberFrame:GetWidth()
+	local s = r.env.RideshardFrame:GetScale()
+	local width = r.env.RideshardFrame:GetWidth()
 	T.clean(w)
 	return s, width
 end
@@ -24,10 +24,10 @@ end
 -- guard: the control that shows the situation is reachable (it passes before and after the fix)
 -- (2.6.5, small game windows) Wuber now picks a smaller size there (the phone takes at most 78% of a short screen's
 -- height, UI.Window shareScale): the lines below are still judged at 1.15, the larger and harder case
-test("rt e: Wuber itself picks the default size or less at 1024x768 and the folded page, where the driver lines are judged", function()
+test("rt e: Rideshard itself picks the default size or less at 1024x768 and the folded page, where the driver lines are judged", function()
 	local s, width = pick(1024, 768)
 	local def = Fit.defaultScale()
-	ok(s <= def + 0.011 and s >= 0.8 - 0.011, "the size Wuber picks at 1024x768 is default or less (no smaller than 0.8), got " .. s)
+	ok(s <= def + 0.011 and s >= 0.8 - 0.011, "the size Rideshard picks at 1024x768 is default or less (no smaller than 0.8), got " .. s)
 	ok(width < 700, "the window is one pane wide (folded) at 1024x768: " .. width)
 end)
 

@@ -17,7 +17,7 @@ local function driverWorld()
 	return w, d, DR, function() DR.GetAppState = real return asked end
 end
 
-test("v3 engine: a rider with a note is marked once a Wuber message of theirs arrives, and a /reload keeps it", function()
+test("v3 engine: a rider with a note is marked once a Rideshard message of theirs arrives, and a /reload keeps it", function()
 	local w, d, DR, asked = driverWorld()
 	DR.SetNote(BOB, "regular")
 	local rec = DR.BookEntry(BOB)
@@ -42,7 +42,7 @@ test("v3 engine: a note written after the message is marked at once", function()
 	T.clean(w)
 end)
 
-test("v3 engine: a rider in the queue who booked with Wuber is marked when the ride moves on; one who only chats is not", function()
+test("v3 engine: a rider in the queue who booked with Rideshard is marked when the ride moves on; one who only chats is not", function()
 	local w, d, DR, asked = driverWorld()
 	w:botWhisper(CAL, d, "need a summon")
 	w:botWhisper(DAN, d, "summon pls")
@@ -88,14 +88,14 @@ for _, said in ipairs({ "wtb summon to Ratchet for 5g pls", "summon pls, what is
 		w:advance(2)
 		cal = DR.customers[d.W.Key(CAL)]
 		ok(cal, "control: in the queue again after the /reload")
-		eq(DR.HasWuber(cal), nil, "nothing says that he runs Wuber")
-		eq(DR.GetAppState(cal), "ok", "Get Wuber can be offered")
-		eq(DR.WhisperAllowed("busyWhisper", cal), false, "a whisper for Wuber users only stays away")
+		eq(DR.HasWuber(cal), nil, "nothing says that he runs Rideshard")
+		eq(DR.GetAppState(cal), "ok", "Get Rideshard can be offered")
+		eq(DR.WhisperAllowed("busyWhisper", cal), false, "a whisper for Rideshard users only stays away")
 		T.clean(w)
 	end)
 end
 
-test("v3 engine: a rider who typed the request line and runs Wuber all the same is marked", function()
+test("v3 engine: a rider who typed the request line and runs Rideshard all the same is marked", function()
 	local w, d, DR = driverWorld()
 	w:botWhisper(CAL, d, "WTB summon to Orgrimmar for 1g")
 	w:advance(2)
@@ -111,7 +111,7 @@ test("v3 engine: a rider who typed the request line and runs Wuber all the same 
 	T.clean(w)
 end)
 
-test("v3 engine: my own crew is not marked as riders with Wuber", function()
+test("v3 engine: my own crew is not marked as riders with Rideshard", function()
 	local w, d, DR = driverWorld()
 	local real = DR.IsCrewKey
 	DR.IsCrewKey = function(k) return k == d.W.Key(BOB) or real(k) end -- stub: Bob is in my crew

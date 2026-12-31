@@ -1,9 +1,9 @@
 -- Hunt dial file (tests/hunt/README.md): the phone. Owner: WORLD.
 -- phone  what the phone shows when the check starts: closed, or open on a screen. Every tab and screen a player can
---        leave the phone on (Wuber/UI/Window.lua tabs Ride, Trips, Drive; Drive's screens; Settings and its five
+--        leave the phone on (Rideshard/UI/Window.lua tabs Ride, Trips, Drive; Drive's screens; Settings and its five
 --        sections; Help; the report; Confirm; the World view; Wrapped). The suffix says HOW it got there:
 --        "drive" = the player opened the phone (it ran its splash, Home showed) and then CLICKED the Drive tab;
---        "drive_direct" = the phone opened on Drive by itself, never having shown Home (what a toast, "/wuber drive"
+--        "drive_direct" = the phone opened on Drive by itself, never having shown Home (what a toast, "/rideshard drive"
 --        and Settings > Edit do: UI.ShowDrive / UI.Show("drive")). Wuber saves no "last tab": the saved state a phone
 --        really remembers is where it stands (pos), how wide pages were left (fold) and the World/Here view (mapView).
 -- fold   wide pages: Auto (the default: a page that fits unfolds), every page folded by the player earlier (saved),
@@ -22,10 +22,10 @@ return function(Hunt)
 	local function wdb(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		if type(s.Wuber) == "table" then return s.Wuber end
+		if type(s.Rideshard) == "table" then return s.Rideshard end
 		if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then return s end
-		s.Wuber = {}
-		return s.Wuber
+		s.Rideshard = {}
+		return s.Rideshard
 	end
 	local function sub(t, k)
 		if type(t[k]) ~= "table" then t[k] = {} end
@@ -63,15 +63,15 @@ return function(Hunt)
 		end
 	end
 
-	-- the player opens the phone with /wuber (the minimap button does the same Toggle)
+	-- the player opens the phone with /rideshard (the minimap button does the same Toggle)
 	local function open(ctx)
-		-- the phone may already be open by itself (a ride arrived: "You've arrived"): /wuber would CLOSE it, so a
+		-- the phone may already be open by itself (a ride arrived: "You've arrived"): /rideshard would CLOSE it, so a
 		-- player just goes on from the open phone (clicks the tab)
 		if shown(ctx) then log(ctx, "(the phone is already open)") return true end
-		ctx.me:slash("/wuber")
+		ctx.me:slash("/rideshard")
 		ctx:advance(0.3)
-		log(ctx, "/wuber")
-		if not shown(ctx) and not (ctx.me.player.combat) then ctx:cannot("the phone did not open on /wuber") return false end
+		log(ctx, "/rideshard")
+		if not shown(ctx) and not (ctx.me.player.combat) then ctx:cannot("the phone did not open on /rideshard") return false end
 		return shown(ctx)
 	end
 	local function settle(ctx) ctx:advance(2.2) end -- the splash (1.2 s) ends, Home shows
@@ -136,19 +136,19 @@ return function(Hunt)
 	end
 
 	local VALUES = {
-		{ "closed", "the phone is closed (never opened this session; if a ride opened it by itself, the player closes it with /wuber)", function(ctx)
+		{ "closed", "the phone is closed (never opened this session; if a ride opened it by itself, the player closes it with /rideshard)", function(ctx)
 			if shown(ctx) then
-				ctx.me:slash("/wuber") ctx:advance(0.3) log(ctx, "/wuber (close the phone the ride opened)")
-				if shown(ctx) then ctx:cannot("the phone did not close on /wuber") end
+				ctx.me:slash("/rideshard") ctx:advance(0.3) log(ctx, "/rideshard (close the phone the ride opened)")
+				if shown(ctx) then ctx:cannot("the phone did not close on /rideshard") end
 			end
 		end },
 		{ "splash", "just opened: the splash is still showing", function(ctx) open(ctx) ctx:advance(0.3) end },
-		{ "home", "opened with /wuber, splash over, on Ride / Home", function(ctx) if needOpen(ctx) then settle(ctx) end end },
+		{ "home", "opened with /rideshard, splash over, on Ride / Home", function(ctx) if needOpen(ctx) then settle(ctx) end end },
 		{ "trips", "opened, then the Trips tab clicked", function(ctx) if needOpen(ctx) then settle(ctx) clickTab(ctx, "Trips") end end, nil, nil, { ride = { "requested", "invited", "summoning", "arrived" } } }, -- (the tabs hide while a ride is summoning or has arrived)
 		{ "drive", "opened, then the Drive tab clicked", function(ctx) if needOpen(ctx) then settle(ctx) clickTab(ctx, "Drive") end end, nil, nil, { ride = { "requested", "invited", "summoning", "arrived" } } },
 		{ "trips_direct", "opened by itself on Trips (UI.Show(\"trips\"), as the milestone toast does), the splash still playing", function(ctx)
 			log(ctx, "UI.Show trips") UI(ctx).Show("trips") ctx:advance(0.3) end, nil, true },
-		{ "drive_direct", "opened by itself on the Drive tab (as the shift toast and /wuber drive do), the splash still playing; a due login tip moves it to Home when the splash ends", function(ctx)
+		{ "drive_direct", "opened by itself on the Drive tab (as the shift toast and /rideshard drive do), the splash still playing; a due login tip moves it to Home when the splash ends", function(ctx)
 			log(ctx, "UI.Show drive") UI(ctx).Show("drive") ctx:advance(0.3) end, nil, true },
 		{ "drive_earnings", "Drive tab, the Earnings screen (a rider never gets it: it opens from the console's 'today' line, which a rider has no console for)", function(ctx) drive("earnings")(ctx) end, nil, nil, { role = { "rider" } } },
 		{ "drive_messages", "Drive tab, the Messages screen (the settings 'Edit' button opens it; Settings > Driving shows for Warlocks only: never a rider)", function(ctx) drive("messages")(ctx) end, nil, nil, { role = { "rider" } } },
@@ -169,17 +169,17 @@ return function(Hunt)
 		{ "settings_map", "Settings > Map", function(ctx) settingsAt("map")(ctx) end },
 		{ "settings_sound", "Settings > Sound and effects", function(ctx) settingsAt("sound")(ctx) end },
 		{ "settings_window", "Settings > This window", function(ctx) settingsAt("window")(ctx) end },
-		{ "help", "the Help page: finding drivers (/wuber help from Settings)", function(ctx)
+		{ "help", "the Help page: finding drivers (/rideshard help from Settings)", function(ctx)
 			local u = UI(ctx)
 			u.Toggle(true) ctx:advance(0.3) settle(ctx)
 			log(ctx, "UI.OpenHelp")
 			if not (u.OpenHelp and u.OpenHelp()) and not (u.HelpShown and u.HelpShown()) then ctx:cannot("Help did not open") end
 			ctx:advance(0.8)
 		end },
-		{ "bug", "the bug report card (/wuber bug)", function(ctx)
+		{ "bug", "the bug report card (/rideshard bug)", function(ctx)
 			open(ctx) settle(ctx)
-			ctx.me:slash("/wuber bug")
-			log(ctx, "/wuber bug")
+			ctx.me:slash("/rideshard bug")
+			log(ctx, "/rideshard bug")
 			ctx:advance(0.8)
 		end },
 		{ "world_view", "Home with the World map view chosen (saved mapView = world); unfolds where there is room", function(ctx)
@@ -286,12 +286,12 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	local WINDOWS = { { 2662, 2089, 0.7353 }, { 1920, 1080, 1.0 }, { 3840, 2160, 1.0 } }
 	local SCALES = { 1, 1.5, 2.2 }
-	local sizes = { { id = "std", about = "the harness's own game window and Wuber's own size" } }
+	local sizes = { { id = "std", about = "the harness's own game window and Rideshard's own size" } }
 	for _, win in ipairs(WINDOWS) do
 		for _, sc in ipairs(SCALES) do
 			local pw, ph, ui = win[1], win[2], win[3]
 			sizes[#sizes + 1] = { id = ("%dx%d@%s"):format(pw, ph, tostring(sc)),
-				about = ("game window %dx%d pixels (game UI scale %s), Wuber at size %s"):format(pw, ph, tostring(ui), tostring(sc)),
+				about = ("game window %dx%d pixels (game UI scale %s), Rideshard at size %s"):format(pw, ph, tostring(ui), tostring(sc)),
 				pre = function(ctx)
 					local unitH = 768 / ui
 					local unitW = pw / ph * unitH
@@ -310,7 +310,7 @@ return function(Hunt)
 	end
 	Hunt.dial{
 		name = "size",
-		about = "the game window and Wuber's sizes: the nine of the layout check (3 windows x 3 Wuber sizes)",
+		about = "the game window and Rideshard's sizes: the nine of the layout check (3 windows x 3 Rideshard sizes)",
 		phase = 80,
 		default = "std",
 		values = sizes,
@@ -351,7 +351,7 @@ return function(Hunt)
 	end
 	local function clampWindow(ctx)
 		local env = ctx.me and ctx.me.env
-		local win, P = env and env.WuberFrame, env and env.UIParent
+		local win, P = env and env.RideshardFrame, env and env.UIParent
 		if not (win and P and win.GetRect and win.SetPoint) then return end
 		ctx.facts.clamped = true
 		local orig, busy = win.SetPoint, false
@@ -377,7 +377,7 @@ return function(Hunt)
 			{ id = "bottom_right", about = "saved at the bottom right", pre = pos("BOTTOMRIGHT", "BOTTOMRIGHT", -20, 20), excludes = NOT_FIRST },
 			-- (removed: value "offscreen", saved far off the screen. The real game pulls such a window back on screen, because
 			-- the window is SetClampedToScreen; the fake game cannot: tests/harness.lua:1692 stores SetClampedToScreen and never applies it.
-			-- Anything placed BEFORE the dial moved WuberFrame (toasts, a sheet, the Drive button) stayed thousands of pixels
+			-- Anything placed BEFORE the dial moved RideshardFrame (toasts, a sheet, the Drive button) stayed thousands of pixels
 			-- off screen and was reported: 20 findings in the second sweep, all a fake-game gap. Listed in the fake-game gap list.)
 		},
 	}

@@ -64,7 +64,7 @@ local function inTheWay(w)
 	local okd, text = pcall(function()
 	local UIP = rawget(G, "UIParent") or G.UIParent
 	local out = { ("screen %.0fx%.0f"):format(UIP:GetWidth() or 0, UIP:GetHeight() or 0) }
-	for _, name in ipairs({ "WuberFrame", "WuberDriveButton", "WuberDriveMini", "WuberWeeklyCard" }) do
+	for _, name in ipairs({ "RideshardFrame", "RideshardDriveButton", "RideshardDriveMini", "RideshardWeeklyCard" }) do
 		local f = rawget(G, name)
 		if type(f) == "table" and f.IsShown and f:IsShown() then
 			out[#out + 1] = ("%s %.0f-%.0f x %.0f-%.0f"):format(name, f:GetLeft() or -1, f:GetRight() or -1, f:GetBottom() or -1, f:GetTop() or -1)

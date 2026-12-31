@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "A layout problem (chrome): HomeMap.lua:106(Tokens.lua) label \"Network offline\".",
 	situation = { fold = "folded_saved", net = "none", phone = "home" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

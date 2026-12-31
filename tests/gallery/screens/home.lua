@@ -29,7 +29,7 @@ local function drivers(g)
 	W.Fire("DRIVERS")
 end
 
-local REFUSED = "The game won't let you into Wuber's channels. Log out to the character screen and back in."
+local REFUSED = "The game won't let you into Rideshard's channels. Log out to the character screen and back in."
 local function setUp(g)
 	local W, d, today = g.W, g.data or {}, g.env.GetServerTime()
 	W.SetAdvanced(d.simple ~= true)
@@ -58,7 +58,7 @@ local function setUp(g)
 	if d.listen then W.ListenOnly = function() return true end end
 	if d.group then W.InGroup = function() return true end end -- (a group that is not a ride's)
 	if d.offline then W.OnNetwork, W.net.cantSend = function() return false end, true end
-	if d.restart then W.RestartWords = function() return W.L["Restart the game to finish updating Wuber."] end end -- (parts of an update wait for the next start of the game)
+	if d.restart then W.RestartWords = function() return W.L["Restart the game to finish updating Rideshard."] end end -- (parts of an update wait for the next start of the game)
 	if d.purse then g.env.GetMoney = function() return d.purse end end -- (what the rider has, copper)
 	if d.guild then g.env.IsInGuild = function() return true end end
 	if d.own then W.DriverBeacon = function() return { place = "Undercity", dest = "Undercity", price = 10000, state = "open", crew = 3, team = 3, queue = 0 } end end
@@ -66,7 +66,7 @@ local function setUp(g)
 	for i = 1, d.hours and 6 or 0 do W.db.rides[i] = { driver = "Kit Marsh", driverKey = "kit marsh", dest = "Orgrimmar", price = 10000, at = today - (7 - i) * 86400 } end
 	if d.raid then W.Drive.RaidHere = function() return d.raid end end
 	if d.bounty then W.Bounty.Mine = function() return { place = d.bounty, copper = 5000, at = g.env.time() - 240, sends = 1 } end end
-	if d.note then W.ChannelNote = function() return W.L[d.note == true and "Wuber isn't on its channel. It keeps trying; whispers still work." or d.note], d.note == REFUSED and "refused" or "off" end end
+	if d.note then W.ChannelNote = function() return W.L[d.note == true and "Rideshard isn't on its channel. It keeps trying; whispers still work." or d.note], d.note == REFUSED and "refused" or "off" end end
 	if d.heard then
 		local list = {}
 		for i = 1, d.heard do list[i] = { key = "seller" .. i, name = PEOPLE[i][1], place = PEOPLE[i][2], price = i % 2 == 1 and PEOPLE[i][3] or nil,
@@ -137,7 +137,7 @@ return {
 		{ id = "nomatch", title = "a word nothing matches", data = { drivers = 3, find = "zzzz" }, after = look, shows = { "No drivers match that", "See all drivers" } },
 		{ id = "onetown", title = "a searched zone with one town nobody serves", data = { drivers = 2, find = "Winterspring" }, after = look,
 			shows = { { "Ask for a summon", part = true }, { "Everlook", part = true } } },
-		{ id = "listening", title = "just logged in: Wuber has not listened yet", data = { yet = true }, after = look, shows = { "Searching..." } },
+		{ id = "listening", title = "just logged in: Rideshard has not listened yet", data = { yet = true }, after = look, shows = { "Searching..." } },
 		{ id = "empty", title = "nobody online", data = {}, after = look, shows = { NOBODY, TELL } },
 		{ id = "empty_told", title = "nobody online, and the button pressed", data = { tell = true }, after = look, shows = { NOBODY, "We'll tell you when one's online" } },
 		{ id = "guild", title = "nobody online, and a guild to tell", data = { guild = true }, after = look, shows = { NOBODY, "Tell a Warlock" } },
@@ -145,7 +145,7 @@ return {
 		{ id = "hours", title = "nobody online, but it is known when", data = { hours = true }, after = look, shows = { NOBODY, { "Usually here %s", part = true } } },
 		{ id = "seen", title = "drivers were here today", data = { seen = SEEN }, after = look, shows = { "No driver is open right now.", "Seen earlier today" } },
 		{ id = "seenone", title = "one driver was here today", data = { seen = ONE }, after = look, shows = { "No driver is open right now." } },
-		{ id = "offline", title = "Wuber cannot reach its network", data = { offline = true }, after = look, shows = { NOBODY, "Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show." } },
+		{ id = "offline", title = "Rideshard cannot reach its network", data = { offline = true }, after = look, shows = { NOBODY, "Rideshard can't send messages right now. It keeps trying; drivers' adverts in chat still show." } },
 		{ id = "own", title = "the player drives, others too", data = { drivers = 3, own = true }, after = look, shows = { ONLINE, { "You're open as a driver", part = true } } },
 		{ id = "ownalone", title = "the player is the only driver", data = { own = true }, after = look, shows = { "You're open as a driver" } },
 		{ id = "bounty", title = "drivers, and the player's bounty", data = { drivers = 3, bounty = "Gadgetzan" }, after = look, shows = { ONLINE, { "Gadgetzan", part = true }, "Remove" } },
@@ -158,15 +158,15 @@ return {
 			after = look, shows = { "Your summon is coming", "Cancel request" } },
 		{ id = "note", title = "the chat channels are in the way", data = { drivers = 3, note = true }, after = look, shows = { ONLINE } },
 		{ id = "refused", title = "every chat channel refused the player", data = { note = REFUSED }, after = look, shows = { REFUSED } },
-		{ id = "restart", title = "an update waits for a new start of the game", data = { drivers = 3, restart = true }, after = look, shows = { ONLINE, "Restart the game to finish updating Wuber." } },
-		{ id = "restartempty", title = "nobody online, and an update waits", data = { restart = true }, after = look, shows = { NOBODY, "Restart the game to finish updating Wuber." } },
+		{ id = "restart", title = "an update waits for a new start of the game", data = { drivers = 3, restart = true }, after = look, shows = { ONLINE, "Restart the game to finish updating Rideshard." } },
+		{ id = "restartempty", title = "nobody online, and an update waits", data = { restart = true }, after = look, shows = { NOBODY, "Restart the game to finish updating Rideshard." } },
 		{ id = "whereto_restart", views = { "folded" }, title = "Where to? while an update waits, with a Mage and Stowaways", data = { drivers = 4, simple = true, eats = 1, restart = true, stow = { "Feralas", "Durotar", "Mulgore" } },
-			after = look, shows = { "Where to?", "Restart the game to finish updating Wuber." } },
-		{ id = "whereto_restart_none", views = { "folded" }, title = "Where to? while an update waits, no Mage", data = { drivers = 4, simple = true, eats = 0, restart = true }, after = look, shows = { "Where to?", "Restart the game to finish updating Wuber." } },
+			after = look, shows = { "Where to?", "Restart the game to finish updating Rideshard." } },
+		{ id = "whereto_restart_none", views = { "folded" }, title = "Where to? while an update waits, no Mage", data = { drivers = 4, simple = true, eats = 0, restart = true }, after = look, shows = { "Where to?", "Restart the game to finish updating Rideshard." } },
 		{ id = "riding", title = "a ride is under way, the player looks at the list", data = { drivers = 4, ride = true }, after = look, shows = { { "Undercity", part = true, anywhere = true } } },
 		{ id = "guests", title = "drivers, a Mage somewhere, the Group Finder and names heard in chat", data = { drivers = 3, eats = 1, finder = true, heard = 3 }, after = look, shows = { ONLINE } },
 		{ id = "guestsempty", title = "nobody online: the Group Finder and names heard in chat", data = { finder = true, heard = 3 }, after = look, shows = { NOBODY } },
-		{ id = "foryou", title = "a place Wuber proposes", data = { drivers = 6, foryou = true }, after = look, shows = { ONLINE } },
+		{ id = "foryou", title = "a place Rideshard proposes", data = { drivers = 6, foryou = true }, after = look, shows = { ONLINE } },
 		{ id = "simple", views = { "folded" }, title = "the plain page: the list, with a way back", data = { drivers = 4, simple = true, list = true }, after = look, shows = { ONLINE } },
 		{ id = "whereto", views = { "folded" }, title = "the plain page: Where to?", data = { drivers = 4, simple = true }, after = look, shows = { "Where to?", "Summon me" } },
 		{ id = "whereto_tapped", views = { "folded" }, title = "Where to? with a town picked", data = { drivers = 4, simple = true, tap = 1 }, after = look, shows = { "Where to?", "Summon me" } },
@@ -175,9 +175,9 @@ return {
 		{ id = "whereto_over", views = { "folded" }, title = "Where to? where every driver is dear", data = { drivers = 4, simple = true, over = "all" }, after = look, shows = { "Where to?", "You need %s", "See all drivers" } },
 		{ id = "whereto_over_one", views = { "folded" }, title = "Where to? with a town picked whose only driver is dear, and the gold for it", data = { drivers = 4, simple = true, over = 2, tap = 2, purse = 200000 }, after = look, shows = { "Where to?", "Summon me", "See all drivers" } },
 		{ id = "whereto_group", views = { "folded" }, title = "Where to? of a player in a group", data = { drivers = 4, simple = true, tap = 1, group = true }, after = look, shows = { "Where to?", "Leave group", "You're in a group. Leave it so the driver can invite you." } },
-		{ id = "whereto_listen", views = { "folded" }, title = "Where to? where Wuber can only listen", data = { drivers = 4, simple = true, eats = 1, listen = true }, after = look, shows = { "Where to?", "See all drivers", "You may not see every driver here. Try asking a driver by whisper." } },
-		{ id = "list_listen", views = { "folded" }, title = "the list where Wuber can only listen", data = { drivers = 4, simple = true, list = true, listen = true }, after = look, shows = { "You may not see every driver here. Try asking a driver by whisper." } },
-		{ id = "whereto_nonet", views = { "folded" }, title = "Where to? while Wuber cannot send", data = { drivers = 4, simple = true, eats = 1, nonet = true }, after = look, shows = { "Where to?", "See all drivers" } },
+		{ id = "whereto_listen", views = { "folded" }, title = "Where to? where Rideshard can only listen", data = { drivers = 4, simple = true, eats = 1, listen = true }, after = look, shows = { "Where to?", "See all drivers", "You may not see every driver here. Try asking a driver by whisper." } },
+		{ id = "list_listen", views = { "folded" }, title = "the list where Rideshard can only listen", data = { drivers = 4, simple = true, list = true, listen = true }, after = look, shows = { "You may not see every driver here. Try asking a driver by whisper." } },
+		{ id = "whereto_nonet", views = { "folded" }, title = "Where to? while Rideshard cannot send", data = { drivers = 4, simple = true, eats = 1, nonet = true }, after = look, shows = { "Where to?", "See all drivers" } },
 		{ id = "whereto_alert", views = { "folded" }, title = "Where to? with drivers, and an alert is on: its switch", data = { drivers = 6, simple = true, tell = true }, after = look,
 			shows = { "Turn alert off" } },
 		{ id = "alert", title = "drivers, and an alert is on: its switch", data = { drivers = 6, tell = true }, after = look, shows = { ONLINE, "Turn alert off" } },

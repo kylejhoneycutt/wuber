@@ -10,7 +10,7 @@
 -- Returns install(L, W): adds the screens, returns the ids it added.
 local X = {}
 
-X.LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Wuber."
+X.LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Rideshard."
 X.NOTE = "Mail seen: 123g 45s 67c from Wolfgangbert, 21 Nov."
 
 function X.install(L, W)
@@ -21,7 +21,7 @@ function X.install(L, W)
 		return added
 	end
 	-- the longest line in the client's own words (English: X.LINE, byte for byte)
-	local LINE = W.L["Still owe the fare?"] .. " " .. W.Lf("Send %s to %s by mail, subject %s.", W.Money(1234567), "Wolfgangbert Longsurname", "Wuber")
+	local LINE = W.L["Still owe the fare?"] .. " " .. W.Lf("Send %s to %s by mail, subject %s.", W.Money(1234567), "Wolfgangbert Longsurname", "Rideshard")
 	local K = L.PhotoKit
 	local function shotStub(tbl, key, value)
 		local t = K and type(K.tour) == "function" and K.tour()

@@ -20,11 +20,11 @@ local function host(c, width, height)
 	f:SetSize(width, height or 120)
 	return f
 end
-local function src(rel) return T.readFile(H.ADDONS.Wuber .. "/" .. rel) or "" end
+local function src(rel) return T.readFile(H.ADDONS.Rideshard .. "/" .. rel) or "" end
 -- the TOC's Lua files (paths under Wuber/)
 local function tocFiles()
 	local out = {}
-	for l in (src("Wuber.toc") .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+	for l in (src("Rideshard.toc") .. "\n"):gmatch("([^\r\n]*)\r?\n") do
 		if l:find("%.lua$") then out[#out + 1] = (l:gsub("\\", "/")) end
 	end
 	return out
@@ -89,7 +89,7 @@ test("f6 english 2: T.FitOrWrap: one line a step smaller while that holds, two l
 	T.clean(w)
 end)
 
-test("f6 english 3: no per-site cure is left in Wuber/: no wuberSpare, no UI.FitOrWrap, no English guard in the kit", function()
+test("f6 english 3: no per-site cure is left in Rideshard/: no wuberSpare, no UI.FitOrWrap, no English guard in the kit", function()
 	local bad = {}
 	for _, p in ipairs(tocFiles()) do
 		local text = codeOf(src(p))

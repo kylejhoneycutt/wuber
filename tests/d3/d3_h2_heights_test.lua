@@ -39,7 +39,7 @@ test("d3 h2: the dial's second verdict line adds the drawn size plus the line sp
 end))
 
 test("d3 h2: the Tips card grows by one line of text for each extra line (1, 2 and 3+ lines)", function()
-	local words = "Wuber only says what to type and the trade needs your own steps. "
+	local words = "Rideshard only says what to type and the trade needs your own steps. "
 	local first
 	for rep = 1, 4 do
 		local w, r = world()

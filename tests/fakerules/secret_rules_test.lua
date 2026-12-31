@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function world()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Rideshard" } })
 	return w, c
 end
 
@@ -91,9 +91,9 @@ local function sources(dir, out)
 	return out
 end
 
-test("#233 secret boolean: no Wuber or lab line compares IsEventRegistered / HasScript with true, false or nil unguarded", function()
+test("#233 secret boolean: no Rideshard or lab line compares IsEventRegistered / HasScript with true, false or nil unguarded", function()
 	local root = T.dir .. "/.."
-	local files = sources(root .. "/Wuber", {})
+	local files = sources(root .. "/Rideshard", {})
 	for _, f in ipairs(sources(root .. "/lab", {})) do files[#files + 1] = f end
 	ok(#files > 50, "found the sources: " .. #files)
 	local bad = {}

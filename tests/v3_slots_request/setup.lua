@@ -71,7 +71,7 @@ return function(T)
 	-- way "stuck": the game keeps the invisible button up to the end of the fight; a press on it asks nobody
 	function X.asksNobody(S, what, way)
 		ok(slot(S) == nil, what .. ": a button still asks for a summon")
-		local over = S.env.WuberRequestButton
+		local over = S.env.RideshardRequestButton
 		if way == "stuck" then return X.nobody((X.click(S, over)), what .. ": a press on the stuck button") end
 		ok(not H.visible(over), what .. ": the invisible button is still up")
 	end

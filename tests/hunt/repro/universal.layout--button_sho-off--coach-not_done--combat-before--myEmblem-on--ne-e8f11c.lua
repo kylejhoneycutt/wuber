@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "universal.layout--button_sho-off--coach-not_done--combat-before--myEmblem-on--ne-e8f11c",
 	promise = "universal.layout",
 	seed = 1,
-	seen = "Text is cut off: Toasts.lua:325(Tokens.lua) FontString \"Tip: put the word Wuber in a~\".",
+	seen = "Text is cut off: Toasts.lua:325(Tokens.lua) FontString \"Tip: put the word Rideshard in a~\".",
 	situation = {
 		button_shown = "off",
 		coach = "not_done",
@@ -27,5 +27,5 @@ os.exit(Hunt.repro({
 		role = "warlock",
 		size = "2662x2089@2.2",
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

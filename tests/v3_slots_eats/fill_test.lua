@@ -61,7 +61,7 @@ test("v3 slots eats fill: the trade with the order's buyer gets the ordered stac
 	eq(count(X.words(m), TICK), 2, "both rows ticked: " .. X.words(m))
 	none(S, m, "all is in")
 	eq(m.handCalls.PickupContainerItem, 3, "three stacks, three times taken")
-	eq(calls(b), 0, "the buyer's Wuber moves nothing")
+	eq(calls(b), 0, "the buyer's Rideshard moves nothing")
 	local t = m.player.trade
 	eq(t.money[m.player.name] + t.money[b.player.name], 0, "no gold typed")
 	eq(t.accepted[m.player.name], 0, "Trade is not pressed")

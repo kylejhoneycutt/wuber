@@ -18,7 +18,7 @@ return {
 	states = {
 		{ id = "one", title = "found by its name", data = { name = "Minimap button" }, shows = { "Minimap button" } },
 		{ id = "why", title = "found by another word", data = { other = "Sounds" }, shows = { "Sounds" } },
-		{ id = "help", title = "replay: the way to Help", data = { last = "Help: how Wuber finds drivers" }, shows = { "Help: how Wuber finds drivers" } },
+		{ id = "help", title = "replay: the way to Help", data = { last = "Help: how Rideshard finds drivers" }, shows = { "Help: how Rideshard finds drivers" } },
 		{ id = "many", title = "more than fit", data = { words = "wuber" }, shows = { "Settings" } },
 		{ id = "advanced", title = "a setting of Advanced mode", views = { "folded" }, data = { name = "Auto-accept my driver's invite" }, shows = { "Auto-accept my driver's invite" } },
 		{ id = "none", title = "nothing", data = { words = "zzqx" }, shows = { "No settings match", "Clear" } },

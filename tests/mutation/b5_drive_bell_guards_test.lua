@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Bell.lua.
+-- Mutation run guards for Rideshard/Drive/Bell.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -11,8 +11,8 @@ local function setupDriver(opts)
 	return w, a, a.W.Drive
 end
 
--- guards Wuber/Drive/Bell.lua:174 (swap and->or: throttle result 3 not retried when C_ChatInfo.SendAddonMessage returns 3)
--- guards Wuber/Drive/Bell.lua:181 (drop statement: DR.bell.sent not incremented after successful send)
+-- guards Rideshard/Drive/Bell.lua:174 (swap and->or: throttle result 3 not retried when C_ChatInfo.SendAddonMessage returns 3)
+-- guards Rideshard/Drive/Bell.lua:181 (drop statement: DR.bell.sent not incremented after successful send)
 test("mutation b5 drive bell: pump retries throttle result 3 and increments bell.sent on success", function()
 	local w, a, DR = setupDriver()
 	DR.Whisper = nil -- exercise C_ChatInfo.SendAddonMessage path
@@ -37,8 +37,8 @@ test("mutation b5 drive bell: pump retries throttle result 3 and increments bell
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:278 (if cond negated: safe() does not report error via W.Error)
--- guards Wuber/Drive/Bell.lua:279 (drop statement: safe() recurses infinitely when W.Error throws)
+-- guards Rideshard/Drive/Bell.lua:278 (if cond negated: safe() does not report error via W.Error)
+-- guards Rideshard/Drive/Bell.lua:279 (drop statement: safe() recurses infinitely when W.Error throws)
 test("mutation b5 drive bell: safe() reports DRIVE_ALERT listener errors once without infinite recursion", function()
 	local w, a, DR = setupDriver()
 	local origRing = DR.Ring
@@ -63,7 +63,7 @@ test("mutation b5 drive bell: safe() reports DRIVE_ALERT listener errors once wi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:440 (local value -> nil: bellNotFound never matches offline player system message)
+-- guards Rideshard/Drive/Bell.lua:440 (local value -> nil: bellNotFound never matches offline player system message)
 test("mutation b5 drive bell: CHAT_MSG_SYSTEM not-found message prints offline notice and quiets bell", function()
 	local w, a, DR = setupDriver()
 	DR.Whisper = nil
@@ -80,10 +80,10 @@ test("mutation b5 drive bell: CHAT_MSG_SYSTEM not-found message prints offline n
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:465 (drop statement: DR.bell.ignored not incremented on ignored BH)
--- guards Wuber/Drive/Bell.lua:467 (drop statement: strangerHint not recorded so unknown crew hint repeats)
--- guards Wuber/Drive/Bell.lua:488 (if cond negated: AlertWindow ignores own driver or accepts stranger)
--- guards Wuber/Drive/Bell.lua:489 (drop statement: AlertWindow does not ignore stranger BH)
+-- guards Rideshard/Drive/Bell.lua:465 (drop statement: DR.bell.ignored not incremented on ignored BH)
+-- guards Rideshard/Drive/Bell.lua:467 (drop statement: strangerHint not recorded so unknown crew hint repeats)
+-- guards Rideshard/Drive/Bell.lua:488 (if cond negated: AlertWindow ignores own driver or accepts stranger)
+-- guards Rideshard/Drive/Bell.lua:489 (drop statement: AlertWindow does not ignore stranger BH)
 test("mutation b5 drive bell: AlertWindow ignores stranger BH, increments bell.ignored, and throttles stranger hint", function()
 	local w, a, DR = setupDriver()
 	DR.SetAlertWindow(true)
@@ -113,12 +113,12 @@ test("mutation b5 drive bell: AlertWindow ignores stranger BH, increments bell.i
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:502 (if cond negated: b.team reset even when under MAX_TEAM)
--- guards Wuber/Drive/Bell.lua:503 (drop statement: b.team not reset when exceeding MAX_TEAM)
--- guards Wuber/Drive/Bell.lua:507 (drop statement: b.service not updated on BH)
--- guards Wuber/Drive/Bell.lua:509 (cmp ~=->==: b.lead overwritten with empty string)
--- guards Wuber/Drive/Bell.lua:510 (if cond negated: flashes-for print skipped when new keys added)
--- guards Wuber/Drive/Bell.lua:513 (drop statement: flashes-for message not printed)
+-- guards Rideshard/Drive/Bell.lua:502 (if cond negated: b.team reset even when under MAX_TEAM)
+-- guards Rideshard/Drive/Bell.lua:503 (drop statement: b.team not reset when exceeding MAX_TEAM)
+-- guards Rideshard/Drive/Bell.lua:507 (drop statement: b.service not updated on BH)
+-- guards Rideshard/Drive/Bell.lua:509 (cmp ~=->==: b.lead overwritten with empty string)
+-- guards Rideshard/Drive/Bell.lua:510 (if cond negated: flashes-for print skipped when new keys added)
+-- guards Rideshard/Drive/Bell.lua:513 (drop statement: flashes-for message not printed)
 test("mutation b5 drive bell: heardHello updates service and lead, prints team, and resets when exceeding MAX_TEAM", function()
 	local w, a, DR = setupDriver()
 	DR.BellForget()
@@ -134,10 +134,10 @@ test("mutation b5 drive bell: heardHello updates service and lead, prints team, 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:693 (cmp ==->~=: BellAlert accepts empty text or rejects valid text)
--- guards Wuber/Drive/Bell.lua:695 (swap and->or: BellAlert rejects different text within SAME window)
--- guards Wuber/Drive/Bell.lua:696 (drop statement: BellAlert does not deduplicate identical text)
--- guards Wuber/Drive/Bell.lua:713 (drop statement: BellAlert does not print alert line)
+-- guards Rideshard/Drive/Bell.lua:693 (cmp ==->~=: BellAlert accepts empty text or rejects valid text)
+-- guards Rideshard/Drive/Bell.lua:695 (swap and->or: BellAlert rejects different text within SAME window)
+-- guards Rideshard/Drive/Bell.lua:696 (drop statement: BellAlert does not deduplicate identical text)
+-- guards Rideshard/Drive/Bell.lua:713 (drop statement: BellAlert does not print alert line)
 test("mutation b5 drive bell: BellAlert rejects empty text, deduplicates identical text, and prints alert", function()
 	local w, a, DR = setupDriver()
 	eq(DR.BellAlert(""), false, "empty text rejected")
@@ -148,10 +148,10 @@ test("mutation b5 drive bell: BellAlert rejects empty text, deduplicates identic
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:747 (return -> nil: BellSet allows crew member as alert character)
--- guards Wuber/Drive/Bell.lua:751 (cmp ~=->==: BellSet sends hello when setting self as alert character)
--- guards Wuber/Drive/Bell.lua:761 (cmp ==->~=: BellTest does not show local banner when alert character is self)
--- guards Wuber/Drive/Bell.lua:762 (drop statement: BellTest skips BellAlert when alert character is self)
+-- guards Rideshard/Drive/Bell.lua:747 (return -> nil: BellSet allows crew member as alert character)
+-- guards Rideshard/Drive/Bell.lua:751 (cmp ~=->==: BellSet sends hello when setting self as alert character)
+-- guards Rideshard/Drive/Bell.lua:761 (cmp ==->~=: BellTest does not show local banner when alert character is self)
+-- guards Rideshard/Drive/Bell.lua:762 (drop statement: BellTest skips BellAlert when alert character is self)
 test("mutation b5 drive bell: BellSet rejects crew member and BellTest shows local banner for self", function()
 	local w, a, DR = setupDriver()
 	DR.SetCrewMember("Bea Jones", "lock", true)
@@ -177,10 +177,10 @@ test("mutation b5 drive bell: BellSet rejects crew member and BellTest shows loc
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:775 (drop statement: BellForget does not reset bell.ignored)
--- guards Wuber/Drive/Bell.lua:776 (drop statement: BellForget does not clear strangerHint)
--- guards Wuber/Drive/Bell.lua:788 (drop statement: SetAlertWindow does not persist c.alertWindow)
--- guards Wuber/Drive/Bell.lua:789 (drop statement: SetAlertWindow does not fire SETTINGS alertWindow)
+-- guards Rideshard/Drive/Bell.lua:775 (drop statement: BellForget does not reset bell.ignored)
+-- guards Rideshard/Drive/Bell.lua:776 (drop statement: BellForget does not clear strangerHint)
+-- guards Rideshard/Drive/Bell.lua:788 (drop statement: SetAlertWindow does not persist c.alertWindow)
+-- guards Rideshard/Drive/Bell.lua:789 (drop statement: SetAlertWindow does not fire SETTINGS alertWindow)
 test("mutation b5 drive bell: BellForget resets ignored/hints and SetAlertWindow persists and fires SETTINGS", function()
 	local w, a, DR = setupDriver()
 	DR.SetAlertWindow(false)

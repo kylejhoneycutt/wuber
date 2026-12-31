@@ -87,7 +87,7 @@ local function orderWaterOpens(locale, screen)
 	w:advance(2)
 	local card
 	card = homeCard(b)
-	ok(card and card.page and H.visible(card), "the page of Wuber Eats is open")
+	ok(card and card.page and H.visible(card), "the page of Rideshard Eats is open")
 	local sh = card.shop
 	eq(sh and sh.st.mode, "sheet", "a press on the Mage opened the order screen")
 	local order = sh and sh.order and H.visible(sh.order) and sh.order or nil

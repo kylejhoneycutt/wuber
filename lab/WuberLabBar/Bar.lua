@@ -5,7 +5,7 @@
 
 local function lab(cmd)
 	local f = SlashCmdList and SlashCmdList.WUBERLAB
-	if f then f(cmd) else print("|cffcd7df5Wuber Lab Bar|r: Wuber Lab isn't loaded") end
+	if f then f(cmd) else print("|cffcd7df5Wuber Lab Bar|r: Rideshard Lab isn't loaded") end
 end
 
 local function trailOn()
@@ -26,7 +26,7 @@ local function labNote(text)
 	if type(L) == "table" and type(L.Log) == "function" then pcall(L.Log, "tool", text) end
 end
 local function recHandler()
-	local f = SlashCmdList and SlashCmdList.WUBERREC
+	local f = SlashCmdList and SlashCmdList.RIDESHARDREC
 	return type(f) == "function" and f or nil
 end
 local function recIsOn()
@@ -210,17 +210,17 @@ local function refresh()
 	if taintBtn then taintBtn:SetText(taintOn() and "Taint log: ON" or "Taint log: off") end
 	if chatBtn then chatBtn:SetText(chatLogOn() and "Chat log: ON" or "Chat log: off") end
 	if langBtn then langBtn:SetText(langTestOn() and "Language test: ON" or "Language test: off") end
-	if langShownBtn then langShownBtn:SetText("Wuber shows: " .. (langShown())) end
+	if langShownBtn then langShownBtn:SetText("Rideshard shows: " .. (langShown())) end
 	-- (job 144) the note says where Taint is, so no step has to ask for it
 	if taintLine then
 		local line = taintOn() and "|cff66ff66Taint log: ON.|r Good, leave it." or "|cffff6666Taint log is OFF.|r Click Start test on the bar (it switches it on and reloads)."
 		-- the steps are written for one Wuber version (StepsData.lua: wuber = "2.4"): say so when the game has another
 		local want = rawget(_G, "WuberLabBarSteps") and WuberLabBarSteps.wuber
 		local meta = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
-		local okV, have = pcall(function() return meta and meta("Wuber", "Version") end)
+		local okV, have = pcall(function() return meta and meta("Rideshard", "Version") end)
 		have = okV and type(have) == "string" and have or nil
 		if type(want) == "string" and have and not versionMatches(have, want) then
-			line = line .. "\n|cffff6666These steps are for Wuber " .. want .. ". This game has " .. have .. ".|r Tell Claude to install " .. want .. " first."
+			line = line .. "\n|cffff6666These steps are for Rideshard " .. want .. ". This game has " .. have .. ".|r Tell Claude to install " .. want .. " first."
 		end
 		taintLine:SetText(line)
 	end
@@ -352,7 +352,7 @@ end, true)
 -- (job 4575) ONE button: the Auto round runs every Auto check and the whole photo tour in one walk (one report, one set of
 -- screenshots), then on a client in another language the English switch and back (two clicks on a big Reload button: the game
 -- blocks a reload from an addon). /lab auto and /lab tour still work underneath.
-button("Auto round", 112, "Auto round: the game looks over the Wuber screens by itself (cut text, overlaps, scroll bars, tooltips, the language questions) and takes the photo tour's screenshots in the same walk. On a game in another language it is the short language run: only the screens with translated words, about 4 minutes, then two clicks on a big Reload button (English and back). On an English game it is the whole round, about 10-15 minutes (More, then Full Auto round, runs the whole round on any language). Mouse and keys are safe to touch: clicks, keys and the mouse are ignored (it stops for a fight, a loading screen, a trade or a real player's whisper, invite or summon, or /lab round stop). Not in a fight, not during a ride, not while open as a driver. Nothing is sent to anyone. Chat says \"Language run finished\" or \"Auto round finished\" at the end.", function()
+button("Auto round", 112, "Auto round: the game looks over the Rideshard screens by itself (cut text, overlaps, scroll bars, tooltips, the language questions) and takes the photo tour's screenshots in the same walk. On a game in another language it is the short language run: only the screens with translated words, about 4 minutes, then two clicks on a big Reload button (English and back). On an English game it is the whole round, about 10-15 minutes (More, then Full Auto round, runs the whole round on any language). Mouse and keys are safe to touch: clicks, keys and the mouse are ignored (it stops for a fight, a loading screen, a trade or a real player's whisper, invite or summon, or /lab round stop). Not in a fight, not during a ride, not while open as a driver. Nothing is sent to anyone. Chat says \"Language run finished\" or \"Auto round finished\" at the end.", function()
 	if not autoAllowed() then return end
 	taintForRun()
 	factsForGood()
@@ -362,7 +362,7 @@ end, true)
 -- Quick Auto check: one click for daily releases (under 3 minutes). Runs login clean, main window open/close, and
 -- WuberLabBarSteps.quick (falling back to WuberLabBarSteps.auto or core screens home + console_open). Full tour:
 -- More > Full Auto check or /lab auto all.
-button("Auto check", 104, "Auto check (quick, under 3 minutes): checks login Lua errors, opens and closes Wuber's main window, and checks the touched screens from StepsData.lua (quick list, else auto list, else home and console_open). Prints one PASS or FAIL line in chat. Full Auto check is in More > Full Auto check or /lab auto all.", function()
+button("Auto check", 104, "Auto check (quick, under 3 minutes): checks login Lua errors, opens and closes Rideshard's main window, and checks the touched screens from StepsData.lua (quick list, else auto list, else home and console_open). Prints one PASS or FAIL line in chat. Full Auto check is in More > Full Auto check or /lab auto all.", function()
 	if not autoAllowed() then return end
 	taintForRun()
 	factsForGood()
@@ -376,7 +376,7 @@ local function stepsRows()
 	local s = rawget(_G, "WuberLabBarSteps")
 	return type(s) == "table" and type(s.auto) == "table" and #s.auto > 0
 end
-button("Auto test", 100, "Auto test: when the Steps note lists Auto check rows (2.9.1: WUBER HOUR, Glass, GLOW UP), runs them all by themselves on this one account: hands off, a few minutes, each row a PASS or LOOK line and a screenshot; close the Drive tab first (not open as a driver). Otherwise the whole 2.6.5 two-account test: press it on your Warlock and on your second account, standing together and not grouped (Shift-click on the second one if it is a Warlock too), leave both alone (about 25 minutes) and type /reload each time the screen says TYPE /reload NOW.", function()
+button("Auto test", 100, "Auto test: when the Steps note lists Auto check rows (2.9.1: RIDESHARD HOUR, Glass, GLOW UP), runs them all by themselves on this one account: hands off, a few minutes, each row a PASS or LOOK line and a screenshot; close the Drive tab first (not open as a driver). Otherwise the whole 2.6.5 two-account test: press it on your Warlock and on your second account, standing together and not grouped (Shift-click on the second one if it is a Warlock too), leave both alone (about 25 minutes) and type /reload each time the screen says TYPE /reload NOW.", function()
 	if stepsRows() then
 		if not autoAllowed() then return end
 		taintForRun()
@@ -390,7 +390,7 @@ button("Auto test", 100, "Auto test: when the Steps note lists Auto check rows (
 end, true)
 
 -- Channels check (ChanCheck.lua): one read-only look at the joined channels; the answer shows in a Lab box, never in chat
-button("Channels check", 130, "Channels check: reads the channel numbers the game already holds and tells you in a small box if General, Trade and Services (or Local Defense) have the lowest numbers, Wuber's own channel is joined after them, Wuber is not on WuberNet and no test channel is left joined. Reads only: it never joins, leaves, swaps or sends anything, and writes nothing to chat (safe with Streaming on). Click again, or click the box, to close it.", function()
+button("Channels check", 130, "Channels check: reads the channel numbers the game already holds and tells you in a small box if General, Trade and Services (or Local Defense) have the lowest numbers, Rideshard's own channel is joined after them, Rideshard is not on WuberNet and no test channel is left joined. Reads only: it never joins, leaves, swaps or sends anything, and writes nothing to chat (safe with Streaming on). Click again, or click the box, to close it.", function()
 	local C = rawget(_G, "WuberLabChanCheck")
 	if not C then say("ChanCheck.lua isn't loaded: close the game fully and start it again") return end
 	C.run()
@@ -459,7 +459,7 @@ end)
 item("Slide check", "Slide check: builds a small stage in the middle of the screen and runs three moves by itself (about 20 seconds, hands off): a page slides in by a Translation animation, the same by SetPoint, and out to the left, each held half-way with a screenshot. Then it asks one question: was the bright page cut off at the dark box's edge? Not in a fight.", function()
 	lab("slide")
 end)
-item("Portal turn", "Portal turn: Wuber opens on the Ride page's portal and leaves it up for 12 seconds, then puts everything back. Watch the portal: does it turn smoothly, anticlockwise? Nothing is sent to anyone. Not in a fight.", function()
+item("Portal turn", "Portal turn: Rideshard opens on the Ride page's portal and leaves it up for 12 seconds, then puts everything back. Watch the portal: does it turn smoothly, anticlockwise? Nothing is sent to anyone. Not in a fight.", function()
 	lab("portal")
 end)
 -- (job 2609b, research B4) Send matrix: the game's chat rules, answered by the game. Two accounts only.
@@ -498,8 +498,8 @@ chatBtn = item("Chat log: off", "Saves all chat to Logs\\WoWChatLog.txt on this 
 	end
 	C_Timer.After(0.2, refresh)
 end)
--- (job 4536, real-client round) Wuber's language test switch (WuberDB.languageTest, the same as typing
--- /wuber language on or off) as two menu items, so the tester types nothing. The language Wuber shows is the game
+-- (job 4536, real-client round) Wuber's language test switch (RideshardDB.languageTest, the same as typing
+-- /rideshard language on or off) as two menu items, so the tester types nothing. The language Wuber shows is the game
 -- client's own (set in the game's launcher); English clients always show English.
 local function wuberW()
 	local LL = rawget(_G, "WuberLab")
@@ -509,7 +509,7 @@ local function wuberW()
 	return nil
 end
 langTestOn = function()
-	local db = rawget(_G, "WuberDB")
+	local db = rawget(_G, "RideshardDB")
 	return type(db) == "table" and db.languageTest == true
 end
 langShown = function()
@@ -518,18 +518,18 @@ langShown = function()
 	if type(Lc) ~= "table" or type(Lc.Code) ~= "function" then return "?", "?" end
 	return Lc.Code(), (type(Lc.Client) == "function" and Lc.Client() or "?")
 end
-langBtn = item("Language test: off", "Language test on or off (the same as typing /wuber language on). On: Wuber shows the game client's own language (German, Russian, Chinese, Spanish ...) even before that language is switched on for players. Click More, then Reload, after switching it, so every Wuber screen is drawn again.", function()
+langBtn = item("Language test: off", "Language test on or off (the same as typing /rideshard language on). On: Rideshard shows the game client's own language (German, Russian, Chinese, Spanish ...) even before that language is switched on for players. Click More, then Reload, after switching it, so every Rideshard screen is drawn again.", function()
 	local W = wuberW()
 	if not (W and type(W.Locale) == "table" and type(W.Locale.Command) == "function") then
-		say("this Wuber build has no language switch")
+		say("this Rideshard build has no language switch")
 		return
 	end
 	local want = langTestOn() and "off" or "on"
 	pcall(W.Locale.Command, want)
 	if want == "on" then
-		say("language test ON - now click More, then Reload, so every Wuber screen is drawn in the game's language")
+		say("language test ON - now click More, then Reload, so every Rideshard screen is drawn in the game's language")
 	else
-		say("language test off - now click More, then Reload, so Wuber is English again")
+		say("language test off - now click More, then Reload, so Rideshard is English again")
 	end
 	C_Timer.After(0.2, refresh)
 end)
@@ -548,13 +548,13 @@ item("Full Auto round", "Full Auto round: the whole round on any language (every
 	factsForGood()
 	lab("round full")
 end)
-item("Network test", "Network test (2.6.5): buttons for the channel checks: your Wuber channels, the net report, filling and freeing channel slots, and the two account password, mute, kick and ban checks. What happens is printed with CK in front and saved for Claude.", function()
+item("Network test", "Network test (2.6.5): buttons for the channel checks: your Rideshard channels, the net report, filling and freeing channel slots, and the two account password, mute, kick and ban checks. What happens is printed with CK in front and saved for Claude.", function()
 	local T = rawget(_G, "WuberLabNetTest")
 	if T then T.Toggle() else say("Network test isn't loaded (a new file: restart the game fully once)") end
 end)
-item("Channel check", "Channel check (reads only, sends nothing): lists the chat channels this game client has joined, by their names in its language, which one Wuber's advert would post in, and the advert line itself. For the language round.", function()
+item("Channel check", "Channel check (reads only, sends nothing): lists the chat channels this game client has joined, by their names in its language, which one Rideshard's advert would post in, and the advert line itself. For the language round.", function()
 	local W = wuberW()
-	if not W then say("Wuber isn't loaded") return end
+	if not W then say("Rideshard isn't loaded") return end
 	local loc = type(GetLocale) == "function" and GetLocale() or "?"
 	local parts = {}
 	if type(GetChannelList) == "function" then
@@ -570,9 +570,9 @@ item("Channel check", "Channel check (reads only, sends nothing): lists the chat
 	local okc, idx, name, base = false, nil, nil, nil
 	if type(W.AdvertChannel) == "function" then okc, idx, name, base = pcall(W.AdvertChannel) end
 	if okc and idx then
-		say("Wuber's advert would go to " .. tostring(idx) .. ". " .. tostring(name) .. " (" .. tostring(base) .. ")")
+		say("Rideshard's advert would go to " .. tostring(idx) .. ". " .. tostring(name) .. " (" .. tostring(base) .. ")")
 	else
-		say("Wuber found NO channel for its advert (it would say: Join Trade or General first)")
+		say("Rideshard found NO channel for its advert (it would say: Join Trade or General first)")
 	end
 	if type(W.AdvertText) == "function" then
 		local zone = type(GetRealZoneText) == "function" and GetRealZoneText() or nil
@@ -580,16 +580,16 @@ item("Channel check", "Channel check (reads only, sends nothing): lists the chat
 		say("the advert line: " .. (okt and tostring(line) or "(could not be made)"))
 	end
 end)
-langShownBtn = item("Wuber shows: enUS", "Which language Wuber shows now, and the game client's language. Click: Wuber prints both in chat (Language test must be ON and the client in another language to see a translation).", function()
+langShownBtn = item("Rideshard shows: enUS", "Which language Rideshard shows now, and the game client's language. Click: Rideshard prints both in chat (Language test must be ON and the client in another language to see a translation).", function()
 	local shown, client = langShown()
-	say(("Wuber shows %s; the game client is %s; language test %s"):format(shown, client, langTestOn() and "ON" or "off"))
+	say(("Rideshard shows %s; the game client is %s; language test %s"):format(shown, client, langTestOn() and "ON" or "off"))
 end)
 -- (2.6.3 17h) Lab-only VIG test buttons. (2.9.6) They change what this screen shows and nothing else: a mark needs a proof
 -- made for the character, and a false claim on the wire would leave the tester out of other riders' lists.
 local vigReal
 item("VIG test look", "Shows your own character with the VIG look on this screen only (second press: off). Nothing is saved and nothing is sent.", function()
 	local W = wuberW()
-	if not (W and type(W.IsVig) == "function") then say("Wuber VIG look isn't loaded") return end
+	if not (W and type(W.IsVig) == "function") then say("Rideshard VIG look isn't loaded") return end
 	if vigReal then
 		W.IsVig, vigReal = vigReal, nil
 	else
@@ -603,14 +603,14 @@ item("VIG test look", "Shows your own character with the VIG look on this screen
 end)
 item("VIG party", "Replays the VIG celebration once without changing any saved data.", function()
 	local W = wuberW()
-	if not (W and type(W.FX) == "table" and type(W.FX.OnVig) == "function") then say("Wuber VIG celebration isn't loaded") return end
+	if not (W and type(W.FX) == "table" and type(W.FX.OnVig) == "function") then say("Rideshard VIG celebration isn't loaded") return end
 	pcall(W.FX.OnVig, true)
 end)
 local goldWas
-item("VIG pop", "Opens Wuber and shows one milestone's line in the VIG gold look.", function()
+item("VIG pop", "Opens Rideshard and shows one milestone's line in the VIG gold look.", function()
 	local W = wuberW()
 	if not (W and type(W.UI) == "table" and type(W.UI.Celebrate) == "function") then
-		say("Wuber milestone pop isn't loaded")
+		say("Rideshard milestone pop isn't loaded")
 		return
 	end
 	if not goldWas then

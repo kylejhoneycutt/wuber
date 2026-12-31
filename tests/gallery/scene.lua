@@ -300,13 +300,13 @@ function Scene.take(c)
 					items[#items + 1] = item
 					of[obj] = item
 					-- the picture holds what Wuber draws, cut to its scroll views; a shade over the whole screen does not widen it
-					if E.tagOf(obj) == "Wuber" and item.a > 0.03 and not (r.w >= up.w * 0.98 and r.h >= up.h * 0.98) then
+					if E.tagOf(obj) == "Rideshard" and item.a > 0.03 and not (r.w >= up.w * 0.98 and r.h >= up.h * 0.98) then
 						local l, b, rr, t = r.l, r.b, r.l + r.w, r.b + r.h
 						if clip then l, b, rr, t = math.max(l, clip[1]), math.max(b, clip[2]), math.min(rr, clip[3]), math.min(t, clip[4]) end
 						if rr > l and t > b then
 							any = grow(any, l, b, rr, t)
 							-- Wuber's own windows; its badge on the game's minimap stands far off and would shrink them
-							if E.tagOf(E.rootOf(obj, c.env.UIParent)) == "Wuber" then own = grow(own, l, b, rr, t) end
+							if E.tagOf(E.rootOf(obj, c.env.UIParent)) == "Rideshard" then own = grow(own, l, b, rr, t) end
 						end
 					end
 				end

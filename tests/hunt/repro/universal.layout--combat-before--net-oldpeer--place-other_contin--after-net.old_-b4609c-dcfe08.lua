@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 488038806,
 	seen = "A layout problem (chrome): Booking.lua:436(Forms.lua) via \"boat\".",
 	situation = { combat = "before", net = "oldpeer", place = "other_continent" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

@@ -14,7 +14,7 @@ end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function client(w, name, class)
-	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = class or "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name or "Anita Lift", { spot = "Undercity", class = class or "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -46,7 +46,7 @@ end
 -- the maintainer at the desk: every half second the mouse goes somewhere (half the time over Wuber's window), and in turn a click
 -- there, a turn of the wheel, a key, Escape, Shift held for a second, a target, moving
 local function fidget(c, k, state)
-	local win = c.env.WuberFrame
+	local win = c.env.RideshardFrame
 	local x, y
 	state.seed = (state.seed * 1103515245 + 12345) % 2147483648
 	local r1 = state.seed % 1000 / 1000
@@ -100,7 +100,7 @@ test("lab round input: a hand-started Auto check with the mouse, wheel, keys, Es
 	ok(state.clicks > 10, "the mouse clicked " .. state.clicks .. " times")
 	eq(#noisy.screens, #quiet.screens, "every screen was checked")
 	eq(checksOf(noisy), checksOf(quiet), "the same verdict on every check")
-	eq(heard, 0, "no real press reached Wuber while the Auto check ran")
+	eq(heard, 0, "no real press reached Rideshard while the Auto check ran")
 	local cursorRows = 0
 	for _, r in ipairs(noisy.results or {}) do
 		for _, v in pairs(r) do if type(v) == "string" and v:find("the cursor is over it", 1, true) then cursorRows = cursorRows + 1 end end
@@ -112,7 +112,7 @@ test("lab round input: a hand-started Auto check with the mouse, wheel, keys, Es
 	clean(w)
 end)
 
-test("lab round input: a hand-started tour ignores a click on the catcher (one log line), keeps Escape from Wuber's window and passes other keys on", function()
+test("lab round input: a hand-started tour ignores a click on the catcher (one log line), keeps Escape from Rideshard's window and passes other keys on", function()
 	local w, c, L, W = world()
 	ok(L.TourStart({ only = { "home", "trips" } }), "the tour started")
 	w:advance(1)
@@ -125,7 +125,7 @@ test("lab round input: a hand-started tour ignores a click on the catcher (one l
 	eq(c:keyTaken("ESCAPE"), catcher, "Escape is held back")
 	eq(c:keyTaken("W"), nil, "W is passed on (the player can still move or type)")
 	eq(c:keyTaken("ENTER"), nil, "Enter is passed on (/lab tour stop can be typed)")
-	ok(c.env.WuberFrame:IsShown(), "Wuber's window is still open")
+	ok(c.env.RideshardFrame:IsShown(), "Rideshard's window is still open")
 	local n = 0
 	for _, line in ipairs(L.db and L.db.log or {}) do if tostring(line):find("a click during the tour: ignored", 1, true) then n = n + 1 end end
 	ok(n <= 1, "at most one log line for the clicks: " .. n)

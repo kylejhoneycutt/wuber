@@ -7,7 +7,7 @@ The strip is the coin flipbook (flipbook.py --green-key --frames 8 --cell 64 --c
 parts.tga is 512 x 256; Effects.lua reads the coins from rows 192-255 (SHEETS.coins y0 = 192, counted from the
 top). Only the bytes of those rows are written; the header and rows 0-191 stay byte-equal, whichever way up the
 file stores its rows. Without --out, parts.tga is changed in place.
-Needs Python 3 and numpy. Tool only: it writes nothing into Wuber/ unless you point it there.
+Needs Python 3 and numpy. Tool only: it writes nothing into Rideshard/ unless you point it there.
 """
 import argparse
 import os

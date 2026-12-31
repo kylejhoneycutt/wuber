@@ -1,4 +1,4 @@
--- Window (Wuber/UI/Window.lua, UI.HeadPush and UI.HeadHit): the look at the pushed pages that every refresh makes asks each
+-- Window (Rideshard/UI/Window.lua, UI.HeadPush and UI.HeadHit): the look at the pushed pages that every refresh makes asks each
 -- page once whether it shows (not twice), reads the drag strip's width once, and builds no table for the children of a
 -- page it walks. What must not change: the cog and the strip's hit rect come out as before for every pushed page that is
 -- up or gone, and a page that makes its back arrow late is still found.

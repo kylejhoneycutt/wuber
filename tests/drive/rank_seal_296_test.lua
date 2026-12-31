@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, KEY = T.ANITA, "anita lift"
 local DAY = 86400
 
-local function saved(rank, key) return { Wuber = { chars = { [key or KEY] = { rank = rank } } } } end
+local function saved(rank, key) return { Rideshard = { chars = { [key or KEY] = { rank = rank } } } } end
 
 local function world()
 	local w = T.newWorld()
@@ -168,13 +168,13 @@ test("rank seal: several characters and accounts, a renamed one and one row move
 	local d = driver(w, { n = 500, seen = {} })
 	ok(land(d))
 	local db = w:logout(d)
-	db.Wuber.chars["bob stone"] = { rank = { n = 90, seen = {} } }
+	db.Rideshard.chars["bob stone"] = { rank = { n = 90, seen = {} } }
 	local b = T.driver(w, T.BOB, { saved = db })
 	w:advance(3)
 	eq(count(b), 90, "the second character of the account")
 	ok(land(b))
 	db = w:logout(b)
-	db.Wuber.chars["cal newname"] = db.Wuber.chars[KEY] -- (the player moves the row to the new name)
+	db.Rideshard.chars["cal newname"] = db.Rideshard.chars[KEY] -- (the player moves the row to the new name)
 	local c = T.driver(w, "Cal Newname", { saved = db })
 	w:advance(3)
 	eq(count(c), 501, "the renamed character's row")

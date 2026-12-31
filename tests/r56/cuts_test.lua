@@ -65,7 +65,7 @@ local CUTS = {
 	{
 		label = "#267: the Messages lines are not cut",
 		screens = { "messages_line" },
-		patterns = { "\"You're next, Dan", "\"Welcome to Feathermoon", "\"Wuber whispers it without" },
+		patterns = { "\"You're next, Dan", "\"Welcome to Feathermoon", "\"Rideshard whispers it without" },
 		kind = "cut",
 		fmt = "what",
 	},

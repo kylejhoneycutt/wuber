@@ -23,7 +23,7 @@ local function team(n, opts)
 	while #names > n do names[#names] = nil end
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, ANA) } })
 	end
 	if n > 1 then w:group(names) end
 	w:advance(1)

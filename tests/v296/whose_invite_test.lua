@@ -49,7 +49,7 @@ local function scene(opts)
 		if me == captain and class[me] ~= "WARLOCK" then char.runner, char.summoners = true, { key(ANA) } end
 		char.bookOwn = {}
 		for _, n in ipairs(opts.own or {}) do if n ~= me then char.bookOwn[key(n)] = true end end
-		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = char } } } })
+		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], shards = 10, saved = { Rideshard = { chars = { [key(me)] = char } } } })
 	end
 	local group = {}
 	for i, n in ipairs(names) do group[i] = n end
@@ -98,7 +98,7 @@ test("296 whose invite: a friend's invite while the rider only looks at the list
 	w:invite(bob, FAY)
 	w:advance(10)
 	ok(r.popups.PARTY_INVITE, "the box is still up")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Rideshard declined nothing")
 	ok(not sees(r, "isn't your driver"), "and says nothing")
 	r.popups.PARTY_INVITE.inviteAccepted = 1
 	r.env.AcceptGroup() r.popups.PARTY_INVITE = nil
@@ -154,7 +154,7 @@ test("296 whose invite: a box left open when the ride is asked for: Fay declines
 	ok(w.turnedAway and w.turnedAway >= 1, "setup: the game turned Ana's invite away")
 	ok(r.W.RideActive(), "the ride stands")
 	ok(sees(r, "Bob isn't your driver"), "the page says whose invite is open")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Rideshard declined nothing")
 	decline(r)
 	local s = until_(w, 6, function() return together(r, ana) end)
 	ok(s, "Fay is in Ana's group: " .. tostring(r.W.ride.state) .. " " .. tostring(r.W.ride.reason))
@@ -168,7 +168,7 @@ test("296 whose invite: a box nobody answers runs out, and Ana's invite comes th
 	w:invite(bob, FAY) -- (a moment before Ana's)
 	local s = until_(w, 75, function() return together(r, ana) end)
 	ok(s and s > 55, "Fay is in Ana's group after the box ran out: " .. tostring(s) .. " " .. tostring(r.W.ride.state) .. " " .. tostring(r.W.ride.reason))
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Rideshard declined nothing")
 	T.clean(w)
 end)
 
@@ -188,7 +188,7 @@ test("296 whose invite: a driver whose invite could not come because of somebody
 	end
 end)
 
-test("296 whose invite: a rider with an older Wuber says nothing when the box is gone; Ana's own next tries get in", function()
+test("296 whose invite: a rider with an older Rideshard says nothing when the box is gone; Ana's own next tries get in", function()
 	local w, ana, r, bob = scene()
 	ok(r.W.RequestRide(key(ANA)), "setup: requested")
 	w:invite(bob, FAY)
@@ -362,7 +362,7 @@ end)
 
 -- The driver is heard as paused, also when only the lead of the group went to somebody else of the crew, who may only click and is
 -- not named to the rider. The page calls nobody a stranger then; Wuber still answers no invite the driver did not name.
-test("296 whose invite: while the driver is heard as paused nobody is called a stranger, and Wuber still answers nothing", function()
+test("296 whose invite: while the driver is heard as paused nobody is called a stranger, and Rideshard still answers nothing", function()
 	for _, clicker in ipairs({ true, false }) do
 		local w, ana, r, bob, c = scene({ names = clicker and { ANA, BEA, DEE } or { ANA }, full = true })
 		local tag = clicker and "a clicker who leads now: " or "a friend, the driver on a break: "
@@ -429,14 +429,14 @@ test("296 whose invite: a Mage booked for a scroll hop with a friend's box open:
 	local A = ana.W.Drive
 	w:invite(bob, FAY)
 	w:advance(2)
-	A.Request(FAY, "wuber", "WTB summon to Undercity (Wuber)")
+	A.Request(FAY, "wuber", "WTB summon to Undercity (Rideshard)")
 	local row = A.customers[key(FAY)]
 	ok(row, "setup: Ana has Fay")
 	row.scrollHop = true
 	w:advance(10)
 	ok((w.turnedAway or 0) >= 1, "setup: turned away")
 	eq(row.state, "invited", "Ana's row waits")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Rideshard declined nothing")
 	decline(r)
 	w:advance(25)
 	ok(r.popups.PARTY_INVITE and r.player.pendingInvite == ana.player, "then Ana's box is up")

@@ -42,7 +42,7 @@ end
 -- an open driver at Ratchet, the whole addon, window shut; the askers are players without a client (their answers go nowhere)
 local function openDriver(n)
 	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Wuber = OTHER } or nil })
+	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Rideshard = OTHER } or nil })
 	local who = names(n or ASKERS)
 	for _, name in ipairs(who) do w:addBot(name) end
 	T.settle(w)
@@ -103,7 +103,7 @@ local function measure(w, d, seconds, during)
 	local f = m:figures()
 	if DEEP then
 		local list = {}
-		for _, fn in ipairs(f.fns) do if fn.where:sub(1, 6) == "Wuber/" then list[#list + 1] = fn end end
+		for _, fn in ipairs(f.fns) do if fn.where:sub(1, 10) == "Rideshard/" then list[#list + 1] = fn end end
 		table.sort(list, function(a, b) if a.incl ~= b.incl then return a.incl > b.incl end return a.where < b.where end)
 		print(string.format("flood cost, deep: %.0f instructions a second; by addon function, with what it calls / its own:", f.instrPerSec))
 		for i = 1, math.min(45, #list) do

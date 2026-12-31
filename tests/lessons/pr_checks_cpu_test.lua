@@ -10,7 +10,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wuber-prcpu-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/rideshard-prcpu-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -45,7 +45,7 @@ end)
 
 -- guard: infra, failed before because cpu-friendly.sh did not look at the suite lock
 T.test("cpu-friendly: another suite holding or waiting for the suite lock means busy; an empty lock folder or a dead holder does not", function()
-	local lock = tmpbase() .. "/wuber-prcpu-lock-" .. os.time() .. "-" .. tostring({}):gsub("%W", "")
+	local lock = tmpbase() .. "/rideshard-prcpu-lock-" .. os.time() .. "-" .. tostring({}):gsub("%W", "")
 	sh('mkdir -p "' .. lock .. '"')
 	local env = "export WUBER_WOW_RUNNING=0 WUBER_CORES=32 WUBER_SUITE_LOCK=" .. lock .. ";"
 	eq(friendly(env, "friendly_busy && echo busy || echo free; friendly_shards"), "free\n8")
@@ -90,9 +90,9 @@ local function put(path, text)
 	if path:match("%.sh$") then sh('chmod +x "' .. path .. '"') end
 end
 local function tree()
-	local d = tmpbase() .. "/wuber-prcpu-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/Wuber" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cd "' .. ROOT .. '/tools" && cp pr-checks.sh pr-scope.lua cpu-friendly.sh below-normal.py suite-par.sh suite-guard.sh "' .. d .. '/tools/"')
-	put(d .. "/Wuber/a.lua", "return 1\n")
+	local d = tmpbase() .. "/rideshard-prcpu-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Rideshard" "' .. d .. '/tests/mutation" "' .. d .. '/tools" && cd "' .. ROOT .. '/tools" && cp pr-checks.sh pr-scope.lua cpu-friendly.sh below-normal.py suite-par.sh suite-guard.sh "' .. d .. '/tools/"')
+	put(d .. "/Rideshard/a.lua", "return 1\n")
 	put(d .. "/tools/x.sh", "# x\n")
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true,\n\tfixtures = true }\n")

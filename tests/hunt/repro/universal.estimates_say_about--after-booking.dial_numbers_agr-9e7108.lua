@@ -14,7 +14,7 @@ os.exit(Hunt.repro({
 	id = "universal.estimates_say_about--after-booking.dial_numbers_agr-9e7108",
 	promise = "universal.estimates_say_about",
 	seed = 1619884765,
-	seen = "On the confirm screen Wuber writes an estimate without \"about\": \"~2 min · 50\".",
+	seen = "On the confirm screen Rideshard writes an estimate without \"about\": \"~2 min · 50\".",
 	situation = {},
-	text = "Wuber labels an estimate with \"about\" and never with a tilde, \"approx\" or \"roughly\".",
+	text = "Rideshard labels an estimate with \"about\" and never with a tilde, \"approx\" or \"roughly\".",
 }))

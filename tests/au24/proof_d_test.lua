@@ -88,7 +88,7 @@ proof("AU24-01", "a driver who is busy summoning other riders is not paused as a
 	at(255) -- Gus joined about 255 s ago; the driver summoned Fay 30 s ago
 	T.eq(DR.customers[key(names[4])].state, "joined", "Gus still waits his turn")
 	T.ok(DR.Busy(), "a ride is in progress (Fay's summon waits for her accept), so the driver is not away")
-	T.ok(not DR.IsPaused(), "the driver summoned a rider " .. (clock - lastSummon) .. " s ago and a ride is in progress, yet Wuber paused the whole service as 'away'")
+	T.ok(not DR.IsPaused(), "the driver summoned a rider " .. (clock - lastSummon) .. " s ago and a ride is in progress, yet Rideshard paused the whole service as 'away'")
 end)
 
 -- Resume after an away pause

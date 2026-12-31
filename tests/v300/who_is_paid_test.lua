@@ -77,7 +77,7 @@ end
 
 for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon", BEA } }) do
 	for _, who in ipairs(o[2] and { o[2] } or { ANA, BEA }) do
-		test(("who is paid: %s, %s casts: a rider without Wuber reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: a rider without Rideshard reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local said = plainRide(w, by, who)
@@ -91,7 +91,7 @@ for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon",
 			T.clean(w)
 		end)
 
-		test(("who is paid: %s, %s casts: the rider's own Wuber names them from the cast on"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: the rider's own Rideshard names them from the cast on"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local r = P.rider(w, DAN)

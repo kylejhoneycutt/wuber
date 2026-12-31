@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""The Pioneer Drivers a release carries: takes the current list from Wuber's service and writes it into Wuber/Core/PioneerList.lua.
+"""The Pioneer Drivers a release carries: takes the current list from Wuber's service and writes it into Rideshard/Core/PioneerList.lua.
 
     python tools/pioneer-list.py                 asks https://helper.wuber.io/v1/pioneers.json (tools/release.sh does, before the version bump)
     python tools/pioneer-list.py --from FILE     reads the answer from a file instead
@@ -16,7 +16,7 @@ import sys
 import urllib.request
 
 URL = "https://helper.wuber.io/v1/pioneers.json"
-FILE = os.path.join("Wuber", "Core", "PioneerList.lua")
+FILE = os.path.join("Rideshard", "Core", "PioneerList.lua")
 PLACES = 1000
 MAX_BYTES = 400000
 REALMS = [side + "-" + kind for side in ("EU", "US") for kind in ("PvE", "PvP", "RP", "RPPvP", "HC")]
@@ -61,7 +61,7 @@ def check(raw):
 
 
 def key(name):
-    """As W.Key in Wuber/Core/Runtime.lua writes it: A to Z small, every other letter as it is."""
+    """As W.Key in Rideshard/Core/Runtime.lua writes it: A to Z small, every other letter as it is."""
     return "".join(c.lower() if c.isascii() else c for c in name)
 
 

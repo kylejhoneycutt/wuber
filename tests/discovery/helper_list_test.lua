@@ -15,7 +15,7 @@ local function helperClient(w, name, opts)
 		faction = opts.faction or "Horde",
 		realm = opts.realm,
 		allowMissing = true,
-		saved = opts.db and { Wuber = opts.db } or nil,
+		saved = opts.db and { Rideshard = opts.db } or nil,
 		seeds = opts.seeds,
 	})
 	if opts.beforeLoad then opts.beforeLoad(c) end

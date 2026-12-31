@@ -85,7 +85,7 @@ X.same("the rider wants out with the summon box up", function(w)
 	P.wait(w, 20, "the summon box", function() return r.player.pendingSummon end)
 	-- (3.0.0) with the box up there is no Cancel on the page: taken after a cancel the summon would end with no pay page and a fare owed. The way
 	-- out is Decline in the box: at the same moment the driver hears the same C, with an "n" for the no (allowed.lua)
-	if r.addonDirs and r.addonDirs.Wuber == T.H.ADDONS.WuberBefore then
+	if r.addonDirs and r.addonDirs.Rideshard == T.H.ADDONS.WuberBefore then
 		-- (what its button does, without the whisper "Sorry, I have to cancel" that went with the click: Decline is the game's own button and carries none)
 		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
 		w:advance(1)

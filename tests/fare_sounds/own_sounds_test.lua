@@ -4,7 +4,7 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
-local OWN = "Interface\\AddOns\\Wuber\\Media\\sound\\"
+local OWN = "Interface\\AddOns\\Rideshard\\Media\\sound\\"
 
 local FILES = { "ride_request", "driver_yes", "summon_ready", "paid", "tap", "error", "food_on_way", "food_arrived", "baller_mode", "glow_up_bronze",
 	"glow_up_silver", "glow_up_gold", "wuber_hour", "chat_lead", "payment_ready", "milestone" }
@@ -30,7 +30,7 @@ test("own sounds: sixteen files in the package, each an Ogg Vorbis file, and no 
 	local there = {}
 	for _, name in ipairs(FILES) do
 		there[name .. ".ogg"] = true
-		local f = io.open(H.root .. "/Wuber/Media/sound/" .. name .. ".ogg", "rb")
+		local f = io.open(H.root .. "/Rideshard/Media/sound/" .. name .. ".ogg", "rb")
 		ok(f ~= nil, name .. ".ogg is there")
 		if f then
 			local all = f:read("*a")
@@ -172,12 +172,12 @@ test("own sounds: BALLER MODE at the click that switches it on, not at the one t
 	done(w)
 end)
 
-test("own sounds: WUBER HOUR begins: one bell, also for a driver whose own note comes with it, and none in a fight", function()
+test("own sounds: RIDESHARD HOUR begins: one bell, also for a driver whose own note comes with it, and none in a fight", function()
 	local w, c, W = rider()
 	local n = #c.sounds
 	W.Fire("WUBER_HOUR_CHANGED", nil, "pre")
 	eq(heard(c, "wuber_hour", n), 0, "not five minutes before")
-	W.Fire("DRIVE_ALERT", "It's WUBER HOUR", "advert", "hour")
+	W.Fire("DRIVE_ALERT", "It's RIDESHARD HOUR", "advert", "hour")
 	W.Fire("WUBER_HOUR_CHANGED", "pre", "active")
 	eq(heard(c, "wuber_hour", n), 1, "one bell")
 	eq(#c.sounds, n + 1, "and no second sound over it")
@@ -191,7 +191,7 @@ test("own sounds: WUBER HOUR begins: one bell, also for a driver whose own note 
 	done(w)
 end)
 
-test("own sounds: WUBER HOUR's bell goes by Driver sounds while the player drives; a rider hears it whatever that says", function()
+test("own sounds: RIDESHARD HOUR's bell goes by Driver sounds while the player drives; a rider hears it whatever that says", function()
 	for _, o in ipairs({ { "all", true, 1 }, { "off", true, 0 }, { "fares", true, 0 }, { "off", false, 1 }, { "fares", false, 1 } }) do
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -212,7 +212,7 @@ end)
 
 test("own sounds: a milestone is heard when its line shows in the window, once, and not before", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0" } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true, newsSeen = "99.0.0" } } })
 	w:advance(15)
 	local W, n = c.W, #c.sounds
 	W.Fire("MILESTONE", "first", { "first" })

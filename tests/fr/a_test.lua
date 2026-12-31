@@ -8,7 +8,7 @@ test("fr a: ING-01 the big Drive button paints fully when GetLeft/GetRight give 
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	local DR = d.W.Drive
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	ok(b and b.title and b.sub, "control: the button and its words")
 	-- the real game: a bare return, no nil
 	b.title.GetLeft = function() end

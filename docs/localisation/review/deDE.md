@@ -1,6 +1,6 @@
 # German (deDE) Localisation Review
 
-Reviewed `Wuber/Locales/deDE.lua` key by key against `docs/localisation/KEYS.md`, `docs/localisation/GLOSSARY.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`.
+Reviewed `Rideshard/Locales/deDE.lua` key by key against `docs/localisation/KEYS.md`, `docs/localisation/GLOSSARY.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`.
 
 - **Total keys in file:** 2348 (2336 translated, 12 intentionally commented out)
 - **Keys added / removed / renamed:** 0
@@ -105,7 +105,7 @@ Reviewed `Wuber/Locales/deDE.lua` key by key against `docs/localisation/KEYS.md`
 
 ## Untranslated / Commented Keys Logged
 
-Per rules, no keys were uncommented, added, removed, or renamed. The 12 commented-out keys in `Wuber/Locales/deDE.lua` (lines 131–142, from `Net/Outreach.lua`) are multi-locale client chat channel names matched internally against the game client and never drawn in the UI:
+Per rules, no keys were uncommented, added, removed, or renamed. The 12 commented-out keys in `Rideshard/Locales/deDE.lua` (lines 131–142, from `Net/Outreach.lua`) are multi-locale client chat channel names matched internally against the game client and never drawn in the UI:
 
 - Line 131: `Allgemein`
 - Line 132: `Generale`

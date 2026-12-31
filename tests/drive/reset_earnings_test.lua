@@ -4,7 +4,7 @@ local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and presses
 
-local CONFIRM_TEXT = "Set your Wuber earnings back to 0? Your settings, badges, titles and trip count stay."
+local CONFIRM_TEXT = "Set your Rideshard earnings back to 0? Your settings, badges, titles and trip count stay."
 
 local function copy(v, seen)
 	if type(v) ~= "table" then return v end
@@ -141,7 +141,7 @@ local function seedDriver(savedExtras)
 	}
 	if type(savedExtras) == "function" then savedExtras(saved, nowT) end
 	local w = H.NewWorld({})
-	local c = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved } })
+	local c = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = saved } })
 	c.W.VERSION = "2.9.2"
 	c.W.Drive.session = { rides = 3, copper = 75000, tips = 15000 }
 	c.W.Drive.CutTick()
@@ -339,8 +339,8 @@ test("reset earnings: zeroes all money, preserves every other field byte-for-byt
 	-- Zero network traffic
 	eq(netCount(), 0, "zero network messages, chat, or beacons sent")
 
-	-- Byte-for-byte preservation of every non-money field in WuberDB (checked immediately after reset)
-	eq(serialize(stripMoney(W.db)), beforeStripped, "every non-money field in WuberDB unchanged byte-for-byte")
+	-- Byte-for-byte preservation of every non-money field in RideshardDB (checked immediately after reset)
+	eq(serialize(stripMoney(W.db)), beforeStripped, "every non-money field in RideshardDB unchanged byte-for-byte")
 
 	-- Preserved counts, streaks, medals, rider stats (checked before ShiftSummary closes the idle shift)
 	eq(W.db.drive.stats.rides, 12, "stats.rides preserved")
@@ -372,11 +372,11 @@ test("reset earnings: zeroes all money, preserves every other field byte-for-byt
 	eq(W.db.chars["ana smith"].glow.top, 3, "GLOW UP preserved")
 	eq(W.db.chars["ana smith"].vig, true, "VIG preserved")
 
-	-- Simulated /reload with saved WuberDB
+	-- Simulated /reload with saved RideshardDB
 	local savedAfter = copy(W.db)
 	local reloadExpected = serialize(stripMoney(savedAfter))
 	local w2 = H.NewWorld({})
-	local c2 = w2:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wuber = savedAfter } })
+	local c2 = w2:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = savedAfter } })
 	c2.W.VERSION = "2.9.2"
 	c2.W.Drive.CutTick()
 	assertZeroMoney(c2.W, 4, 2)
@@ -386,7 +386,7 @@ test("reset earnings: zeroes all money, preserves every other field byte-for-byt
 	eq((c2.W.Drive.RidersHelped()), helpedBefore, "reload: DR.RidersHelped preserved")
 	eq(c2.W.Drive.RideCount("Dan"), rideCountBefore, "reload: DR.RideCount preserved")
 	eq(serialize(c2.W.Drive.MedalStats()), serialize(medalBefore), "reload: DR.MedalStats preserved")
-	eq(serialize(stripMoney(c2.W.db)), reloadExpected, "reload: WuberDB non-money fields unchanged")
+	eq(serialize(stripMoney(c2.W.db)), reloadExpected, "reload: RideshardDB non-money fields unchanged")
 	T.clean(w)
 	T.clean(w2)
 end)
@@ -449,7 +449,7 @@ test("reset earnings: Settings Driving row, search, Cancel no-op, Reset executes
 		end
 	end
 
-	-- Cancel leaves WuberDB byte-for-byte untouched
+	-- Cancel leaves RideshardDB byte-for-byte untouched
 	local function allButLog() local s = copy(W.db) s.log = nil return serialize(s) end -- (a click writes a row in the bug report's log)
 	local beforeRaw = allButLog()
 	local netCount = spyNet(w, c)
@@ -461,7 +461,7 @@ test("reset earnings: Settings Driving row, search, Cancel no-op, Reset executes
 	ok(st.resetEarningsYes ~= nil and st.resetEarningsCancel ~= nil, "confirm has Reset and Cancel buttons")
 	c:clickOn(st.resetEarningsCancel)
 	eq(st.resetEarningsConfirm:IsShown(), false, "Cancel closes confirm step")
-	eq(allButLog(), beforeRaw, "Cancel changes nothing in WuberDB")
+	eq(allButLog(), beforeRaw, "Cancel changes nothing in RideshardDB")
 	eq(netCount(), 0, "Cancel sends nothing")
 
 	-- Build Earnings screen to verify UI refresh after Reset
@@ -545,7 +545,7 @@ end)
 
 test("reset earnings: non-driver Mage does not see Reset my earnings in Settings search", function()
 	local w = H.NewWorld({})
-	local c = w:addClient("Mina Mage", { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = {} } })
+	local c = w:addClient("Mina Mage", { spot = "Orgrimmar", class = "MAGE", saved = { Rideshard = {} } })
 	c.W.UI.OpenSettings("riding")
 	local FindMod = c.W.Mod("UI.Settings.Find")
 	local matches = FindMod.match("reset earnings")

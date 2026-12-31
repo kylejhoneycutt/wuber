@@ -1,5 +1,5 @@
--- Proof test for #215: WuberMinimapButton must not overlap WuberDriveButton when
--- a Warlock in corner position and folded saved state opens Settings via /wuber help
+-- Proof test for #215: RideshardMinimapButton must not overlap RideshardDriveButton when
+-- a Warlock in corner position and folded saved state opens Settings via /rideshard help
 -- at 1920x1080 scale 2.2.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -13,14 +13,14 @@ local function overlapArea(a, b)
 	return 0, 0
 end
 
-test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of WuberDriveButton after /wuber help", function()
+test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of RideshardDriveButton after /rideshard help", function()
 	local w = T.newWorld()
 	local unitH = 768
 	local unitW = 1920 / 1080 * unitH
 	local a = w:addClient(T.ANITA, {
 		spot = "Ratchet",
 		class = "WARLOCK",
-		addons = { "Wuber" },
+		addons = { "Rideshard" },
 		screenW = unitW,
 		screenH = unitH,
 		physW = 1920,
@@ -51,18 +51,18 @@ test("bugsnext: b9_minimap_drive_overlap #215 minimap button stays clear of Wube
 	w:advance(1)
 	DR.Do("PAID", "Dan", 5000, "m")
 	w:advance(2)
-	a:slash("/wuber help")
+	a:slash("/rideshard help")
 	w:advance(2)
 
-	local mm = a.env.WuberMinimapButton
-	local db = a.env.WuberDriveButton
-	ok(mm and mm:IsVisible(), "WuberMinimapButton is visible")
-	ok(db and db:IsVisible(), "WuberDriveButton is visible")
+	local mm = a.env.RideshardMinimapButton
+	local db = a.env.RideshardDriveButton
+	ok(mm and mm:IsVisible(), "RideshardMinimapButton is visible")
+	ok(db and db:IsVisible(), "RideshardDriveButton is visible")
 
 	local rm = H.rect(mm)
 	local rd = H.rect(db)
 	local ow, oh = overlapArea(rm, rd)
-	ok(ow == 0 or oh == 0, ("WuberMinimapButton and WuberDriveButton do not overlap (overlap %.0fx%.0f)"):format(ow, oh))
+	ok(ow == 0 or oh == 0, ("RideshardMinimapButton and RideshardDriveButton do not overlap (overlap %.0fx%.0f)"):format(ow, oh))
 	ok(a.W.db.minimapAngle == 215, "dodging does not overwrite saved minimapAngle")
 	T.clean(w)
 end)

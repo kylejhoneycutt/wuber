@@ -77,7 +77,7 @@ test("run1 e pins: the map opened by OnShow alone (no TAXIMAP_OPENED) gets its p
 	ok(tag and H.visible(tag), "the price tag shows")
 	ok(tag and tag:IsMouseEnabled(), "the tag takes clicks")
 	ok(#r:findText("^50s$") > 0, "the player sees 50s")
-	local holder = r.env.WuberFlightPins
+	local holder = r.env.RideshardFlightPins
 	ok(STRATA[holder:GetFrameStrata()] > STRATA[map:GetFrameStrata()], "the tags sit in a strata above the map's")
 	ok(inside(H.rect(tag), H.rect(map)), "the tag is on the map")
 	map:Hide()

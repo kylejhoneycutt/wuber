@@ -16,7 +16,7 @@ local function pair()
 	return w, a, b
 end
 
-test("v3 crew acts: Add takes who stands here and sends the offer; her Yes makes her a member with Wuber; Remove takes her out on both windows", function()
+test("v3 crew acts: Add takes who stands here and sends the offer; her Yes makes her a member with Rideshard; Remove takes her out on both windows", function()
 	local w, a, b = pair()
 	local Mod, seen = C.crewMod(a), C.toasts(a)
 	eq(C.click(Mod, data(Mod).others[1].offer), true)
@@ -52,7 +52,7 @@ test("v3 crew acts: Add anyway only while there is no answer; a Yes that came in
 	DR.SetCrewMember(T.BEA, "lock", true)
 	local yes, why = C.click(Mod, btn)
 	eq(yes, false) eq(why, "changed")
-	eq(DR.CrewEntry("bea jones").app, true, "still a member with Wuber")
+	eq(DR.CrewEntry("bea jones").app, true, "still a member with Rideshard")
 	DR.DropCrewMember("bea jones")
 	DR.offers["bea jones"] = { name = T.BEA, at = 0, state = "noapp" }
 	local seen = C.toasts(a)
@@ -184,7 +184,7 @@ test("v3 crew acts: the ways to the other pages", function()
 	T.clean(w)
 end)
 
-test("v3 crew setup acts: Start takes the two who stand there and opens; her Yes makes her a member with Wuber", function()
+test("v3 crew setup acts: Start takes the two who stand there and opens; her Yes makes her a member with Rideshard", function()
 	local w, a, b = pair()
 	w:addBot(T.CAL, { spot = "Orgrimmar", class = "MAGE" })
 	w:group({ T.ANA, T.BEA, T.CAL })

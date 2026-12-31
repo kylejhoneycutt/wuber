@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 
 local function setup(class)
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Rideshard", "WuberLab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
@@ -125,7 +125,7 @@ test("lab 262 facts: QUEST and HEARTH with TooltipDataProcessor, never quest tit
 	local hlist = facts(c, "HEARTH")
 	local hlast = hlist[#hlist]
 	ok(hlast.a.tooltipLineAdded, "tooltip line added via TooltipDataProcessor")
-	eq(hlast.a.tooltipLastLine, "Wuber Lab: tooltip line")
+	eq(hlast.a.tooltipLastLine, "Rideshard Lab: tooltip line")
 	eq(hlast.a.tooltipItemId, 6948)
 
 	-- Verify QUEST counts and no quest titles or player names stored
@@ -215,7 +215,7 @@ test("lab 262 facts: Flight facts TAXI and DOCK", function()
 	eq(rec.taxi.nodes[1].isWuberPlace, true)
 	eq(rec.taxi.nodes[3].type, "UNREACHABLE")
 	eq(rec.taxi.nodes[3].isWuberPlace, false)
-	ok(rec.taxi.missingFlightPlaces > 0, "counts Wuber flight places not in list")
+	ok(rec.taxi.missingFlightPlaces > 0, "counts Rideshard flight places not in list")
 
 	eq(rec.dock.mapId, 1413)
 	eq(rec.dock.mapName, "The Barrens")

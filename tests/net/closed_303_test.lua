@@ -184,7 +184,7 @@ end)
 ---------------------------------------------------------------------------
 -- A driver and a rider, both with Wuber
 ---------------------------------------------------------------------------
-local function dir(version) return version and { Wuber = assert(release("v" .. version)) } or nil end
+local function dir(version) return version and { Rideshard = assert(release("v" .. version)) } or nil end
 local function pair(oldRider, oldDriver)
 	local w = T.newWorld({ seed = 7 })
 	local d = T.driver(w, T.ANITA, { spot = SPOT, addonDirs = dir(oldDriver), version = oldDriver and oldDriver:gsub("^v", "") or nil })

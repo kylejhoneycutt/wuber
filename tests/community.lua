@@ -193,8 +193,8 @@ test("community: old peers are unaffected (round-one rider and driver, with or w
 	local w = newWorld({ clubs = true })
 	wuberClub(w, { [BOB] = 4, [TESTCHAR] = 4, [ANA] = 4 })
 	local d = client(w, BOB, { warlock = true })
-	local old = client(w, TESTCHAR, { addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
-	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = client(w, TESTCHAR, { addonDirs = { Rideshard = H.ADDONS.Wuber1 }, roundOne = true })
+	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { Rideshard = H.ADDONS.Wuber1 }, roundOne = true })
 	local r = client(w, CAL)
 	settle(w, 25)
 	goOnline(d)
@@ -246,7 +246,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("community: nothing of it is drawn or printed, invited or not, a member or not, in every language", function()
-	if not HAVE_UI then error("Wuber's UI files are missing") end
+	if not HAVE_UI then error("Rideshard's UI files are missing") end
 	for _, lang in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
 		local w = newWorld({ clubs = true, realm = T.H.FOUNDER_REALM })
 		local club = wuberClub(w, { [CAL] = 4 })
@@ -255,7 +255,7 @@ test("community: nothing of it is drawn or printed, invited or not, a member or 
 		end
 		local d, member = warlock(BOB), warlock(CAL)
 		settle(w, 25)
-		eq(d.W.Locale.Active(), lang ~= "enUS", "Wuber speaks " .. lang)
+		eq(d.W.Locale.Active(), lang ~= "enUS", "Rideshard speaks " .. lang)
 		eq(member.W.community.state, "member", lang .. ": still found, without a word")
 		for _, c in ipairs({ d, member }) do
 			c.W.Char().wizard = true
@@ -278,7 +278,7 @@ test("community: nothing of it is drawn or printed, invited or not, a member or 
 		w:advance(1)
 		silent(d, lang .. ", invited, Simple", lang)
 		w:advance(60)
-		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by Wuber")
+		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by Rideshard")
 		for k, v in pairs(lang ~= "enUS" and d.W.L or {}) do
 			ok(not wordIn(k, lang) and not wordIn(v, lang), lang .. ": no such text in the language: " .. tostring(k))
 		end
@@ -317,7 +317,7 @@ local function sent(w, kind, from)
 end
 
 test("end ride: the Found screen's End ride finishes an arrived ride, kept as an unpaid trip, nothing to the driver", function()
-	if not HAVE_UI then error("Wuber's UI files are missing") end
+	if not HAVE_UI then error("Rideshard's UI files are missing") end
 	local w = newWorld()
 	local d = client(w, ANITA, { warlock = true })
 	local r = client(w, TESTCHAR)
@@ -336,7 +336,7 @@ test("end ride: the Found screen's End ride finishes an arrived ride, kept as an
 	w:advance(1)
 	eq(rideState(r), "done", "done")
 	eq(r.W.ride.endedBy, "rider")
-	eq(r.W.ride.unpaid, true, "never paid through Wuber")
+	eq(r.W.ride.unpaid, true, "never paid through Rideshard")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")
@@ -439,7 +439,7 @@ test("end ride: a ride that times out in paying or arrived (no fare seen) is unp
 	w:advance(305)
 	eq(rideState(r), "done", "the paying clock ran out")
 	eq(r.W.ride.doneByTimeout, true, "ended by its clock")
-	eq(r.W.ride.unpaid, true, "never paid through Wuber")
+	eq(r.W.ride.unpaid, true, "never paid through Rideshard")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")

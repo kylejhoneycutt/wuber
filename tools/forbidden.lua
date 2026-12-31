@@ -47,23 +47,23 @@ local list = {
 	-- inbox headers (Drive.Mail). Like the trade's money call (the fake client raises on that one in
 	-- tests/harness.lua), none of these may be named in a Wuber file.
 	{ name = "SetSendMailMoney", kind = "api", path = { "SetSendMailMoney" },
-		why = "Wuber's rule: never puts gold in a mail; the player types the amount" },
+		why = "Rideshard's rule: never puts gold in a mail; the player types the amount" },
 	{ name = "SetSendMailCOD", kind = "api", path = { "SetSendMailCOD" },
-		why = "Wuber's rule: never asks for gold by a cash-on-delivery mail" },
+		why = "Rideshard's rule: never asks for gold by a cash-on-delivery mail" },
 	{ name = "SendMail", kind = "api", path = { "SendMail" },
-		why = "Wuber's rule: never sends a mail; the player clicks Send" },
+		why = "Rideshard's rule: never sends a mail; the player clicks Send" },
 	{ name = "ClickSendMailItemButton", kind = "api", path = { "ClickSendMailItemButton" },
-		why = "Wuber's rule: never attaches anything to a mail" },
+		why = "Rideshard's rule: never attaches anything to a mail" },
 	{ name = "TakeInboxMoney", kind = "api", path = { "TakeInboxMoney" },
-		why = "Wuber's rule: never takes gold out of a mail; the driver does" },
+		why = "Rideshard's rule: never takes gold out of a mail; the driver does" },
 	{ name = "TakeInboxItem", kind = "api", path = { "TakeInboxItem" },
-		why = "Wuber's rule: never takes anything out of a mail" },
+		why = "Rideshard's rule: never takes anything out of a mail" },
 	{ name = "AutoLootMailItem", kind = "api", path = { "AutoLootMailItem" },
-		why = "Wuber's rule: never empties a mail" },
+		why = "Rideshard's rule: never empties a mail" },
 	{ name = "ReturnInboxItem", kind = "api", path = { "ReturnInboxItem" },
-		why = "Wuber's rule: never sends a mail back" },
+		why = "Rideshard's rule: never sends a mail back" },
 	{ name = "DeleteInboxItem", kind = "api", path = { "DeleteInboxItem" },
-		why = "Wuber's rule: never deletes a mail" },
+		why = "Rideshard's rule: never deletes a mail" },
 	-- (#234) the client says no (API documentation 1.60.1, Environment = "SecureOnly" or IsProtectedFunction)
 	{ name = "GetForbiddenObjectTable", kind = "api", path = { "GetForbiddenObjectTable" },
 		why = "client 1.60.1 API documentation: Environment SecureOnly (job 2855, 26 Nov 2026)" },
@@ -80,7 +80,7 @@ local list = {
 	-- from a click or in a macro ("/tm"): until somebody does, Wuber and the Lab leave raid markers alone.
 	-- fake = false: the fake client keeps the general rule, refused outside a click (tests/lib/restricted.lua)
 	{ name = "SetRaidTarget", kind = "api", path = { "SetRaidTarget" }, fake = false,
-		why = "client 1.60.1 API documentation: HasRestrictions; Wuber never sets a raid marker (2.9.12)" },
+		why = "client 1.60.1 API documentation: HasRestrictions; Rideshard never sets a raid marker (2.9.12)" },
 }
 for _, f in ipairs(family("C_CombatLogSecure", {"AddEventFilter","ClearEventFilters","CombatLogApplyFilterSettings","CombatLogMessage","CombatLogRefilterEntries","CreateCombatLogMessage","GetCurrentEntryInfo","GetCurrentEventInfo","GetEntryCount","SeekToNewestEntry","SeekToPreviousEntry","ShouldShowCurrentEntry"}, "client 1.60.1 API documentation: Environment SecureOnly: the combat log's secure API is closed to addons (job 2855, 26 Nov 2026)")) do list[#list + 1] = f end
 for _, f in ipairs(family("C_PingSecure", {"ClearHitTestPingInfo","CreateFrame","DisplayError","GetTargetPingReceiver","SendHitTestPing","SendPingResult","SendPlayerItemPing","SendPlayerSpellCategoryPing","SendPlayerSpellPing","SendUnitPing","SetHitTestPingTarget","SetHitTestTargetAndSendPing","SetPendingPingOffScreenCallback","SetPingCooldownStartedCallback","SetPingPinFrameAddedCallback","SetPingPinFrameRemovedCallback","SetPingPinFrameScreenClampStateUpdatedCallback","SetPingRadialWheelCreatedCallback","SetSendMacroPingCallback","SetTogglePingListenerCallback"}, "client 1.60.1 API documentation: Environment SecureOnly: the ping system's secure API is closed to addons (job 2855, 26 Nov 2026)")) do list[#list + 1] = f end

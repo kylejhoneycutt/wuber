@@ -8,7 +8,7 @@ local FARE, GAVE = 16900, 20000
 
 for _, wuber in ipairs({ true, false }) do
 	for _, remind in ipairs({ true, false }) do
-		test(("v300 overpaid: 1g69s asked, 2g given, reminders %s, the rider %s Wuber: paid, and no reminder"):format(remind and "on" or "off",
+		test(("v300 overpaid: 1g69s asked, 2g given, reminders %s, the rider %s Rideshard: paid, and no reminder"):format(remind and "on" or "off",
 			wuber and "with" or "without"), function()
 			local w = T.newWorld({ tradeOrder = "real" })
 			local d = P.driver(w, nil, { price = FARE })
@@ -46,7 +46,7 @@ for _, wuber in ipairs({ true, false }) do
 			-- four minutes, the driver clicks whatever the button offers
 			local from = #w.whispers
 			for _ = 1, 48 do
-				if d.env.WuberDriveButton:IsShown() then P.press(d) end
+				if d.env.RideshardDriveButton:IsShown() then P.press(d) end
 				w:advance(5)
 			end
 			local thanks = 0

@@ -1,4 +1,4 @@
--- Glyph coverage: every string of every Wuber/Locales/<loc>.lua must be drawable by the font that language's client gives Wuber's text
+-- Glyph coverage: every string of every Rideshard/Locales/<loc>.lua must be drawable by the font that language's client gives Wuber's text
 -- (tests/lib/locale_fonts.lua: Inter on the Latin languages, ARIALN on ruRU, 2002.TTF on koKR, ARKai_T on zhCN, bLEI00D on zhTW).
 -- The test READS the locale files (no list of strings): a new or changed string is checked the next run. It fails naming the locale
 -- and the KEY, and why (a character the font lacks, or a letter cut in two that is no valid UTF-8). The failures that exist today are
@@ -14,11 +14,11 @@ local FONT = { ruRU = "Fonts\\ARIALN.TTF", koKR = "Fonts\\2002.TTF", zhCN = "Fon
 local INTER = LF.INTER.regular
 
 for _, loc in ipairs({ "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
-	test("glyph coverage: every string of " .. loc .. ".lua is drawable by the font that client gives Wuber", function()
+	test("glyph coverage: every string of " .. loc .. ".lua is drawable by the font that client gives Rideshard", function()
 		local font = LF.wuberFont(loc, "regular")
 		local rows = LF.pack(root, loc)
 		-- the loader sees every entry of the file (a line L["key"] = ...), so a new string cannot slip past it
-		local f = assert(io.open(root .. "/Wuber/Locales/" .. loc .. ".lua", "rb"))
+		local f = assert(io.open(root .. "/Rideshard/Locales/" .. loc .. ".lua", "rb"))
 		local lines = 0
 		for line in f:lines() do if line:find('^L%["') or line:find("^L%[%[") then lines = lines + 1 end end
 		f:close()
@@ -49,7 +49,7 @@ test("glyph coverage: a Chinese character is caught on koKR (and every Hangul sy
 end)
 
 test("glyph coverage: a Hangul syllable is caught on zhCN, a simplified-only character on zhTW", function()
-	local why = LF.problem(FONT.zhCN, "Wuber " .. LF.chr(0xD55C))
+	local why = LF.problem(FONT.zhCN, "Rideshard " .. LF.chr(0xD55C))
 	ok(why and why:find("U%+D55C"), "got " .. tostring(why))
 	eq(LF.problem(FONT.zhCN, LF.chr(0x5B78)), nil, "the traditional form draws on zhCN too (its font has all of GBK)")
 	eq(LF.problem(FONT.zhCN, LF.chr(0x5B66)), nil, "the simplified form draws on zhCN")
@@ -65,7 +65,7 @@ test("glyph coverage: a letter cut in two (not valid UTF-8) is caught, whole or 
 	local split = word:sub(1, 1) .. "x" .. word:sub(2) -- a byte-wise split
 	local why, how = LF.problem(FONT.ruRU, split)
 	ok(why and how == "utf8", "got " .. tostring(why))
-	ok(LF.problem(INTER, "Wuber " .. word), "Cyrillic is not drawable by Inter (Latin only)")
+	ok(LF.problem(INTER, "Rideshard " .. word), "Cyrillic is not drawable by Inter (Latin only)")
 	ok(not LF.validUtf8("\255"), "a lone 0xFF byte is not UTF-8")
 end)
 

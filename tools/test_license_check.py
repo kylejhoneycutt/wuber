@@ -19,7 +19,7 @@ def copy(rel_files, dest):
         shutil.copy(os.path.join(ROOT, rel), d)
 
 
-FILES = ["LICENSE", "Wuber/LICENSE", "NOTICE", "README.md", "Wuber/Wuber.toc", "lab/WuberLab/WuberLab.toc"]
+FILES = ["LICENSE", "Rideshard/LICENSE", "NOTICE", "README.md", "Rideshard/Rideshard.toc", "lab/WuberLab/WuberLab.toc"]
 
 
 class LicenceCheck(unittest.TestCase):
@@ -42,13 +42,13 @@ class LicenceCheck(unittest.TestCase):
         self.assertTrue(any(b.startswith("LICENSE:") for b in LC.check(self.d)))
 
     def test_shipped_copy_must_match(self):
-        self.write("Wuber/LICENSE", "GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007\nEND OF TERMS AND CONDITIONS\n")
+        self.write("Rideshard/LICENSE", "GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007\nEND OF TERMS AND CONDITIONS\n")
         self.assertTrue(any("differs" in b for b in LC.check(self.d)))
 
     def test_toc_saying_mit_fails(self):
-        with open(os.path.join(self.d, "Wuber/Wuber.toc"), encoding="utf-8") as f:
+        with open(os.path.join(self.d, "Rideshard/Rideshard.toc"), encoding="utf-8") as f:
             t = f.read()
-        self.write("Wuber/Wuber.toc", t.replace("## X-License: GPL-3.0-only", "## X-License: MIT"))
+        self.write("Rideshard/Rideshard.toc", t.replace("## X-License: GPL-3.0-only", "## X-License: MIT"))
         bad = LC.check(self.d)
         self.assertTrue(any("still says MIT" in b for b in bad))
         self.assertTrue(any("no '## X-License" in b for b in bad))

@@ -24,12 +24,12 @@ return function(Hunt)
 	local KNOWN = { "Ratchet", "Crossroads", "Gadgetzan", "Everlook", "Orgrimmar" }
 	local function pinsMod(ctx)
 		local m = ctx:mod("UI.FlightPins")
-		if not m then ctx:cannot("this Wuber has no UI.FlightPins") end
+		if not m then ctx:cannot("this Rideshard has no UI.FlightPins") end
 		return m
 	end
 	local function flightMod(ctx)
 		local m = ctx:mod("UI.InFlight")
-		if not m then ctx:cannot("this Wuber has no UI.InFlight") end
+		if not m then ctx:cannot("this Rideshard has no UI.InFlight") end
 		return m
 	end
 	local function nodes(ctx)
@@ -176,7 +176,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "fprice.tag_click_books",
 		area = "Flight prices",
-		text = "Clicking a price tag opens Wuber on that driver's Confirm page and sends nothing: you still click Request yourself.",
+		text = "Clicking a price tag opens Rideshard on that driver's Confirm page and sends nothing: you still click Request yourself.",
 		source = "FlightPins tag click (openDriver); InFlight Book tooltip (You still click Request yourself)",
 		kind = "scenario",
 		needs = { ride = "none" },
@@ -212,7 +212,7 @@ return function(Hunt)
 			ctx:advance(0.5)
 			local st = ctx.W.UI.state or {}
 			if st.confirmKey ~= pin.driver then
-				ctx:fail("You click the price tag at " .. head(pin.node) .. " and Wuber does not open on that driver (opened: " .. tostring(st.confirmKey) .. ").", seenList(ctx))
+				ctx:fail("You click the price tag at " .. head(pin.node) .. " and Rideshard does not open on that driver (opened: " .. tostring(st.confirmKey) .. ").", seenList(ctx))
 			end
 			if ctx.W.RideActive() then
 				ctx:fail("You only clicked a price tag and a ride request was already sent.", seenList(ctx))
@@ -305,7 +305,7 @@ return function(Hunt)
 			fly(ctx, 240)
 			ctx:advance(6)
 			local cd, M = card(ctx)
-			if not cd and tostring(M.Why()):find("no room", 1, true) then ctx:na("no room beside Wuber's window (placement, not logic)") end
+			if not cd and tostring(M.Why()):find("no room", 1, true) then ctx:na("no room beside Rideshard's window (placement, not logic)") end
 			if not cd then
 				ctx:fail("You fly 240 seconds to Ratchet where an open driver summons and no offer card appears.", seenList(ctx) .. " / Why: " .. tostring(M.Why()))
 			end
@@ -333,7 +333,7 @@ return function(Hunt)
 			fly(ctx, 70)
 			ctx:advance(5)
 			if card(ctx) then
-				ctx:fail("You fly a 70 second flight and Wuber offers a summon mid-flight, with under 90 seconds left.", seenList(ctx))
+				ctx:fail("You fly a 70 second flight and Rideshard offers a summon mid-flight, with under 90 seconds left.", seenList(ctx))
 			end
 		end,
 	}
@@ -376,7 +376,7 @@ return function(Hunt)
 		id = "fprice.mid_book_sends_nothing",
 		area = "Flight prices",
 		text = "Clicking Book on the mid-flight offer opens that driver's Confirm page and sends nothing: no ride starts until you click Request yourself.",
-		source = "InFlight Book tooltip (Opens Wuber on this driver. You still click Request yourself.)",
+		source = "InFlight Book tooltip (Opens Rideshard on this driver. You still click Request yourself.)",
 		kind = "scenario",
 		needs = { ride = "none", net = "one" },
 		when = function(sit) return midOk(sit) and sit.net == "one" end,
@@ -394,7 +394,7 @@ return function(Hunt)
 			ctx:advance(1)
 			local st = ctx.W.UI.state or {}
 			if st.confirmKey ~= key(f.name) then
-				ctx:fail("You click Book on the mid-flight offer and Wuber does not open on that driver (opened: " .. tostring(st.confirmKey) .. ").", seenList(ctx))
+				ctx:fail("You click Book on the mid-flight offer and Rideshard does not open on that driver (opened: " .. tostring(st.confirmKey) .. ").", seenList(ctx))
 			end
 			if ctx.W.RideActive() then
 				ctx:fail("You clicked Book on the mid-flight offer and a ride was requested without your Request click.", seenList(ctx))

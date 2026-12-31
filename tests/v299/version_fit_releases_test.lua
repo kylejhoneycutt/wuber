@@ -98,7 +98,7 @@ local STATES = {
 	{ "group full", { seats = 0, queue = 1 } },
 	{ "paused", { state = "paused" } },
 	{ "riders ahead", { ahead = 2 } },
-	{ "WUBER HOUR", { wuberHour = true, price = 6700 } },
+	{ "RIDESHARD HOUR", { wuberHour = true, price = 6700 } },
 	{ "a crew", { team = 3, onCall = true, summoner = "Bea Jones" } },
 	{ "guild rides", { guildHouse = true } },
 	{ "a note", {}, "Quick and friendly" },
@@ -119,10 +119,10 @@ local STATES = {
 local function driver(w, v, saved, reload, class) -- (class: a Warlock by itself)
 	local c
 	if reload then
-		reload.addonDirs = v.dir and { Wuber = v.dir } or nil
+		reload.addonDirs = v.dir and { Rideshard = v.dir } or nil
 		c = w:reload(reload)
 	else
-		c = Swarm.addClient(w, ANA, { light = true, driver = true, class = class, addonDirs = v.dir and { Wuber = v.dir } or nil, saved = saved or { Wuber = { vig = true, vigSeen = true } } })
+		c = Swarm.addClient(w, ANA, { light = true, driver = true, class = class, addonDirs = v.dir and { Rideshard = v.dir } or nil, saved = saved or { Rideshard = { vig = true, vigSeen = true } } })
 	end
 	local W = c.W
 	if W.modules["Core.Proof"] then V.use(W) end
@@ -136,7 +136,7 @@ local function driver(w, v, saved, reload, class) -- (class: a Warlock by itself
 	if meta then
 		C.GetAddOnMetadata = function(addon, field, ...)
 			local dev = (w.fitState or {}).dev
-			if field ~= "X-Wuber-Test-Build" or dev == nil then return meta(addon, field, ...) end
+			if field ~= "X-Rideshard-Test-Build" or dev == nil then return meta(addon, field, ...) end
 			return dev or error("no such file")
 		end
 	end
@@ -297,9 +297,9 @@ test("299 releases: a half-copied update, the files of two releases mixed: nobod
 	}) do
 		local w, seen = T.newWorld(), {}
 		riders(w, seen, function() return name end)
-		local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = { Wuber = new }, saved = { Wuber = { vig = true } },
+		local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = { Rideshard = new }, saved = { Rideshard = { vig = true } },
 			rewrite = function(addon, file, text)
-				if addon ~= "Wuber" or text == "" then return text end
+				if addon ~= "Rideshard" or text == "" then return text end
 				file = file:gsub("/", "\\")
 				return takeNew(file) and text or read(old, file) or ""
 			end })
@@ -327,10 +327,10 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			local w, seen, at = H.NewWorld({}), {}, "start"
 			for _, n in ipairs({ "Cal Brown", "Bob Helper" }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 			local function crewSaved()
-				return { Wuber = { vig = true, vigSeen = true, chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
+				return { Rideshard = { vig = true, vigSeen = true, chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
 					crew = { { name = "Cal Brown", role = "helper", app = false }, { name = "Bob Helper", role = "helper", app = false } } } } } }
 			end
-			local d = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, addonDirs = v.dir and { Wuber = v.dir } or nil, saved = crewSaved(), allowMissing = true })
+			local d = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, addonDirs = v.dir and { Rideshard = v.dir } or nil, saved = crewSaved(), allowMissing = true })
 			local rs = riders(w, seen, function() return v.ver .. ", " .. at end)
 			w:player(ANA).guild, w:player(HEARS).guild = "Friends", "Friends"
 			local W, DR = d.W, d.W.Drive
@@ -352,7 +352,7 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			step("a crew", function() w:group({ ANA, "Cal Brown", "Bob Helper" }) end)
 			step("paused", function() DR.SetPaused(true) end)
 			step("goes on", function() DR.SetPaused(false) end)
-			step("WUBER HOUR", function()
+			step("RIDESHARD HOUR", function()
 				d.env.GetGameTime = function() return 16, 30 end
 				if DR.WuberHourSetAuto then DR.WuberHourSetAuto(true) end
 			end, 130)
@@ -369,7 +369,7 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			eq(seen.bad, nil)
 			ok(opened >= 9, v.ver .. ": seen open at " .. opened .. " steps")
 			ok(seen.n >= 12, v.ver .. ": messages: " .. seen.n)
-			if v.ver == NOW or v.ver >= "2.9.1" then ok((seen.hour or 0) > 0, v.ver .. ": WUBER HOUR was told") end
+			if v.ver == NOW or v.ver >= "2.9.1" then ok((seen.hour or 0) > 0, v.ver .. ": RIDESHARD HOUR was told") end
 			if v.ver == NOW or v.ver >= "2.9.6" then ok((seen.proof or 0) > 0, v.ver .. ": the proof was told") end
 			report("window " .. v.ver, seen)
 		end

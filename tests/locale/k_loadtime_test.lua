@@ -1,6 +1,6 @@
 -- Load-time text (Core/Locale.lua): the language is picked while the files load (the gate, W.Locale.ON) and again at
 -- ADDON_LOADED from what the player saved (W.Locale.Saved: the test switch, and a player's own choice of English,
--- WuberDB.showEnglish). A text looked up while a file LOADS (a table of labels at the top of a file) keeps the language
+-- RideshardDB.showEnglish). A text looked up while a file LOADS (a table of labels at the top of a file) keeps the language
 -- of that moment, so the saved choice cannot change it: such words would stay English with the test switch on, and
 -- German for a player who asked for English. The rule these tests keep: no file reads W.L, W.LC, W.Lf or W.Plural while it loads;
 -- a table holds the English key and the text is looked up where it is drawn.
@@ -76,7 +76,7 @@ local function recorder()
 		for level = 2, 80 do
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
-			local rel = tostring(info.source):gsub("\\", "/"):match("^@.*/Wuber/(.+%.lua)$")
+			local rel = tostring(info.source):gsub("\\", "/"):match("^@.*/Rideshard/(.+%.lua)$")
 			if rel and rel ~= "Core/Locale.lua" and not rel:find("^Locales/") then
 				reader = reader or (rel .. ":" .. info.currentline)
 				if info.what == "main" then
@@ -108,7 +108,7 @@ test("locale k loadtime: no file looks a text up while it loads (a saved languag
 			if type(client.before) == "table" then client.before.__K_LOADTIME_NOTE = true end -- (the test's, not Wuber's)
 		end,
 		rewrite = function(addon, file, text)
-			if addon ~= "Wuber" then return nil end
+			if addon ~= "Rideshard" then return nil end
 			local f = file:gsub("\\", "/")
 			if f == "Locales/deDE.lua" then return RECORDING_PACK end
 			if f == "Core/Locale.lua" then return text .. RECORDING_WRAPS end
@@ -210,10 +210,10 @@ end
 local function germanClient(w, name, class, atLoad, saved)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, locale = "deDE", allowMissing = not T.HAVE_UI,
 		languageOff = (atLoad == "enUS") and "deDE" or nil,
-		saved = (saved == "deDE") and { Wuber = { languageTest = true } } or (saved == "enUS") and { Wuber = { showEnglish = true } } or nil,
+		saved = (saved == "deDE") and { Rideshard = { languageTest = true } } or (saved == "enUS") and { Rideshard = { showEnglish = true } } or nil,
 		prepare = function(env) env.GetLocale = function() return "deDE" end end,
 		rewrite = function(addon, file, text)
-			if addon ~= "Wuber" then return nil end
+			if addon ~= "Rideshard" then return nil end
 			local f = file:gsub("\\", "/")
 			if f == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
@@ -287,7 +287,7 @@ end
 
 -- FAILS before the fix on (a) the Home list bar, (b) the driver wizard and (c) the Messages screen: their tables
 -- took German while the files loaded
-test("locale k loadtime: loaded in German, then English from the saved Show Wuber in English: list bar, wizard and Messages show no German", function()
+test("locale k loadtime: loaded in German, then English from the saved Show Rideshard in English: list bar, wizard and Messages show no German", function()
 	none(screens("deDE", "enUS"), "German left after the saved choice of English")
 end)
 
@@ -318,7 +318,7 @@ local function wordsClient(name, opts)
 	opts.allowMissing = not T.HAVE_UI
 	opts.prepare = function(env) env.GetLocale = function() return "deDE" end end
 	opts.rewrite = opts.rewrite or function(addon, file, text)
-		if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+		if addon == "Rideshard" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 		return nil
 	end
 	return T.newWorld(), opts
@@ -358,7 +358,7 @@ test("locale k loadtime: W.LWords refills the same table when the language chang
 end)
 
 test("locale k loadtime: the Core/Base.lua fallback W.LWords works when Core/Locale.lua is missing", function()
-	local src = assert(T.readFile(T.dir .. "/../Wuber/Core/Base.lua"))
+	local src = assert(T.readFile(T.dir .. "/../Rideshard/Core/Base.lua"))
 	local block = src:match("\n(if not W%.L then.-\nend)\n")
 	ok(block, "Core/Base.lua has the fallback block")
 	local W = {}
@@ -375,7 +375,7 @@ test("locale k loadtime: the Core/Base.lua fallback W.LWords works when Core/Loc
 	local w = T.newWorld()
 	local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", allowMissing = true,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Core/Locale.lua" then return "" end
+			if addon == "Rideshard" and file:gsub("\\", "/") == "Core/Locale.lua" then return "" end
 			return nil
 		end })
 	T.settle(w)

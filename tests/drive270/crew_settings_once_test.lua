@@ -19,7 +19,7 @@ local QUIET = 1
 -- yesterday's crew, as both characters saved it: Ana the captain (open, both summon), Bea hers
 local function savedCrew(me)
 	local captain = me == ANA
-	return { Wuber = {
+	return { Rideshard = {
 		chars = { [key(me)] = {
 			crew = {
 				{ name = captain and BEA or ANA, role = "lock", app = true },
@@ -88,7 +88,7 @@ test("crew settings: the captain logs in after the crew Warlock and joins: she t
 	end
 	w:advance(5)
 	ana.W.Drive.Button.Refresh()
-	ana:clickOn(ana.env.WuberDriveButton)
+	ana:clickOn(ana.env.RideshardDriveButton)
 	w:advance(2)
 	eq(ana.W.Drive.Plan().title, "Summoning Dan")
 	eq(bea.W.Drive.Plan().title, "Summon Eve")
@@ -119,7 +119,7 @@ test("crew settings: the captain disconnects and comes back; she has what the ca
 	w:advance(20)
 	local saved = w:logout(ana)
 	w:advance(40)
-	saved.Wuber.chars[key(ANA)].price = 70000
+	saved.Rideshard.chars[key(ANA)].price = 70000
 	local before = heard.CFG
 	ana = login(w, ANA, saved)
 	w:advance(20)

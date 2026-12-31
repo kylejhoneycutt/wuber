@@ -42,7 +42,7 @@ test("d2 a: the Settings home is four groups of rows: sections, the most used sw
 	for i = 2, 4 do
 		ok(math.abs(f.groups[i - 1]:GetBottom() - f.groups[i]:GetTop() - 16) < 0.01, "16 between group " .. (i - 1) .. " and " .. i)
 	end
-	ok(f.ver:IsShown() and f.ver:GetText():find("Wuber", 1, true), "the version line stays")
+	ok(f.ver:IsShown() and f.ver:GetText():find("Rideshard", 1, true), "the version line stays")
 	T.clean(w)
 	-- a rider has no Driving row, and the row takes no room
 	local w2, _, st2 = open(false)

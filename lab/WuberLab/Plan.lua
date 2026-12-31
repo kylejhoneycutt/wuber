@@ -234,7 +234,7 @@ L.PROBES = {
 		return W ~= nil and type(W.FX) == "table" and type(W.Map) == "table"
 	end,
 	addons = function()
-		return loaded("Wuber") and loaded(L.ADDON) and loaded("RitualRides") and not loaded("WuberTest") and not loaded("Wuber Test")
+		return loaded("Rideshard") and loaded(L.ADDON) and loaded("RitualRides") and not loaded("WuberTest") and not loaded("Rideshard Test")
 	end,
 	sound = function()
 		local get = (type(C_CVar) == "table" and C_CVar.GetCVar) or GetCVar

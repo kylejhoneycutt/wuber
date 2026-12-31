@@ -148,7 +148,7 @@ end
 local LISTEN = {
 	bell = { on = ON.bell, still = function(r) return r.W.AnyWatch() end },
 	-- (low on health with nothing to eat: Eats.Mage listens for a Mage's beacon)
-	["Wuber Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
+	["Rideshard Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
 		still = function(r) return r.W.Eats.Listening() end },
 }
 for how, x in pairs(LISTEN) do

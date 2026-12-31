@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "Text is cut off: Ride.lua:502(Tokens.lua) flight \"Flying here costs 2s 20c · ~\".",
 	situation = { phone = "world_view", ride = "arrived" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

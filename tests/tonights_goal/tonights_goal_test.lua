@@ -281,7 +281,7 @@ test("tonights_goal: goal survives /reload, new shift starts bar at 0 with same 
 	DR2.Button = DR2.Button or {}
 	DR2.Button.Floating = function() return true end
 	DR2.Button.docked = nil
-	DR2.button = DR2.button or d.env.WuberDriveButton
+	DR2.button = DR2.button or d.env.RideshardDriveButton
 	T.H.state[DR2.button].shown = true
 	D2.UpdateMini()
 	local mini = d.W.UI.drive.mini
@@ -349,7 +349,7 @@ test("tonights_goal: unfolded Earnings places goalRow in side pane, and DRIVE_LO
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or d.env.WuberDriveButton
+	DR.button = DR.button or d.env.RideshardDriveButton
 	T.H.state[DR.button].shown = true
 	D.SyncMini()
 	D.UpdateMini()

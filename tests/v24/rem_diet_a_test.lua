@@ -47,7 +47,7 @@ local function deepCopy(v, skipTop)
 end
 
 local function deepEqual(a, b, path, skipTop)
-	path = path or "WuberDB"
+	path = path or "RideshardDB"
 	if type(a) ~= type(b) then return false, path .. ": type " .. type(a) .. " vs " .. type(b) end
 	if type(a) ~= "table" then
 		if a ~= b then return false, path .. ": " .. tostring(a) .. " vs " .. tostring(b) end
@@ -129,16 +129,16 @@ test("v24 diet: switching Advanced mode on and off changes no other saved value"
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB, {
 		simple = true,
-		saved = { Wuber = { sound = false, fx = "light", timeValue = 250000, autoLeave = false, drive = { opts = { autoTrade = false, lowShards = 5 } } } },
+		saved = { Rideshard = { sound = false, fx = "light", timeValue = 250000, autoLeave = false, drive = { opts = { autoTrade = false, lowShards = 5 } } } },
 	})
 	T.settle(w)
 	openSettings(d, w)
-	local before = deepCopy(d.env.WuberDB, true)
+	local before = deepCopy(d.env.RideshardDB, true)
 	d.W.SetAdvanced(true)
 	w:advance(0.5)
 	d.W.SetAdvanced(false)
 	w:advance(0.5)
-	local same, why = deepEqual(before, d.env.WuberDB, "WuberDB", true)
+	local same, why = deepEqual(before, d.env.RideshardDB, "RideshardDB", true)
 	ok(same, why or "saved values unchanged")
 	T.clean(w)
 end)
@@ -163,7 +163,7 @@ test("v24 diet: removed rows never appear in Settings pages in Simple or Advance
 		"Who summons",
 		"Retry blocked actions",
 		"My target per hour",
-		"Where to get Wuber",
+		"Where to get Rideshard",
 	}
 	local pages = { "riding", "driving", "map", "sound", "window" }
 	for _, adv in ipairs({ false, true }) do
@@ -184,15 +184,15 @@ end)
 
 test("v24 diet: saved autoTrade false stays off after login and after opening Settings", function()
 	local w = T.newWorld()
-	local d = T.driver(w, T.BOB, { simple = true, saved = { Wuber = { drive = { opts = { autoTrade = false } } } } })
+	local d = T.driver(w, T.BOB, { simple = true, saved = { Rideshard = { drive = { opts = { autoTrade = false } } } } })
 	T.settle(w)
 	eq(d.W.Drive.opts().autoTrade, false, "autoTrade stays false after login")
-	eq(d.env.WuberDB.drive.opts.autoTrade, false, "saved autoTrade stays false after login")
+	eq(d.env.RideshardDB.drive.opts.autoTrade, false, "saved autoTrade stays false after login")
 	openSettings(d, w, "driving")
 	d.W.SetAdvanced(true)
 	w:advance(0.5)
 	eq(d.W.Drive.opts().autoTrade, false, "autoTrade stays false after opening Settings")
-	eq(d.env.WuberDB.drive.opts.autoTrade, false, "saved autoTrade stays false after opening Settings")
+	eq(d.env.RideshardDB.drive.opts.autoTrade, false, "saved autoTrade stays false after opening Settings")
 	T.clean(w)
 end)
 
@@ -200,20 +200,20 @@ test("v24 diet: typed commands toggle away, wants, sharenotes and updates", func
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
-	d:slash("/wuber drive away off")
+	d:slash("/rideshard drive away off")
 	eq(d.W.Drive.opts().awayGuard, false, "awayGuard off")
 	ok(d:said("Pausing you when you are away: off%."), "away off printed")
-	d:slash("/wuber drive wants off")
+	d:slash("/rideshard drive wants off")
 	eq(d.W.Drive.opts().watchBounty, false, "watchBounty off")
 	ok(d:said("Showing what riders want: off%."), "wants off printed")
-	d:slash("/wuber drive sharenotes off")
+	d:slash("/rideshard drive sharenotes off")
 	eq(d.W.Drive.opts().shareNotes, false, "shareNotes off")
 	ok(d:said("Sharing notes with your own accounts: off%."), "sharenotes off printed")
-	d:slash("/wuber updates off")
-	eq(d.env.WuberDB.updateNotes, false, "updateNotes false")
+	d:slash("/rideshard updates off")
+	eq(d.env.RideshardDB.updateNotes, false, "updateNotes false")
 	ok(d:said("Update notes: off%."), "updates off printed")
-	d:slash("/wuber updates on")
-	ok(d.env.WuberDB.updateNotes ~= false, "updateNotes back on")
+	d:slash("/rideshard updates on")
+	ok(d.env.RideshardDB.updateNotes ~= false, "updateNotes back on")
 	ok(d:said("Update notes: on%."), "updates on printed")
 	T.clean(w)
 end)
@@ -224,8 +224,8 @@ test("v24 diet: Hidden drivers row hides when empty and shows after hiding a dri
 	T.settle(w)
 	openSettings(r, w, "riding")
 	eq(#r:findText("Blocked drivers", false, true), 0, "Blocked drivers not shown when nobody is hidden")
-	r.env.WuberDB.hidden = r.env.WuberDB.hidden or {}
-	r.env.WuberDB.hidden["bob-realm"] = true
+	r.env.RideshardDB.hidden = r.env.RideshardDB.hidden or {}
+	r.env.RideshardDB.hidden["bob-realm"] = true
 	r.W.UI.UpdateSettings()
 	ok(hasText(r, "Blocked drivers"), "Blocked drivers shown after hiding a driver")
 	T.clean(w)
@@ -311,7 +311,7 @@ test("v24 diet: Check my game runs and clears refused actions for this build", f
 	add("unknown")
 	local buildKey
 	for _, k in ipairs(candidates) do
-		r.env.WuberDB.blockedBuild = { [k] = { accept = true } }
+		r.env.RideshardDB.blockedBuild = { [k] = { accept = true } }
 		if r.W.IsBlocked("accept") then
 			buildKey = k
 			break
@@ -319,13 +319,13 @@ test("v24 diet: Check my game runs and clears refused actions for this build", f
 	end
 	if not buildKey then
 		buildKey = (bld and tostring(bld)) or (ver and tostring(ver)) or "unknown"
-		r.env.WuberDB.blockedBuild = { [buildKey] = { accept = true } }
+		r.env.RideshardDB.blockedBuild = { [buildKey] = { accept = true } }
 	end
 	r:scrollIntoView(st.controls.check)
 	r:click(st.controls.check)
 	w:advance(0.5)
 	eq(r.W.IsBlocked("accept"), false, "refused action is cleared")
-	eq(r.env.WuberDB.blockedBuild and r.env.WuberDB.blockedBuild[buildKey], nil, "the entry for this build is gone")
+	eq(r.env.RideshardDB.blockedBuild and r.env.RideshardDB.blockedBuild[buildKey], nil, "the entry for this build is gone")
 	ok(st.results and st.results:IsShown(), "Check my game results shown")
 	T.clean(w)
 end)

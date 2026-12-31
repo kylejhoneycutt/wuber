@@ -7,9 +7,9 @@ local function crewSaved(me, crewList, captain)
 end
 local function build()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = crewSaved(ANA, {
 		{ name = CAL, role = "helper", app = true } }) } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = crewSaved(CAL, {}, ANA) } })
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Rideshard = crewSaved(CAL, {}, ANA) } })
 	w:group({ ANA, CAL })
 	w:advance(3)
 	return w, ana, cal

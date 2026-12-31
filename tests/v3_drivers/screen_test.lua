@@ -331,7 +331,7 @@ end)
 
 -- how strong a picture is drawn now
 local function strength(t) return math.min(t:GetAlpha(), (select(4, t:GetVertexColor())) or 1) end
-test("v3 drivers rows: Wuber opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
+test("v3 drivers rows: Rideshard opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
 	local w, r, W, hear = rider()
 	W.UI.Toggle(false)
 	w:advance(1)

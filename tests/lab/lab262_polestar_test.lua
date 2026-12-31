@@ -23,7 +23,7 @@ local function setup(opts)
 		level = 60,
 		money = 100000,
 		faction = opts.faction or "Horde",
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Rideshard", "WuberLab" },
 	})
 	settle(w)
 	return w, c, function() clean(w) end

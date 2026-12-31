@@ -54,7 +54,7 @@ local function login(theme)
 	local t0 = w.time
 	local saved = { coach = true, quickSetupDone = true, glass = 1 }
 	if theme ~= "wuber" then saved.theme = theme end
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = saved } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Rideshard = saved } })
 	w:advance(t0 + 3 - w.time)
 	ok(c.W.Mod("UI.Weekly").Show("last", WEEK, false), "the weekly recap card opens")
 	w:advance(t0 + 12 - w.time) -- the card is opened at login + 3 s, Bold at + 8 s
@@ -73,10 +73,10 @@ for _, theme in ipairs(THEMES) do
 				if H.visible(fs) then
 					shown = shown + 1
 					local tr = H.truncation(fs)
-					ok(not (tr and tr.stale), "a shown Wuber string is laid out in its own font: " .. tostring(fs:GetText()))
+					ok(not (tr and tr.stale), "a shown Rideshard string is laid out in its own font: " .. tostring(fs:GetText()))
 				end
 			end
-			ok(shown > 0, "some Wuber strings are shown")
+			ok(shown > 0, "some Rideshard strings are shown")
 		end
 		T.clean(w)
 	end)

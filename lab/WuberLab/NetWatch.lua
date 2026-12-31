@@ -8,8 +8,8 @@ local G = L.GameFacts
 local PROBE_CHANNEL, PROBE_PREFIX = "WuberLabNet", "WLABN"
 
 if type(L.KINDS) == "table" then
-	L.KINDS.chan = L.KINDS.chan or "Wuber channel state and rejoin"
-	L.KINDS.net = L.KINDS.net or "Wuber network counters"
+	L.KINDS.chan = L.KINDS.chan or "Rideshard channel state and rejoin"
+	L.KINDS.net = L.KINDS.net or "Rideshard network counters"
 	L.KINDS.push = L.KINDS.push or "driver beacon push and whispers"
 	L.KINDS.nf = L.KINDS.nf or "who caused No player named"
 end
@@ -65,7 +65,7 @@ local function writeChanIfChanged(force, extra)
 	local idx, off = readChannel(name)
 	if not (force or idx ~= lastIdx or off ~= lastOff or notice ~= lastNotice) then return end
 	lastIdx, lastOff, lastNotice = idx, off, notice
-	local W, tail = L.W(), "no Wuber"
+	local W, tail = L.W(), "no Rideshard"
 	if W then
 		local fb = type(W.fallback) == "table" and W.fallback or {}
 		tail = "echo=" .. ageStr(fb.echoAt) .. " others=" .. ageStr(fb.chanOthersAt)
@@ -214,7 +214,7 @@ end
 
 local function logCounters()
 	local W = L.W()
-	if not W then L.Log("net", "no Wuber") return end
+	if not W then L.Log("net", "no Rideshard") return end
 	local net, fb = type(W.net) == "table" and W.net or {}, type(W.fallback) == "table" and W.fallback or {}
 	local q = (type(W.QueueLength) == "function" and L.num(L.call(W.QueueLength))) or 0
 	local drv, riders, unc = countKeys(W.drivers), countRiders330(fb), countKeys(fb.unconfirmed)

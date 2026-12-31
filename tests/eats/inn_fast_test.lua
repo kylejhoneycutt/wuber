@@ -415,7 +415,7 @@ test("eats inn fast: Rule 5 zero portal wording and buyer lines registered in BU
 	ok(set[INN_KEYS[2]], "at-Inn line in BUYER_WORDS")
 	ok(set[INN_KEYS[8]], "flight line in BUYER_WORDS")
 	for _, loc in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(H.root .. "/Wuber/Locales/" .. loc .. ".lua", "r"))
+		local f = assert(io.open(H.root .. "/Rideshard/Locales/" .. loc .. ".lua", "r"))
 		local text = f:read("*a")
 		f:close()
 		local cut = text:find("-- No longer in the code", 1, true)

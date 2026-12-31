@@ -23,8 +23,8 @@ local function DRof(c) return c.W.Drive end
 local function plan(c) return c.W.Drive.Plan() end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.RideshardDriveButton
+	ok(b, c.player.name .. ": no RideshardDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -137,7 +137,7 @@ test("r6 action: guild - one DR.Guild in the addon; {guild} and <{guild}> both r
 		ok(#paths > 0, f .. "'s files in the TOC")
 		for _, path in ipairs(paths) do
 			local src = T.readFile(path) or ""
-			local file = path:sub(#H.ADDONS.Wuber + 2)
+			local file = path:sub(#H.ADDONS.Rideshard + 2)
 			for _ in src:gmatch("\nfunction DR%.Guild%s*%(") do defs[#defs + 1] = file end
 			for _ in src:gmatch("\nDR%.Guild%s*=") do defs[#defs + 1] = file end
 		end
@@ -157,22 +157,22 @@ test("r6 action: guild - one DR.Guild in the addon; {guild} and <{guild}> both r
 end)
 
 ---------------------------------------------------------------------------
--- helperpause (#17): a helper can't pause by /wuber drive pause
+-- helperpause (#17): a helper can't pause by /rideshard drive pause
 ---------------------------------------------------------------------------
 
-test("r6 action: helperpause - a helper's /wuber drive pause and resume change nothing and say why", function()
+test("r6 action: helperpause - a helper's /rideshard drive pause and resume change nothing and say why", function()
 	local w = T.newWorld()
 	local names = { ANA, PAT }
 	local roles = { [PAT] = "helper" }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = saved(ANA, names, nil, roles) } })
-	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wuber = member(PAT, ANA, names, roles) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = saved(ANA, names, nil, roles) } })
+	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Rideshard = member(PAT, ANA, names, roles) } })
 	w:group(names)
 	w:advance(2)
 	DRof(ana).SetOpen(true)
 	w:advance(2)
 	eq(DRof(pat).Role(), "helper")
 	local before = #pat.chatLines
-	pat:slash("/wuber drive pause")
+	pat:slash("/rideshard drive pause")
 	w:advance(1)
 	eq(pat.W.Char().paused == true, false, "the helper's window is not paused")
 	eq(ana.W.Char().paused == true, false, "nor the Warlock's")
@@ -180,14 +180,14 @@ test("r6 action: helperpause - a helper's /wuber drive pause and resume change n
 	ok(said:find("can pause or resume", 1, true), said)
 	ana.W.Char().paused = true
 	pat.W.Char().paused = true -- (as the crew's PAU left it)
-	pat:slash("/wuber drive resume")
+	pat:slash("/rideshard drive resume")
 	eq(pat.W.Char().paused, true, "a helper can't resume either")
 	ana.W.Char().paused = false
 	pat.W.Char().paused = false
 	-- the Warlock still can
-	ana:slash("/wuber drive pause")
+	ana:slash("/rideshard drive pause")
 	eq(ana.W.Char().paused, true, "the Warlock pauses")
-	ana:slash("/wuber drive resume")
+	ana:slash("/rideshard drive resume")
 	eq(ana.W.Char().paused, false)
 	clean(w)
 end)
@@ -237,8 +237,8 @@ test("r6 action: promote - a helper who leads gets 'Give lead to Ana'; only its 
 	local w = T.newWorld()
 	local names = { PAT, ANA } -- Pat (a Priest helper) leads
 	local roles = { [PAT] = "helper" }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = saved(ANA, { ANA, PAT }, nil, roles) } })
-	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wuber = member(PAT, ANA, { ANA, PAT }, roles) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = saved(ANA, { ANA, PAT }, nil, roles) } })
+	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Rideshard = member(PAT, ANA, { ANA, PAT }, roles) } })
 	w:group(names)
 	w:advance(2)
 	DRof(ana).SetOpen(true)

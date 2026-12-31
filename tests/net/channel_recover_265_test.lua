@@ -92,7 +92,7 @@ test("channel 2.6.5: sends refused with 'not in that channel' -> given up after 
 	ok(member(w, d), "in the channel to start with")
 	local before = entry(d)
 	ok(ghostChannel(w, d), "the server drops her from the channel; the game's list still shows it")
-	eq(d.W.ChannelIndex(), before.index, "Wuber still sees a channel number")
+	eq(d.W.ChannelIndex(), before.index, "Rideshard still sees a channel number")
 	local left0 = d.leftChannels or 0
 	local mark = #w.addonLog
 	w:advance(400)

@@ -30,7 +30,7 @@ test("real load: every real figure has a simulated one, and a small scene on thi
 	for _, e in ipairs(RL.KNOBS.mix) do share = share + e[2] end
 	ok(math.abs(share - 1) < 1e-9, "the version mix adds up to 1 (" .. share .. ")")
 	-- everybody on this checkout's code (no release folder needed), a tenth of the realm, 5 minutes
-	local here = H.ADDONS.Wuber
+	local here = H.ADDONS.Rideshard
 	local M = RL.run({ seed = SEED, minutes = 5, warm = 2, clients = 30, gonePool = 30, churnEvery = 60,
 		oldDirs = { ["2.6.3"] = here, ["2.6.1"] = here, ["2.5.3"] = here } })
 	eq(M.errors, 0, "no Lua error (" .. tostring(M.firstErrors[1]) .. ")")

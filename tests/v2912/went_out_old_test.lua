@@ -18,12 +18,12 @@ local function play(old, fn)
 	w.addClient = function(self, name, o)
 		local own = {}
 		for k, v in pairs(o or {}) do own[k] = v end
-		if old[name] then own.addonDirs = { Wuber = dir } end
+		if old[name] then own.addonDirs = { Rideshard = dir } end
 		return add(self, name, own)
 	end
 	H.ADDONS.WuberBefore = dir
 	H.checkFile = function(client, ...)
-		if client.addonDirs and client.addonDirs.Wuber == dir then return true end
+		if client.addonDirs and client.addonDirs.Rideshard == dir then return true end
 		return check(client, ...)
 	end
 	local good, err = xpcall(function() fn(w) end, function(e) return type(e) == "string" and debug.traceback(e, 2) or e end)

@@ -3,14 +3,14 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("playtest pulse ring: Wuber Lab not found (skipped)", function() end)
+	test("playtest pulse ring: Rideshard Lab not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function newLab()
 	local w = T.newWorld()
-	local c = w:addClient("Watcher", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Watcher", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	T.settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end

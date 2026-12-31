@@ -2,7 +2,7 @@
 --   1. Panel rows ("Leave test", "Crew invite test", "Group summon facts") before "Show the answers"
 --      and LEAVE, INVITE, CREWINVITE, GROUP123, GROUPCAST, DUNGEONCAST in G.IDS as "moment"
 --   2. Nothing is made at load (no frames, events, or timers)
---   3. "Leave test": reads WuberDB.blockedBuild[build].leave (both ways), calls DeclineGroup from code (INVITE),
+--   3. "Leave test": reads RideshardDB.blockedBuild[build].leave (both ways), calls DeclineGroup from code (INVITE),
 --      never calls LeaveParty inside the click, calls C_PartyInfo.LeaveParty (else LeaveParty) from 5 s timer,
 --      checks IsInGroup before and 2 s after, logs blocked actions
 --   4. "Crew invite test": reads name from Lab bar EditBox (never chat), sends exactly one invite from the click
@@ -21,7 +21,7 @@ H.ADDONS.WuberLabBar = BAR_DIR
 
 local function setup(extraAddons)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
-	local addons = { "Wuber", "WuberLab" }
+	local addons = { "Rideshard", "WuberLab" }
 	if extraAddons then
 		for _, a in ipairs(extraAddons) do addons[#addons + 1] = a end
 	end
@@ -58,7 +58,7 @@ end
 
 test("lab 262 group: panel rows before Show the answers, ids in G.IDS, nothing at load", function()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Rideshard", "WuberLab" } })
 	-- Before settle: check nothing in Group facts was created at load
 	local G = c.ns.WuberLab.GameFacts
 	ok(type(G) == "table", "GameFacts loaded")
@@ -108,13 +108,13 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 	c.env.GetBuildInfo = function() return "1.60.1", "71037" end
 
 	-- Case 1: blockedBuild.leave is true
-	c.env.WuberDB = c.env.WuberDB or {}
-	c.env.WuberDB.blockedBuild = { ["71037"] = { leave = true } }
+	c.env.RideshardDB = c.env.RideshardDB or {}
+	c.env.RideshardDB.blockedBuild = { ["71037"] = { leave = true } }
 
 	local rec1 = G.LeaveTestPress()
 	eq(declineCalls, 1, "DeclineGroup called once on press")
 	eq(leaveCalls, 0, "LeaveParty NEVER called inside click")
-	eq(rec1.blockedLeave, true, "reads WuberDB.blockedBuild[build].leave = true")
+	eq(rec1.blockedLeave, true, "reads RideshardDB.blockedBuild[build].leave = true")
 
 	local inv = facts(c, "INVITE")
 	ok(#inv >= 1, "INVITE fact recorded")
@@ -140,7 +140,7 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 
 	-- Case 2: blockedBuild.leave is false/nil, fallback to global LeaveParty when C_PartyInfo.LeaveParty missing
 	inGroup = true
-	c.env.WuberDB.blockedBuild = { ["71037"] = {} }
+	c.env.RideshardDB.blockedBuild = { ["71037"] = {} }
 	c.env.C_PartyInfo.LeaveParty = nil
 	local globalLeaveCalls = 0
 	c.env.LeaveParty = function()
@@ -149,7 +149,7 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 	end
 
 	local rec2 = G.LeaveTestPress()
-	eq(rec2.blockedLeave, false, "reads WuberDB.blockedBuild[build].leave = false")
+	eq(rec2.blockedLeave, false, "reads RideshardDB.blockedBuild[build].leave = false")
 	eq(globalLeaveCalls, 0, "global LeaveParty not called in click")
 	settle(w, 8)
 	eq(globalLeaveCalls, 1, "global LeaveParty called from timer")

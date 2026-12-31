@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1,
 	seen = "Text is cut off: Toasts.lua:325(Tokens.lua) FontString \"No more flight master tips. ~\".",
 	situation = { fold = "folded_saved", tipsOn = "off" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

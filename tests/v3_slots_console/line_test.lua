@@ -92,7 +92,7 @@ test("slots-console line: Skip stands in the take's place and never gives way; a
 	T.clean(w)
 end)
 
-test("slots-console line: WUBER HOUR's words outlast the place's name, and the price outlasts both", function()
+test("slots-console line: RIDESHARD HOUR's words outlast the place's name, and the price outlasts both", function()
 	local w, plan = planner()
 	local seen = {}
 	for _, s in ipairs(sequence(plan, { hour = true })) do seen[#seen + 1] = s.text:match("^fare (%a+)") end
@@ -120,7 +120,7 @@ local function whole(s, what)
 			ok(r.l >= line_.l - 0.6 and r.l + r.w <= line_.l + line_.w + 0.6, what .. ": " .. p[1] .. " is inside the line")
 			ok(fs:IsTruncated() ~= true and fs:GetStringWidth() <= fs:GetWidth() + 0.6, ("%s: %s stands whole: \"%s\" %.1f in %.1f"):format(what, p[1], P.plain(fs:GetText()), fs:GetStringWidth(), fs:GetWidth()))
 			local two = p[1] == "the state" or p[1] == "the fare" and (fs:GetText() or ""):find("\n", 1, true) ~= nil
-			ok(fs:GetNumLines() == 1 or two and fs:GetNumLines() == 2, what .. ": " .. p[1] .. " is one line, a long state two, and WUBER HOUR under its price")
+			ok(fs:GetNumLines() == 1 or two and fs:GetNumLines() == 2, what .. ": " .. p[1] .. " is one line, a long state two, and RIDESHARD HOUR under its price")
 			if last then ok(r.l >= last.right - 0.6, ("%s: %s starts right of %s: %.1f, %.1f"):format(what, p[1], last.name, r.l, last.right)) end
 			last = { name = p[1], right = r.l + r.w }
 		end
@@ -155,7 +155,7 @@ for _, place in ipairs({ "Ratchet", "Undercity", "Light's Hope Chapel" }) do
 		end
 	end
 end
-for _, st in ipairs({ { "closed", { closed = true } }, { "paused", { paused = true } }, { "last ride", { last = 3, price = 15000 } }, { "WUBER HOUR", { hour = true, price = 6700, today = { 3, 15000 } } }, { "WUBER HOUR and Skip", { hour = true, price = 6700, next = RIDER("Dan Miller", "joined") } },
+for _, st in ipairs({ { "closed", { closed = true } }, { "paused", { paused = true } }, { "last ride", { last = 3, price = 15000 } }, { "RIDESHARD HOUR", { hour = true, price = 6700, today = { 3, 15000 } } }, { "RIDESHARD HOUR and Skip", { hour = true, price = 6700, next = RIDER("Dan Miller", "joined") } },
 	{ "last ride, 15 minutes after a raid", { last = 3, price = 15000, left = 13 } }, { "15 minutes after a raid", { left = 13 } }, { "15 minutes after a raid and Skip", { left = 14, next = RIDER("Dan Miller", "joined") } }, { "Gift ride", { next = RIDER("Eve Moss", "waiting", { tries = 1 }) } },
 	{ "two places", { places = 2, price = 15000 } }, { "a helper", { helper = true } } }) do STATES[#STATES + 1] = st end
 
@@ -202,11 +202,11 @@ test("slots-console line: where the place's name or the day's take has no room, 
 	s:done()
 end) end)
 
-test("slots-console line: with Skip on it too the line still says that it is WUBER HOUR", function() X.real(function()
+test("slots-console line: with Skip on it too the line still says that it is RIDESHARD HOUR", function() X.real(function()
 	local s = X.drawn({ hour = true, price = 6700, next = RIDER("Dan Miller", "joined") }, { hd = true })
 	local v = s.D.ui.console
 	ok(H.visible(v.skip), "control: Skip is on it")
-	eq(P.plain(v.fare.text:GetText()), "67s · WUBER HOUR", "the fare")
+	eq(P.plain(v.fare.text:GetText()), "67s · RIDESHARD HOUR", "the fare")
 	whole(s, "both")
 	s:done()
 end) end)

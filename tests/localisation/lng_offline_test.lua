@@ -70,7 +70,7 @@ local CANNOT = {
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 -- E.scan sees only widgets tagged with the addon that made them: tests/layout/run.lua installs the tagger when it loads, but this
 -- file must not depend on another test file having loaded first (it ran alone in a gate shard and found nothing on screen)
-E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+E.tag({ Rideshard = H.ADDONS.Rideshard, WuberLab = H.ADDONS.WuberLab })
 local SCREENS = { "home_search", "home_empty", "console_open", "crew", "wizard_notlock", "messages", "messages_edit" }
 local SLOP = 1
 local SKIP_LANG = os.getenv("WUBER_LNG_ONLY") -- (debugging) one language
@@ -182,7 +182,7 @@ local function newClient(loc, name, spot)
 	local unitH = 768
 	local unitW = 1920 / 1080 * unitH
 	local c = w:addClient(name or "Anita Lift", { spot = spot or "Undercity", class = "WARLOCK", money = 100000, locale = loc, languageOn = true,
-		addons = { "Wuber", "WuberLab" }, screenW = unitW, screenH = unitH, physW = 1920, physH = 1080 })
+		addons = { "Rideshard", "WuberLab" }, screenW = unitW, screenH = unitH, physW = 1920, physH = 1080 })
 	local chat = c.env.DEFAULT_CHAT_FRAME
 	if chat then
 		chat:ClearAllPoints()
@@ -236,7 +236,7 @@ local function answers(loc, opts)
 		W.db.scale = 1
 		if W.UI and type(W.UI.ApplyScale) == "function" then pcall(W.UI.ApplyScale) end
 		local L = c.ns.WuberLab
-		assert(L and L.TourStart and L.PHOTO_SCREENS, "Wuber Lab has no photo tour")
+		assert(L and L.TourStart and L.PHOTO_SCREENS, "Rideshard Lab has no photo tour")
 		-- the flight map the tour's "bird" shot needs is not asked for: only the six screens
 		local shots = {}
 		c.env.Screenshot = function()
@@ -284,7 +284,7 @@ local function answers(loc, opts)
 		W.UI.OpenSettings()
 		w:advance(1)
 		local okP, Panel = pcall(W.Mod, "UI.Settings.Panel")
-		local own = say(W, "Show Wuber in English")
+		local own = say(W, "Show Rideshard in English")
 		if okP and type(Panel) == "table" and Panel.search then
 			Panel.search(own:lower())
 			local f = W.UI.settings and W.UI.settings.find
@@ -297,36 +297,36 @@ local function answers(loc, opts)
 		local row = ctl and ctl.row
 		local sn = snapshot(c)
 		local rowBox = row and H.rect(row) and box(H.rect(row))
-		res["LNG-9"] = (whole(W, sn, "Show Wuber in English", rowBox and function() return rowBox end or function(t) return t.grand end))
+		res["LNG-9"] = (whole(W, sn, "Show Rideshard in English", rowBox and function() return rowBox end or function(t) return t.grand end))
 		-- LNG-10 / LNG-11: Show Wuber in English (saved, then a log-out and a log-in as a /reload does), and back
 		W.UI.Toggle(false)
-		local probeKey = "Show Wuber in English"
+		local probeKey = "Show Rideshard in English"
 		local want = say(W, probeKey)
-		c:slash("/wuber language off")
+		c:slash("/rideshard language off")
 		w:advance(1)
 		local saved = w:logout(c)
-		local c2 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved, addons = { "Wuber", "WuberLab" }, allowMissing = true })
+		local c2 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved, addons = { "Rideshard", "WuberLab" }, allowMissing = true })
 		w:advance(5)
 		local W2 = c2.W
 		local code2, row2 = W2.Locale.Code(), W2.L[probeKey]
 		local bad10 = {}
-		if code2 ~= "enUS" then bad10[#bad10 + 1] = "Wuber shows " .. tostring(code2) end
+		if code2 ~= "enUS" then bad10[#bad10 + 1] = "Rideshard shows " .. tostring(code2) end
 		if row2 ~= probeKey then bad10[#bad10 + 1] = ('the row reads "%s"'):format(tostring(row2)) end
 		local f2 = c2.W.Theme and c2.W.Theme.FONT
-		res["LNG-10"] = { status = #bad10 == 0 and "pass" or "look", detail = #bad10 == 0 and ("after the reload Wuber shows enUS; the row reads \"%s\"; theme font %s"):format(row2, tostring(f2 and f2:match("[^\\/]+$")))
+		res["LNG-10"] = { status = #bad10 == 0 and "pass" or "look", detail = #bad10 == 0 and ("after the reload Rideshard shows enUS; the row reads \"%s\"; theme font %s"):format(row2, tostring(f2 and f2:match("[^\\/]+$")))
 			or table.concat(bad10, ", ") }
-		c2:slash("/wuber language on")
+		c2:slash("/rideshard language on")
 		w:advance(1)
 		local saved2 = w:logout(c2)
-		local c3 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved2, addons = { "Wuber", "WuberLab" }, allowMissing = true })
+		local c3 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved2, addons = { "Rideshard", "WuberLab" }, allowMissing = true })
 		w:advance(5)
 		local W3 = c3.W
 		local code3, row3 = W3.Locale.Code(), W3.L[probeKey]
 		local bad11 = {}
-		if code3 ~= loc then bad11[#bad11 + 1] = "Wuber shows " .. tostring(code3) .. ", wanted " .. loc end
+		if code3 ~= loc then bad11[#bad11 + 1] = "Rideshard shows " .. tostring(code3) .. ", wanted " .. loc end
 		if row3 == probeKey then bad11[#bad11 + 1] = "the row is still the English key" end
 		if row3 ~= want then bad11[#bad11 + 1] = ('the row reads "%s", it read "%s" before'):format(tostring(row3), tostring(want)) end
-		res["LNG-11"] = { status = #bad11 == 0 and "pass" or "look", detail = #bad11 == 0 and ('after the second reload Wuber shows %s again; the row reads "%s"'):format(code3, tostring(row3)) or table.concat(bad11, ", ") }
+		res["LNG-11"] = { status = #bad11 == 0 and "pass" or "look", detail = #bad11 == 0 and ('after the second reload Rideshard shows %s again; the row reads "%s"'):format(code3, tostring(row3)) or table.concat(bad11, ", ") }
 		for _, e in ipairs(w.errors or {}) do res.errors = (res.errors or 0) + 1 end
 	end)
 	TL.LF.removeCaseModel()

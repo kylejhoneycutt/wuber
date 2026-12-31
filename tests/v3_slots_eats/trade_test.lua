@@ -48,7 +48,7 @@ test("v3 slots eats trade: each side reads its half, the right stacks put in by 
 	w:advance(0.3)
 	eq(count(X.words(m), TICK), 1, "taken out again: no tick")
 	w:tradeItem(m, 1, X.WATER, 20)
-	eq(m.player.trade.money[b.player.name], 0, "Wuber put no gold in")
+	eq(m.player.trade.money[b.player.name], 0, "Rideshard put no gold in")
 	eq(m.player.trade.money[m.player.name], 0, "on neither side")
 	w:typeTradeMoney(b, 0, 70, 0)
 	local gold, had = m.player.money, b.player.money

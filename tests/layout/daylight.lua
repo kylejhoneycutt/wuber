@@ -44,7 +44,7 @@ local function overlapHits(c)
 	end
 	for _, f in ipairs(c.frames) do
 		local nm = S[f].name
-		if nm and nm:find("^Wuber") and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Wuber" then
+		if nm and nm:find("^Rideshard") and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Rideshard" then
 			local a = rectOf(f)
 			-- (the Wuber frames of the flight: the in-flight card, the price tags' holder is a whole-map layer and is not a card)
 			if a and (nm == "WuberInFlight") then
@@ -71,7 +71,7 @@ function D.overlapTop(c)
 	end
 	for _, f in ipairs(c.frames) do
 		local nm = S[f].name
-		if S[f].parent == up and not (nm and nm:find("^Daylight")) and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Wuber" then
+		if S[f].parent == up and not (nm and nm:find("^Daylight")) and H.visible(f) and (f:GetEffectiveAlpha() or 0) > 0.05 and E.tagOf(f) == "Rideshard" then
 			local a = rectOf(f)
 			nm = nm or ("(unnamed " .. tostring(S[f].otype) .. " " .. math.floor(a and (a.r - a.l) or 0) .. "x" .. math.floor(a and (a.t - a.b) or 0) .. ")")
 			if a then
@@ -111,10 +111,10 @@ function D.config(cfg, opts)
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	if TL.resetCache then TL.resetCache() end
 	TL.STRETCH = 1
-	E.tag({ Wuber = H.ADDONS.Wuber })
+	E.tag({ Rideshard = H.ADDONS.Rideshard })
 	local w = H.NewWorld({})
 	w.oneKeyboard = true -- (tests/gallery/scene.lua)
-	local r = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber" },
+	local r = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard" },
 		screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h })
 	w:advance(15)
 	local W = r.W

@@ -1,7 +1,7 @@
 local T = ...
 local test, ok = T.test, T.ok
 
--- Crew page, a member's news line (Wuber/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
+-- Crew page, a member's news line (Rideshard/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
 -- off: the card then has no "my window" switch, so the line is never given the 6% spare room the switch path gives it
 -- (Customers.lua CrewOwnMark, wuberSpare 1.06). Inter's measure said "not heard lately · not in your group" fits
 -- (187.6 of 190) while the game drew it at 203.5, so it was cut ("not heard lately · not in y..."), at every size.
@@ -20,7 +20,7 @@ local function crewPage(pw, ph, ui, sc, crew)
 	local unitW = pw / ph * unitH
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars, scale = sc, scaleV = 2 } } })
+		saved = { Rideshard = { chars = chars, scale = sc, scaleV = 2 } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	DR.SetOpt("shareNotes", false)

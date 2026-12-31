@@ -103,14 +103,14 @@ local function ride(from, to)
 	return w, d, r
 end
 
-test("rec: real: Wuber sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
+test("rec: real: Rideshard sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
 	local w, d, r = ride("Durotar", "Orgrimmar")
 	w:advance(1)
 	eq(T.rideState(r), "arrived", "arrived from the zone event")
 	T.clean(w)
 end)
 
-test("rec: real: Wuber sees a far arrival after the loading screen (summon.arrival.pew)", function()
+test("rec: real: Rideshard sees a far arrival after the loading screen (summon.arrival.pew)", function()
 	local w, d, r = ride("Thunder Bluff", "Orgrimmar")
 	w:advance(2)
 	ok(T.rideState(r) ~= "arrived", "not yet: still loading (" .. tostring(T.rideState(r)) .. ")")

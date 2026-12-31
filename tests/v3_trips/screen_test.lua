@@ -379,7 +379,7 @@ end)
 
 -- how strong a picture is drawn now
 local function strength(t) return math.min(t:GetAlpha(), (select(4, t:GetVertexColor())) or 1) end
-test("v3 trips page: Wuber opens on Trips: the circle in a trip's row is faint, so its letter or sign can be seen", function()
+test("v3 trips page: Rideshard opens on Trips: the circle in a trip's row is faint, so its letter or sign can be seen", function()
 	local w, r, W = rider(6)
 	W.UI.Toggle(false)
 	w:advance(1)

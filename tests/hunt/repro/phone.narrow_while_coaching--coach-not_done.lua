@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "phone.narrow_while_coaching--coach-not_done",
 	promise = "phone.narrow_while_coaching",
 	seed = 4770981,
-	seen = "You open Wuber for the first time, the first-open tips show, and the window is already opened out to two panes.",
+	seen = "You open Rideshard for the first time, the first-open tips show, and the window is already opened out to two panes.",
 	situation = { coach = "not_done" },
-	text = "While the first-open tips are showing, Wuber stays one narrow pane and does not open out.",
+	text = "While the first-open tips are showing, Rideshard stays one narrow pane and does not open out.",
 }))

@@ -33,7 +33,7 @@ test("v3 cut driver: each driver file declares a top-level name once (a taken he
 		"show (lines 1 and 5)", "a helper taken from a module and declared again")
 	local bad = {}
 	for _, name in ipairs(FILES) do
-		for _, d in ipairs(declaredTwice((read("Wuber/UI/Driver/" .. name .. ".lua")))) do bad[#bad + 1] = name .. ".lua: " .. d end
+		for _, d in ipairs(declaredTwice((read("Rideshard/UI/Driver/" .. name .. ".lua")))) do bad[#bad + 1] = name .. ".lua: " .. d end
 	end
 	eq(#bad, 0, "declared twice:\n  " .. table.concat(bad, "\n  "))
 end)
@@ -41,12 +41,12 @@ end)
 test("v3 cut driver: every source line the text fit known list names stands in its file", function()
 	-- how long each file of the addon is; a name two folders share counts as its longest
 	local long = {}
-	for path in read("Wuber/Wuber.toc"):gmatch("[^\n]+") do
+	for path in read("Rideshard/Rideshard.toc"):gmatch("[^\n]+") do
 		path = path:match("^%s*([^#%s][^\n]-%.lua)%s*$")
 		if path then
 			path = path:gsub("\\", "/")
 			local name = path:match("([^/]+)$")
-			local _, n = read("Wuber/" .. path):gsub("\n", "\n")
+			local _, n = read("Rideshard/" .. path):gsub("\n", "\n")
 			long[name] = math.max(long[name] or 0, n)
 		end
 	end

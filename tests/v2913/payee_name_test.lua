@@ -29,7 +29,7 @@ local function crew(opts)
 				char.summoners, char.caster = opts.list, opts.caster
 			end
 			c[me] = w:addClient(me, { spot = TOWN, class = i == 1 and opts.class or "WARLOCK", shards = 10,
-				addonDirs = old[me] and { Wuber = old[me] } or nil, saved = { Wuber = {
+				addonDirs = old[me] and { Rideshard = old[me] } or nil, saved = { Rideshard = {
 					drive = i == 1 and { opts = { chooseCaster = opts.choose == true, takeTurns = opts.turns == true } } or nil, chars = { [key(me)] = char } } } })
 		end
 	end
@@ -40,7 +40,7 @@ local function crew(opts)
 	return w, c
 end
 local function row(c, who) return c.W.Drive.customers[key(who or DAN)] end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.RideshardDriveButton) end
 local function untilTrue(w, secs, what, fn)
 	for _ = 1, secs * 4 do if fn() then return end w:advance(0.25) end
 	ok(fn(), what)
@@ -54,7 +54,7 @@ local function join(w, c, who)
 end
 -- Dan has Wuber and books Ana there
 local function book(w, c, dir)
-	local r = T.rider(w, DAN, { spot = HOME, class = "ROGUE", money = 500000, addonDirs = dir and { Wuber = dir } or nil })
+	local r = T.rider(w, DAN, { spot = HOME, class = "ROGUE", money = 500000, addonDirs = dir and { Rideshard = dir } or nil })
 	r.W.UI.Show("home")
 	untilTrue(w, 120, "the rider hears Ana", function() local d = r.W.drivers[key(ANA)] return d and d.state == "open" end)
 	T.requestVia(r, key(ANA))
@@ -303,7 +303,7 @@ test("payee name: whispers by the chat box: the line that waits after Bea's clic
 	T.clean(w)
 end)
 
-test("payee name: Ana may cast and asks a Warlock without Wuber to summon: the greeting names that Warlock", function()
+test("payee name: Ana may cast and asks a Warlock without Rideshard to summon: the greeting names that Warlock", function()
 	local w, c = crew({ list = { BEA, ANA, CAL }, choose = true, plain = { [BEA] = true } })
 	join(w, c)
 	local p = c[ANA].W.Drive.Plan()

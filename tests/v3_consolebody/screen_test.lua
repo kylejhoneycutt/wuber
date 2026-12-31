@@ -198,12 +198,12 @@ test("v3 page: the riders who asked and the busy hour are each said once", funct
 	end
 	eq(count("5 riders"), 1, "how many asked")
 	eq(count("2 of them to Orgrimmar"), 1, "where to")
-	eq(count("4 Wuber players checked"), 1, "how many only looked")
+	eq(count("4 Rideshard players checked"), 1, "how many only looked")
 	eq(count("Busy hour in 12 min") + count("busy in 12 minutes"), 1, "the busy hour")
 	-- without the header's count (nobody asked, some looked) the older line says it
 	S.data({ W = a.W, data = { asked = { riders = 4, asking = 0, checking = 4, zones = {} } } })
 	redraw()
-	eq(count("4 Wuber players checked"), 1, "how many looked, once")
+	eq(count("4 Rideshard players checked"), 1, "how many looked, once")
 	T.clean(w)
 end)
 

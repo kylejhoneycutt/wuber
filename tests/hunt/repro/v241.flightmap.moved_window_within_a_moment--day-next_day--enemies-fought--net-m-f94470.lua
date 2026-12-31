@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "v241.flightmap.moved_window_within_a_moment--day-next_day--enemies-fought--net-m-f94470",
 	promise = "v241.flightmap.moved_window_within_a_moment",
 	seed = 762460686,
-	seen = "Wuber's window moved over the flight map and half a second later: a price tag for Everlook, Winterspring sits under WuberNewsCard on the flight map.",
+	seen = "Rideshard's window moved over the flight map and half a second later: a price tag for Everlook, Winterspring sits under WuberNewsCard on the flight map.",
 	situation = { day = "next_day", enemies = "fought", net = "many", phone = "drive", pos = "corner" },
-	text = "Wuber is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
+	text = "Rideshard is open and something moves its window over a price tag on the open flight map: within half a second the tag is not under it.",
 }))

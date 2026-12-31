@@ -157,7 +157,7 @@ test("ui.bird.next_stop: a guide's steps to far places, with an open driver ther
 end)
 
 test("ui.bird.next_stop: UI.Bird follows no guide: it never touches W.Heading, Polestar, TomTom, SPF, RXP, Guidelime or C_Map", function()
-	local src = T.readFile("Wuber/UI/Bird.lua")
+	local src = T.readFile("Rideshard/UI/Bird.lua")
 	for _, name in ipairs({ "W%.Heading", "Polestar", "TomTom", "ShortestPathForever", "RXP", "Guidelime", "C_Map" }) do
 		eq(src:find(name), nil, "Bird.lua never references " .. name)
 	end
@@ -167,7 +167,7 @@ test("ui.bird.next_stop setting: one switch; whoever had Next stop rides or Sugg
 	for _, saved in ipairs({ { suggestions = false, nextStop = true }, { suggestions = true, nextStop = false }, { suggestions = true, nextStop = true } }) do
 	local off = saved.suggestions == false or saved.nextStop == false
 	local w = T.newWorld()
-	local r = T.rider(w, "Rida", { prepare = function(env) env.WuberDB = saved end })
+	local r = T.rider(w, "Rida", { prepare = function(env) env.RideshardDB = saved end })
 	w:advance(4)
 	eq(r.W.db.suggestions, not off)
 	eq(r.W.db.nextStop, true, "taken over once: a later click on Suggestions counts")

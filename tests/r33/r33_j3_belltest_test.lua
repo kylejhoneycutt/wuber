@@ -6,7 +6,7 @@ test("r33 j3 AUD-113: Test says 'sent' to the alert character while the game blo
 	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	local ana = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(5)
-	ana:slash("/wuber drive bell Wuber Rocks")
+	ana:slash("/rideshard drive bell Wuber Rocks")
 	w:advance(3)
 	local function count()
 		local n = 0
@@ -26,7 +26,7 @@ test("r33 j3 AUD-113: Test says 'sent' to the alert character while the game blo
 	local api, refuse = ana.env.C_ChatInfo, true
 	local send = api.SendAddonMessage
 	api.SendAddonMessage = function(prefix, ...)
-		if refuse and prefix == "WUBERT" then ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") return end
+		if refuse and prefix == "WUBERT" then ana:fire("ADDON_ACTION_BLOCKED", "Rideshard", "UNKNOWN()") return end
 		return send(prefix, ...)
 	end
 	w:advance(700) -- clear the 5 s repeat guard

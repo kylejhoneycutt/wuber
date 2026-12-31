@@ -70,7 +70,7 @@ test("v300 paid out of the captain's sight: the ride is over in both windows, an
 	T.clean(w)
 end)
 
-test("v300 paid out of the captain's sight, to a clicker with Wuber at the Warlock's place: the ride is over there, too", function()
+test("v300 paid out of the captain's sight, to a clicker with Rideshard at the Warlock's place: the ride is over there, too", function()
 	local w = T.newWorld()
 	local cs = P.crew(w, { CAP, LOCK }, { P.CLICK1 }, {})
 	local cap, lock, helper = cs[1], cs[2], cs[3]

@@ -4,7 +4,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("v300 battleground: no channel is joined inside, and Wuber's is joined soon after the match", function()
+test("v300 battleground: no channel is joined inside, and Rideshard's is joined soon after the match", function()
 	local w = T.newWorld({ seed = 1 })
 	local inside, asked = true, 0
 	local add = w.addClient

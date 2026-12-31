@@ -1,6 +1,6 @@
 # Traditional Chinese (`zhTW`) Localisation Review
 
-Reviewed `Wuber/Locales/zhTW.lua` key by key against `docs/localisation/GLOSSARY.md`, `docs/localisation/KEYS.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`, checking Taiwan WoW (`zhTW`) terminology, mistranslations, register, placeholders, and punctuation.
+Reviewed `Rideshard/Locales/zhTW.lua` key by key against `docs/localisation/GLOSSARY.md`, `docs/localisation/KEYS.md`, `docs/localisation/notes.lua`, and `docs/localisation/widths.lua`, checking Taiwan WoW (`zhTW`) terminology, mistranslations, register, placeholders, and punctuation.
 
 - **Changed keys:** 713 (72 terminology / mistranslation / wording fixes + 641 mixed-punctuation normalisations)
 - **Keys added / removed / renamed:** 0

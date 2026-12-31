@@ -22,7 +22,7 @@ local function crew(o)
 		for _, n in ipairs({ ANA, CAL, KIM }) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Rideshard = { chars = { [key(me)] = {
 			crew = list, captain = me == ANA and "" or ANA, wizard = true, price = PRICE,
 			bookOwn = o.own and me == ANA and { [key(CAL)] = true, [key(KIM)] = true } or nil } } } } })
 	end

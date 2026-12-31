@@ -8,7 +8,7 @@ H.ADDONS.WuberLab = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 local function setup(prepare)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000,
-		faction = "Horde", addons = { "Wuber", "WuberLab" }, prepare = prepare })
+		faction = "Horde", addons = { "Rideshard", "WuberLab" }, prepare = prepare })
 	settle(w)
 	return w, c, function() clean(w) end
 end
@@ -109,7 +109,7 @@ test("lab 265 probe: never asks the game about one of the player's channels (Gen
 	for _, a in ipairs(asked) do
 		local name = a:match("^%a+ (.*)$") or ""
 		local low = name:lower()
-		ok(low:find("^wuber") or low:find("^wlab"), "asked the game only about Wuber's or the Lab's own channels: " .. a)
+		ok(low:find("^wuber") or low:find("^wlab"), "asked the game only about Rideshard's or the Lab's own channels: " .. a)
 	end
 	ok(all(c):find("cap working channel is a game channel", 1, true) ~= nil, "the working channel is still named by kind: " .. all(c))
 	done()

@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local Fit = dofile(T.dir .. "/lib/fit.lua")
-local CLICK = "Interface\\AddOns\\Wuber\\Media\\sound\\tap.ogg"
+local CLICK = "Interface\\AddOns\\Rideshard\\Media\\sound\\tap.ogg"
 
 local function theme()
 	local w = T.newWorld()
@@ -23,7 +23,7 @@ local function group(Th, env, width)
 	g:SetPoint("TOPLEFT", h, "TOPLEFT", 16, -60)
 	return g, h
 end
-local LONG = "Largest group Wuber may build for the riders who whisper you or post in a public channel you watch"
+local LONG = "Largest group Rideshard may build for the riders who whisper you or post in a public channel you watch"
 
 test("d2 a: T.RowGroup is one card with corner 14 in the card colour; a two-line row is taller than a one-line row", function()
 	local w, Th, env = theme()

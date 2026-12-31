@@ -54,7 +54,7 @@ local function play(realm)
 		local o = RL.speedRealm(realm, false)
 		o.seed, o.minutes, o.warm = seed, 11, 4
 		o.clients, o.gonePool, o.openAt, o.closeAt, o.burst = 130, 90, 6 * 60, nil, 0
-		o.testDir, o.oldDirs = H.ADDONS.Wuber, dirs
+		o.testDir, o.oldDirs = H.ADDONS.Rideshard, dirs
 		local M = RL.run(o)
 		eq(M.errors, 0, "no Lua error (" .. tostring(M.firstErrors[1]) .. ")")
 		eq(M.violations, 0, "no rule of the fake game broken")
@@ -85,7 +85,7 @@ test("speed feel T: just after a ride with her and with no channel, no worse tha
 	for _, ver in ipairs({ "2.6.3", "2.6.1", "2.5.3" }) do dirs[ver] = RL.release(T.dir .. "/..", "v" .. ver) end
 	local pool = {}
 	for seed = SEED, SEED + 1 do
-		local M = RL.stepsScene({ seed = seed, testDir = H.ADDONS.Wuber, oldDirs = dirs })
+		local M = RL.stepsScene({ seed = seed, testDir = H.ADDONS.Rideshard, oldDirs = dirs })
 		eq(M.errors, 0, "no Lua error (" .. tostring(M.firstErrors[1]) .. ")")
 		eq(M.violations, 0, "no rule of the fake game broken")
 		RL.speedMerge(pool, M.speed)

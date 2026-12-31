@@ -53,7 +53,7 @@ local function tied(path, fn, ...)
 			if real then
 				undo[#undo + 1] = function() class[m] = real end
 				class[m] = function(self, ...)
-					if fromFile(path) then refuse(m .. ": a declaration never places Wuber's frames: open the screen the way a player does") end
+					if fromFile(path) then refuse(m .. ": a declaration never places Rideshard's frames: open the screen the way a player does") end
 					return real(self, ...)
 				end
 			end
@@ -61,7 +61,7 @@ local function tied(path, fn, ...)
 	end
 	local maker = H.newWidget
 	H.newWidget = function(...)
-		if fromFile(path, 1) then refuse("CreateFrame: a declaration never makes a frame: name the one Wuber made") end
+		if fromFile(path, 1) then refuse("CreateFrame: a declaration never makes a frame: name the one Rideshard made") end
 		return maker(...)
 	end
 	local ok, a, b = pcall(fn, ...)
@@ -135,18 +135,18 @@ local function isFrame(f) return type(f) == "table" and S[f] ~= nil and S[f].kin
 
 -- nil when the screen stands where players see it, else what is wrong
 function Stage.parentProblem(c, d, frame, parent)
-	if not isFrame(frame) then return "frame(g) did not return one of Wuber's frames" end
+	if not isFrame(frame) then return "frame(g) did not return one of Rideshard's frames" end
 	if S[frame].client ~= c then return "frame(g) returned a frame of another game" end
-	if E.tagOf(frame) ~= "Wuber" then return "the frame was not made by Wuber" end
+	if E.tagOf(frame) ~= "Rideshard" then return "the frame was not made by Rideshard" end
 	local win = ui(c).win
 	if d.parent == nil or d.parent == "window" then
-		if not isFrame(win) then return "Wuber's window was never built" end
-		if frame == win then return "frame(g) returned Wuber's whole window: name the screen's own frame, or nobody knows which screen is up" end
-		if not E.isAncestor(win, frame) then return "the screen is not inside Wuber's window" end
+		if not isFrame(win) then return "Rideshard's window was never built" end
+		if frame == win then return "frame(g) returned Rideshard's whole window: name the screen's own frame, or nobody knows which screen is up" end
+		if not E.isAncestor(win, frame) then return "the screen is not inside Rideshard's window" end
 	elseif d.parent == "screen" then
 		if S[frame].parent ~= c.env.UIParent then return "the frame is not a window of its own (its parent is not the screen)" end
 	else
-		if not isFrame(parent) then return "parent(g) did not return one of Wuber's frames" end
+		if not isFrame(parent) then return "parent(g) did not return one of Rideshard's frames" end
 		if not E.isAncestor(parent, frame) then return "the screen is not inside " .. E.nameOf(parent) end
 	end
 	-- shown, with every frame it stands in
@@ -217,7 +217,7 @@ end
 
 local function play(shot, view, cfg, wears, each)
 	local d, s = shot.decl, shot.state
-	local w, c = kit.newClient(cfg, d.name or "Pip Rider", { alone = true, addons = { "Wuber" }, spot = d.spot or "Orgrimmar",
+	local w, c = kit.newClient(cfg, d.name or "Pip Rider", { alone = true, addons = { "Rideshard" }, spot = d.spot or "Orgrimmar",
 		class = d.class or ((d.side == "driver") and "WARLOCK" or "MAGE") })
 	w:advance(15)
 	local W = c.W

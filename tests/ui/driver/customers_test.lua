@@ -75,7 +75,7 @@ test("ui.driver.customers: contract (registered, deps, header, public names); id
 	T.clean(w2)
 end)
 
-test("ui.driver.customers: row menu - Get Wuber (chat rider only), Note..., Gift ride; the last gift marks the row", function()
+test("ui.driver.customers: row menu - Get Rideshard (chat rider only), Note..., Gift ride; the last gift marks the row", function()
 	local dan, eve = rider(DAN), rider(EVE, { source = "wuber", wuberRide = "abcdef", state = "joined" })
 	local w, a, W, DR = console({ queue = { dan, eve } })
 	DR.SyncRoster = function() end -- (nobody is in this group: the queue would drop them)
@@ -84,7 +84,7 @@ test("ui.driver.customers: row menu - Get Wuber (chat rider only), Note..., Gift
 	ok(D.OpenMenu(dan), "menu")
 	w:advance(1)
 	local t = texts(a)
-	ok(t:find("Send \"Get Wuber\"", 1, true), "Get Wuber for a chat rider: " .. t)
+	ok(t:find("Send \"Get Rideshard\"", 1, true), "Get Rideshard for a chat rider: " .. t)
 	ok(t:find("Note...", 1, true), "Note...")
 	local menu = D.ui.sheets.menu
 	ok(not H.visible(menu.items.custnote.gift), "nothing to give away yet: he only asked")
@@ -94,11 +94,11 @@ test("ui.driver.customers: row menu - Get Wuber (chat rider only), Note..., Gift
 	w:advance(1)
 	ok(dan.getapp, "asked: owed on the next click")
 	eq(DR.GetAppState(dan), "queued")
-	ok(D.RowTip(dan):find("Get Wuber", 1, true), "the row tip says it waits for the click")
+	ok(D.RowTip(dan):find("Get Rideshard", 1, true), "the row tip says it waits for the click")
 	-- an app rider: no Get Wuber
 	D.OpenMenu(eve)
 	w:advance(1)
-	ok(not H.visible(menu.items.getapp), "no Get Wuber for an app rider")
+	ok(not H.visible(menu.items.getapp), "no Get Rideshard for an app rider")
 	ok(H.visible(menu.items.custnote), "Note for everyone")
 	ok(H.visible(menu.items.custnote.gift), "Eve's ride can be given away")
 	-- the gift
@@ -207,7 +207,7 @@ test("ui.driver.customers: a long Customers list keeps the soft edge fade (S6), 
 	T.clean(w)
 end)
 
-test("ui.driver.customers: (review) the note box takes 200 bytes; an empty Get Wuber template is not offered", function()
+test("ui.driver.customers: (review) the note box takes 200 bytes; an empty Get Rideshard template is not offered", function()
 	local dan = rider(DAN)
 	local w, a, W, DR = console({ queue = { dan } })
 	local D = W.Driver
@@ -219,7 +219,7 @@ test("ui.driver.customers: (review) the note box takes 200 bytes; an empty Get W
 	D.OpenMenu(dan)
 	w:advance(1)
 	local menu = D.ui.sheets.menu
-	ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no Get Wuber with nothing to send")
+	ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no Get Rideshard with nothing to send")
 	T.clean(w)
 end)
 
@@ -238,7 +238,7 @@ test("ui.driver.customers: (review) the Crew card's 'My own account' switch mark
 	local bea, cal = rows[1], rows[2]
 	ok(bea.own and H.visible(bea.own), "a switch on Bea's card")
 	ok(tipOf(a, bea.own):find("Only mark your own characters", 1, true), "its tooltip")
-	ok(not (cal.own and H.visible(cal.own)), "none for a helper without Wuber")
+	ok(not (cal.own and H.visible(cal.own)), "none for a helper without Rideshard")
 	-- the label clears the card's bottom edge: the card is taller than switch + label + gap
 	ok(bea:GetHeight() >= 60, "member card height " .. tostring(bea:GetHeight()))
 	Fit.expect(T, a, bea, { kinds = { "inside", "truncated" } })
@@ -276,7 +276,7 @@ test("ui.driver.customers: (review) unfolded, Customers is two panes: the list l
 	w:advance(2)
 	eq(UI.Fold.Page(), "customers", "a page of its own")
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(a.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(a.env.RideshardFrame:GetWidth(), 720, "720 wide")
 	local s = D.ui.subs.customers
 	ok(texts(a):find("1 ride with you", 1, true), "the right pane shows the first (Eve): " .. texts(a))
 	a:click(s.pool.list[2])
@@ -378,7 +378,7 @@ test("ui.driver.customers: (review 5) the right pane takes a crew window's newer
 	T.clean(w)
 end)
 
-test("ui.driver.customers: (round 12) no Get Wuber in the row menu for a rider Wuber knows runs Wuber", function()
+test("ui.driver.customers: (round 12) no Get Rideshard in the row menu for a rider Rideshard knows runs Rideshard", function()
 	-- the 19 Nov screenshot: a Wuber user listed by whisper; Wuber heard his addon messages
 	local rocks = rider("Wuber Rocks")
 	local line = rider(EVE, { msg = "WTB summon to Orgrimmar for 50s" })
@@ -391,9 +391,9 @@ test("ui.driver.customers: (round 12) no Get Wuber in the row menu for a rider W
 		ok(D.OpenMenu(c), "menu")
 		w:advance(1)
 		menu = D.ui.sheets.menu
-		ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no Get Wuber for " .. c.name .. ": " .. texts(a))
+		ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no Get Rideshard for " .. c.name .. ": " .. texts(a))
 		ok(H.visible(menu.items.custnote), "Note and Gifted still there")
-		ok(not D.RowTip(c):find("Get Wuber", 1, true), "no Get Wuber line in the tooltip")
+		ok(not D.RowTip(c):find("Get Rideshard", 1, true), "no Get Rideshard line in the tooltip")
 		menu.frame:Close()
 		w:advance(1)
 	end
@@ -424,7 +424,7 @@ test("ui.driver.customers: (round 12) Save says Saved with a tick, the note surv
 	w:advance(3)
 	ok(not sh.frame.open, "then it closes by itself")
 	-- the whole window closed and opened again: the sheet shows the note, the button says Save
-	a.env.WuberFrame:Hide()
+	a.env.RideshardFrame:Hide()
 	w:advance(1)
 	T.openDrive(a)
 	w:advance(1)
@@ -625,7 +625,7 @@ local function rowOf(D, c)
 	for _, r in ipairs(D.ui.console.rows) do if r.c == c and r:IsShown() then return r end end
 end
 
-test("ui.driver.customers: (BRIEF17 B2) (3.0.0) a chat rider's row has no Invite to Wuber (Options has it); once asked for, the row says so and a click cancels", function()
+test("ui.driver.customers: (BRIEF17 B2) (3.0.0) a chat rider's row has no Invite to Rideshard (Options has it); once asked for, the row says so and a click cancels", function()
 	local dan, eve = rider(DAN), rider(EVE, { source = "wuber", wuberRide = "abcdef", state = "joined" })
 	local w, a, W, DR = console({ queue = { dan, eve } })
 	local D = W.Driver
@@ -675,7 +675,7 @@ test("ui.driver.customers: (BRIEF17 B2) rows without a pill make none (idle rows
 	T.clean(w)
 end)
 
-test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get Wuber isn't offered", function()
+test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get Rideshard isn't offered", function()
 	local dan, eve = rider(DAN), rider(EVE, { source = "wuber", wuberRide = "abcdef", state = "joined" })
 	local w, a, W, DR = console({ queue = { dan, eve } })
 	DR.SyncRoster = function() end -- (nobody is in this group: the queue would drop them)
@@ -686,7 +686,7 @@ test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get W
 	local menu = D.ui.sheets.menu
 	ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no offer for an app rider")
 	ok(menu.items.getappwhy and H.visible(menu.items.getappwhy), "a line says why")
-	eq(menu.items.getappwhy.label:GetText(), "Already uses Wuber")
+	eq(menu.items.getappwhy.label:GetText(), "Already uses Rideshard")
 	ok(tipOf(a, menu.items.getappwhy) ~= "", "its tooltip")
 	a:click(menu.items.getappwhy)
 	w:advance(1)
@@ -697,7 +697,7 @@ test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get W
 	D.OpenMenu(dan)
 	w:advance(1)
 	ok(not (menu.items.getapp and H.visible(menu.items.getapp)), "no offer once sent today")
-	eq(menu.items.getappwhy.label:GetText(), "Sent \"Get Wuber\" today")
+	eq(menu.items.getappwhy.label:GetText(), "Sent \"Get Rideshard\" today")
 	menu.frame:Close(true)
 	w:advance(1)
 	-- a chat rider still offered: no reason line
@@ -712,11 +712,11 @@ test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get W
 	-- the Note sheet (folded Customers) says it too
 	D.ShowSheet("note", eve)
 	w:advance(1)
-	ok(texts(a):find("Already uses Wuber", 1, true), "the Note sheet: " .. texts(a))
+	ok(texts(a):find("Already uses Rideshard", 1, true), "the Note sheet: " .. texts(a))
 	D.ui.sheets.note.frame:Close(true)
 	D.ShowSheet("note", dan)
 	w:advance(1)
-	ok(texts(a):find("Sent \"Get Wuber\" today", 1, true), "the Note sheet for Dan")
+	ok(texts(a):find("Sent \"Get Rideshard\" today", 1, true), "the Note sheet for Dan")
 	T.clean(w)
 	-- unfolded: the right pane says it
 	local dan2 = rider(DAN)
@@ -726,9 +726,9 @@ test("ui.driver.customers: (BRIEF17 B3) the row menu and Customers say why Get W
 	DR2.GetAppSent(dan2)
 	D2.ShowScreen("customers")
 	w2:advance(2)
-	ok(texts(a2):find("Sent \"Get Wuber\" today", 1, true), "the right pane: " .. texts(a2))
+	ok(texts(a2):find("Sent \"Get Rideshard\" today", 1, true), "the right pane: " .. texts(a2))
 	local row = D2.ui.subs.customers.pool.list[1]
-	ok(tipOf(a2, row):find("Sent \"Get Wuber\" today", 1, true), "the list row's tooltip")
+	ok(tipOf(a2, row):find("Sent \"Get Rideshard\" today", 1, true), "the list row's tooltip")
 	T.clean(w2)
 end)
 
@@ -896,7 +896,7 @@ test("ui.driver.customers: (BRIEF17 review) painting rows and the Customers pane
 	w:advance(2)
 	DR.customers[eve.key] = eve -- the live queue (the stub engine's tick may have pruned it)
 	D.ui.subs.customers.update()
-	ok(texts(a):find("Already uses Wuber", 1, true), "the pane still says why: " .. texts(a))
+	ok(texts(a):find("Already uses Rideshard", 1, true), "the pane still says why: " .. texts(a))
 	tipOf(a, D.ui.subs.customers.pool.list[1])
 	eq(DR.BookEntry(EVE).wuber, nil, "painting stamped nothing")
 	eq(DR.GetAppState(eve, true), "app", "peek: the same answer")
@@ -917,7 +917,7 @@ test("ui.driver.customers: (BRIEF19 F4) a past customer (not in the queue) gets 
 	T.clean(w)
 end)
 
-test("ui.driver.customers: (BRIEF19 F4) the unfolded pane offers Invite to Wuber, queued like the row's pill", function()
+test("ui.driver.customers: (BRIEF19 F4) the unfolded pane offers Invite to Rideshard, queued like the row's pill", function()
 	local dan = rider(DAN)
 	local w, a, W, DR = console({ wide = true, queue = { dan } })
 	local D = W.Driver
@@ -927,9 +927,9 @@ test("ui.driver.customers: (BRIEF19 F4) the unfolded pane offers Invite to Wuber
 	local p = D.ui.subs.customers
 	local inv
 	for _, f in ipairs(a.frames) do
-		if f.SetLabel and f.label and H.visible(f) and f.label:GetText() == "Invite to Wuber" then inv = f end
+		if f.SetLabel and f.label and H.visible(f) and f.label:GetText() == "Invite to Rideshard" then inv = f end
 	end
-	ok(inv, "the Invite to Wuber pill is in the right pane: " .. texts(a))
+	ok(inv, "the Invite to Rideshard pill is in the right pane: " .. texts(a))
 	a:click(inv)
 	w:advance(1)
 	eq(DR.GetAppState(dan), "queued", "queued for the next big-button click, not whispered")
@@ -1357,7 +1357,7 @@ test("ui.driver.customers: (#757) text fit and no overlap on Customers and Note 
 
 		local w = T.newWorld()
 		local opts = { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 12,
-			saved = { Wuber = { coach = true } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080,
+			saved = { Rideshard = { coach = true } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080,
 			locale = loc or nil, languageOn = loc ~= false }
 		local c = w:addClient(T.ANITA, opts)
 		T.settle(w)
@@ -1456,7 +1456,7 @@ test("ui.driver.customers: (#757, review 2) high ride counts in wide locales nev
 	for _, nRides in ipairs({ 125, 125000 }) do
 		local w = T.newWorld()
 		local c = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 12,
-			saved = { Wuber = { coach = true } }, locale = "deDE", languageOn = true })
+			saved = { Rideshard = { coach = true } }, locale = "deDE", languageOn = true })
 		T.settle(w)
 		local W, DR, D = c.W, c.W.Drive, c.W.Driver
 		local realCust = DR.Customers
@@ -1507,7 +1507,7 @@ test("ui.driver.customers: (#757, review 2) high ride counts in wide locales nev
 
 		local w = T.newWorld()
 		local c = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 12,
-			saved = { Wuber = { coach = true } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080,
+			saved = { Rideshard = { coach = true } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080,
 			locale = loc or nil, languageOn = loc ~= false })
 		T.settle(w)
 		local W, DR, D = c.W, c.W.Drive, c.W.Driver

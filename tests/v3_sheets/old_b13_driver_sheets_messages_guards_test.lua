@@ -23,8 +23,8 @@ end
 -- UI.Driver.Sheets
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Sheets.lua:150 (drop statement: invalid price disables Save)
--- guards Wuber/UI/Driver/Sheets.lua:152 (drop statement: below-floor price warns with lowest fare note)
+-- guards Rideshard/UI/Driver/Sheets.lua:150 (drop statement: invalid price disables Save)
+-- guards Rideshard/UI/Driver/Sheets.lua:152 (drop statement: below-floor price warns with lowest fare note)
 test("mutation b13 driver sheets: price sheet rejects invalid price and warns below floor", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
@@ -41,8 +41,8 @@ test("mutation b13 driver sheets: price sheet rejects invalid price and warns be
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Sheets.lua:254 (copper = floor: saving below-floor price clamps to MIN_PRICE)
--- guards Wuber/UI/Driver/Sheets.lua:262 (destWords saved in choose mode)
+-- guards Rideshard/UI/Driver/Sheets.lua:254 (copper = floor: saving below-floor price clamps to MIN_PRICE)
+-- guards Rideshard/UI/Driver/Sheets.lua:262 (destWords saved in choose mode)
 test("mutation b13 driver sheets: price sheet Save clamps below-floor price and saves choose dest", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
@@ -61,7 +61,7 @@ test("mutation b13 driver sheets: price sheet Save clamps below-floor price and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Sheets.lua:191 (drop statement: multi-station mode shows Right now with station places)
+-- guards Rideshard/UI/Driver/Sheets.lua:191 (drop statement: multi-station mode shows Right now with station places)
 test("mutation b13 driver sheets: price sheet shows multi-station summary when 2+ stations exist", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
@@ -79,7 +79,7 @@ test("mutation b13 driver sheets: price sheet shows multi-station summary when 2
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Sheets.lua:324 (local nh: gflist sheet fills in destination in Group Finder note)
+-- guards Rideshard/UI/Driver/Sheets.lua:324 (local nh: gflist sheet fills in destination in Group Finder note)
 test("mutation b13 driver sheets: gflist sheet formats note with destination", function()
 	local w, d, W = openDriverConsole(false)
 	local D = W.Driver
@@ -91,7 +91,7 @@ test("mutation b13 driver sheets: gflist sheet formats note with destination", f
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Sheets.lua:400 (toast when crew is full on raidpick)
+-- guards Rideshard/UI/Driver/Sheets.lua:400 (toast when crew is full on raidpick)
 test("mutation b13 driver sheets: raidpick warns when crew is full", function()
 	local w, d, W = openDriverConsole(false)
 	local D, DR = W.Driver, W.Drive

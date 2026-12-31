@@ -20,7 +20,7 @@ function Lib.newWorld()
 	H.ADDONS.WuberLab = H.ADDONS.WuberLab or (root .. "/lab/WuberLab")
 	if not H._buttonsTagged then
 		H._buttonsTagged = true
-		E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+		E.tag({ Rideshard = H.ADDONS.Rideshard, WuberLab = H.ADDONS.WuberLab })
 	end
 	local TL = dofile(root .. "/tools/preview/textlayout.lua")
 	local unitH = 768 / CFG.ui
@@ -30,7 +30,7 @@ function Lib.newWorld()
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	local w = H.NewWorld({})
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		screenW = unitW, screenH = unitH, physW = CFG.w, physH = CFG.h })
 	local chat = c.env.DEFAULT_CHAT_FRAME
 	if chat then chat:ClearAllPoints() chat:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 32, 95) chat:SetSize(430, 120) end
@@ -231,7 +231,7 @@ function controlsHere(ctx)
 	local list, seen, perSite = {}, {}, {}
 	for i, f in ipairs(c.frames) do
 		local s = S[f]
-		if s.kind == "frame" and s.lcTag == "Wuber" and s.mouse and f:IsVisible() then
+		if s.kind == "frame" and s.lcTag == "Rideshard" and s.mouse and f:IsVisible() then
 			local ot = s.otype
 			if ot == "Button" or ot == "CheckButton" or ot == "EditBox" or owns(f) then
 				local r = H.rect(f)

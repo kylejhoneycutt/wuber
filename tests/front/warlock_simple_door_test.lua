@@ -45,7 +45,7 @@ test("warlock simple door: Simple-mode Warlock with a crew sees console; Advance
 	local w = T.newWorld()
 	local key = T.ANITA:lower()
 	local saved = {
-		Wuber = {
+		Rideshard = {
 			chars = {
 				[key] = {
 					captain = "",
@@ -109,7 +109,7 @@ test("warlock simple door: SetOnline(true) with no crew in Simple mode leads to 
 	local res = D.SetOnline(true)
 	eq(res, false, "SetOnline refused when no crew")
 	w:advance(0.2)
-	eq(W.UI.IsShown(), true, "Wuber window opens")
+	eq(W.UI.IsShown(), true, "Rideshard window opens")
 	eq(W.UI.state.tab, "Drive", "switches to Drive tab")
 	ok(setupUp(W), "leads to the setup instead of only a toast")
 	T.clean(w)

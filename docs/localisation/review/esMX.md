@@ -2,7 +2,7 @@
 
 ## Summary
 
-- **Locale file:** `Wuber/Locales/esMX.lua`
+- **Locale file:** `Rideshard/Locales/esMX.lua`
 - **Total keys in file:** 2,348 (2,336 translated, 12 intentionally commented out)
 - **Changed keys in this review:** 79
 - **Validation:** `tools/i18n/i18n.lua check` -> 0 failures; all `%s`/`%d`/`%.1f`/`%%`, `{...}` templates, `|c...|r` colours, `\n` breaks, and leading/trailing spaces preserved.
@@ -10,7 +10,7 @@
 ## Untranslated / non-player keys logged (not modified)
 
 1. **12 commented-out foreign channel-matching keys (`Net/Outreach.lua:84-86`):** `Allgemein`, `Generale`, `Geral`, `Comercio`, `Commerce`, `Commercio`, `Handel`, `Comercio (Servicios)`, `Commerce (Services)`, `Commercio (Servizi)`, `Comércio (Serviços)`, `Handel (Dienstleistungen)`. These are matched against client channel names in `W.ChannelBase` and are never drawn in the UI; they rightly remain `-- L[...]`.
-2. **Internal identifiers in `(not converted yet)` sections:** keys such as `Sl`, `uruuru uruuru`, `Enum`, `Pending`, `Declined`, `secure attribute`, `Regular` (`Inter-Regular.ttf`), `drive beacon`, `drive request`, `drive cancel`, `drive rating`, `Sorted`, `Moo`, `Sweep`, `Send`, and `BINDING_NAME_CLICK WuberDriveButton:LeftButton` are internal Lua/font/API tokens swept up by `i18n.lua inventory` before module conversion. Per rules, no keys were removed or renamed.
+2. **Internal identifiers in `(not converted yet)` sections:** keys such as `Sl`, `uruuru uruuru`, `Enum`, `Pending`, `Declined`, `secure attribute`, `Regular` (`Inter-Regular.ttf`), `drive beacon`, `drive request`, `drive cancel`, `drive rating`, `Sorted`, `Moo`, `Sweep`, `Send`, and `BINDING_NAME_CLICK RideshardDriveButton:LeftButton` are internal Lua/font/API tokens swept up by `i18n.lua inventory` before module conversion. Per rules, no keys were removed or renamed.
 
 ## Changed keys (79)
 

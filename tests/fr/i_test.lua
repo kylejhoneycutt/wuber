@@ -76,7 +76,7 @@ test("fr i HUNT-140: the Driving with another addon line wraps, never cut", func
 	local v = W.Driver.ui.provider
 	ok(v, "the provider screen exists")
 	local sub = v.sub
-	ok(sub:IsShown() and (sub:GetText() or ""):find("Other Rides answers your Wuber requests", 1, true), "its words: " .. tostring(sub:GetText()))
+	ok(sub:IsShown() and (sub:GetText() or ""):find("Other Rides answers your Rideshard requests", 1, true), "its words: " .. tostring(sub:GetText()))
 	ok(not sub:IsTruncated(), "the words are not cut")
 	T.clean(w)
 end)
@@ -108,7 +108,7 @@ local function overlap(a, b)
 	return x > E.K.SLOP and y > E.K.SLOP, x, y
 end
 
-test("fr i ING-10: the Invite to Wuber pill never lies on the row's Options button (rows 44 and 52 high, widths 220 to 420, across Fit.SIZES)", function()
+test("fr i ING-10: the Invite to Rideshard pill never lies on the row's Options button (rows 44 and 52 high, widths 220 to 420, across Fit.SIZES)", function()
 	local w, D, parent = rowSetup()
 	for _, scale in ipairs(Fit.SIZES) do
 		for _, base in ipairs({ 44, 52 }) do

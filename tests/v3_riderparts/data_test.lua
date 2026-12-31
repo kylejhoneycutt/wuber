@@ -1,4 +1,4 @@
--- The shared pieces of a rider's pages as plain data and named acts (Wuber/UI/Rider/Booking.lua, Mod.Data and Mod.Acts): fly or
+-- The shared pieces of a rider's pages as plain data and named acts (Rideshard/UI/Rider/Booking.lua, Mod.Data and Mod.Acts): fly or
 -- summon, "time is gold", the route, the rider's level, the bell of a place, "Leave group". The window is never built.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

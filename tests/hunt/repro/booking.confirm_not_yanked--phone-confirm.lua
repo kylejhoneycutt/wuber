@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "booking.confirm_not_yanked--phone-confirm",
 	promise = "booking.confirm_not_yanked",
 	seed = 295982462,
-	seen = "You open a driver's booking screen from the map and a moment later Wuber has taken you to home instead.",
+	seen = "You open a driver's booking screen from the map and a moment later Rideshard has taken you to home instead.",
 	situation = { phone = "confirm" },
 	text = "A driver's booking screen opened by itself (from the map or a note) stays on screen; the first-open login tip does not pull you back to Home.",
 }))

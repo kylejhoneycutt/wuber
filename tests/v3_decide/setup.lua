@@ -21,7 +21,7 @@ function C.driver(o)
 	local w = T.newWorld()
 	local char = { captain = "", wizard = true, frontDoor = true }
 	for k, v in pairs(o.char or {}) do char[k] = v end
-	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wuber = { chars = { [T.ANITA:lower()] = char } } } }
+	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Rideshard = { chars = { [T.ANITA:lower()] = char } } } }
 	if o.screen then opts.screenW, opts.screenH = o.screen[1], o.screen[2] end
 	local a = w:addClient(T.ANITA, opts)
 	T.settle(w)

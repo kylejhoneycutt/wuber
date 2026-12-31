@@ -28,7 +28,7 @@ proof("AU24-19", "the switch to raid summons does not say a rider who paid and l
 	w:advance(8)
 	local DR = d.W.Drive
 	local c = DR.customers[key(T.TESTCHAR)]
-	ok(c and c.state == "joined", "setup: Wuber is in the group")
+	ok(c and c.state == "joined", "setup: Rideshard is in the group")
 	DR.SetState(c, "paid")
 	c.gone = true -- he paid and left the group (Drive.Queue left(c)); the thanks can still go out
 	d.W.Driver.SetMode("raid") -- (3.0.3: Stop never asks, the switch to raid summons does)

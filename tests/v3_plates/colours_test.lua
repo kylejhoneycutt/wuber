@@ -63,7 +63,7 @@ test("over heads: the light has the theme's colours, and is light in every theme
 			ok(r >= 4.5, ("%s, %s: %.2f to 1 on black"):format(id, name, r))
 		end
 		-- (the maintainer, 23 December: the portal, the beam and SUPERNOVA are Wuber's violet in every theme)
-		eq(numbers(Tint.violet) .. " | " .. numbers(Tint.nova), "0.663 0.455 0.961 | 0.784 0.635 1.000", id .. ": Wuber's own violet")
+		eq(numbers(Tint.violet) .. " | " .. numbers(Tint.nova), "0.663 0.455 0.961 | 0.784 0.635 1.000", id .. ": Rideshard's own violet")
 		before[numbers(Tint.word)] = true
 	end
 	local n = 0
@@ -97,7 +97,7 @@ test("over heads: another theme repaints what is there now: name, stars' halo, s
 		Th.SetTheme(id)
 		eq(of(glow.halo), numbers(Tint.amber), id .. ": BLAZING's halo in the theme's amber")
 		eq(of(shades.sparkle), numbers(Tint.gold), id .. ": the shades' sparkle in its gold")
-		eq(of(portal.book.tex), numbers(Tint.violet), id .. ": the portal in Wuber's violet")
+		eq(of(portal.book.tex), numbers(Tint.violet), id .. ": the portal in Rideshard's violet")
 		eq(of(emblem.halo), numbers(P.Shine(Th.PIONEER.rider.colour)), id .. ": the emblem's glow in the badge's colour")
 		eq(numbers({ name.name:GetTextColor() }), numbers(Th.Look("island.tag")), id .. ": the name in the look's gold")
 		local _, r, g, b = P.TooltipLine(W.Key("Glow"))
@@ -108,7 +108,7 @@ test("over heads: another theme repaints what is there now: name, stars' halo, s
 	eq(shown, 4, "control: every theme was looked at")
 	Th.SetTheme("classic")
 	ok(P.BeamOn(W.Key("Glow"), nil, false), "control: a beam starts")
-	eq(of((P.Beam()).art), numbers(W.FX.AD_VIOLET), "in Wuber's violet")
+	eq(of((P.Beam()).art), numbers(W.FX.AD_VIOLET), "in Rideshard's violet")
 	Th.SetTheme("fel")
 	eq(of((P.Beam()).art), numbers(W.FX.AD_VIOLET), "and it stays so in another theme")
 	ok(P.BeamOn(W.Key("Glow"), nil, true), "control: a golden one")

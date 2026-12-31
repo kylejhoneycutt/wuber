@@ -66,8 +66,8 @@ test("r33 AUD-36: a driver seen before (past slot 40) who adverts [Wuber] now is
 	-- a stranger's [Wuber] line gets a Q (control) and so should the old driver's
 	w:addBot("Fresh Lock", { spot = "Orgrimmar" })
 	w:addBot(oldest, { spot = "Orgrimmar" })
-	w:chatFrom("Fresh Lock", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
-	w:chatFrom(oldest, "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom("Fresh Lock", "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver", "CHANNEL", "Trade")
+	w:chatFrom(oldest, "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver", "CHANNEL", "Trade")
 	w:advance(10)
 	ok(qTo(w, r, "Fresh Lock") > 0, "control: the new advertiser was whispered a Q")
 	ok(qTo(w, r, oldest) > 0, oldest .. " advertised [Wuber] in Trade just now but was never whispered a Q")

@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 1090210571,
 	seen = "A layout problem (under): Trips.lua:162(Tokens.lua) name \"10 Rides\".",
 	situation = { day = "midnight_soon", phone = "trips_direct", place = "fm_known", ride = "paid" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

@@ -323,7 +323,7 @@ Views: "folded" is the phone alone, "folded+unfolded" also the wide window, "unf
 
 ## How the two lists stay in step
 
-tests/lessons/l26_lab_auto_coverage_test.lua works out what the layout check knows (the tour's screens, what `extra_screens.lua` installs, `Run.SCENES`, minus the two skipped on purpose) and fails if any of them is neither a row in `L.AutoScreens()` nor a key of `L.AUTO_MANUAL` with a reason. It also checks that each ported row has the layout screen's side, title and views, in the layout check's order with pay_part last, and runs a real Auto check over the ported rows in the fake game: it must reach its end, shoot every row in its views, send nothing, put WuberDB back exactly, and raise no Lua error. A row may skip only for a reason it declares.
+tests/lessons/l26_lab_auto_coverage_test.lua works out what the layout check knows (the tour's screens, what `extra_screens.lua` installs, `Run.SCENES`, minus the two skipped on purpose) and fails if any of them is neither a row in `L.AutoScreens()` nor a key of `L.AUTO_MANUAL` with a reason. It also checks that each ported row has the layout screen's side, title and views, in the layout check's order with pay_part last, and runs a real Auto check over the ported rows in the fake game: it must reach its end, shoot every row in its views, send nothing, put RideshardDB back exactly, and raise no Lua error. A row may skip only for a reason it declares.
 
 A new scene added to the layout check therefore fails that test until it gets a row here (or a reason in `L.AUTO_MANUAL`). Add the row to AutoLayout.lua or AutoLayout2.lua (new rows go above pay_part) and a line in the table above.
 
@@ -345,7 +345,7 @@ Rows added for it (all local, nothing sent, nothing pressed that talks to anyone
 | a_pulse_ring | the driver console's "Waiting for riders" ring: one ring, starting about every 3 seconds (timed in the real game) |
 | a_pulse_map | the rider Home map's you-dot ring: one ring, starting about every 3 seconds (timed in the real game) |
 
-One check was added to every screen's "buttons" kind: the floating big button (WuberDriveButton) over any clickable control of the phone is a finding (#255, HUNT-07).
+One check was added to every screen's "buttons" kind: the floating big button (RideshardDriveButton) over any clickable control of the phone is a finding (#255, HUNT-07).
 
 
 ## Network rows (2.6.5)
@@ -373,7 +373,7 @@ A row is skipped, with its reason, when it cannot judge: a Wuber older than 2.6.
 
 What the rows add to Wuber's session counters (2 refused channel sends, 1 repair, 4 held back, 9 sent, 2 given up) is kept in `L.netOwn` and taken off where a share is judged.
 
-tests/lab/auto_net_test.lua runs the rows in the fake game: every step passes on the current Wuber, only whispers to the player's own name leave, WuberDB and the stubbed names are put back; and on a Wuber copy with one 2.6.5 fix undone the step says look (five such copies).
+tests/lab/auto_net_test.lua runs the rows in the fake game: every step passes on the current Wuber, only whispers to the player's own name leave, RideshardDB and the stubbed names are put back; and on a Wuber copy with one 2.6.5 fix undone the step says look (five such copies).
 
 ## Hand-step rows (2.6.5)
 
@@ -386,11 +386,11 @@ Four rows in AutoHand.lua do what the tester did by hand in the in-game step lis
 | a_hand_slots | HAND-SLOTS | "Your General and Trade keep /1 and /2" (2.6.0, 2.6.5) | General is /1, Trade (when joined) is /2, Wuber's hidden channel is neither. English client only (skip elsewhere). |
 | a_hand_free | HAND-FREE-SLOTS | "How many chat channel slots are free?" (2.6.5) | Wuber counts the free slots from the real channel list; the row shows the number. Skipped when the game gives no list. |
 
-tests/lab/auto_hand_test.lua runs the rows in the fake game: every step passes on the current Wuber with nothing sent and WuberDB put back; on a Wuber copy with the fix undone (Tall height rule, the bounty coin's place) the step says look and says why; a game with Wuber's channel at /1 says look; a German client skips the slot row.
+tests/lab/auto_hand_test.lua runs the rows in the fake game: every step passes on the current Wuber with nothing sent and RideshardDB put back; on a Wuber copy with the fix undone (Tall height rule, the bounty coin's place) the step says look and says why; a game with Wuber's channel at /1 says look; a German client skips the slot row.
 
 ## 2.9.1 rows (Auto291.lua)
 
-The Lab bar's **Auto test** runs these by themselves when the Steps note lists them (`WuberLabBarSteps.auto`), or `/lab auto a291`. One account, hands off, a few minutes; each row writes its pass or look lines and takes its own screenshot. The realm clock is faked for a row by a shot stub on `W.RealmClock`, Wuber's one reader of `GetGameTime` for WUBER HOUR (the game's own globals `GetGameTime` / `GetServerTime` are never replaced: that taints); everything a row changes is put back before the next row, and WuberDB as a whole at the end. Nothing is sent: the beacon and CFG are counted by stubs that send nothing; Advertise (a secure button) is never pressed.
+The Lab bar's **Auto test** runs these by themselves when the Steps note lists them (`WuberLabBarSteps.auto`), or `/lab auto a291`. One account, hands off, a few minutes; each row writes its pass or look lines and takes its own screenshot. The realm clock is faked for a row by a shot stub on `W.RealmClock`, Wuber's one reader of `GetGameTime` for WUBER HOUR (the game's own globals `GetGameTime` / `GetServerTime` are never replaced: that taints); everything a row changes is put back before the next row, and RideshardDB as a whole at the end. Nothing is sent: the beacon and CFG are counted by stubs that send nothing; Advertise (a secure button) is never pressed.
 
 | Row | Realm time | What it proves in the real game |
 |---|---|---|
@@ -408,7 +408,7 @@ The Lab bar's **Auto test** runs these by themselves when the Steps note lists t
 | a291_glow_1, a291_glow_3, a291_glow_supernova | (any) | Selling, 1, 3 and 10 tipped rides (DRIVE_PAID from sample names, not your own trade): LIT 1 bar, GLOWING 3 bars, SUPERNOVA; your own glow over your head (info when the game hides it). Your saved GLOW UP and customers are put back and swept clean after DR.Selling is restored. |
 | a291_zz_put_back | (real) | Last: the realm clock, GetGameTime, GetServerTime, Drive.Selling, the theme, Glass, fx, Reduce motion, the advert clock, GLOW UP and the WUBER HOUR answers are your own again. |
 
-tests/lab/auto291_test.lua runs the rows in the fake game: the check ends by itself, every row is shot (or skipped for "this Wuber has no ..."), nothing is sent, WuberDB is put back exactly, GetGameTime and GetServerTime are never replaced, W.RealmClock is Wuber's own again, deDE still produces the exact English advert line, repeat runs keep shooting and firing the toast, and release packaging excludes lab/.
+tests/lab/auto291_test.lua runs the rows in the fake game: the check ends by itself, every row is shot (or skipped for "this Wuber has no ..."), nothing is sent, RideshardDB is put back exactly, GetGameTime and GetServerTime are never replaced, W.RealmClock is Wuber's own again, deDE still produces the exact English advert line, repeat runs keep shooting and firing the toast, and release packaging excludes lab/.
 
 ## The four looks (3.0.0, AutoLooks.lua)
 

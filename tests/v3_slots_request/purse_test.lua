@@ -253,7 +253,7 @@ test("purse: nobody hears what is in it and nothing is saved", function()
 			if e.from == S.r.player.name then mine = mine + 1 clean(e.msg or e.text or table.concat(T.fields(e), "~"), "a message") end
 		end
 		for i = whispers + 1, #S.w.whispers do clean(S.w.whispers[i].text, "a whisper") end
-		ok(mine > 0, "control: the rider's Wuber sent something")
+		ok(mine > 0, "control: the rider's Rideshard sent something")
 		local seen = {}
 		local function walk(t, path)
 			if seen[t] then return end

@@ -7,7 +7,7 @@
 git reads a merge driver's COMMAND only from git config, never from the repository, and reads attributes from the
 branch being merged, which for a branch made before the drivers existed has no merge= lines and no driver scripts.
 So this puts all three into the clone's own git folder, which every worktree of the clone shares:
-  - a copy of run.sh and merge_driver.py in <git common dir>/wuber-merge-drivers/ (refreshed on every run)
+  - a copy of run.sh and merge_driver.py in <git common dir>/rideshard-merge-drivers/ (refreshed on every run)
   - git config --local merge.<driver>.name/.driver, pointing at that copy
   - the merge= lines in <git common dir>/info/attributes (the same lines as .gitattributes)
 Running it once in the main checkout covers all worktrees and every branch, old or new. Without it git merges these

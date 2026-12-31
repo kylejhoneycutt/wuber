@@ -299,7 +299,7 @@ end
 local function rush(o)
 	local w, ds, vs, all = world(o.seed or 1), {}, {}, {}
 	local function add(name, old, isDriver)
-		local c = Swarm.addClient(w, name .. " Test", { light = true, driver = isDriver, addonDirs = old and { Wuber = Base.dir() } or nil })
+		local c = Swarm.addClient(w, name .. " Test", { light = true, driver = isDriver, addonDirs = old and { Rideshard = Base.dir() } or nil })
 		all[#all + 1] = c
 		return c
 	end

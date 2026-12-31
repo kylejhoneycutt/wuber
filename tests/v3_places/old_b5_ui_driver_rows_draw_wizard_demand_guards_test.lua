@@ -32,20 +32,20 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Demand.lua guards
+-- Rideshard/UI/Driver/Demand.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Demand.lua:64 (return -> nil: Demand list breaks alphabetical tie when riders and newest match)
--- guards Wuber/UI/Driver/Demand.lua:94 (cmp ==->~=: Here() skips W.SamePlace)
--- guards Wuber/UI/Driver/Demand.lua:110 (drop statement: Serve it when away omits toast)
--- guards Wuber/UI/Driver/Demand.lua:111 (return -> nil: Serve it when away returns nil instead of false)
--- guards Wuber/UI/Driver/Demand.lua:113 (return -> nil: Serve it when here returns nil)
--- guards Wuber/UI/Driver/Demand.lua:139 (swap and->or: Serve it tooltip omits go-there hint when away)
--- guards Wuber/UI/Driver/Demand.lua:140 (swap and->or: Serve it tooltip breaks when here)
--- guards Wuber/UI/Driver/Demand.lua:144 (return -> nil: Demand row tooltip body is nil)
--- guards Wuber/UI/Driver/Demand.lua:214 (drop statement: Demand sheet note text omitted)
--- guards Wuber/UI/Driver/Demand.lua:237 (cmp ==->~=: Demand empty note offset wrong)
--- guards Wuber/UI/Driver/Demand.lua:243 (drop statement: Demand sheet subtitle omitted)
+-- guards Rideshard/UI/Driver/Demand.lua:64 (return -> nil: Demand list breaks alphabetical tie when riders and newest match)
+-- guards Rideshard/UI/Driver/Demand.lua:94 (cmp ==->~=: Here() skips W.SamePlace)
+-- guards Rideshard/UI/Driver/Demand.lua:110 (drop statement: Serve it when away omits toast)
+-- guards Rideshard/UI/Driver/Demand.lua:111 (return -> nil: Serve it when away returns nil instead of false)
+-- guards Rideshard/UI/Driver/Demand.lua:113 (return -> nil: Serve it when here returns nil)
+-- guards Rideshard/UI/Driver/Demand.lua:139 (swap and->or: Serve it tooltip omits go-there hint when away)
+-- guards Rideshard/UI/Driver/Demand.lua:140 (swap and->or: Serve it tooltip breaks when here)
+-- guards Rideshard/UI/Driver/Demand.lua:144 (return -> nil: Demand row tooltip body is nil)
+-- guards Rideshard/UI/Driver/Demand.lua:214 (drop statement: Demand sheet note text omitted)
+-- guards Rideshard/UI/Driver/Demand.lua:237 (cmp ==->~=: Demand empty note offset wrong)
+-- guards Rideshard/UI/Driver/Demand.lua:243 (drop statement: Demand sheet subtitle omitted)
 test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, and Serve it checks Here", function()
 	local w, a, W, D, DR, getToast = setupDriver({ spot = "Orgrimmar" })
 	local origBounty, origRole, origMode, origSame, origHere = W.Bounty, DR.Role, DR.Mode, W.SamePlace, W.DestHere
@@ -60,7 +60,7 @@ test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, an
 	D.ShowSheet("demand")
 	local ds = D.ui.sheets and D.ui.sheets.demand
 	ok(ds ~= nil, "demand sheet built")
-	eq(ds.note:GetText(), "Riders still pay your price. Wuber never moves gold.", "demand note text set")
+	eq(ds.note:GetText(), "Riders still pay your price. Rideshard never moves gold.", "demand note text set")
 	eq(ds.frame.sub:GetText(), "Places nobody summons to right now", "demand subtitle set")
 	w:advance(1)
 	ok(ds.empty:IsShown() and ds.empty:GetText() ~= "", "it says that nobody asks")

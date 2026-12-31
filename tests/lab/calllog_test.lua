@@ -11,8 +11,8 @@ local function load()
 	assert(loadfile(path))("WuberLab", L)
 	return L.CallLog
 end
-local CLICK = "Interface\\AddOns\\Wuber\\UI\\Rider\\Cards.lua:10: in function <Interface\\AddOns\\Wuber\\UI\\Rider\\Cards.lua:8> (OnClick)"
-local PLAIN = "Interface\\AddOns\\Wuber\\Core\\Base.lua:99: in function 'tick'"
+local CLICK = "Interface\\AddOns\\Rideshard\\UI\\Rider\\Cards.lua:10: in function <Interface\\AddOns\\Rideshard\\UI\\Rider\\Cards.lua:8> (OnClick)"
+local PLAIN = "Interface\\AddOns\\Rideshard\\Core\\Base.lua:99: in function 'tick'"
 test("lab calllog: the 30 names are exactly the guard's curated list", function()
 	local S = dofile(H.root .. "/tests/surface/apisurface.lua")
 	local C = load()
@@ -20,7 +20,7 @@ test("lab calllog: the 30 names are exactly the guard's curated list", function(
 	for name in pairs(S.curated) do want = want + 1 ok((function() for _, n in ipairs(C.NAMES) do if n == name then return true end end end)(), name .. " is logged") end
 	eq(#C.NAMES, want, "no extra name")
 end)
-test("lab calllog: a call of Wuber's code inside a click handler, in combat, is noted", function()
+test("lab calllog: a call of Rideshard's code inside a click handler, in combat, is noted", function()
 	local C = load()
 	local r = C.Note("InviteUnit", CLICK, true)
 	ok(r and r.click == true and r.combat == true, "click and combat")

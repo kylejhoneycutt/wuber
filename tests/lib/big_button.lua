@@ -55,7 +55,7 @@ local function setup(m, mapFirst, beside)
 			w:advance(1.5)
 		end
 	end
-	local big, slot = d.env.WuberDriveButton, W.Driver.ui.console.slot
+	local big, slot = d.env.RideshardDriveButton, W.Driver.ui.console.slot
 	local S = { w = w, d = d, W = W, big = big, slot = slot }
 	function S.tab(name) W.UI.SelectTab(name) w:advance(1.5) end
 	-- the Drive tab shows: the button is the thing under the mouse all over its slot

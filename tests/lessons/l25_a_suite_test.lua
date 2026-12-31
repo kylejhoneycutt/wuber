@@ -34,7 +34,7 @@ local function sh(cmd)
 	seq = seq + 1
 	local base = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
 	-- unique per process: two shards running this file at once shared "cmd1.sh" and one deleted the other's script
-	local path = base .. "/wuber-l25a-cmd-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = base .. "/rideshard-l25a-cmd-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -54,7 +54,7 @@ end
 local function par() return root() .. "/tools/suite-par.sh" end
 
 local function tmp(name)
-	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/wuber-l25a-" .. name
+	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/rideshard-l25a-" .. name
 	sh('mkdir -p "' .. d .. '"')
 	return d
 end

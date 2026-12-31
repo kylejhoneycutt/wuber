@@ -63,7 +63,7 @@ end)
 test("registry: W.CheckModules runs at PLAYER_LOGIN (a module with a missing dependency is reported)", function()
 	local w = T.newWorld()
 	local probe = T.dir .. "/fixtures/addons/WuberProbe"
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber", "WuberProbe" },
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", addons = { "Rideshard", "WuberProbe" },
 		addonDirs = { WuberProbe = probe } })
 	eq(#w.errors, 0, "no load errors: " .. list(w.errors, "\n"))
 	ok(c.W.modules["Probe.Main"], "the probe's module is registered")
@@ -74,8 +74,8 @@ test("registry: W.CheckModules runs at PLAYER_LOGIN (a module with a missing dep
 	ok(c.W.loggedIn, "the rest of login still ran")
 	-- and Wuber alone (today: no module files yet) logs in with nothing to report
 	local r = T.rider(w, "Ana Smith")
-	eq(r.W.lastError, nil, "Wuber alone: no registry problems")
-	eq(#r.W.CheckModules(), 0, "Wuber alone: CheckModules is clean")
+	eq(r.W.lastError, nil, "Rideshard alone: no registry problems")
+	eq(#r.W.CheckModules(), 0, "Rideshard alone: CheckModules is clean")
 	c.W.lastError = nil
 	T.clean(w)
 end)

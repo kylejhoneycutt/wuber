@@ -16,11 +16,11 @@ local function crew(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, bookOwn = o.own and { [G.key(other)] = true } or nil,
+		return { Rideshard = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, bookOwn = o.own and { [G.key(other)] = true } or nil,
 			captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
-	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), addonDirs = o.dir and { Wuber = o.dir } or nil, version = not o.dir and G.VER or nil })
+	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), addonDirs = o.dir and { Rideshard = o.dir } or nil, version = not o.dir and G.VER or nil })
 	local r
 	if o.whisper then
 		w:addBot(DAN, { spot = G.FAR, class = "MAGE", acceptsInvites = true, money = 1000000 })
@@ -135,7 +135,7 @@ for _, own in ipairs({ true, false }) do
 			ride(s)
 			eq(due(s.a), G.FARE, "the fare, in Ana's window")
 			eq(due(s.b), G.FARE, "and in Bea's")
-			eq(s.DR.GuildHouseHint(s.DR.customers[G.key(DAN)]), roster == "loaded" and "Guildie: free with Wuber" or nil, "Ana's row")
+			eq(s.DR.GuildHouseHint(s.DR.customers[G.key(DAN)]), roster == "loaded" and "Guildie: free with Rideshard" or nil, "Ana's row")
 			G.leave(s, DAN, 11)
 			eq(s.BD.BlockEntry(G.key(DAN)), nil, "Bea's window does not block")
 			eq(#s.BD.LeftUnpaidList(), 1, "it has the row")

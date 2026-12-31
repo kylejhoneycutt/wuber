@@ -17,7 +17,7 @@ repo="$1"; commit="$2"; shards="${3:-8}"
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${4:-$repo/tests/transcripts/baseline.txt}"
 sha=$(git -C "$repo" rev-parse "$commit") || exit 2
-clone_root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/wuber-fresh}"
+clone_root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/rideshard-fresh}"
 clone="$clone_root/$(basename "$repo")"
 sums=()
 for run in 1 2; do

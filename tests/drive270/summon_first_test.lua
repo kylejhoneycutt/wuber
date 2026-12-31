@@ -14,7 +14,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function setup(saved)
 	local w = H.NewWorld({})
 	w.helperEvents = false -- (recorded in the game: a click on a portal sends no spell event to anybody)
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = FAR, class = "ROGUE", money = 500000 }) end
@@ -30,7 +30,7 @@ end
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.RideshardDriveButton)
 end
 
 local function clicks(w)
@@ -55,14 +55,14 @@ end
 local function danPays(w, ana, DR, accept)
 	local dan = w:player(DAN)
 	for _ = 1, 40 do if dan.trade then break end w:advance(0.25) end
-	ok(dan.trade, "Wuber opened the trade")
+	ok(dan.trade, "Rideshard opened the trade")
 	w:typeTradeMoney(dan, 1, 0, 0)
 	if accept then w:tradeAccept(dan) end
 	w:advance(0.1)
 	ok(DR.trade and DR.trade.ready, "the fare is in the window")
 end
 
-test("summon first: a rider landed and has the fare in the window Wuber opened: the next summon is offered first, then their trade", function()
+test("summon first: a rider landed and has the fare in the window Rideshard opened: the next summon is offered first, then their trade", function()
 	local w, ana, DR = setup()
 	local c = landDan(w, ana, DR)
 	danPays(w, ana, DR, true)
@@ -81,7 +81,7 @@ test("summon first: a rider landed and has the fare in the window Wuber opened: 
 	press(ana)
 	w:advance(1)
 	eq(c.state, "paid") eq(c.paid, 10000, "paid once, the whole fare")
-	ok(w:player(DAN).group, "Wuber took nobody out of the group")
+	ok(w:player(DAN).group, "Rideshard took nobody out of the group")
 	w:advance(1)
 	clicks(w)
 	w:advance(1)

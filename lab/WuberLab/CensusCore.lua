@@ -300,7 +300,7 @@ local function section5(env, a, s, opts)
 	a["text.GetText.afterNil"] = sig .. (r and r.n >= 1 and (":" .. typ(r[1])) or "")
 	-- SetFont: return values for Wuber's files, a missing file, and the game's own
 	local fonts = opts.fonts or {}
-	local files = { arial = "Fonts\\ARIALN.TTF", missing = "Interface\\AddOns\\Wuber\\Media\\fonts\\NoSuchFileForTheCensus.ttf",
+	local files = { arial = "Fonts\\ARIALN.TTF", missing = "Interface\\AddOns\\Rideshard\\Media\\fonts\\NoSuchFileForTheCensus.ttf",
 		regular = fonts.regular, medium = fonts.medium, bold = fonts.bold }
 	for _, key in ipairs({ "arial", "regular", "medium", "bold", "missing" }) do
 		local file = files[key]

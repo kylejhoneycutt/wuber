@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1297013937,
 	seen = "A layout problem (under): Raid.lua:153(Tokens.lua) sub \"Press Start, then raiders ty~\".",
 	situation = { fold = "folded_saved", group = "raid", phone = "drive", role = "warlock", saved = "acct4_main" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

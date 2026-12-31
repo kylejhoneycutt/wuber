@@ -24,7 +24,7 @@ test("crystal autopause 1: the crew leaves while open: the Drive screen says pau
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true,
 		crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } } } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = chars } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })

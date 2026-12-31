@@ -4,16 +4,16 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local EMPTY = "Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show."
+local EMPTY = "Rideshard can't send messages right now. It keeps trying; drivers' adverts in chat still show."
 local CHIP = "Can't send"
 local KEYS = {
 	EMPTY, CHIP,
-	"Wuber can't send messages yet. It keeps trying by itself.",
-	"Wuber can't send messages right now, so riders may not see you. Your adverts in chat still work.",
-	"Wuber can't send messages right now.",
+	"Rideshard can't send messages yet. It keeps trying by itself.",
+	"Rideshard can't send messages right now, so riders may not see you. Your adverts in chat still work.",
+	"Rideshard can't send messages right now.",
 	"Can't send right now",
-	"Ask for a summon: Wuber can't send messages right now.",
-	"Wuber channel (optional)",
+	"Ask for a summon: Rideshard can't send messages right now.",
+	"Rideshard channel (optional)",
 	"not joined: %s",
 }
 local LANGS = { "enGB", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
@@ -28,7 +28,7 @@ for _, lang in ipairs(LANGS) do
 			for _, k in ipairs(KEYS) do ok(L[k] ~= k and L[k] ~= "", "translated: " .. k) end
 		end
 		r.W.net.cantSend = true
-		r:slash("/wuber")
+		r:slash("/rideshard")
 		w:advance(30)
 		r.W.UI.Refresh(true)
 		w:advance(1)
@@ -41,13 +41,13 @@ for _, lang in ipairs(LANGS) do
 end
 
 -- the diagnostics row: not joined says why, in the game's own words
-test("network words 265: the Wuber channel row gives the game's own reason, and none when the game gave none", function()
+test("network words 265: the Rideshard channel row gives the game's own reason, and none when the game gave none", function()
 	local w = T.newWorld({ joinFails = true })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
 	local function row()
 		for _, c in ipairs(r.W.SelfTest()) do
-			if c.name == "Wuber channel (optional)" then return c end
+			if c.name == "Rideshard channel (optional)" then return c end
 		end
 	end
 	r.W.net.chanNotice = nil

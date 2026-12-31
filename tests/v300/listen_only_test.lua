@@ -95,7 +95,7 @@ test("v300 listen only: only the game's plain true counts; everybody else has th
 		r:clickText("^Summon me", { pattern = true })
 		w:advance(3)
 		ok(r.W.ride, "asked")
-		eq(r.W.ride.noAddon, nil, "through Wuber")
+		eq(r.W.ride.noAddon, nil, "through Rideshard")
 		T.clean(w)
 	end
 end)

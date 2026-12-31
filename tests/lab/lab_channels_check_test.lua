@@ -25,7 +25,7 @@ local function client(withBar)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+		addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	loadFile(c, "ChanCheck.lua")
 	if withBar then
@@ -115,12 +115,12 @@ test("lab channels check: Streaming settings on, still reads only and prints to 
 	ok(not box:IsShown(), "pressing again closes the box")
 end)
 
-test("lab channels check: Wuber's channel before the game's own is a warning with the one thing to do", function()
+test("lab channels check: Rideshard's channel before the game's own is a warning with the one thing to do", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "WuberRideH" }, { 3, "Trade - City" }, { 4, "LocalDefense - Durotar" } })
 	local res = press(c)
 	ok(not res.ok, "not green")
-	local l = lineWith(res, "Wuber's channel WuberRideH is number 2")
+	local l = lineWith(res, "Rideshard's channel WuberRideH is number 2")
 	ok(l and not l.ok, "names the channel and its number: " .. all(res))
 	ok(l.text:find("tell Claude", 1, true), "says what to do")
 end)
@@ -133,7 +133,7 @@ test("lab channels check: a channel of the player's own before General and Trade
 	ok(l and not l.ok, all(res))
 end)
 
-test("lab channels check: no channel of Wuber's own joined is a warning", function()
+test("lab channels check: no channel of Rideshard's own joined is a warning", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" } })
 	local res = press(c)
@@ -148,9 +148,9 @@ test("lab channels check: WuberNet joined is a warning", function()
 	local w, c = client()
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" }, { 3, "LocalDefense - Durotar" }, { 4, "WuberRideH" }, { 5, "WuberNet" } })
 	local res = press(c)
-	local l = lineWith(res, "Wuber is on WuberNet (number 5)")
+	local l = lineWith(res, "Rideshard is on WuberNet (number 5)")
 	ok(l and not l.ok, all(res))
-	ok(lineWith(res, "WuberRideH 4").ok, "WuberNet is not counted as Wuber's own channel: " .. all(res))
+	ok(lineWith(res, "WuberRideH 4").ok, "WuberNet is not counted as Rideshard's own channel: " .. all(res))
 	setChannels(c, { { 1, "General - Orgrimmar" }, { 2, "Trade - City" }, { 3, "LocalDefense - Durotar" }, { 4, "WuberNet" } })
 	c.env.WuberLabChanCheckBox:Hide()
 	local res2 = press(c)
@@ -167,7 +167,7 @@ test("lab channels check: every kind of test channel is named", function()
 	for _, n in ipairs({ "WuberSlotA (5)", "WuberProbe8 (6)", "wuberlabnet (7)", "zzSlot1 (8)" }) do
 		ok(l.text:find(n, 1, true), n .. " named: " .. l.text)
 	end
-	ok(lineWith(res, "WuberRideH 4").ok, "test channels are not Wuber's own: " .. all(res))
+	ok(lineWith(res, "WuberRideH 4").ok, "test channels are not Rideshard's own: " .. all(res))
 end)
 
 test("lab channels check: the game's channels by their names in another language count", function()

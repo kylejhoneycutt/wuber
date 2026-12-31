@@ -42,7 +42,7 @@ end
 
 -- the Wuber files of the TOC (paths under Wuber/, "/" separators)
 local function wuberFiles()
-	local toc = assert(readAll(root .. "/Wuber/Wuber.toc"), "Wuber.toc")
+	local toc = assert(readAll(root .. "/Rideshard/Rideshard.toc"), "Rideshard.toc")
 	local out = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local p = line:match("^%s*([^#%s][^\r\n]-%.lua)%s*$")
@@ -331,7 +331,7 @@ local function scan(W)
 	local slots, unsized = {}, {}
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/Wuber/" .. rel)
+			local src = readAll(root .. "/Rideshard/" .. rel)
 			if src then scanSource(rel, src, W, slots, unsized) end
 		end
 	end
@@ -439,7 +439,7 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	local calls = 0
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/Wuber/" .. rel) or ""
+			local src = readAll(root .. "/Rideshard/" .. rel) or ""
 			for _, call in ipairs({ "T%.Pill%(", "T%.MainButton%(" }) do
 				for _ in src:gmatch(call .. "[^,\n]*,%s*W%.LC?[%[%(]%s*\"") do calls = calls + 1 end
 			end
@@ -453,7 +453,7 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	local typed, missed = 0, {}
 	for _, rel in ipairs(wuberFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			for key, wide, high in readAll(root .. "/Wuber/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
+			for key, wide, high in readAll(root .. "/Rideshard/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
 				if tonumber(wide) - tonumber(high) >= 8 then
 					typed = typed + 1
 					if not by[rel .. " | " .. key] then missed[#missed + 1] = rel .. " | " .. key end
@@ -568,7 +568,7 @@ end)
 
 -- every key of the language files (translated or not yet: "-- L[...]"), without the retired ones under "No longer in the code"
 local function allKeys()
-	local src = assert(readAll(root .. "/Wuber/Locales/deDE.lua"), "Wuber/Locales/deDE.lua")
+	local src = assert(readAll(root .. "/Rideshard/Locales/deDE.lua"), "Rideshard/Locales/deDE.lua")
 	src = src:sub(1, (src:find("-- No longer in the code", 1, true) or 0) - 1)
 	local keys, n = {}, 0
 	for q in src:gmatch('\n%s*%-?%-?%s*L%[("[^\n]-")%]%s*=') do
@@ -707,9 +707,9 @@ end
 local function sources()
 	local files = {}
 	for _, rel in ipairs(wuberFiles()) do
-		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/Wuber/" .. rel) or "" } end
+		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/Rideshard/" .. rel) or "" } end
 	end
-	return files, (readAll(root .. "/Wuber/Wuber.toc") or ""):match("## Version:%s*(%S+)")
+	return files, (readAll(root .. "/Rideshard/Rideshard.toc") or ""):match("## Version:%s*(%S+)")
 end
 
 -- self-sizing: every use of the key in Wuber/ is a tooltip, a chat line, a paragraph or a row

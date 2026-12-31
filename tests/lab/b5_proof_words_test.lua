@@ -25,7 +25,7 @@ local SCREENS = {
 local function runAuto(words, rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local L, W = c.ns.WuberLab, c.W
@@ -122,7 +122,7 @@ for _, m in ipairs(MUTANTS) do
 	test("b5 proof words: " .. m.id .. " catches mutant in " .. m.file, function()
 		local hit = false
 		local function rewrite(addon, f, text)
-			if addon ~= "Wuber" or not f:gsub("\\", "/"):find(m.file, 1, true) then return text end
+			if addon ~= "Rideshard" or not f:gsub("\\", "/"):find(m.file, 1, true) then return text end
 			local s, e = text:find(m.find, 1, true)
 			if not s then error("target not found in " .. m.file .. ": " .. m.find) end
 			hit = true

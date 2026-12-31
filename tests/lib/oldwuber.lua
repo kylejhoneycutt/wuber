@@ -31,7 +31,7 @@ end
 H.oldWubers = H.oldWubers or { packs = {}, lists = {} }
 local cache, lists = H.oldWubers.packs, H.oldWubers.lists
 
-local function dirOf(version) return H.ADDONS.Wuber .. "@" .. version .. "/Wuber" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber's too)
+local function dirOf(version) return H.ADDONS.Rideshard .. "@" .. version .. "/Rideshard" end -- (the folder's name starts as this tree's does, so the fake game takes the old code for Wuber's too)
 local function openPack(version)
 	local path = Old.DIR .. "/wuber-" .. version .. ".pack"
 	local f = io.open(path, "rb")
@@ -52,7 +52,7 @@ local function listed(version)
 	f:close()
 	H.memFiles[dirOf(version) .. "/Wuber.toc"] = table.concat(toc, "\n") .. "\n"
 	local set = {}
-	for _, file in ipairs(H.tocFiles("Wuber", dirOf(version))) do set[file:lower()] = true end
+	for _, file in ipairs(H.tocFiles("Rideshard", dirOf(version))) do set[file:lower()] = true end
 	lists[version] = set
 	return set
 end
@@ -83,7 +83,7 @@ function Old.get(version)
 			error("a line the pack reader does not know in " .. path .. ": " .. tostring(lines[i - 1]):sub(1, 80), 0)
 		end
 	end
-	o.list = H.tocFiles("Wuber", o.dir)
+	o.list = H.tocFiles("Rideshard", o.dir)
 	for _, file in ipairs(o.list) do
 		o.code[file] = true
 		if H.memFiles[o.dir .. "/" .. file] == nil then error("the pack of " .. version .. " lists " .. file .. " and does not hold it", 0) end
@@ -95,8 +95,8 @@ end
 function Old.opts(version, opts)
 	local o = Old.get(version)
 	opts = opts or {}
-	opts.addonDirs = { Wuber = o.dir }
-	opts.knownFiles = { Wuber = o.known }
+	opts.addonDirs = { Rideshard = o.dir }
+	opts.knownFiles = { Rideshard = o.known }
 	opts.savedAfterFiles = true
 	return opts
 end
@@ -107,8 +107,8 @@ end
 -- or the second plays with files the first left there)
 function Old.copy(files, after)
 	H.memCopies = (H.memCopies or 0) + 1
-	local dir = H.ADDONS.Wuber .. "@copy" .. H.memCopies .. "/Wuber"
-	local f = assert(io.open(H.ADDONS.Wuber .. "/Wuber.toc", "rb"))
+	local dir = H.ADDONS.Rideshard .. "@copy" .. H.memCopies .. "/Rideshard"
+	local f = assert(io.open(H.ADDONS.Rideshard .. "/Rideshard.toc", "rb"))
 	local toc = f:read("*a"):gsub("\r\n", "\n")
 	f:close()
 	for new, at in pairs(after or {}) do
@@ -117,14 +117,14 @@ function Old.copy(files, after)
 		assert(s, "Old.copy: the .toc has no " .. at)
 		toc = toc:sub(1, e) .. new:gsub("/", "\\") .. "\n" .. toc:sub(e + 1)
 	end
-	H.memBase[dir] = H.ADDONS.Wuber
-	H.memFiles[dir .. "/Wuber.toc"] = toc
+	H.memBase[dir] = H.ADDONS.Rideshard
+	H.memFiles[dir .. "/Rideshard.toc"] = toc
 	for path, text in pairs(files) do H.memFiles[dir .. "/" .. path] = text end
 	return dir
 end
 -- the text of one of this tree's files with one place changed (it must be there exactly once)
 function Old.changed(path, from, to)
-	local f = assert(io.open(H.ADDONS.Wuber .. "/" .. path, "rb"))
+	local f = assert(io.open(H.ADDONS.Rideshard .. "/" .. path, "rb"))
 	local text = f:read("*a")
 	f:close()
 	local s, e = text:find(from, 1, true)
@@ -158,7 +158,7 @@ function Old.throughDisk(v)
 	end
 	local s = text(v)
 	if s == nil then return nil end
-	return assert(loadstring("return " .. s, "@SavedVariables/Wuber.lua"))()
+	return assert(loadstring("return " .. s, "@SavedVariables/Rideshard.lua"))()
 end
 
 -- this tree's code files (or those of a copy in dir) a game started with that release does not load; extra: names it knows as well
@@ -166,7 +166,7 @@ function Old.missing(version, dir, extra)
 	local known, out = listed(version), {}
 	local more = {}
 	for _, k in ipairs(extra or {}) do more[k:lower()] = true end
-	for _, file in ipairs(H.tocFiles("Wuber", dir)) do
+	for _, file in ipairs(H.tocFiles("Rideshard", dir)) do
 		if not known[file:lower()] and not more[file:lower()] then out[#out + 1] = file end
 	end
 	return out
@@ -175,18 +175,18 @@ end
 function Old.update(w, client, how)
 	how = how or {}
 	local known = {}
-	for k in pairs(client.knownFiles and client.knownFiles.Wuber or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
+	for k in pairs(client.knownFiles and client.knownFiles.Rideshard or error("Old.update: this window's game knows every file (make it with Old.opts)", 2)) do known[k] = true end
 	for _, k in ipairs(how.extra or {}) do known[k:lower()] = true end
 	local order
 	if how.order == "old" then
 		order = {}
 		for _, file in ipairs(Old.get(how.from).list) do
-			if H.exists((how.dir or H.ADDONS.Wuber) .. "/" .. file) then order[#order + 1] = file end
+			if H.exists((how.dir or H.ADDONS.Rideshard) .. "/" .. file) then order[#order + 1] = file end
 		end
 	end
 	return w:reload(client, {
-		addonDirs = { Wuber = how.dir or H.ADDONS.Wuber }, knownFiles = { Wuber = known }, rewrite = how.rewrite,
-		tocOrder = order and { Wuber = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
+		addonDirs = { Rideshard = how.dir or H.ADDONS.Rideshard }, knownFiles = { Rideshard = known }, rewrite = how.rewrite,
+		tocOrder = order and { Rideshard = order } or nil, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true, gap = how.gap,
 	})
 end
 

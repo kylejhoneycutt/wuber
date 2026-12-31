@@ -28,12 +28,12 @@ L.CAST = {
 }
 
 L.KINDS = {
-	login = "login and versions", ev = "game event", fire = "Wuber internal event", ride = "rider's ride state",
+	login = "login and versions", ev = "game event", fire = "Rideshard internal event", ride = "rider's ride state",
 	ridef = "rider's ride detail", drv = "driver's ride step", ["msg>"] = "addon message out", ["msg<"] = "addon message in",
-	rr = "Ritual Rides", api = "WuberAPI call", prov = "provider call", whsp = "whisper", sys = "system line",
-	block = "blocked action", err = "Lua error", werr = "Wuber error", perf = "frame rate and memory",
+	rr = "Ritual Rides", api = "RideshardAPI call", prov = "provider call", whsp = "whisper", sys = "system line",
+	block = "blocked action", err = "Lua error", werr = "Rideshard error", perf = "frame rate and memory",
 	self = "self-test", mark = "bookmark", fake = "fake driver (local only)", check = "checklist", fx = "effect",
-	tool = "lab tool", probe = "client probe", ui = "Wuber window", try = "W.Try", laberr = "lab fault",
+	tool = "lab tool", probe = "client probe", ui = "Rideshard window", try = "W.Try", laberr = "lab fault",
 }
 
 ---------------------------------------------------------------------------
@@ -85,15 +85,15 @@ function L.show(v)
 end
 
 function L.W()
-	local w = rawget(_G, "Wuber")
+	local w = rawget(_G, "Rideshard")
 	if type(w) == "table" then return w end
 	return nil
 end
 
--- (design round 4, job 136) Wuber's tips. The 2.4 Wuber draws them on its own card, the frame "WuberTip" (W.Theme.TipShow /
+-- (design round 4, job 136) Wuber's tips. The 2.4 Wuber draws them on its own card, the frame "RideshardTip" (W.Theme.TipShow /
 -- TipHide / TipOwner) and leaves the game's GameTooltip alone; an older Wuber draws them on GameTooltip. Every place of the
 -- Lab that reads or dismisses a Wuber tip goes through here, so it works with both.
---   L.Tip.card()          the WuberTip frame, or nil (it is made when the first tip shows)
+--   L.Tip.card()          the RideshardTip frame, or nil (it is made when the first tip shows)
 --   L.Tip.surface()       the frame a tip is showing on now, and "card" or "game"; nil when none
 --   L.Tip.lines(f, kind)  its shown lines: { { fs = fontstring, text = words }, ... } (the title first)
 --   L.Tip.owner()         the frame whose tip shows now, or nil
@@ -110,7 +110,7 @@ local function themeOf()
 	return type(w) == "table" and type(w.Theme) == "table" and w.Theme or nil
 end
 function L.Tip.card()
-	local c = rawget(_G, "WuberTip")
+	local c = rawget(_G, "RideshardTip")
 	if type(c) == "table" then return c end
 	return nil
 end
@@ -561,7 +561,7 @@ local function loginInfo()
 	local parts = { "char=" .. tostring(L.me), "realm=" .. realm, "role=" .. L.Role(),
 		"build=" .. table.concat({ L.show(build[1]), L.show(build[2]), L.show(build[3]), L.show(build[4]) }, "/"),
 		"lab=" .. L.VERSION }
-	for _, name in ipairs({ "Wuber", "RitualRides", "OpenMap", "Moo", "!BugGrabber", "BugSack" }) do
+	for _, name in ipairs({ "Rideshard", "RitualRides", "OpenMap", "Moo", "!BugGrabber", "BugSack" }) do
 		local loaded, ver = L.AddonInfo(name)
 		parts[#parts + 1] = name .. "=" .. (loaded and (ver or "?") or "off")
 	end
@@ -577,7 +577,7 @@ local function loginInfo()
 		c.realm = realm
 		c.lastLogin = L.Epoch()
 		c.sessions = (tonumber(c.sessions) or 0) + 1
-		c.versions = { wuber = select(2, L.AddonInfo("Wuber")), rr = select(2, L.AddonInfo("RitualRides")), lab = L.VERSION }
+		c.versions = { wuber = select(2, L.AddonInfo("Rideshard")), rr = select(2, L.AddonInfo("RitualRides")), lab = L.VERSION }
 	end
 end
 

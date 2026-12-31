@@ -11,7 +11,7 @@ local MT = H.mapTaint
 
 -- code that runs as if it stood in a shipped Wuber file (the rules judge only Wuber's own code)
 local function asWuber(c, code, file)
-	local chunk = assert(loadstring(code, "@" .. (file or (H.ADDONS.Wuber .. "/UI/Map/Probe.lua"))))
+	local chunk = assert(loadstring(code, "@" .. (file or (H.ADDONS.Rideshard .. "/UI/Map/Probe.lua"))))
 	setfenv(chunk, c.env)
 	return chunk
 end
@@ -97,7 +97,7 @@ test("dec j: a game without the safe opener still gets its map (the fallback), a
 	T.clean(w)
 end)
 
-test("dec j: rule c seen red: each Lua way of opening the map raises from Wuber's code, and fails the test", function()
+test("dec j: rule c seen red: each Lua way of opening the map raises from Rideshard's code, and fails the test", function()
 	local ways = {
 		{ "ShowUIPanel(WorldMapFrame)", "ShowUIPanel(WorldMapFrame)" },
 		{ "OpenWorldMap()", "OpenWorldMap()" },
@@ -201,7 +201,7 @@ test("dec j: rule b seen red: a new click script on a frame under the world map 
 	T.clean(w)
 end)
 
-test("dec j: the known list is what Wuber's map does today: no frame lines and 3 click lines, none stale, and a line off the list fails", function()
+test("dec j: the known list is what Rideshard's map does today: no frame lines and 3 click lines, none stale, and a line off the list fails", function()
 	local frames, clicks = 0, 0
 	for key in pairs(MT.known) do
 		if key:find("^frame | ") then frames = frames + 1 elseif key:find("^click | ") then clicks = clicks + 1
@@ -219,7 +219,7 @@ test("dec j: the known list is what Wuber's map does today: no frame lines and 3
 		ok(MT.known[key], "seen and listed: " .. key)
 		if key:find("^frame | ") then seenFrames = seenFrames + 1 else seenClicks = seenClicks + 1 end
 	end
-	eq(seenFrames, 0, "no Wuber map frame is made with a parent under the map")
+	eq(seenFrames, 0, "no Rideshard map frame is made with a parent under the map")
 	ok(seenClicks >= 3, "and its click scripts (" .. seenClicks .. " lines)")
 	eq(#taints(w), 0, "nothing off the list: " .. table.concat(taints(w), "; "))
 	T.clean(w)
@@ -263,7 +263,7 @@ test("dec j: check.lua fails on a map opener anywhere but W.Map.Open", function(
 	-- the shipped map files pass check 9, and a copy with the old opener does not
 	local res = T.CHECK.check({ root = H.root, files = { "UI/Map/Map.lua", "UI/Map/Base.lua", "UI/Window.lua" }, globals = nil })
 	for _, f in ipairs(res.fails) do ok(not f:find("W.Map.Open", 1, true), f) end
-	local src = T.readFile(H.ADDONS.Wuber .. "/UI/Map/Map.lua")
+	local src = T.readFile(H.ADDONS.Rideshard .. "/UI/Map/Map.lua")
 	eq(scan("UI/Map/Map.lua", src), nil, "UI/Map/Map.lua as shipped")
 	local line, name = scan("UI/Map/Map.lua", src .. "\nlocal function old(map) pcall(ShowUIPanel, map) end\n")
 	ok(line, "the old opener added back fails")

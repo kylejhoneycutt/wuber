@@ -129,7 +129,7 @@ end
 local function fill(line, c, here)
 	if type(line) ~= "string" then return nil end
 	if line:find("{button}", 1, true) then
-		local b = rawget(_G, "WuberDriveButton")
+		local b = rawget(_G, "RideshardDriveButton")
 		local live = here and type(b) == "table" and type(b.plan) == "table" and str(b.plan.title) or nil
 		local words = (live or c.buttonText or "?"):gsub("%%", "%%%%")
 		line = line:gsub("{button}", words)

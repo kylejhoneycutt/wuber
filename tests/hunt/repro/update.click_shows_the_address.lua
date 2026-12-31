@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "update.click_shows_the_address",
 	promise = "update.click_shows_the_address",
 	seed = 1562882138,
-	seen = "You click the note that says a newer Wuber is out and the Settings page that opens shows no CurseForge address.",
+	seen = "You click the note that says a newer Rideshard is out and the Settings page that opens shows no CurseForge address.",
 	situation = {},
 	text = "Clicking the newer-version note opens Settings where the CurseForge address is, and where you can turn the note off.",
 }))

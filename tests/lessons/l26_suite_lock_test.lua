@@ -7,7 +7,7 @@ local seq = 0
 local function base() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = base() .. "/wuber-l26-cmd-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = base() .. "/rideshard-l26-cmd-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -59,8 +59,8 @@ end
 
 -- a throwaway git tree with a Wuber/ file and a fake Lua that "passes"
 local function tree(name)
-	local d = base() .. "/wuber-l26-" .. name .. "-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
-	sh('mkdir -p "' .. d .. '/Wuber" "' .. d .. '/tests" "' .. d .. '/tools" && cd "' .. d .. '" && git init -q . && echo one > Wuber/a.lua && git add -A')
+	local d = base() .. "/rideshard-l26-" .. name .. "-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
+	sh('mkdir -p "' .. d .. '/Rideshard" "' .. d .. '/tests" "' .. d .. '/tools" && cd "' .. d .. '" && git init -q . && echo one > Rideshard/a.lua && git add -A')
 	put(d .. "/fakelua.sh", '#!/bin/bash\necho "5 passed, 0 failed, 0 pending, 0 skipped"\nexit 0\n')
 	return d
 end
@@ -77,7 +77,7 @@ test("l26: a pass is cached, the same code again says so and exits 0, --force an
 	ok(b:find("same code already passed (", 1, true) and not b:find("shard 1/1", 1, true) and b:find("exit=0", 1, true), b)
 	local c = run(d, "", "1 --force")
 	ok(c:find("shard 1/1", 1, true), c)
-	put(d .. "/Wuber/a.lua", "two\n")
+	put(d .. "/Rideshard/a.lua", "two\n")
 	local e = run(d, "", "1")
 	ok(e:find("shard 1/1", 1, true) and not e:find("already passed", 1, true), e)
 end)

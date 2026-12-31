@@ -16,7 +16,7 @@ A.WANT = "1.1.0"
 
 -- The copy made for THIS tree (Data.lua from tools/rec/gen-data.lua, the policy lines of the Decisions round):
 -- an older recorder copy makes three rec: tests fail on v2.4 (the recorder keeps the first name
--- "Bob" of a G message, the sample fixtures read stale, the replay misses WuberFlightPins). Used when it exists.
+-- "Bob" of a G message, the sample fixtures read stale, the replay misses RideshardFlightPins). Used when it exists.
 
 function A.dir()
 	local d = os.getenv("WUBER_REC_DIR")

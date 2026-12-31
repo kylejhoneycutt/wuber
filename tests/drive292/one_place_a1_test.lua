@@ -140,7 +140,7 @@ test("one_place_a1: non-PLACES map name with optional 'the' prefix keeps chosen 
 end)
 
 test("one_place_a1: Sheets Choose tooltip states it is only listed while standing there", function()
-	local src = assert(T.readFile(T.dir .. "/../Wuber/UI/Driver/Sheets.lua"))
+	local src = assert(T.readFile(T.dir .. "/../Rideshard/UI/Driver/Sheets.lua"))
 	ok(src:find("Pick a place by name: only listed while you stand there.", 1, true) ~= nil, "updated tooltip text present")
 	eq(src:find("it stays the same wherever you stand.", 1, true), nil, "old misleading tooltip text removed")
 end)
@@ -173,8 +173,8 @@ test("one_place_a1: Unknown or wide map returns nil beacon unless rideGoing() is
 	DR.customers = { [key(RIDER)] = { name = RIDER, key = key(RIDER), state = "queued", forPlace = "Orgrimmar" } }
 	DR.net.rides[key(RIDER)] = { id = "r1", buyer = RIDER, stage = 0, price = 10000, at = W.Now() }
 	local bq = DR.NetBeacon()
-	ok(bq ~= nil, "Unknown spot with queued Wuber ride keeps beacon non-nil")
-	eq(bq.state, "paused", "Unknown spot with queued Wuber ride is paused")
+	ok(bq ~= nil, "Unknown spot with queued Rideshard ride keeps beacon non-nil")
+	eq(bq.state, "paused", "Unknown spot with queued Rideshard ride is paused")
 	eq(bq.dest, "Orgrimmar", "paused beacon keeps booked rider's real place, never far chosen place")
 	DR.net.rides[key(RIDER)] = nil
 
@@ -260,10 +260,10 @@ end)
 test("one_place_a1: non-Warlock runner lists where its own summoner stands, not a far chosen place", function()
 	local w = T.newWorld()
 	local SUMMONER = "Locky Summon"
-	local runner = w:addClient(ANA, { spot = "Ratchet", class = "WARRIOR", saved = { Wuber = { chars = {
+	local runner = w:addClient(ANA, { spot = "Ratchet", class = "WARRIOR", saved = { Rideshard = { chars = {
 		[key(ANA)] = { captain = "", wizard = true, crew = { { name = SUMMONER, role = "lock", app = true } }, summoners = { SUMMONER } },
 	} } } })
-	local lock = w:addClient(SUMMONER, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = {
+	local lock = w:addClient(SUMMONER, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = {
 		[key(SUMMONER)] = { captain = ANA, wizard = true, crew = {} },
 	} } } })
 	T.settle(w)

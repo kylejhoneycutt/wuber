@@ -11,7 +11,7 @@ local HAVE_UI = T.HAVE_UI
 
 local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
 if not H.exists(LAB_DIR .. "/Photo.lua") then
-	test("lab photo: Wuber Lab's Photo.lua not found (skipped)", function() end)
+	test("lab photo: Rideshard Lab's Photo.lua not found (skipped)", function() end)
 	return
 end
 H.ADDONS.WuberLab = LAB_DIR
@@ -30,7 +30,7 @@ local function otherSkips(skipped)
 	return out
 end
 
--- WuberDB as text, keys sorted: the same text means the same saved file
+-- RideshardDB as text, keys sorted: the same text means the same saved file
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then
@@ -59,7 +59,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.RideshardDB, out)
 	return table.concat(out)
 end
 
@@ -111,12 +111,12 @@ local EXPECT = {
 	portal_founder = "Nia", tracker = "Clickers | 1 of 2 have clicked", pay = "20%", stranger = "isn't your driver", done_paid = "Share",
 	done_unpaid = "Not paid", trips = "Your trips", wrapped = "Azeroth", wrapped_summary = " in short",
 	console_open = "Summon Dan", button_summoning = "Summoning Dan", button_portal = "CLICK THE PORTAL",
-	button_waiting = "Waiting for Eve", console_closed = "Closed", menu_chat = "Get Wuber", note = "Never the rider",
+	button_waiting = "Waiting for Eve", console_closed = "Closed", menu_chat = "Get Rideshard", note = "Never the rider",
 	row_marks = "Dan Rider", customers = "Fay Storm", crew = "This is my own character", demand = "want Gadgetzan", pvp = "Danger nearby",
 	raid = "Gus", earnings = "Earnings", earnings_heatmap = "Earnings", earnings_empty = "Earnings", shift = "Fair split",
 	messages = "Messages", messages_edit = "Click to add", settings = "Settings", settings_driving = "Driving",
 	settings_search = "price", settings_nomatch = "No settings match", settings_opened = "passphrase",
-	help = "How Wuber finds drivers",
+	help = "How Rideshard finds drivers",
 	-- the bug report, the Driving switch that asks first, wide Customers with a queued rider
 	settings_bug = "Report a bug", settings_invite = "Invite public chat riders", settings_invite_warning = "Invite public chat riders",
 	help_bug = "Got an idea?", bug_window = "1. Press Ctrl+C", customers_queued = "Fay Storm",
@@ -135,9 +135,9 @@ local EXPECT_UNFOLDED = { worldmap = "Wanted", demand = "Places right now", earn
 local function has(text, want) return text:lower():find(want:lower(), 1, true) ~= nil end
 
 -- A window with some history of its own (trips, a favourite, a driving log line), so a changed
--- WuberDB would show.
+-- RideshardDB would show.
 local function photoClient(w, name, class, spot)
-	local c = w:addClient(name, { spot = spot or "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = spot or "Undercity", class = class, money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	local W = c.W
@@ -146,7 +146,7 @@ local function photoClient(w, name, class, spot)
 	W.db.tipPct = 10
 	if W.Drive and W.Drive.db then W.Drive.db.photoProbe = "kept" end
 	if W.net then W.net.rejoined = true end -- (no silent-channel rejoin ticks during/between photo tours)
-	W.db.helperNudgeAt = c.env.time() -- (no 60 s login helper nudge mutating WuberDB between isolated shots)
+	W.db.helperNudgeAt = c.env.time() -- (no 60 s login helper nudge mutating RideshardDB between isolated shots)
 	return c
 end
 
@@ -203,7 +203,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, WuberDB byte-identical, the shot list logged", function()
+test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, RideshardDB byte-identical, the shot list logged", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" }) -- someone listening on the network
 	local c = photoClient(w, "Anita Lift", "WARLOCK")
@@ -224,12 +224,12 @@ test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), n
 	local result = runTour(c, w, { full = true })
 	-- no screen changes a texture's alpha where the game would not draw it (tests/ui/alpha_test.lua)
 	local heldAlpha = {}
-	for line in pairs(w.alphaKept or {}) do if line:find("^Wuber/") and not (H.alphaKnown or {})[line] then heldAlpha[#heldAlpha + 1] = line end end -- known: tests/fixtures/alpha-known.txt
+	for line in pairs(w.alphaKept or {}) do if line:find("^Rideshard/") and not (H.alphaKnown or {})[line] then heldAlpha[#heldAlpha + 1] = line end end -- known: tests/fixtures/alpha-known.txt
 	table.sort(heldAlpha)
-	eq(table.concat(heldAlpha, ", "), "", "Wuber lines whose alpha change the game would not draw")
+	eq(table.concat(heldAlpha, ", "), "", "Rideshard lines whose alpha change the game would not draw")
 	-- nothing sent, nothing saved
 	eq(sentBy(w, "Anita Lift") - sent, 0, "messages, whispers, chat lines or invites sent during the tour")
-	eq(dbText(c), before, "WuberDB after the tour")
+	eq(dbText(c), before, "RideshardDB after the tour")
 	-- every planned shot, in order
 	local plan = plannedShot(L, result)
 	local extra = 0
@@ -250,7 +250,7 @@ test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), n
 		local want = p.view == "folded" and EXPECT[p.id] or EXPECT_UNFOLDED[p.id]
 		if want and not has(text, want) then bad[#bad + 1] = p.id .. " " .. p.view .. ": '" .. want .. "' not on screen at its shot: " .. text:sub(1, 300) end
 		if text:find("DEMO", 1, true) then bad[#bad + 1] = p.id .. ": a DEMO banner" end
-		if text:find("WuberLab", 1, true) then bad[#bad + 1] = p.id .. ": Wuber mentions the lab" end
+		if text:find("WuberLab", 1, true) then bad[#bad + 1] = p.id .. ": Rideshard mentions the lab" end
 		if s.labShown then bad[#bad + 1] = p.id .. ": the lab panel is in the shot" end
 		local wantW = p.view == "unfolded" and 720 or 360
 		if s.width ~= wantW then bad[#bad + 1] = p.id .. " " .. p.view .. ": the window is " .. tostring(s.width) .. " wide, not " .. wantW end
@@ -312,8 +312,8 @@ test("lab photo: the tour shoots every screen, folded and unfolded (720 wide), n
 	ok(chatSaid:find("full tour; left out here", 1, true), "said full tour left out: " .. chatSaid)
 	-- everything put back
 	eq(placeOf(c), place, "the window's place put back")
-	ok(W.drivers == drivers and W.ride == ride and W.Drive.customers == customers, "Wuber's tables are its own again")
-	ok(W.SendTo == sendTo and W.FlushQueue == flush, "Wuber's senders are its own again")
+	ok(W.drivers == drivers and W.ride == ride and W.Drive.customers == customers, "Rideshard's tables are its own again")
+	ok(W.SendTo == sendTo and W.FlushQueue == flush, "Rideshard's senders are its own again")
 	eq(L.photo, false, "the lab's photo flag is off")
 	ok(c.env.WuberLabPanel:IsShown(), "the lab panel is back")
 	-- Wuber still works afterwards: the network is back
@@ -351,7 +351,7 @@ end)
 -- take every screen of L.PHOTO_SCREENS alone, with the same checks the single test made
 local PHOTO_PARTS = 5
 for part = 1, PHOTO_PARTS do
-	test("lab photo: each shot on its own builds without errors and puts WuberDB back exactly (part " .. part .. " of " .. PHOTO_PARTS .. ")", function()
+	test("lab photo: each shot on its own builds without errors and puts RideshardDB back exactly (part " .. part .. " of " .. PHOTO_PARTS .. ")", function()
 		local w = newWorld()
 		local c = photoClient(w, "Anita Lift", "WARLOCK")
 		local L = labOf(c)
@@ -373,7 +373,7 @@ for part = 1, PHOTO_PARTS do
 			eq(#result.skipped, 0, s.id .. " alone: skipped " .. list(result.skipped))
 			eq(#shots - n, (s.only and 0 or 1) + ((s.unfold or s.only) and 1 or 0), s.id .. " alone: shots")
 			end
-			eq(dbText(c), before, s.id .. " alone: WuberDB put back")
+			eq(dbText(c), before, s.id .. " alone: RideshardDB put back")
 			eq(#w.errors, errs, s.id .. " alone: errors " .. list(w.errors, " / "))
 			errs = #w.errors
 			w:advance(1)
@@ -416,13 +416,13 @@ test("lab photo: a rider's window (not a Warlock) tours every screen too (includ
 	for i = n0 + 1, #lines do if lines[i]:find("partial tour", 1, true) then sawPartial = true break end end
 	ok(not sawPartial, "no partial tour in the log")
 	eq(sentBy(w, "Wuber Rocks") - sent, 0, "sent during the tour")
-	eq(dbText(c), before, "WuberDB after the tour")
+	eq(dbText(c), before, "RideshardDB after the tour")
 	clean(w)
 end)
 
 test("lab photo: a small screen shoots only the folded pages and says why the unfolded ones are skipped", function()
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", addons = { "Rideshard", "WuberLab" },
 		allowMissing = not HAVE_UI, screenW = 560, screenH = 720 }) -- (2.6.5) the smaller phone unfolds on a 640-wide screen
 	settle(w)
 	local L = labOf(c)
@@ -431,7 +431,7 @@ test("lab photo: a small screen shoots only the folded pages and says why the un
 	local result = runTour(c, w, { only = { "home", "crew" } })
 	eq(#shots, 2, "the two folded shots")
 	eq(list(result.skipped), "home+unfolded", "the unfolded one skipped")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	clean(w)
 end)
 
@@ -451,7 +451,7 @@ test("lab photo: combat stops the tour at once and puts everything back", functi
 	local n = #shots
 	w:advance(10)
 	eq(#shots, n, "no shot after the fight began")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	ok(W.drivers == drivers and W.ride == nil, "tables put back")
 	eq(#c.env.WuberLabDB.photoTour.shots, n, "the shot list has the shots taken")
 	-- and no tour can start in combat
@@ -479,7 +479,7 @@ test("lab photo: refused during a ride or while open; a click anywhere does not 
 	c:slash("/lab tour stop")
 	eq(L.Touring(), false, "/lab tour stop stopped it")
 	eq(L.lastTour.reason, "/lab tour stop", "the reason")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	clean(w)
 end)
 
@@ -503,7 +503,7 @@ test("lab photo: refused while a trade window is open or a summon is waiting (th
 	ok(tostring(why):find("summon", 1, true), "says why: " .. tostring(why))
 	eq(L.Touring(), false, "no tour")
 	si.GetSummonConfirmTimeLeft = left
-	eq(dbText(c), before, "WuberDB untouched")
+	eq(dbText(c), before, "RideshardDB untouched")
 	ok(L.TourStart(), "starts once both are gone")
 	L.TourStop("test")
 	clean(w)
@@ -557,7 +557,7 @@ test("lab photo: where the game refuses Screenshot() from a timer, each shot is 
 	local pt = c.env.WuberLabDB.photoTour
 	eq(#pt.shots, 5, "the shot list has every clicked shot")
 	eq(pt.shots[5] and pt.shots[5].id, "help", "the last one")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	clean(w)
 end)
 
@@ -828,7 +828,7 @@ test("lab photo: the queue rows follow the big button, the waiting line is neutr
 	clean(w)
 end)
 
-test("lab photo: no made-up flight price (Orgrimmar to Undercity is a zeppelin): Wuber's own FlightCost, no flight cost on the demo rides", function()
+test("lab photo: no made-up flight price (Orgrimmar to Undercity is a zeppelin): Rideshard's own FlightCost, no flight cost on the demo rides", function()
 	-- (round 13, I14 demo data: the tour stubbed W.FlightCost to 23s, a price no route has)
 	local w = newWorld()
 	local c = photoClient(w, "Anita Lift", "WARLOCK")
@@ -848,7 +848,7 @@ test("lab photo: no made-up flight price (Orgrimmar to Undercity is a zeppelin):
 	eq(#result.skipped, 0, "skipped: " .. list(result.skipped))
 	ok(#seen >= 5, "shots: " .. #seen)
 	for i, s in ipairs(seen) do
-		ok(s.own, "shot " .. i .. ": W.FlightCost is Wuber's own")
+		ok(s.own, "shot " .. i .. ": W.FlightCost is Rideshard's own")
 		eq(s.ride, nil, "shot " .. i .. ": the demo ride's flight cost")
 		eq(s.trips, 0, "shot " .. i .. ": demo trips with a flight cost")
 	end
@@ -917,15 +917,15 @@ test("lab photo: B9 - empty Earnings is empty, the tips shot has sparse hours, a
 	-- the home has a visible Bug report row
 	ok(text("settings", "folded"):find("Bug report", 1, true), "Settings home offers Bug report")
 	-- wide Customers with a queued rider picked: one more Invite to Wuber (the right pane's), only in that shot
-	local a = count(text("customers", "unfolded"), "Invite to Wuber")
-	local b = count(text("customers_queued", "unfolded"), "Invite to Wuber")
+	local a = count(text("customers", "unfolded"), "Invite to Rideshard")
+	local b = count(text("customers_queued", "unfolded"), "Invite to Rideshard")
 	eq(b, a + 1, "the queued rider's pill in the right pane: " .. a .. " -> " .. b)
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "RideshardDB put back")
 	clean(w)
 end)
 
 -- the tour shows Wuber's own default place, not a place of its own saved as the player's choice
-test("lab photo: the phone stands at Wuber's default place for every shot (no saved position), and the player's own place is put back", function()
+test("lab photo: the phone stands at Rideshard's default place for every shot (no saved position), and the player's own place is put back", function()
 	local w = newWorld()
 	local c = photoClient(w, "Anita Lift", "WARLOCK")
 	local shots = cameraOn(c)
@@ -1009,7 +1009,7 @@ test("lab photo: S6 - a partial tour by group or id start: the subset is saved a
 	clean(w)
 end)
 
-test("lab photo: the staged plan words follow Wuber's own keys (W.L / W.Lf / W.Plural), plain English without them", function()
+test("lab photo: the staged plan words follow Rideshard's own keys (W.L / W.Lf / W.Plural), plain English without them", function()
 	local w = newWorld()
 	local c = photoClient(w, "Anita Lift", "WARLOCK")
 	local P = labOf(c).PhotoShotKit
@@ -1063,7 +1063,7 @@ test("lab photo: minimap_hover PhotoReset hides the hover ring via OnLeave", fun
 	w:advance(2)
 	local result = runTour(c, w, { only = { "minimap_hover" } })
 	eq(#result.skipped, 0, "skipped: " .. list(result.skipped))
-	local b = c.env.WuberMinimapButton
+	local b = c.env.RideshardMinimapButton
 	ok(b and b.hover, "minimap button and hover ring exist")
 	ok(not b.hover:IsShown(), "PhotoReset after minimap_hover hides the hover ring")
 	clean(w)

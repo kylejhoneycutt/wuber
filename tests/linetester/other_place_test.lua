@@ -124,7 +124,7 @@ test("other place: the driver goes there: offered; a /reload keeps what they sai
 	T.clean(w)
 end)
 
-test("other place: a ride booked in Wuber keeps its own place", function()
+test("other place: a ride booked in Rideshard keeps its own place", function()
 	local w, a, DR = open()
 	bot(w, DAN, true)
 	say(w, DAN, "summon pls", 8)

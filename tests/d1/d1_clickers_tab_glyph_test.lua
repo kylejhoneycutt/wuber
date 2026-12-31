@@ -49,10 +49,10 @@ test("ui.window: every tab glyph is a white glyph from tools/make_media.py, and 
 		ok(src:find('("' .. n .. '", ', 1, true), n .. " is registered in make_media's TEXTURES")
 	end
 	ok(src:find('("click", click_glyph)', 1, true), "click is drawn by click_glyph")
-	local win = readFile("Wuber/UI/Window.lua")
+	local win = readFile("Rideshard/UI/Window.lua")
 	ok(win:find('["Eats"] = "eats_sign"', 1, true), "TAB_GLYPH gives Eats the sign")
-	local head = readFile("Wuber/Media/icons.tga")
-	ok(head, "Wuber/Media/icons.tga exists")
+	local head = readFile("Rideshard/Media/icons.tga")
+	ok(head, "Rideshard/Media/icons.tga exists")
 	if head then
 		local kind = head:byte(3)
 		ok(kind == 2 or kind == 10, "true colour (uncompressed or RLE)")

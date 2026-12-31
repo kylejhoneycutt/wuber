@@ -18,13 +18,13 @@ local function crew(w, o)
 		list[#list + 1] = { name = P.THIRD, role = "lock", app = false }
 		summoners[2] = P.key(P.THIRD)
 	end
-	local cap = w:addClient(CAP, { spot = o.spot or TOWN, class = "MAGE", saved = { Wuber = { chars = { [P.key(CAP)] = {
+	local cap = w:addClient(CAP, { spot = o.spot or TOWN, class = "MAGE", saved = { Rideshard = { chars = { [P.key(CAP)] = {
 		captain = "", crew = list, summoners = summoners, dest = o.hand, wizard = true, price = 10000 } } } } })
 	local lock
 	if o.plain then
 		w:addBot(LOCK, { spot = CREW, class = "WARLOCK", shards = 20 })
 	else
-		lock = w:addClient(LOCK, { spot = CREW, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [P.key(LOCK)] = {
+		lock = w:addClient(LOCK, { spot = CREW, class = "WARLOCK", shards = 20, saved = { Rideshard = { chars = { [P.key(LOCK)] = {
 			captain = CAP, crew = { { name = CAP, role = "helper", app = true }, list[2], list[3] }, wizard = true, price = 10000 } } } } })
 	end
 	w:addBot(ONE, { spot = CREW, class = "WARRIOR" })
@@ -103,7 +103,7 @@ for _, hand in ipairs({ false, CREW }) do
 end
 
 for _, unseen in ipairs({ false, true }) do
-	test("v300 captain elsewhere: a Warlock without Wuber is asked for the summon, and the ride goes on" .. (unseen and " (their cast is not seen from the other town)" or ""), function()
+	test("v300 captain elsewhere: a Warlock without Rideshard is asked for the summon, and the ride goes on" .. (unseen and " (their cast is not seen from the other town)" or ""), function()
 		local w = T.newWorld()
 		local cap = crew(w, { plain = true, unseen = unseen })
 		local r = book(w, cap)
@@ -120,7 +120,7 @@ for _, unseen in ipairs({ false, true }) do
 	end)
 end
 
-test("v300 captain elsewhere: a rider without Wuber is not landed either, and one who stands at the crew is", function()
+test("v300 captain elsewhere: a rider without Rideshard is not landed either, and one who stands at the crew is", function()
 	for _, spot in ipairs({ TOWN, CREW }) do
 		for _, at in ipairs({ TOWN, CREW }) do
 			local w = T.newWorld()
@@ -241,8 +241,8 @@ end)
 ---------------------------------------------------------------------------
 
 for name, plain in pairs({
-	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber"] = false,
-	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber"] = true,
+	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Rideshard"] = false,
+	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Rideshard"] = true,
 }) do
 	X.same(name, function(w)
 		local cap, lock = crew(w, { spot = CREW, plain = plain })

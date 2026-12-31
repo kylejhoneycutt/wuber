@@ -7,7 +7,7 @@
 --   a wish (2.6.5 Net/Bounty.lua:286-289): knownPlace -> nil -> the W is dropped quietly;
 --   a shared flight price (2.6.5 Core/Flights.lua:111-126, 226-229): FLY.places -> nil -> that one entry is dropped.
 -- So a new town travels as its zone (W.PlaceWire), exactly what a 2.6.5 driver standing there sends, and gets no code.
--- The 2.6.5 decoder here is the real one: tests/fixtures/v265/Places.lua is git show v2.6.5:Wuber/Core/Places.lua,
+-- The 2.6.5 decoder here is the real one: tests/fixtures/v265/Places.lua is git show v2.6.5:Rideshard/Core/Places.lua,
 -- loaded beside the live client; the ring lists are read by the live parseZ (unchanged since v2.6.5) over a place
 -- table of the 79.
 -- lua tests/run.lua "flight places wire"
@@ -21,7 +21,7 @@ local function places265(c)
 	setfenv(chunk, c.env)
 	local old = setmetatable({}, { __index = c.W })
 	old.Module = function() return {} end
-	chunk("Wuber", old)
+	chunk("Rideshard", old)
 	return old
 end
 
@@ -189,12 +189,12 @@ test("flight places wire: a real driver in Astranaar is listed there for my fact
 	local list = a.W.DriverList.OpenFor("Astranaar")
 	eq(#list, 1, "the Alliance rider has one driver for Astranaar")
 	eq(list[1] and list[1].name, T.ANA, "that driver")
-	a:slash("/wuber")
+	a:slash("/rideshard")
 	w:advance(3)
 	ok(table.concat(a:visibleTexts(), "\n"):find("Astranaar", 1, true), "her window names Astranaar")
 	eq(#h.W.DriverList.OpenFor("Astranaar"), 0, "the Horde rider has nobody there")
 	eq(#h.W.SearchPlaces("Astranaar"), 0, "and is not offered Astranaar")
-	h:slash("/wuber")
+	h:slash("/rideshard")
 	w:advance(3)
 	ok(not table.concat(h:visibleTexts(), "\n"):find("Astranaar", 1, true), "the Horde window does not name it")
 	-- the line she really sent, read by 2.6.5's own place table

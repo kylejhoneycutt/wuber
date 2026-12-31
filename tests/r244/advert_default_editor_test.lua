@@ -15,10 +15,10 @@ local function editor()
 	return w, a, W, W.Driver.ui.subs.messages
 end
 
-test("advert editor 3045: opens with Wuber's default advert line, not the old starting text", function()
+test("advert editor 3045: opens with Rideshard's default advert line, not the old starting text", function()
 	local w, a, W, s = editor()
 	local text = s.editor.field:Text()
-	ok(text:find("^Selling summons to Undercity, "), "opens with the line Wuber posts: " .. text)
+	ok(text:find("^Selling summons to Undercity, "), "opens with the line Rideshard posts: " .. text)
 	ok(not text:find("instant summons", 1, true), "no old starting text: " .. text)
 	eq("[Wuber] " .. text, W.Drive.AdvertText(), "what the driver sees is what gets posted")
 	T.clean(w)

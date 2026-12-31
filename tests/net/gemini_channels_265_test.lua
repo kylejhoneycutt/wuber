@@ -415,7 +415,7 @@ end)
 
 -- (the second PC's review of #847) #5's "solicited only" is about WHISPERED D: a D over the Wuber community names its
 -- place as before, also from a driver this client never asked.
-test("gemini 265 #5: a D heard over the Wuber community still names its place without a question of ours", function()
+test("gemini 265 #5: a D heard over the Rideshard community still names its place without a question of ours", function()
 	local w = slotWorld(1)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)

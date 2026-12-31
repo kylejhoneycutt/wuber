@@ -816,7 +816,7 @@ return function(T, A)
 		local c, is = H.rect(card), H.rect(button)
 		ok(H.visible(card) and c.l + c.w > is.l + 30 and c.l + c.w < is.l + is.w / 3
 			and c.b < is.b + is.h / 2 and c.b + c.h > is.b + is.h / 2, "control: it lies over the edge")
-		local over = r.env.WuberCancelButton
+		local over = r.env.RideshardCancelButton
 		if way == "stuck" then eq(r:topAt(button), over, "control: the invisible button is stuck")
 		else A.promise(not H.visible(over), "the invisible button is away while a card lies over its button") end
 		C.mark(S)
@@ -854,7 +854,7 @@ return function(T, A)
 		w:advance(1)
 		ok(not r.W.RideActive(), "control: the ride is cancelled")
 		local button = C.open(S, screen)
-		if screen.id ~= "home" then eq(r:topAt(button), r.env.WuberCancelButton, "control: the stuck Cancel lies over Request") end
+		if screen.id ~= "home" then eq(r:topAt(button), r.env.RideshardCancelButton, "control: the stuck Cancel lies over Request") end
 		local words = screen.words(S)
 		C.mark(S)
 		r:clickOn(button)

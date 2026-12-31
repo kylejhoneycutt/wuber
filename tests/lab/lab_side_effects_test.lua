@@ -23,7 +23,7 @@ H.ADDONS.WuberLabBar = BAR_DIR
 local function matrixClient()
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Rideshard", "WuberLab" } })
 	settle(w)
 	local sent = { chat = {}, addon = {} }
 	local orig = c.env.C_ChatInfo
@@ -84,7 +84,7 @@ end)
 local function barClient(cvar, saved)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	local store = { taintLog = cvar or "0" }
 	c.env.C_CVar = { GetCVar = function(k) return store[k] end, SetCVar = function(k, v) store[k] = tostring(v); return true end }

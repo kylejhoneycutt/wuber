@@ -1,4 +1,4 @@
--- Design round 4, group I2: the whole-text hover on Wuber's own tip card (WuberTip), no game tooltip.
+-- Design round 4, group I2: the whole-text hover on Wuber's own tip card (RideshardTip), no game tooltip.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -35,12 +35,12 @@ test("d4 i2 whole: the card carries the whole text first, then the owner's title
 	W.Theme.Tip(f, "Open the profile", "Shows who this is.")
 	f:GetScript("OnEnter")(f)
 	eq(W.Theme.TipOwner(), f, "the card is up for the owner")
-	local card = a.env.WuberTip
+	local card = a.env.RideshardTip
 	eq(card.title:GetText(), LONG, "the whole text is the card's title")
 	eq(card.lines[1]:GetText(), "Open the profile", "then the owner's own title")
 	eq(card.lines[2]:GetText(), "Shows who this is.", "then its words")
 	f:GetScript("OnLeave")(f)
-	ok(not a.env.WuberTip:IsShown(), "gone on leave")
+	ok(not a.env.RideshardTip:IsShown(), "gone on leave")
 	T.clean(w)
 end)
 
@@ -48,7 +48,7 @@ test("d4 i2 whole: an owner with no tip of its own gets the card for the whole t
 	local w, a, W, f = setup()
 	label(W, f, LONG)
 	f:GetScript("OnEnter")(f)
-	eq(a.env.WuberTip.title:GetText(), LONG, "only the whole text")
+	eq(a.env.RideshardTip.title:GetText(), LONG, "only the whole text")
 	f:GetScript("OnLeave")(f)
 	local g = a.env.CreateFrame("Button", nil, a.env.UIParent)
 	g:SetSize(120, 30) g:SetPoint("CENTER") g:EnableMouse(true) g.wuberWorld = w
@@ -64,7 +64,7 @@ test("d4 i2 whole: the whole text is not repeated when it is the owner's title",
 	label(W, f, LONG)
 	W.Theme.Tip(f, LONG, "Same words.")
 	f:GetScript("OnEnter")(f)
-	local card = a.env.WuberTip
+	local card = a.env.RideshardTip
 	eq(card.title:GetText(), LONG)
 	eq(card.lines[1]:GetText(), "Same words.", "the title once, then the words")
 	T.clean(w)
@@ -87,7 +87,7 @@ test("d4 i2 whole: the hover rides on the nearest mouse-taking ancestor (up to 3
 end)
 
 test("d4 i2 whole: the Messages chips ask no side for their tip (the card's own order applies, never under the chips)", function()
-	local fh = io.open("Wuber/UI/Driver/Messages.lua", "r")
+	local fh = io.open("Rideshard/UI/Driver/Messages.lua", "r")
 	ok(fh, "Messages.lua reads")
 	local src = fh:read("*a")
 	fh:close()
@@ -101,7 +101,7 @@ if H.exists(LAB_DIR .. "/Photo.lua") and T.HAVE_UI then
 	test("d4 i2 whole: tour-wide, the labels that get a hover-only frame are counted and few", function()
 		local w = T.newWorld()
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" }, screenW = 1920, screenH = 1080 })
+		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" }, screenW = 1920, screenH = 1080 })
 		T.settle(w)
 		local Th = c.W.Theme
 		local seen, only, all = {}, {}, 0

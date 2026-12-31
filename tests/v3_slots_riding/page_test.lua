@@ -361,7 +361,7 @@ test("v3 riding page: landed, no button's note lies over the page, in English, G
 			if H.visible(b) then
 				c:hoverOn(b)
 				w:advance(1)
-				local card = c.env.WuberTip
+				local card = c.env.RideshardTip
 				ok(card and H.visible(card), loc .. ": its note shows")
 				local r = rectOf(c, card)
 				ok(r.l >= win.l + win.w or r.l + r.w <= win.l, ("%s: the note of %q stands beside the window, not over it"):format(loc, tostring(card.title:GetText())))

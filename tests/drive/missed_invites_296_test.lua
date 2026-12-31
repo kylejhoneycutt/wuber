@@ -109,7 +109,7 @@ test("missed invites 296: a rider in the group is served whatever they missed be
 	T.clean(w)
 end)
 
-test("missed invites 296: the rider's Wuber hears that they are held, not that they are blocked", function()
+test("missed invites 296: the rider's Rideshard hears that they are held, not that they are blocked", function()
 	local w, a, A = driver()
 	missOne(w, a)
 	missOne(w, a)

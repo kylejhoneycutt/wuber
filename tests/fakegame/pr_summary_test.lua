@@ -11,8 +11,8 @@ local function slurp(p) local f = assert(io.open(p, "rb")) local s = f:read("*a"
 test("pr summary: the recorded 2.4.2 Sheets diff lists the ReloadUI line as a forbidden name", function()
 	local md, res = P.summarize(slurp("tests/fixtures/old/sheets_reloadui_2_4_2.diff"), { forbidden = forbidden, noBase = true, label = "ROOT 9716c70" })
 	local hit
-	for _, x in ipairs(res.forbidden) do if x.name == "ReloadUI" and x.path == "Wuber/UI/Driver/Sheets.lua" then hit = hit or x end end
-	ok(hit, "ReloadUI is found in Wuber/UI/Driver/Sheets.lua")
+	for _, x in ipairs(res.forbidden) do if x.name == "ReloadUI" and x.path == "Rideshard/UI/Driver/Sheets.lua" then hit = hit or x end end
+	ok(hit, "ReloadUI is found in Rideshard/UI/Driver/Sheets.lua")
 	eq(hit.n, 664, "at line 664, where the pill calls it")
 	ok(md:find("Sheets.lua:664 ReloadUI", 1, true), "the markdown block shows it: " .. md:sub(1, 400))
 	ok(md:find("Not checked: taint propagation", 1, true), "the block says what it does not check")
@@ -20,7 +20,7 @@ end)
 
 test("pr summary: a name in a comment is not a use; a changed test with a reasoned direct click is not new", function()
 	local diff = table.concat({
-		"+++ b/Wuber/X.lua", "@@ -1,0 +10,2 @@", "+-- ReloadUI is blocked, so we say /reload", "+local x = 1",
+		"+++ b/Rideshard/X.lua", "@@ -1,0 +10,2 @@", "+-- ReloadUI is blocked, so we say /reload", "+local x = 1",
 		"+++ b/tests/x/a_test.lua", "@@ -5,0 +20,3 @@",
 		"+	b:Click() -- direct-click: the script itself is under test",
 		"+	c:clickOn(b)",
@@ -33,7 +33,7 @@ end)
 
 -- guard: the apisurface branch. The file lands with PR #253; the tool takes it when it exists and says so when it does not.
 test("pr summary: new API names carry apisurface flags when a surface is given, and say so when it is absent", function()
-	local diff = table.concat({ "+++ b/Wuber/Y.lua", "@@ -1,0 +1,3 @@",
+	local diff = table.concat({ "+++ b/Rideshard/Y.lua", "@@ -1,0 +1,3 @@",
 		"+	C_Club.SendInvitation(x)", "+	local ok = frame:IsEventRegistered(\"E\")", "+	DoThing(frame)", "" }, "\n")
 	local surface = { meta = { build = "test" }, globals = {}, ns = { C_Club = { SendInvitation = { hr = true } } }, methods = { IsEventRegistered = { csa = true } } }
 	local md = P.summarize(diff, { noBase = true, surface = surface })

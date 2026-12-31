@@ -1,7 +1,7 @@
 -- The local gate runs the hosted layout-languages check when words players see change, and a version bump's quick check
 -- finishes (job 4696, after PR 461: the hosted text fit check failed after the push because tools/pr-checks.sh had not run it,
 -- and the light gate's quick-check chunk 1 held every test of a version bump and hit its 300 s limit, then 900 s, with 0 failures).
---   * tools/text-scope.sh: Locales, UI, Theme, player text on a changed Wuber/Drive line, a new Drive file, the gate's own files
+--   * tools/text-scope.sh: Locales, UI, Theme, player text on a changed Rideshard/Drive line, a new Drive file, the gate's own files
 --     need the languages pass; a Drive change without words, a comment, tests or docs do not
 --   * tools/pr-checks.sh: the fast and the full gate run "tools/layout-check.lua --languages-only --jobs 8" (2 while the game runs),
 --     the English layout check gets --no-languages, and a failure names its scene and label, one line a problem
@@ -15,7 +15,7 @@ local seq = 0
 local function tmpbase() return (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") end
 local function sh(cmd)
 	seq = seq + 1
-	local path = tmpbase() .. "/wuber-prlang-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = tmpbase() .. "/rideshard-prlang-cmd-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -39,14 +39,14 @@ local function put(path, text)
 	f:close()
 	if path:match("%.sh$") then sh('chmod +x "' .. path .. '"') end
 end
-local function newdir(tag) return tmpbase() .. "/wuber-prlang-" .. tag .. "-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq end
+local function newdir(tag) return tmpbase() .. "/rideshard-prlang-" .. tag .. "-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq end
 local function commit(d, msg) sh('cd "' .. d .. '" && git add -A && git -c user.name=t -c user.email=t@t commit -qm "' .. (msg or "c") .. '"') end
 
 -- text-scope: a tree whose base holds a Drive file, a Locales file and a test
 local function scopeTree()
 	local d = newdir("scope")
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\nend\n')
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\nend\n')
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
 	put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 	sh('cd "' .. d .. '" && git init -q . && git add -A && git -c user.name=t -c user.email=t@t commit -qm base && git branch -q base')
 	return d
@@ -58,39 +58,39 @@ local function reset(d) sh('cd "' .. d .. '" && git reset -q --hard base && git 
 T.test("text-scope: words players see need the languages pass; a Drive change without words, a comment or a test does not", function()
 	local d = scopeTree()
 	eq(scope(d), "languages=skip", "no change")
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
-	ok(scope(d):find("^languages=run Wuber/Locales/deDE.lua"), scope(d))
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
+	ok(scope(d):find("^languages=run Rideshard/Locales/deDE.lua"), scope(d))
 	reset(d)
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "busy"\n\tplan.title = W.L["Waiting"]\nend\n')
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "busy"\n\tplan.title = W.L["Waiting"]\nend\n')
 	eq(scope(d), "languages=skip", "a one-word literal (a colour key) is not player text")
 	reset(d)
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\n-- a note about the plan, with "quoted words" in it\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\nend\n')
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\n-- a note about the plan, with "quoted words" in it\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\nend\n')
 	eq(scope(d), "languages=skip", "a comment line is not player text")
 	reset(d)
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting for the crew"]\nend\n')
-	ok(scope(d):find("^languages=run Wuber/Drive/Plan.lua"), scope(d))
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting for the crew"]\nend\n')
+	ok(scope(d):find("^languages=run Rideshard/Drive/Plan.lua"), scope(d))
 	reset(d)
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\n\treturn false, "clickers offline"\nend\n')
-	ok(scope(d):find("^languages=run Wuber/Drive/Plan.lua"), "a two-word literal: " .. scope(d))
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.L["Waiting"]\n\treturn false, "clickers offline"\nend\n')
+	ok(scope(d):find("^languages=run Rideshard/Drive/Plan.lua"), "a two-word literal: " .. scope(d))
 	reset(d)
-	put(d .. "/Wuber/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.Lf("%s is in the group", plan.name)\nend\n')
-	ok(scope(d):find("^languages=run Wuber/Drive/Plan.lua"), "W.Lf: " .. scope(d))
+	put(d .. "/Rideshard/Drive/Plan.lua", 'local DR = {}\nfunction DR.Go(plan)\n\tplan.color = "wait"\n\tplan.title = W.Lf("%s is in the group", plan.name)\nend\n')
+	ok(scope(d):find("^languages=run Rideshard/Drive/Plan.lua"), "W.Lf: " .. scope(d))
 	reset(d)
-	put(d .. "/Wuber/Drive/New.lua", "return 1\n")
-	ok(scope(d):find("^languages=run Wuber/Drive/New.lua"), "an untracked new Drive file: " .. scope(d))
+	put(d .. "/Rideshard/Drive/New.lua", "return 1\n")
+	ok(scope(d):find("^languages=run Rideshard/Drive/New.lua"), "an untracked new Drive file: " .. scope(d))
 	commit(d, "new drive file")
-	ok(scope(d):find("^languages=run Wuber/Drive/New.lua"), "a committed new Drive file: " .. scope(d))
+	ok(scope(d):find("^languages=run Rideshard/Drive/New.lua"), "a committed new Drive file: " .. scope(d))
 	reset(d)
 	put(d .. "/tests/mutation/old_test.lua", '-- changed\nlocal s = "some words here"\n')
 	eq(scope(d), "languages=skip", "a test is not player text")
-	for _, p in ipairs({ "Wuber/UI/Driver/Draw.lua", "Wuber/Theme/Tokens.lua", "tools/layout-check.lua", "tests/locale/fit_known.lua", "tests/layout/engine.lua",
-		"Wuber/Features/TeaTime/Feature.lua", "Wuber/Features/Milk/Milk.lua" }) do
+	for _, p in ipairs({ "Rideshard/UI/Driver/Draw.lua", "Rideshard/Theme/Tokens.lua", "tools/layout-check.lua", "tests/locale/fit_known.lua", "tests/layout/engine.lua",
+		"Rideshard/Features/TeaTime/Feature.lua", "Rideshard/Features/Milk/Milk.lua" }) do
 		reset(d)
 		put(d .. "/" .. p, "-- x\n")
 		ok(scope(d):find("^languages=run " .. p:gsub("%p", "%%%0")), p .. ": " .. scope(d))
 	end
 	reset(d)
-	put(d .. "/Wuber/Features/TeaTime/tests/tea_test.lua", 'local s = "some words here"\n')
+	put(d .. "/Rideshard/Features/TeaTime/tests/tea_test.lua", 'local s = "some words here"\n')
 	eq(scope(d), "languages=skip", "a feature's test is not player text")
 end)
 
@@ -114,8 +114,8 @@ local function tree()
 		sh('mkdir -p "' .. d .. '/tools" && cd "' .. ROOT .. '/tools" && cp pr-checks.sh pr-scope.lua cpu-friendly.sh below-normal.py text-scope.sh "' .. d .. '/tools/"')
 		madeDir[d] = true
 		madeDir[d .. "/tools"] = true
-		put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
-		put(d .. "/Wuber/Core/Net.lua", "return 1\n")
+		put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Warten"\n')
+		put(d .. "/Rideshard/Core/Net.lua", "return 1\n")
 		put(d .. "/tests/mutation/old_test.lua", "-- old\n")
 		put(d .. "/tests/locale/old_test.lua", "-- old\n")
 		put(d .. "/tests/run.lua", "local NOT_AUTO = { lib = true, ui = true,\n\tfixtures = true }\n")
@@ -147,10 +147,10 @@ local function calls(d) return sh('cat "' .. d .. '/calls.txt" 2>/dev/null') end
 -- hosted job's command, and never for player text in a Drive file
 T.test("pr-checks: a full gate that changes words runs the hosted languages command beside the English check, which leaves it out", function()
 	local d = tree()
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
 	commit(d, "words")
 	local plan = checks(d, "WUBER_WOW_RUNNING=0 WUBER_CORES=32", "--plan")
-	ok(plan:find("plan languages=run (Wuber/Locales/deDE.lua)", 1, true), plan)
+	ok(plan:find("plan languages=run (Rideshard/Locales/deDE.lua)", 1, true), plan)
 	local out = checks(d, "WUBER_WOW_RUNNING=0 WUBER_CORES=32")
 	ok(out:find("mode=fast", 1, true), out)
 	ok(out:find("languages=0 ", 1, true), out)
@@ -163,7 +163,7 @@ end)
 -- guard: infra, failed before because the languages pass took the default --jobs while the game ran
 T.test("pr-checks: while the game runs the languages pass takes --jobs 2", function()
 	local d = tree()
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
 	commit(d, "words")
 	local out = checks(d, "WUBER_WOW_RUNNING=1 WUBER_CORES=32")
 	ok(out:find("=> PASS", 1, true), out)
@@ -186,7 +186,7 @@ end)
 -- guard: infra, failed before because a code-only change would also have run the pass (or now: it must still be skipped)
 T.test("pr-checks: a change with no words players see skips the languages pass", function()
 	local d = tree()
-	put(d .. "/Wuber/Core/Net.lua", "return 2\n")
+	put(d .. "/Rideshard/Core/Net.lua", "return 2\n")
 	commit(d, "code")
 	local out = checks(d, "WUBER_WOW_RUNNING=0 WUBER_CORES=32")
 	ok(out:find("languages=- ", 1, true), out)
@@ -198,7 +198,7 @@ end)
 -- guard: infra, failed before because a failing languages pass printed only "layout=<n>" with no scene or label
 T.test("pr-checks: a failing languages pass fails the gate and names each scene, label and kind, not the known ones", function()
 	local d = tree()
-	put(d .. "/Wuber/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
+	put(d .. "/Rideshard/Locales/deDE.lua", 'L["Waiting"] = "Bitte warten"\n')
 	commit(d, "words")
 	local out = checks(d, "WUBER_WOW_RUNNING=0 WUBER_CORES=32 FAKE_LANG_FAIL=1")
 	ok(out:find('pr-checks: languages FAIL: deDE:console_closed | Build.lua:129(Kit.lua) text "Fenster offen lassen" | cut', 1, true), out)
@@ -226,7 +226,7 @@ local function selectTree()
 end
 local function sel(d, args)
 	sh('rm -f "' .. d .. '"/out/names-*.txt')
-	return sh('cd "' .. ROOT .. '" && "' .. REAL_LUA .. '" tools/quick-select.lua --map="' .. d .. '/map.txt" --out="' .. d .. '/out" --times="' .. d .. '/times.txt" ' .. args .. ' Wuber/Core/Base.lua')
+	return sh('cd "' .. ROOT .. '" && "' .. REAL_LUA .. '" tools/quick-select.lua --map="' .. d .. '/map.txt" --out="' .. d .. '/out" --times="' .. d .. '/times.txt" ' .. args .. ' Rideshard/Core/Base.lua')
 end
 local function chunks(out)
 	local n, most = 0, 0
@@ -260,10 +260,10 @@ T.test("quick-check: a version bump's selection is chunks of about QC_CHUNK_SECS
 	local g = newdir("qc")
 	sh('mkdir -p "' .. g .. '/tools" "' .. g .. '/tests/fixtures" && cd "' .. ROOT .. '/tools" && cp quick-check.sh quick-select.lua tests-for.lua gates.lua "' .. g .. '/tools/" && cp "' .. d .. '/times.txt" "' .. g .. '/tests/fixtures/test-times.txt"')
 	put(g .. "/tests/run.lua", "local NOT_AUTO = { lib = true,\n\tfixtures = true }\n")
-	put(g .. "/Wuber/Core/Base.lua", 'W.VERSION = "1.0.0"\n')
+	put(g .. "/Rideshard/Core/Base.lua", 'W.VERSION = "1.0.0"\n')
 	put(g .. "/.gitignore", "tests/out/\n")
 	sh('cd "' .. g .. '" && git init -q . && git add -A && git -c user.name=t -c user.email=t@t commit -qm base && git branch -q base')
-	put(g .. "/Wuber/Core/Base.lua", 'W.VERSION = "1.0.1"\n')
+	put(g .. "/Rideshard/Core/Base.lua", 'W.VERSION = "1.0.1"\n')
 	commit(g, "version")
 	local out = sh('cd "' .. g .. '" && QC_MAP="' .. d .. '/map.txt" QC_JOBS=2 QC_CHUNK_SECS=100 WUBER_LUA="' .. REAL_LUA .. '" bash tools/quick-check.sh . --since base --no-surface --list')
 	local n = 0

@@ -176,7 +176,7 @@ test("faction first: a driver who heard a 2.6.4 rider holds her two faction name
 	ok(lists(r, ANITA), "the rider lists her")
 	eq(joins[ANITA] or 0, 0, "the driver never joined WuberNet")
 	eq(joins[TESTCHAR] or 0, 0, "nor did the rider")
-	ok(most <= 2, "never three Wuber names (" .. most .. ": " .. mostNames .. ")")
+	ok(most <= 2, "never three Rideshard names (" .. most .. ": " .. mostNames .. ")")
 	eq(d.W.Mod("Net.ChannelSlots").status().stats.oldD, 0, "no D of hers on WuberNet")
 	T.clean(w)
 end)
@@ -239,7 +239,7 @@ test("faction first: a driver who heard a 2.6.4 rider and whose LIVE is refused 
 		if not movedAt and d.W.CHANNEL == C.Name(2) and inName(d, C.Name(2)) then movedAt = w.time - t0 end
 	end
 	ok(movedAt ~= nil and movedAt <= 15, "speaking on " .. C.Name(2) .. " within 15 s of her D on the refused name (" .. tostring(movedAt) .. ")")
-	ok(most <= 2, "never three Wuber names (" .. most .. ": " .. mostNames .. ")")
+	ok(most <= 2, "never three Rideshard names (" .. most .. ": " .. mostNames .. ")")
 	eq(joins[ANITA] or 0, 0, "WuberNet never joined")
 	T.clean(w)
 end)
@@ -261,7 +261,7 @@ test("faction first: a muted WuberNet is nothing to her: LIVE and NEXT all the t
 	ok(not C.skipped("WuberNet"), "so it is not skipped either")
 	eq(d.W.CHANNEL, C.Name(1), "her LIVE untouched")
 	eq(#(C.state().dead or {}), 0, "nothing dead")
-	ok(most <= 2, "never three Wuber names (" .. most .. ")")
+	ok(most <= 2, "never three Rideshard names (" .. most .. ")")
 	T.clean(w)
 end)
 

@@ -14,7 +14,7 @@ end
 H.ADDONS.WuberLab = LAB_DIR
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -25,8 +25,8 @@ test("lab auto fit: the lines are the report's count and its first five; no repo
 	local c = client(w)
 	local L = c.ns.WuberLab
 	ok(type(L.AutoFitLines) == "function", "L.AutoFitLines")
-	eq(L.AutoFitLines(nil)[1], "fit report: n/a", "no Wuber")
-	eq(L.AutoFitLines({ Theme = {} })[1], "fit report: n/a", "a Wuber without FitReport")
+	eq(L.AutoFitLines(nil)[1], "fit report: n/a", "no Rideshard")
+	eq(L.AutoFitLines({ Theme = {} })[1], "fit report: n/a", "a Rideshard without FitReport")
 	eq(#L.AutoFitLines({ Theme = {} }), 1, "and nothing more")
 	eq(L.AutoFitLines({ Theme = { FitReport = function() error("boom") end } })[1], "fit report: n/a", "a report that throws")
 	eq(L.AutoFitLines({ Theme = { FitReport = function() return {} end } })[1], "fit report: 0 labels not fitted", "an empty report")
@@ -48,7 +48,7 @@ test("lab auto fit: a finished Auto check logs the fit report right after its su
 	local c = client(w)
 	local L = c.ns.WuberLab
 	local Wu = c.W
-	ok(Wu and Wu.Theme and type(Wu.Theme.FitReport) == "function", "this Wuber has the report")
+	ok(Wu and Wu.Theme and type(Wu.Theme.FitReport) == "function", "this Rideshard has the report")
 	local logged = {}
 	L.listeners[#L.listeners + 1] = function(kind, text) if kind == "auto" then logged[#logged + 1] = text end end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end

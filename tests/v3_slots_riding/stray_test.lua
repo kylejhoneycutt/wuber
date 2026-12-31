@@ -68,7 +68,7 @@ local function openedByItself(button, after)
 	return table.concat(did, ", ")
 end
 for _, b in ipairs(COSTS) do
-	test("v3 riding stray click: Wuber opens by itself at the landing, the mouse lay where \"" .. b[1] .. "\" comes up", function()
+	test("v3 riding stray click: Rideshard opens by itself at the landing, the mouse lay where \"" .. b[1] .. "\" comes up", function()
 		local did = openedByItself(b[1], 0.3)
 		ok(did == "", "a click 0.3 s after the window came up did \"" .. did .. "\"")
 	end)
@@ -254,7 +254,7 @@ test("v3 riding stray click: landed in a fight, the invisible Cancel left behind
 	local costs = { { "20%", "tip 20" }, { words.baller, "ask baller" }, { words.finish, "ask end" }, { "Pay Mia 50s", "trade" } }
 	for _, b in ipairs(costs) do
 		local w, c = S.scene("two_taps")
-		local over = c.env.WuberCancelButton
+		local over = c.env.RideshardCancelButton
 		ok(S.visible(over), "control: the invisible Cancel lies on Cancel")
 		stuck(c)
 		w:advance(0.5)
@@ -278,7 +278,7 @@ for _, way in ipairs({ "put away", "stuck" }) do
 			local w, c = S.scene("two_taps")
 			if way == "stuck" then stuck(c) else w:enterCombat(c) end
 			w:advance(0.5)
-			eq(S.visible(c.env.WuberCancelButton), way == "stuck", "control: the invisible Cancel")
+			eq(S.visible(c.env.RideshardCancelButton), way == "stuck", "control: the invisible Cancel")
 			local x, y
 			if b.gone then x, y = S.spot(c, b[1]) end
 			S.goOn(w, c, "portal")

@@ -45,7 +45,7 @@ local function world()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w, 5)
-	local win = r.env.WuberFrame
+	local win = r.env.RideshardFrame
 	openClose(w, r, win)
 	w:advance(6) -- (T.HasText looks again after 5 s: a group with zooms in it is made anew once text is there)
 	openClose(w, r, win)

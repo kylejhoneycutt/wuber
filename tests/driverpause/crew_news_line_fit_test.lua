@@ -1,7 +1,7 @@
 local T = ...
 local test, ok = T.test, T.ok
 
--- Crew page, a member's news line (Wuber/UI/Driver/Crew.lua fitSub): "not heard lately · not in your group" is wider
+-- Crew page, a member's news line (Rideshard/UI/Driver/Crew.lua fitSub): "not heard lately · not in your group" is wider
 -- than its 190 px at some game windows and Wuber sizes (drawn 191.25 at 3840x2160, Wuber size 2.2) while the
 -- estimate said it fits, so the game cut it ("not heard lately · not in y..."). Found by the bug hunt
 -- (universal.layout, Wizard.lua:123 sub). The line wraps (the card grows), it is never cut.
@@ -22,7 +22,7 @@ local function crewPage(pw, ph, ui, sc, crew)
 	local unitW = pw / ph * unitH
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars, scale = sc, scaleV = 2 } } })
+		saved = { Rideshard = { chars = chars, scale = sc, scaleV = 2 } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	-- a Warlock crew member with Wuber, not heard from lately and not in the group (the crew-ready rule shows this often)

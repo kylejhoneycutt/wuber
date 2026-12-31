@@ -61,12 +61,12 @@ test("multibox sync: another Warlock in the party cannot make the own windows th
 	w:advance(5)
 	local key = T.H.key("Dan Miller")
 	for _, c in ipairs({ ana, bea }) do
-		local r = c.env.WuberDB.drive.replied
+		local r = c.env.RideshardDB.drive.replied
 		ok(not (type(r) == "table" and r[key]), c.player.name .. ": no stamp from a window that is not in the crew")
 	end
 	ana.W.Drive.Send("RPL", "eve stone")
 	w:advance(5)
-	local r = bea.env.WuberDB.drive.replied
+	local r = bea.env.RideshardDB.drive.replied
 	ok(type(r) == "table" and r[T.H.key("Eve Stone")], "control: the same fact from the captain is believed")
 	T.clean(w)
 end)

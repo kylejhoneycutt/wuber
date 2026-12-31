@@ -225,7 +225,7 @@ function X.install(L, W)
 					local okk, Kit = pcall(w.Mod, "UI.Kit")
 					local inner = (okk and type(Kit) == "table" and tonumber(Kit.INNER) or 320) - 28
 					local con = Eats.Console(holder, inner)
-					if not (con and con:IsShown()) then return "the Wuber Eats console did not show" end
+					if not (con and con:IsShown()) then return "the Rideshard Eats console did not show" end
 					shownCon, shownHolder = con, holder
 					if o.more then
 						con.moreOpen = true
@@ -241,7 +241,7 @@ function X.install(L, W)
 				local inner = okk and type(Kit) == "table" and tonumber(Kit.INNER) or 320
 				local card = Eats.HomeCard(holder, inner)
 				shownHolder = holder
-				if not (card and card:IsShown()) then return "the Wuber Eats card did not show" end
+				if not (card and card:IsShown()) then return "the Rideshard Eats card did not show" end
 				shown, shownHolder = card, holder
 				card:ClearAllPoints()
 				card:SetPoint("TOP", holder, "TOP", 0, 0)
@@ -258,39 +258,39 @@ function X.install(L, W)
 			hide = function() closeCard() restoreStage() end }
 		added[#added + 1] = id
 	end
-	scene("eats_card_one", "Wuber Eats card: one Mage delivering", { mages = 1 })
-	scene("eats_card_list", "Wuber Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true })
-	scene("eats_card_sheet", "Wuber Eats order sheet: water and food, the cap and the promise",
+	scene("eats_card_one", "Rideshard Eats card: one Mage delivering", { mages = 1 })
+	scene("eats_card_list", "Rideshard Eats card opened: two Mages, the picked Mage stopped delivering", { mages = 2, open = true })
+	scene("eats_card_sheet", "Rideshard Eats order sheet: water and food, the cap and the promise",
 		{ mages = 2, open = true, mage = MAGES[1].key, water = 4, food = 2 })
-	scene("eats_card_ranks", "Wuber Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
+	scene("eats_card_ranks", "Rideshard Eats order sheet: level 37 rank picker, Stronger/Weaker and stepper",
 		{ mages = 2, open = true, mage = MAGES[1].key, water = 2, food = 1, level = 37 })
-	scene("eats_card_260", "Wuber Eats order sheet: 2.6.0 Mage with the hasn't-said note",
+	scene("eats_card_260", "Rideshard Eats order sheet: 2.6.0 Mage with the hasn't-said note",
 		{ mages = 2, open = true, mage = MAGES[2].key, water = 1, food = 0, level = 37 })
-	scene("eats_card_lower", "Wuber Eats order sheet: lower-level Mage with This Mage's best",
+	scene("eats_card_lower", "Rideshard Eats order sheet: lower-level Mage with This Mage's best",
 		{ mages = 3, open = true, mage = MAGES[3].key, water = 1, food = 0, level = 60 })
-	scene("eats_card_status", "Wuber Eats card with an accepted order: the status, what was ordered, Cancel",
+	scene("eats_card_status", "Rideshard Eats card with an accepted order: the status, what was ordered, Cancel",
 		{ mages = 1, order = { id = "demo1", state = "accepted", mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_wait", "Wuber Eats card accepted order: buyer not resting, faster-delivery Inn hint",
+	scene("eats_card_inn_wait", "Rideshard Eats card accepted order: buyer not resting, faster-delivery Inn hint",
 		{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_at", "Wuber Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
+	scene("eats_card_inn_at", "Rideshard Eats card accepted order: buyer resting, fast-delivery Inn confirmation",
 		{ mages = 1, resting = true, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = true, mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_card_inn_flight", "Wuber Eats card accepted order: Mage flying with scroll, wait at an Inn",
+	scene("eats_card_inn_flight", "Rideshard Eats card accepted order: Mage flying with scroll, wait at an Inn",
 		{ mages = 1, resting = false, order = { id = "demo1", role = "buyer", state = "accepted", mageScroll = "landing", mageName = MAGES[1].name, mage = MAGES[1].key,
 			rows = { { item = "w", stacks = 4 }, { item = "f", stacks = 2 } }, fee = 1500, at = 0 } })
-	scene("eats_console", "Wuber Eats Mage console: You can make and mixed ranks in bags",
+	scene("eats_console", "Rideshard Eats Mage console: You can make and mixed ranks in bags",
 		{ mages = 0, console = true })
-	scene("eats_offer", "Wuber Eats Mage offer: buyer level, conjure hints, Accept and Decline",
+	scene("eats_offer", "Rideshard Eats Mage offer: buyer level, conjure hints, Accept and Decline",
 		{ mages = 0, console = true, offer = true })
-	scene("eats_offer_inn_at", "Wuber Eats Mage console accepted offer: buyer resting and in group",
+	scene("eats_offer_inn_at", "Rideshard Eats Mage console accepted offer: buyer resting and in group",
 		{ mages = 0, console = true, offerInn = true, buyerResting = true, inGroup = true })
-	scene("eats_offer_inn_wait", "Wuber Eats Mage console accepted offer: buyer not resting, Ask button shown",
+	scene("eats_offer_inn_wait", "Rideshard Eats Mage console accepted offer: buyer not resting, Ask button shown",
 		{ mages = 0, console = true, offerInn = true, buyerResting = false, inGroup = false })
-	scene("eats_find", "Wuber Eats Mage console, accepted order: where the buyer is, Invite and Target",
+	scene("eats_find", "Rideshard Eats Mage console, accepted order: where the buyer is, Invite and Target",
 		{ mages = 0, console = true, find = true })
-	scene("eats_more", "Wuber Eats Mage console with More open: You can make, the cap line, the invite setting",
+	scene("eats_more", "Rideshard Eats Mage console with More open: You can make, the cap line, the invite setting",
 		{ mages = 0, console = true, more = true })
 
 	-- Ride home (empty, no drivers) with the Wuber Eats card shown in its states (2.6.2 step 14):
@@ -325,8 +325,8 @@ function X.install(L, W)
 		L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = e
 		added[#added + 1] = id
 	end
-	homeScene("home_eats_off", "Rider home, nobody online, Wuber Eats off: nothing of it here", { state = "off" })
-	homeScene("home_eats_unavail", "Rider home, nobody online, Wuber Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" })
+	homeScene("home_eats_off", "Rider home, nobody online, Rideshard Eats off: nothing of it here", { state = "off" })
+	homeScene("home_eats_unavail", "Rider home, nobody online, Rideshard Eats unavailable: nothing of it here", { state = "unavailable", reason = "addon" })
 	homeScene("home_eats_mage", "Rider home, nobody online, a Mage delivering: nothing of it here", { state = "on", mage = true, mages = { MAGES[1] } })
 	homeScene("home_eats_on", "Rider home, nobody online, a Mage heard: nothing of it here", { state = "on", mage = false, mages = { MAGES[1] } })
 
@@ -362,7 +362,7 @@ function X.install(L, W)
 				if w.UI.RefreshNow then w.UI.RefreshNow() end
 				local page = w.Mod("UI.Eats.Card").page -- (3.0.0: the Eats tab)
 				local card = page and page:IsOpen() and page.frame
-				if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Wuber Eats order screen is not on its page" end
+				if not (card and card.shop and card.shop.st.mode == "sheet") then return "the Rideshard Eats order screen is not on its page" end
 				shown = card
 				return true
 			end

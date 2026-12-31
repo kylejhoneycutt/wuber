@@ -61,7 +61,7 @@ function World.setUp(g)
 	if d.group then W.InGroup = yes end
 	if d.inside then W.InInstance = yes end
 	if d.offline then W.net.cantSend = true end
-	if d.note then W.ChannelNote = function() return W.L["Wuber isn't on its channel. It keeps trying; whispers still work."] end end
+	if d.note then W.ChannelNote = function() return W.L["Rideshard isn't on its channel. It keeps trying; whispers still work."] end end
 	if d.guild then W.GuildRideWith = d.guild == true and yes or function(v) return type(v) == "table" and v.name == d.guild end end -- (a name: only them)
 	env.GetMoney = function() return d.purse or 100000000 end
 	if d.vig then W.IsVig = function(k) return k == KEY end end
@@ -119,7 +119,7 @@ World.driver = {
 	{ id = "fly", title = "a summon against flying", data = { driver = {}, fly = 9 * MIN, measured = true, coins = 2300 }, button = ASK, asks = MIA, shows = { "Fly", "Summon", TRADE } },
 	{ id = "gold", title = "time is gold, and a dear summon", data = { driver = {}, price = 90000, fly = 9 * MIN, coins = 2300, gold = true }, button = ASK,
 		asks = { to = NAME, place = "Ratchet", price = 90000 }, shows = { TRADE } },
-	{ id = "hour", title = "WUBER HOUR", data = { driver = { wuberHour = true }, price = 6700 }, button = ASK, asks = { to = NAME, place = "Ratchet", price = 6700 }, shows = { "WUBER HOUR" } },
+	{ id = "hour", title = "RIDESHARD HOUR", data = { driver = { wuberHour = true }, price = 6700 }, button = ASK, asks = { to = NAME, place = "Ratchet", price = 6700 }, shows = { "RIDESHARD HOUR" } },
 	{ id = "seen", title = "enemies seen near the summon spot", data = { driver = { danger = 1 } }, button = ASK, asks = MIA, shows = { "Danger at the landing spot", "Enemy players were seen near the summon spot." } },
 	{ id = "danger", title = "a fight at the summon spot two minutes ago", data = { driver = { danger = 2, dangerSecs = 130 } }, button = ASK, asks = MIA, shows = { "Danger at the landing spot" } },
 	{ id = "house", title = "on the house for the guild", data = { driver = { guildHouse = true }, guild = true }, button = ASK, asks = FREE, shows = { "On the house (guild): nothing to pay, no trade." } },
@@ -159,19 +159,19 @@ World.place = {
 	{ id = "gold", title = "time is gold", data = { drivers = { { "Mia Runner", "Ratchet", 90000 } }, gold = true, fly = 9 * MIN, measured = true, coins = 2300 }, button = ASK,
 		asks = { to = NAME, place = "Ratchet", price = 90000 }, shows = { { "Summon is %s faster", part = true } } },
 	{ id = "unread", title = "the flight map was never opened", data = { drivers = { TWO[1] }, gold = true, unread = true }, button = ASK, asks = MIA,
-		shows = { "Open a flight map here once and Wuber can compare flying with a summon." } },
+		shows = { "Open a flight map here once and Rideshard can compare flying with a summon." } },
 	{ id = "long", title = "a long name, a price to the copper", data = { drivers = { { "Mia Runner", "Light's Hope Chapel", 123456 } }, place = "Light's Hope Chapel" }, button = ASK,
 		asks = { to = NAME, place = "Light's Hope Chapel", price = 123456 }, shows = { SUMMON } },
 	{ id = "dear", title = "the only driver asks 19g: the page says it, and asks like any other", data = { drivers = { { "Mia Runner", "Ratchet", 190000 } } }, button = ASK, asks = { to = NAME, place = "Ratchet", price = 190000 }, shows = { SUMMON, "Pay by trade after you arrive" } },
 	{ id = "none", title = "nobody at all", data = { drivers = {} }, after = function(g) g.wait(30) end, button = "Tell me when a driver opens", why = "nobody", shows = { SUMMON, "Nobody summons there right now", "Drivers show up here the moment they go online." } },
 	{ id = "taken", title = "the one who goes there is busy", data = { drivers = { { "Mia Runner", "Ratchet", 15000, { state = "busy" } } } }, button = "Tell me when a driver opens", why = "nobody", shows = { SUMMON, "No driver is open to %s right now." } },
-	{ id = "listening", title = "nobody yet, and Wuber is off its channel", data = { drivers = {}, note = true }, button = "Tell me when a driver opens", why = "nobody", shows = { SUMMON, "Searching...", "Wuber isn't on its channel. It keeps trying; whispers still work." } },
+	{ id = "listening", title = "nobody yet, and Rideshard is off its channel", data = { drivers = {}, note = true }, button = "Tell me when a driver opens", why = "nobody", shows = { SUMMON, "Searching...", "Rideshard isn't on its channel. It keeps trying; whispers still work." } },
 	{ id = "poor", title = "too little gold for both", data = { drivers = TWO, purse = 500 }, button = "You need %s", why = "purse", dead = true, shows = { SUMMON, "Pay by trade after you arrive" } },
 	{ id = "poorone", title = "enough gold for one of the two", data = { drivers = TWO, purse = 20000 }, button = ASK, asks = MIA, shows = { SUMMON, "Pay by trade after you arrive" } },
 	{ id = "here", title = "the rider is there already", data = { drivers = { { "Mia Runner", "Orgrimmar", 15000 } }, place = "Orgrimmar" }, button = "You're already in %s.", why = "here", dead = true, shows = { SUMMON } },
 	{ id = "group", title = "the rider is in a group", data = { drivers = TWO, group = true }, button = "Leave group", why = "group", shows = { SUMMON } },
 	{ id = "active", title = "another ride is under way", data = { drivers = TWO, ride = true }, unseen = true, button = "You already have a ride under way", why = "active", dead = true, shows = {} },
-	{ id = "offline", title = "Wuber cannot send", data = { drivers = TWO, offline = true }, button = "The network is unavailable", why = "nonet", dead = true, shows = { SUMMON } },
+	{ id = "offline", title = "Rideshard cannot send", data = { drivers = TWO, offline = true }, button = "The network is unavailable", why = "nonet", dead = true, shows = { SUMMON } },
 }
 
 local MANY = { { "Mia Runner", "Ratchet", 15000 }, { "Nia Walker", "Undercity", 10000 }, { "Tal Venn", "Undercity", 25000 }, { "Dan Seller", "Gadgetzan", 32500 } }
@@ -179,7 +179,7 @@ local LONG = { { "Mia Runner", "Light's Hope Chapel", 15000 }, { "Nia Walker", "
 local WHERE, ME = "Where to?", "Summon me"
 World.where = {
 	{ id = "one", title = "a place with one price", data = { simple = true, drivers = MANY, pick = "Ratchet" }, button = ME, asks = MIA,
-		counts = "%d drivers open right now", shows = { WHERE, "Somewhere else", "to %s · %s", "Wuber picks the best open driver.", "See all drivers" } },
+		counts = "%d drivers open right now", shows = { WHERE, "Somewhere else", "to %s · %s", "Rideshard picks the best open driver.", "See all drivers" } },
 	{ id = "upto", title = "a place with two prices", data = { simple = true, drivers = MANY, pick = "Undercity" }, button = ME, asks = { to = "Nia Walker", place = "Undercity", price = 10000 },
 		shows = { WHERE, "Pay %s when you land" } },
 	{ id = "poor", title = "too little gold for anybody there", data = { simple = true, drivers = MANY, pick = "Undercity", purse = 500 }, button = "You need %s", why = "purse", dead = true, shows = { WHERE, "to %s · %s" } },
@@ -192,8 +192,8 @@ World.where = {
 	{ id = "fight", title = "in a fight", data = { simple = true, drivers = MANY, pick = "Ratchet", fight = true }, button = ME, asks = MIA, shows = { WHERE } },
 	{ id = "grey", title = "a place without a driver", data = { simple = true, drivers = { MANY[1] }, pick = "Undercity" }, button = "Tell me when a driver opens", why = "watch", shows = { WHERE, "no driver yet" } },
 	{ id = "none", title = "nobody is open", data = { simple = true, drivers = {} }, button = "Tell me when a driver opens", why = "watch", shows = { WHERE, "No driver is open right now." } },
-	{ id = "note", title = "the chat channels are in the way", data = { simple = true, drivers = MANY, pick = "Ratchet", note = true }, button = ME, asks = MIA, shows = { WHERE, "Wuber isn't on its channel. It keeps trying; whispers still work." } },
-	{ id = "offline", title = "Wuber cannot send: the list opens", data = { simple = true, drivers = MANY, pick = "Ratchet", offline = true }, button = "See all drivers", why = "nonet", shows = { WHERE } },
+	{ id = "note", title = "the chat channels are in the way", data = { simple = true, drivers = MANY, pick = "Ratchet", note = true }, button = ME, asks = MIA, shows = { WHERE, "Rideshard isn't on its channel. It keeps trying; whispers still work." } },
+	{ id = "offline", title = "Rideshard cannot send: the list opens", data = { simple = true, drivers = MANY, pick = "Ratchet", offline = true }, button = "See all drivers", why = "nonet", shows = { WHERE } },
 	{ id = "group", title = "the rider is in a group", data = { simple = true, drivers = MANY, pick = "Ratchet", group = true }, button = "Leave group", why = "group",
 		shows = { WHERE, "You're in a group. Leave it so the driver can invite you." } },
 }

@@ -25,7 +25,7 @@ for loc in "$@"; do
 done
 NICE=""
 if command -v nice >/dev/null 2>&1; then NICE="nice -n 10"; fi
-TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/wuber-locale-$$")"
+TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/rideshard-locale-$$")"
 mkdir -p "$TMP"
 running=0
 for loc in "$@"; do

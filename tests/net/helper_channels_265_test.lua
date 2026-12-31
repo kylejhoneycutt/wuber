@@ -11,7 +11,7 @@ local function client(opts)
 	opts = opts or {}
 	local w = newWorld({ realm = H.FOUNDER_REALM })
 	local c = w:addClient("Rider One", { spot = "Orgrimmar", class = "MAGE", faction = opts.faction or "Horde",
-		saved = opts.db and { Wuber = opts.db } or nil })
+		saved = opts.db and { Rideshard = opts.db } or nil })
 	w:advance(2)
 	return w, c
 end
@@ -78,8 +78,8 @@ test("helper channel hint 265: malformed data is ignored without an error", func
 		c.env.WuberHelperData = bad
 		eq(hint(c), nil, "shape " .. i)
 	end
-	for i, live in ipairs({ 7, {}, true, "", "Trade", "LookingForGroup", "Wuber", "Wuberh", "WuberRideA",
-		"Wuber Ride H", "WuberRideH|cff", "WuberAAAAAAAAAAAAH" }) do
+	for i, live in ipairs({ 7, {}, true, "", "Trade", "LookingForGroup", "Rideshard", "Wuberh", "WuberRideA",
+		"Rideshard Ride H", "WuberRideH|cff", "WuberAAAAAAAAAAAAH" }) do
 		data(c, rs, f, { live = live, made = made })
 		eq(hint(c), nil, "live " .. i)
 	end

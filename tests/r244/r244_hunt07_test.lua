@@ -55,7 +55,7 @@ local function controls(env)
 		end
 		for _, c in ipairs(s.children or {}) do walk(c) end
 	end
-	walk(env.WuberFrame)
+	walk(env.RideshardFrame)
 	return out
 end
 
@@ -105,11 +105,11 @@ local function checkOne(label, size, sc, screen, wait)
 		local s = W.Mod("UI.Driver.Screens").st.screens.earnings
 		ok(s and s.who and s.who:IsVisible(), "control: the switch shows")
 	end
-	local b = rectK(env, env.WuberDriveButton)
+	local b = rectK(env, env.RideshardDriveButton)
 	local ctl = controls(env)
 	local own = {}
 	for _, c in ipairs(ctl) do
-		if c.f ~= env.WuberDriveButton and not (env.WuberDriveMini and c.f == env.WuberDriveMini) then own[#own + 1] = c end
+		if c.f ~= env.RideshardDriveButton and not (env.RideshardDriveMini and c.f == env.RideshardDriveMini) then own[#own + 1] = c end
 	end
 	local got = hitArea(own, b.l, b.b, b.r - b.l, b.t - b.b)
 	local best = bestPossible(own, size[1], size[2], b.r - b.l, b.t - b.b)
@@ -121,8 +121,8 @@ local function checkOne(label, size, sc, screen, wait)
 			ok(not meets(b, c.r), label .. " " .. screen .. ": the big button (" .. fmt(b) .. ") is not over " .. c.name .. " (" .. fmt(c.r) .. ")")
 		end
 	end
-	local mini = env.WuberDriveMini and rectK(env, env.WuberDriveMini)
-	if mini and env.WuberDriveMini:IsVisible() then
+	local mini = env.RideshardDriveMini and rectK(env, env.RideshardDriveMini)
+	if mini and env.RideshardDriveMini:IsVisible() then
 		for _, c in ipairs(own) do
 			ok(not meets(mini, c.r), label .. " " .. screen .. ": the console is not over " .. c.name)
 		end

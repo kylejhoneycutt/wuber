@@ -130,9 +130,9 @@ test("v24 careful: end to end", function()
 	-- Wuber app whisper line: invited, NOT marked auto
 	w:botWhisper("Fay Wood", a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
-	eq(invitesTo(w, "Fay Wood"), 1, "Wuber app line invited")
+	eq(invitesTo(w, "Fay Wood"), 1, "Rideshard app line invited")
 	local fay = DR.customers[key("Fay Wood")]
-	eq(fay and fay.auto, nil, "Wuber app line is not marked auto")
+	eq(fay and fay.auto, nil, "Rideshard app line is not marked auto")
 
 	-- "Port Orgrimmar" in Trade with watchPublic and autoPublic on: ignored completely
 	DR.PublicLine("Port Orgrimmar", "Gil Moss", true)

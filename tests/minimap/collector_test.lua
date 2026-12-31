@@ -9,9 +9,9 @@ local function nm(f) return f and f.GetName and (f:GetName() or "?") or tostring
 
 local function newClient()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Rideshard" } })
 	w:advance(2)
-	return w, a, a.env, a.env.WuberMinimapButton
+	return w, a, a.env, a.env.RideshardMinimapButton
 end
 
 local function adopt(env, b)
@@ -38,7 +38,7 @@ local function coverButton(env, b)
 	return f
 end
 
-test("minimap collector: a collector's re-parenting of the button survives every Wuber refresh", function()
+test("minimap collector: a collector's re-parenting of the button survives every Rideshard refresh", function()
 	local w, a, env, b = newClient()
 	local cell = adopt(env, b)
 	a.W.Drive.SetOpen(true)
@@ -73,7 +73,7 @@ test("minimap collector: on the minimap the button steps away from the big Drive
 	local w, a, env, b = newClient()
 	local before = H.rect(b)
 	local blocker = coverButton(env, b)
-	rawset(env, "WuberDriveButton", blocker)
+	rawset(env, "RideshardDriveButton", blocker)
 	a.W.Mod("UI.Minimap").placeMinimap(b)
 	local after = H.rect(b)
 	ok(after.l ~= before.l or after.b ~= before.b, "the button moved off the covered spot")
@@ -85,7 +85,7 @@ test("minimap collector: once a collector has the button it no longer steps away
 	local w, a, env, b = newClient()
 	local blocker = coverButton(env, b)
 	local cell = adopt(env, b)
-	rawset(env, "WuberDriveButton", blocker)
+	rawset(env, "RideshardDriveButton", blocker)
 	local before = H.rect(b)
 	a.W.Mod("UI.Minimap").placeMinimap(b)
 	w:advance(12)

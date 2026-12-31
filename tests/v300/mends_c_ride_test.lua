@@ -35,7 +35,7 @@ end
 
 local WHERE = { Trips = function(UI) UI.SelectTab("Trips") end, Drive = function(UI) UI.SelectTab("Drive") end, Settings = function(UI) UI.Show("settings") end }
 for _, name in ipairs({ "Trips", "Drive", "Settings" }) do
-	test("v300 landed and the fare is due, with Wuber open on " .. name .. ": a line says so, and its click leads to the ride", function()
+	test("v300 landed and the fare is due, with Rideshard open on " .. name .. ": a line says so, and its click leads to the ride", function()
 		local w, _, r, said = landed(WHERE[name])
 		local UI = r.W.UI
 		ok(heard(said, "You've arrived in"), "said: " .. table.concat(said, " | "))
@@ -47,7 +47,7 @@ for _, name in ipairs({ "Trips", "Drive", "Settings" }) do
 	end)
 end
 for _, name in ipairs({ "shut", "on the ride" }) do
-	test("v300 landed and the fare is due, with Wuber " .. name .. ": the pay page shows, and no line beside it", function()
+	test("v300 landed and the fare is due, with Rideshard " .. name .. ": the pay page shows, and no line beside it", function()
 		local w, _, r, said = landed(name == "shut" and function(UI) UI.Toggle(false) end or nil)
 		ok(not heard(said, "You've arrived in"), "said: " .. table.concat(said, " | "))
 		eq(r.W.UI.IsShown(), true, "open") eq(r.W.UI.state.tab, "Ride", "on the ride")

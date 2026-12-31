@@ -15,7 +15,7 @@ local function raid(beaSpot)
 	local function driver(name, spot, mates, captain)
 		local crew = { clicks[1], clicks[2] }
 		for _, m in ipairs(mates) do crew[#crew + 1] = { name = m, role = "lock", app = true } end
-		return w:addClient(name, { spot = spot, class = "WARLOCK", shards = 25, saved = { Wuber = { chars = { [key(name)] = {
+		return w:addClient(name, { spot = spot, class = "WARLOCK", shards = 25, saved = { Rideshard = { chars = { [key(name)] = {
 			crew = crew, captain = captain, wizard = true, price = 20000 } } } } })
 	end
 	local all = { ANA, CAL, BOB }

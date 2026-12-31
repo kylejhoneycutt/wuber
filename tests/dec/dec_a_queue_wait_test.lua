@@ -31,7 +31,7 @@ test("dec a: a rider in line still waits after 5 minutes with a live driver, and
 	local w, d, bob = queued()
 	for _ = 1, 60 do w:advance(5) end
 	local cb = d.W.Drive.customers[key(T.BOB)]
-	eq(T.rideState(bob), "accepted", "after 5 minutes in line Bob's own Wuber still waits (the driver's list: "
+	eq(T.rideState(bob), "accepted", "after 5 minutes in line Bob's own Rideshard still waits (the driver's list: "
 		.. tostring(cb and cb.state or "Bob gone") .. ")")
 	eq(cb and cb.state, "queued", "Anita's list still has Bob queued")
 	eq(bob.W.Mod("Net.Base").NETK.QUEUE_SILENCE, 150, "the silence limit is one named number")

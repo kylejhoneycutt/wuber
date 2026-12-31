@@ -178,7 +178,7 @@ test("v3 easy messages: the box is the line itself, no code in it, and it is wha
 		ok(v.editor.reset:IsShown())
 		eq(k.seen(), v.editor.prev.wuberText, "typed: still the line as it goes out")
 		k.back() a:clickOn(v.editor.save) w:advance(1)
-		eq(DR.db.templates[kind], nil, "typed and taken away again: the usual words stay Wuber's")
+		eq(DR.db.templates[kind], nil, "typed and taken away again: the usual words stay Rideshard's")
 	end
 	done(w)
 end)
@@ -330,7 +330,7 @@ test("v3 easy messages: the advert starts from words that may be saved, follows 
 	local k = pick(w, a, v, "advert")
 	has(k.seen(), "Summons to Undercity, 1g. ") has(v.editor.field:Text(), "Summons to {dest}, {price}. ")
 	a:clickOn(v.editor.save) w:advance(1)
-	eq(DR.db.templates.advert, nil, "not touched: Wuber's line")
+	eq(DR.db.templates.advert, nil, "not touched: Rideshard's line")
 	k = pick(w, a, v, "advert")
 	k.type(" Fast!") w:advance(0.1)
 	eq(v.editor.why:IsShown(), false, "one more word is not refused: " .. tostring(v.editor.why:GetText()))

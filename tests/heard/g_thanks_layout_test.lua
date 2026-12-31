@@ -47,7 +47,7 @@ test("say thanks layout: the question and the line under it stay apart in Korean
 	shoot("koKR", { w = 2662, h = 2089, ui = 0.7353, scale = 2.2 })
 end)
 
-test("say thanks layout: the card fits on a small screen and at Wuber's largest size", function()
+test("say thanks layout: the card fits on a small screen and at Rideshard's largest size", function()
 	shoot(nil, { w = 1366, h = 768, ui = 1, scale = 1 })
 	shoot(nil, { w = 1920, h = 1080, ui = 1, scale = 1.3 })
 end)

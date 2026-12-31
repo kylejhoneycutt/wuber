@@ -17,13 +17,13 @@
 --   messages        LNG-7 "Greeting" in the language, whole
 --   messages_edit   LNG-8 the editor's "Reset to default" whole and inside its button
 --   a_lang_row      LNG-9 Settings, This window: the "Show Wuber in English" row whole, inside its row (wrapped is fine)
---   (after the walk) LNG-10 /wuber language off, a Reload: Wuber shows English; LNG-11 /wuber language on (or the player's own
+--   (after the walk) LNG-10 /rideshard language off, a Reload: Wuber shows English; LNG-11 /rideshard language on (or the player's own
 --                   earlier choice), a Reload: Wuber shows the client's language again. The game blocks a reload called from addon
 --                   code (2.4.4 run 1), so each Reload is one click on a big secure /reload button (made at login, out of combat,
 --                   like the Lab bar's own Reload). A screenshot of Wuber's home after each. Their results join the same report.
 -- WuberLabDB.langRound { v, locale, client, started, orig, phase = "english" | "back" | "done", steps, details, shots } keeps the
 -- switch's state over the reloads. /lab round: the Auto round. /lab lang: what the switch knows; /lab lang stop: forget a switch
--- half-way (the saved choice stays as it is; /wuber language on|off sets it).
+-- half-way (the saved choice stays as it is; /rideshard language on|off sets it).
 -- (job 4579, the maintainer 3 Dec 22:33: "I have to do this 9 times") THE LANGUAGE RUN: on a client whose language Wuber shows,
 -- the Lab bar's Auto round button (or /lab round lang) walks only L.LANG_RUN: the screens with translated words (the LNG
 -- questions' own screens, the main window, Settings, Help, the long-text screens), adds "Wuber loaded in this
@@ -157,7 +157,7 @@ local function englishClient(W, steps)
 	local code, client = locale(W)
 	if client == "enUS" or client == "enGB" then return {} end
 	if code == "enUS" then
-		return { { name = "the language round", status = "look", detail = ("client %s but Wuber shows English (the saved choice of English, or the language is off)"):format(tostring(client)), steps = steps } }
+		return { { name = "the language round", status = "look", detail = ("client %s but Rideshard shows English (the saved choice of English, or the language is off)"):format(tostring(client)), steps = steps } }
 	end
 	return nil
 end
@@ -315,12 +315,12 @@ local function rowControl(W)
 	return type(c) == "table" and c or nil
 end
 screen({ id = "a_lang_row", side = "settings", unfold = true, wait = 0.15, maxWait = 0.5, lang = true, steps = { "LNG-9" },
-	title = "Language round: Settings, This window, Show Wuber in English",
+	title = "Language round: Settings, This window, Show Rideshard in English",
 	run = function(W)
 		return P.settings(W, function(UI, Pn)
-			local own = words(W, "Show Wuber in English")
+			local own = words(W, "Show Rideshard in English")
 			local r = L.PhotoOpenSetting(UI, Pn, own)
-			if r ~= true and own ~= "Show Wuber in English" then r = L.PhotoOpenSetting(UI, Pn, "Show Wuber in English") end
+			if r ~= true and own ~= "Show Rideshard in English" then r = L.PhotoOpenSetting(UI, Pn, "Show Rideshard in English") end
 			if r ~= true then
 				local _, _, offered = locale(W)
 				if not offered then return true end -- (no such row on this client: verify says why)
@@ -334,7 +334,7 @@ screen({ id = "a_lang_row", side = "settings", unfold = true, wait = 0.15, maxWa
 		local c = rowControl(W)
 		local row = c and c.row
 		local holder = row and function() return row end or rowOf(1)
-		return { (wholeText(W, X.scan(W), "Show Wuber in English", "LNG-9", "the row Show Wuber in English", holder)) }
+		return { (wholeText(W, X.scan(W), "Show Rideshard in English", "LNG-9", "the row Show Rideshard in English", holder)) }
 	end })
 
 L.LANG_SCREENS = { "home_search", "home_empty", "console_open", "crew", "wizard_notlock", "messages", "messages_edit", "a_lang_row" }
@@ -378,7 +378,7 @@ do
 	if type(orig) == "function" then
 		L.LuaError = function(msg, source, ...)
 			local m = tostring(msg)
-			if m:find("AddOns[\/]Wuber[\/]") or m:find("^Wuber[\/]") then
+			if m:find("AddOns[\/]Rideshard[\/]") or m:find("^Rideshard[\/]") then
 				if #wuberErrors < 20 then wuberErrors[#wuberErrors + 1] = m:sub(1, 160) end
 			end
 			return orig(msg, source, ...)
@@ -389,13 +389,13 @@ L.LangWuberErrors = function() return wuberErrors end
 function L.LangLoadCheck(W)
 	W = W or L.W()
 	local bad = {}
-	if type(W) ~= "table" then return "look", "Wuber is not loaded" end
+	if type(W) ~= "table" then return "look", "Rideshard is not loaded" end
 	if type(W.Locale) ~= "table" or not fn(W.Locale, "Code") then bad[#bad + 1] = "no language module (W.Locale)" end
 	if type(W.UI) ~= "table" then bad[#bad + 1] = "no window (W.UI)" end
-	if #wuberErrors > 0 then bad[#bad + 1] = #wuberErrors .. " Lua error(s) in Wuber: " .. wuberErrors[1] end
+	if #wuberErrors > 0 then bad[#bad + 1] = #wuberErrors .. " Lua error(s) in Rideshard: " .. wuberErrors[1] end
 	local code, client = locale(W)
 	if #bad > 0 then return "look", table.concat(bad, "; ") end
-	return "pass", ("Wuber %s loaded, shows %s on a %s client, no Lua error from Wuber"):format(tostring(W.VERSION), tostring(code), tostring(client))
+	return "pass", ("Rideshard %s loaded, shows %s on a %s client, no Lua error from Rideshard"):format(tostring(W.VERSION), tostring(code), tostring(client))
 end
 
 ---------------------------------------------------------------------------
@@ -498,7 +498,7 @@ function L.RoundStart(opts)
 	if L.AutoRunning and L.AutoRunning() then say("the Auto round is running (/lab round stop stops it)") return false, "running" end
 	local d = db()
 	if d and type(d.langRound) == "table" and (d.langRound.phase == "english" or d.langRound.phase == "back") then
-		showButton(d.langRound.phase == "english" and "Reload (1 of 2): Wuber comes back in English" or "Reload (2 of 2): Wuber goes back to " .. tostring(d.langRound.client))
+		showButton(d.langRound.phase == "english" and "Reload (1 of 2): Rideshard comes back in English" or "Reload (2 of 2): Rideshard goes back to " .. tostring(d.langRound.client))
 		return false, "a Reload is waiting"
 	end
 	local words = type(opts.words) == "table" and #opts.words > 0 and opts.words or nil
@@ -552,17 +552,17 @@ function L.AutoAfter(saved, reason)
 	end
 	if not (d and offered and W and type(W.Locale) == "table" and fn(W.Locale, "Command")) then
 		if d then d.langRound = { v = 1, locale = code, client = client, started = epoch(), phase = "done",
-			steps = { [L.LANG_IDS.ENG] = "skip", [L.LANG_IDS.BACK] = "skip" }, details = { [L.LANG_IDS.ENG] = "not a client whose language Wuber shows" } } end
+			steps = { [L.LANG_IDS.ENG] = "skip", [L.LANG_IDS.BACK] = "skip" }, details = { [L.LANG_IDS.ENG] = "not a client whose language Rideshard shows" } } end
 		finished("")
 		return true
 	end
-	local wdb = rawget(_G, "WuberDB")
+	local wdb = rawget(_G, "RideshardDB")
 	d.langRound = { v = 1, locale = code, client = client, started = epoch(), orig = type(wdb) == "table" and wdb.showEnglish == true or false,
 		phase = "english", steps = {}, details = {}, shots = {} }
 	pcall(W.Locale.Command, "off")
 	local c = saved.counts or {}
 	say(("Auto round: the checks are done (%d passed, %d need a look). Two Reloads are left for the English switch."):format(c.pass or 0, c.look or 0))
-	showButton("Reload (1 of 2): Wuber comes back in English")
+	showButton("Reload (1 of 2): Rideshard comes back in English")
 	return true
 end
 
@@ -573,20 +573,20 @@ local function afterReload()
 	local W = L.W()
 	if not (W and type(W.Locale) == "table") then return end
 	local code, client = locale(W)
-	local probe = P.say(W, "Show Wuber in English")
+	local probe = P.say(W, "Show Rideshard in English")
 	if lr.phase == "english" then
-		local okE = code == "enUS" and probe == "Show Wuber in English"
-		mark(lr, L.LANG_IDS.ENG, okE and "pass" or "look", ("after the Reload Wuber shows %s (client %s); the row reads \"%s\""):format(tostring(code), tostring(client), tostring(probe)))
+		local okE = code == "enUS" and probe == "Show Rideshard in English"
+		mark(lr, L.LANG_IDS.ENG, okE and "pass" or "look", ("after the Reload Rideshard shows %s (client %s); the row reads \"%s\""):format(tostring(code), tostring(client), tostring(probe)))
 		shot(lr, "english")
 		lr.phase = "back"
 		L.After(3, function()
 			pcall(W.Locale.Command, lr.orig and "off" or "on")
-			showButton("Reload (2 of 2): Wuber goes back to " .. tostring(client))
+			showButton("Reload (2 of 2): Rideshard goes back to " .. tostring(client))
 		end)
 	else
 		local want = lr.orig and "enUS" or client
-		local okB = code == want and (want == "enUS" or probe ~= "Show Wuber in English")
-		mark(lr, L.LANG_IDS.BACK, okB and "pass" or "look", ("after the second Reload Wuber shows %s (wanted %s); the row reads \"%s\""):format(tostring(code), tostring(want), tostring(probe)))
+		local okB = code == want and (want == "enUS" or probe ~= "Show Rideshard in English")
+		mark(lr, L.LANG_IDS.BACK, okB and "pass" or "look", ("after the second Reload Rideshard shows %s (wanted %s); the row reads \"%s\""):format(tostring(code), tostring(want), tostring(probe)))
 		shot(lr, "back")
 		lr.phase = "done"
 		lr.ended = epoch()
@@ -616,7 +616,7 @@ function L.LangSlash(rest)
 	local W = L.W()
 	local code, client, offered = locale(W)
 	local lr = d and d.langRound
-	say(("language switch: client %s, Wuber shows %s%s; %s%s"):format(tostring(client), tostring(code), offered and "" or " (no Show Wuber in English row here)",
+	say(("language switch: client %s, Rideshard shows %s%s; %s%s"):format(tostring(client), tostring(code), offered and "" or " (no Show Rideshard in English row here)",
 		type(lr) == "table" and tostring(lr.phase) or "not run",
 		type(lr) == "table" and type(lr.steps) == "table" and (" (English " .. tostring(lr.steps[L.LANG_IDS.ENG]) .. ", back " .. tostring(lr.steps[L.LANG_IDS.BACK]) .. ")") or ""))
 end

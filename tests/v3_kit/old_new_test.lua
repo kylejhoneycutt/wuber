@@ -48,13 +48,13 @@ local function ride(w, d, r, trade)
 end
 
 for _, s in ipairs({ { "new", "old" }, { "old", "new" } }) do
-	test("v3 kit old and new: the marked test build " .. (s[1] == "new" and "drives" or "rides with") .. " main's Wuber, a paid ride and one cast with a trade open", function()
+	test("v3 kit old and new: the marked test build " .. (s[1] == "new" and "drives" or "rides with") .. " main's Rideshard, a paid ride and one cast with a trade open", function()
 		X.withOld(function()
 			local w = world(s[1], s[2])
 			local d, r = P.driver(w), P.rider(w)
 			local new, old = s[1] == "new" and d or r, s[1] == "new" and r or d
 			eq(new.W.WireVersion(), "3.0.0-dev", "setup: the build is marked")
-			eq(old.W.WireVersion(), X.Base.version(), "setup: main's Wuber is not")
+			eq(old.W.WireVersion(), X.Base.version(), "setup: main's Rideshard is not")
 			T.settle(w)
 			d.W.Drive.SetOpt("autoTrade", false) -- (the trades are opened by the test, when it says so)
 			P.open(w, d)
@@ -66,7 +66,7 @@ for _, s in ipairs({ { "new", "old" }, { "old", "new" } }) do
 			eq((d.W.Drive.Stats()).rides, 2, "the driver counts both")
 			eq((d.W.Drive.Stats()).copper, 20000, "and their gold")
 			eq(#r.W.db.rides, 2, "the rider's Trips has both")
-			eq(old.W.NewerVersion(), nil, "main's Wuber speaks of no new release")
+			eq(old.W.NewerVersion(), nil, "main's Rideshard speaks of no new release")
 			eq(new.W.NewerVersion(), nil, "nor does the test build")
 			w:advance(10)
 			T.clean(w)

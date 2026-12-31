@@ -29,7 +29,7 @@ local function scene(opts)
 		for _, n in ipairs(opts.own) do char.bookOwn[key(n)] = true end
 	end
 	local a = w:addClient(me, { spot = "Undercity", class = opts.class or "WARLOCK", locale = opts.locale, languageOn = opts.locale and true or nil,
-		saved = { Wuber = { chars = { [key(me)] = char } } } })
+		saved = { Rideshard = { chars = { [key(me)] = char } } } })
 	if #names > 1 then w:group(names) end
 	w:advance(3)
 	eq(a.W.Locale.Code(), opts.locale or "enUS", "setup: the client's language")
@@ -98,7 +98,7 @@ test("296 whisper payee: a text the driver wrote with the old words names who is
 	T.clean(w)
 end)
 
-test("296 whisper payee: every language: Wuber's own words and a text written from them name who is paid", function()
+test("296 whisper payee: every language: Rideshard's own words and a text written from them name who is paid", function()
 	for _, loc in ipairs(LANGS) do
 		local w, a, DR = scene({ locale = loc, crew = { { BEA, "ROGUE" }, { DEE, "WARLOCK" } } })
 		local L = a.W.L
@@ -137,7 +137,7 @@ test("296 whisper payee: a German driver: German words, English with the switch,
 	DR.opts().writeEnglish = true
 	eq(DR.Text("pay", row(ANA)), "Thanks for riding Ana Smith! Please open a trade with me and type 50s.", "written in English")
 	DR.db.templates.pay = "Hallo {name}, handel bitte mit einem von uns ({price}). Danke, keinem von uns eilt es!"
-	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit Ana Smith (50s). Danke, keinem von uns eilt es!", "a German text, though Wuber writes English")
+	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit Ana Smith (50s). Danke, keinem von uns eilt es!", "a German text, though Rideshard writes English")
 	DR.opts().writeEnglish = nil
 	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit mir (50s). Danke, keinem von uns eilt es!", "and in German")
 	DR.db.templates.pay = "Hi {name}, trade any of us {price}"
@@ -167,7 +167,7 @@ test("296 whisper payee: hide names: the whisper keeps the real name, and the ed
 	T.clean(w)
 end)
 
-test("296 whisper payee: the greeting that goes out to a rider without Wuber says me", function()
+test("296 whisper payee: the greeting that goes out to a rider without Rideshard says me", function()
 	local w, a, DR = scene({ crew = CLICKER })
 	ok(DR.SetOpen(true), "setup: open")
 	w:advance(2)

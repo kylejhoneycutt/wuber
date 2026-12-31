@@ -65,7 +65,7 @@ test("sweep282: 'also carry' in a buyer's line is no seller's advert; in a Mage'
 	T.clean(w)
 end)
 
-test("sweep282: Wuber users only: a rider who booked through Wuber and left owing is still owed the mail whisper", function()
+test("sweep282: Rideshard users only: a rider who booked through Rideshard and left owing is still owed the mail whisper", function()
 	local w, _, DR = setup("Undercity")
 	DR.SetOpt("mailWhisper", "wuber")
 	DR.MailOwes({ name = DAN, key = "dan miller", source = "wuber", wuberVer = "2.8.2", rideId = "r1" }, 5000)
@@ -77,6 +77,6 @@ test("sweep282: Wuber users only: a rider who booked through Wuber and left owin
 	DR.MailOwes({ name = "Cal Brown", key = "cal brown" }, 5000)
 	out = {}
 	DR.MailOwed(out)
-	eq(#out, 1, "only the Wuber rider")
+	eq(#out, 1, "only the Rideshard rider")
 	T.clean(w)
 end)

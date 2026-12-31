@@ -193,7 +193,7 @@ test("auto huh: other buttons are not watched", function()
 	eq(codes(r), "")
 end)
 
-test("auto huh: a caught Wuber error -> caught_error, short, and the same one is not repeated", function()
+test("auto huh: a caught Rideshard error -> caught_error, short, and the same one is not repeated", function()
 	local r = rig()
 	r.e:error("UI.Window", "attempt to index a nil value " .. ("x"):rep(200), 100)
 	eq(codes(r), "caught_error")
@@ -232,7 +232,7 @@ end)
 local function wired()
 	H.ADDONS.WuberLab = LAB_DIR
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() end

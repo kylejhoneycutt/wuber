@@ -1,4 +1,4 @@
--- Layout scenes for Wuber's own tooltip, the frame WuberTip (design round 4, group D). Installed by
+-- Layout scenes for Wuber's own tooltip, the frame RideshardTip (design round 4, group D). Installed by
 -- tests/layout/extra_screens.lua at its end (X.install calls this file's install), so they work alone
 -- (--screen tip_) and inside a whole sweep.
 --   tip_edge   the driver's console with the tip of the control nearest the screen's right edge showing. Unfolded,
@@ -38,13 +38,13 @@ end
 -- the visible controls of the window that have a tip, each with its box in the window's own units
 local function tipped(w)
 	local env = type(getfenv) == "function" and type(w.Theme.Tip) == "function" and getfenv(w.Theme.Tip)
-	local win = type(env) == "table" and rawget(env, "WuberFrame")
+	local win = type(env) == "table" and rawget(env, "RideshardFrame")
 	local list = {}
 	if type(win) ~= "table" then return list end
 	for _, f in ipairs(children(win, {})) do
 		-- (a control: the window's thin drag edges have a tip too and are no place to show one)
 		if type(f.wuberTip) == "table" and f:IsVisible() and f:GetRight() and f:GetLeft()
-			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Wuber") ~= "Wuber" then
+			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Rideshard") ~= "Rideshard" then
 			list[#list + 1] = f
 		end
 	end
@@ -72,7 +72,7 @@ function X.install(L, W)
 		if reset then return reset(w, ...) end
 	end
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_edge", side = "driver", unfold = true,
-		title = "Wuber's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
+		title = "Rideshard's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best
@@ -83,7 +83,7 @@ function X.install(L, W)
 		end }
 	added[#added + 1] = "tip_edge"
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_long", side = "driver", unfold = true,
-		title = "Wuber's tooltip with many words: it wraps at the card's width and nothing is cut",
+		title = "Rideshard's tooltip with many words: it wraps at the card's width and nothing is cut",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best, most = nil, 0
@@ -100,11 +100,11 @@ function X.install(L, W)
 	added[#added + 1] = "tip_long"
 	-- (group I2) a driver row whose name is cut: hovering it shows the name whole, first, on the same card
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_whole", side = "driver", unfold = true,
-		title = "Wuber's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
+		title = "Rideshard's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local env = type(getfenv) == "function" and getfenv(w.Theme.Tip)
-			local win = type(env) == "table" and rawget(env, "WuberFrame")
+			local win = type(env) == "table" and rawget(env, "RideshardFrame")
 			if type(win) ~= "table" then return "no window" end
 			local D = w.Driver
 			if type(D) ~= "table" or type(D.PaintRow) ~= "function" or type(D.Row) ~= "function" then return "no driver rows" end

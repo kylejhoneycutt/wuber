@@ -32,7 +32,7 @@ end
 
 -- the big button casts on Dan; both helpers click the portal; Dan has the summon box
 local function summon(w, lock, DR)
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	lock:click(b)
 	w:advance(3)
@@ -46,7 +46,7 @@ end
 
 local function says(lock, c) return (lock.W.Driver.Describe(c)) end
 
-test("v24 f3 e summon seen: a rider without Wuber who declines reads 'declined: summon again?'", function()
+test("v24 f3 e summon seen: a rider without Rideshard who declines reads 'declined: summon again?'", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
 	eq(says(lock, c), WINDOW, "the box is up: today's words, the same fact")
@@ -63,7 +63,7 @@ test("v24 f3 e summon seen: a rider without Wuber who declines reads 'declined: 
 	T.clean(w)
 end)
 
-test("v24 f3 e summon seen: a rider without Wuber who accepts reads 'summon accepted' until he lands", function()
+test("v24 f3 e summon seen: a rider without Rideshard who accepts reads 'summon accepted' until he lands", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
 	ok(w:answerSummon("Dan Moss", true), "Dan accepts")
@@ -88,7 +88,7 @@ test("v24 f3 e summon seen: an answer older than the driver's latest cast on tha
 	w:advance(1)
 	eq(c.state, "joined", "summon this one next")
 	eq(says(lock, c), DECLINED, "still the fresh answer while nothing new was cast")
-	lock:click(lock.env.WuberDriveButton)
+	lock:click(lock.env.RideshardDriveButton)
 	w:advance(1)
 	eq(c.state, "summoning", "the second cast is on its way")
 	w:cancelRitual()
@@ -131,13 +131,13 @@ test("v24 f3 e summon seen: without the game's call nothing changes", function()
 	T.clean(w)
 end)
 
-test("v24 f3 e summon seen: a rider WITH Wuber keeps today's row (one answer per rider)", function()
+test("v24 f3 e summon seen: a rider WITH Rideshard keeps today's row (one answer per rider)", function()
 	local w, lock, DR = setup()
 	local c = summon(w, lock, DR)
 	c.source, c.wuberRide = "wuber", "abcdef" -- booked through the app: Wuber's own path is the truth for this rider
 	w:answerSummon("Dan Moss", false)
 	w:advance(2)
-	eq(says(lock, c), WINDOW, "the game's answer is not shown for a rider with Wuber")
+	eq(says(lock, c), WINDOW, "the game's answer is not shown for a rider with Rideshard")
 	T.clean(w)
 end)
 
@@ -149,7 +149,7 @@ test("v24 f3 e summon seen: a joined rider with a summon box from anyone reads '
 	w:advance(2)
 	w:summon(w:player("Wes Other"), "Dan Moss") -- another Warlock's summon, no Wuber anywhere in it
 	w:advance(2)
-	eq(c.state, "joined", "Wuber cast nothing")
+	eq(c.state, "joined", "Rideshard cast nothing")
 	eq(says(lock, c), WINDOW, "the row says he has a summon window")
 	-- he declines it: nothing of ours was declined, so the row is today's again
 	w:answerSummon("Dan Moss", false)

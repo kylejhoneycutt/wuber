@@ -125,9 +125,9 @@ end
 
 if arg and tostring(arg[0]):find("log_words%.lua$") then
 	local here = arg[0]:gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
-	local root, listPath = here .. "/../../Wuber", here .. "/log_words.txt"
+	local root, listPath = here .. "/../../Rideshard", here .. "/log_words.txt"
 	local files = {}
-	for line in read(root .. "/Wuber.toc"):gmatch("[^\n]+") do
+	for line in read(root .. "/Rideshard.toc"):gmatch("[^\n]+") do
 		local rel = line:match("^%s*([^#%s].-%.lua)%s*$")
 		if rel then rel = rel:gsub("\\", "/") files[#files + 1] = { rel, root .. "/" .. rel } end
 	end

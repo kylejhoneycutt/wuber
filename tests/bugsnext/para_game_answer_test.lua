@@ -243,7 +243,7 @@ end)
 
 local TEXTS = {
 	"Short.", "Two words", "Summon to Orgrimmar", "A driver near you is ready to summon you now.",
-	"Pay what you like after the summon; nothing is taken before.", "Your note is shown to every Wuber user on your realm.",
+	"Pay what you like after the summon; nothing is taken before.", "Your note is shown to every Rideshard user on your realm.",
 	"Line one\nLine two", "First\n\nThird after an empty line",
 	"The quick brown fox jumps over the lazy dog, again and again, until the line has to wrap twice at least.",
 	"Riders see your name, your level, your zone and the price you asked for, and nothing else at all.",
@@ -253,7 +253,7 @@ local TEXTS = {
 	"Settings are saved for this character only unless you say so.", "A summon needs two more players to click the portal.",
 	"Hearthstone ready", "Out of range", "Flying: requests wait until you land.", "In an instance: you are paused.",
 	"Your crew of three keeps one driver open at a time, and the others rest until their turn comes round.",
-	"Ask nearby players for clickers", "Wuber keeps your choices between sessions and between characters of this account.",
+	"Ask nearby players for clickers", "Rideshard keeps your choices between sessions and between characters of this account.",
 	"Whispers from riders arrive here; nothing is sent until you press a button.", "x", "Done",
 }
 -- guard: the ordinary fake game is narrower than the estimate, so main passes too; the cure must change no height here

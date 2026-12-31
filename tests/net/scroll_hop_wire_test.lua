@@ -27,7 +27,7 @@ local function readyDriver(w, name, spot)
 	return d
 end
 
-test("net.scrollhop: Wuber-to-Wuber handshake books immediately on ask and updates Mage accept state", function()
+test("net.scrollhop: Rideshard-to-Rideshard handshake books immediately on ask and updates Mage accept state", function()
 	local w = T.newWorld()
 	local d = readyDriver(w, "Keldorn", "Orgrimmar")
 	local m = readyMage(w, "Jaina", "Stormwind")
@@ -53,9 +53,9 @@ test("net.scrollhop: Wuber-to-Wuber handshake books immediately on ask and updat
 
 	-- Driver immediately booked Jaina via BookScrollHop before replying J|accept
 	local hopReq = d.W.Drive.hops and d.W.Drive.hops["jaina"]
-	ok(hopReq, "Driver received Wuber-to-Wuber hop ask")
+	ok(hopReq, "Driver received Rideshard-to-Rideshard hop ask")
 	eq(hopReq.fee, 5000, "agreed fee carried")
-	eq(hopReq.wuberVerified, true, "verified Wuber-to-Wuber via addon wire")
+	eq(hopReq.wuberVerified, true, "verified Rideshard-to-Rideshard via addon wire")
 	eq(hopReq.booked, true, "hop immediately booked on ask")
 	local c = d.W.Drive.customers["jaina"]
 	ok(c, "BookScrollHop created customer immediately on ask")
@@ -338,7 +338,7 @@ test("net.scrollhop: driver readiness (paused/raid/CanInvite) and Mage accept fe
 	T.clean(w)
 end)
 
-test("net.scrollhop: non-Wuber customers cannot use the hop route", function()
+test("net.scrollhop: non-Rideshard customers cannot use the hop route", function()
 	local w = T.newWorld()
 	local d = readyDriver(w, "Keldorn", "Orgrimmar")
 	w:advance(1)

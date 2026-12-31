@@ -72,14 +72,14 @@ test("eats beacon 265: a delivering Mage with the window closed for 5 minutes st
 		most = math.max(most, ourNames(m))
 	end
 	ok(#T.msgs(w, "E", MAGE, "CHANNEL") >= before + 2, "beacons still go out, one a minute")
-	ok(most >= 1 and most <= 2, "one or two Wuber channels, never more (" .. most .. ")")
+	ok(most >= 1 and most <= 2, "one or two Rideshard channels, never more (" .. most .. ")")
 	eq(#b.W.Eats.Couriers(), 1, "and the rider's list still shows the courier")
 	-- the 2-minute tail after Delivering stops, then no name of ours is held
 	m.W.Eats.SetDelivering(false)
 	w:advance(100)
 	ok(ourNames(m) >= 1, "100 s after Delivering stopped the name is still held")
 	w:advance(40)
-	eq(ourNames(m), 0, "after the 2-minute tail no Wuber channel is held")
+	eq(ourNames(m), 0, "after the 2-minute tail no Rideshard channel is held")
 	T.clean(w)
 end)
 

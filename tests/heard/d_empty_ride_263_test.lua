@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local HEADING = "Heard in chat"
-local NOTE = "Not Wuber drivers. Wuber can't check what they wrote in public chat."
+local NOTE = "Not Rideshard drivers. Rideshard can't check what they wrote in public chat."
 local SWITCH = "Show sellers heard in chat"
 
 local function has(r, needle)
@@ -33,7 +33,7 @@ test("heard 263: old saved file with heardSellers false becomes true once, then 
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	-- Simulate pre-2.6.3 SavedVariables (no heardSellersFor marker, heardSellers = false)
-	r.env.WuberDB = { heardSellers = false }
+	r.env.RideshardDB = { heardSellers = false }
 	r.W.InitDB()
 	eq(r.W.db.heardSellers, true, "old file false becomes true once")
 	eq(r.W.db.heardSellersFor, "2.6.3", "marker written")
@@ -47,7 +47,7 @@ test("heard 263: old saved file with heardSellers false becomes true once, then 
 	T.clean(w)
 end)
 
-test("heard 263: shown when no Wuber driver is open, hidden when a Wuber driver is open", function()
+test("heard 263: shown when no Rideshard driver is open, hidden when a Rideshard driver is open", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)
@@ -57,15 +57,15 @@ test("heard 263: shown when no Wuber driver is open, hidden when a Wuber driver 
 	w:advance(2.5)
 	say(w, "Dan Seller", "WTS summons to Undercity 2g")
 	w:advance(3)
-	ok(has(r, HEADING), "shown when no Wuber driver is open")
+	ok(has(r, HEADING), "shown when no Rideshard driver is open")
 	ok(has(r, NOTE), "non-driver note shown")
 	ok(has(r, "Dan Seller"), "seller row shown")
 
 	-- Open a Wuber driver: Heard in chat hides
 	T.goOnline(d)
 	w:advance(3)
-	eq(has(r, HEADING), nil, "hidden while a Wuber driver is open")
-	eq(has(r, "Dan Seller"), nil, "seller row hidden while a Wuber driver is open")
+	eq(has(r, HEADING), nil, "hidden while a Rideshard driver is open")
+	eq(has(r, "Dan Seller"), nil, "seller row hidden while a Rideshard driver is open")
 
 	-- Driver pauses (no Wuber driver is open): Heard in chat shows again
 	d.W.Drive.SetPaused(true)

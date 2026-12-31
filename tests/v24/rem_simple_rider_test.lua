@@ -176,7 +176,7 @@ test("v24 simple rider: 10 Ride shows the queue line in Simple; the live portal 
 	local ride = rideTo(w, d, r, "ingroup")
 	r.W.UI.Toggle(true)
 	w:advance(1)
-	d.env.WuberAPI.Queue(ride.id, T.TESTCHAR, 2, 60)
+	d.env.RideshardAPI.Queue(ride.id, T.TESTCHAR, 2, 60)
 	w:advance(2)
 	ok(#r:findText("You're 2nd in line", false, true) > 0, "queue line shows in Simple")
 	-- (3.0.0) once the driver's Wuber says that this summon is under way, nobody is "2nd in line" for it any more

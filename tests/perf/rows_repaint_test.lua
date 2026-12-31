@@ -1,5 +1,5 @@
 -- From the garage's search (2.7.0): a queue row's layout leaves a region that is already in place alone, and reads each
--- size and shown state once per paint (Wuber/UI/Driver/Rows.lua, fitRow). What must not change: a row painted through
+-- size and shown state once per paint (Rideshard/UI/Driver/Rows.lua, fitRow). What must not change: a row painted through
 -- many states lands every region exactly where a row painted once does. What must change: fewer game calls per repaint.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

@@ -17,7 +17,7 @@ local function with(tag, fn)
 	local before = H.ADDONS.WuberOlder
 	H.ADDONS.WuberOlder = dir
 	local good, err = pcall(fn, function(w, name, saved)
-		return w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", saved = saved, addonDirs = name == BEA and { Wuber = dir } or nil })
+		return w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", saved = saved, addonDirs = name == BEA and { Rideshard = dir } or nil })
 	end)
 	H.ADDONS.WuberOlder = before
 	if not good then error(err, 0) end

@@ -2,7 +2,7 @@
 
 ## Summary
 
-- **Locale file reviewed:** `Wuber/Locales/ptBR.lua` (2,348 keys total; 2,336 translated, 12 intentionally untranslated channel-matching literals)
+- **Locale file reviewed:** `Rideshard/Locales/ptBR.lua` (2,348 keys total; 2,336 translated, 12 intentionally untranslated channel-matching literals)
 - **Keys changed:** 108 (values only; 0 keys added, removed, or renamed)
 - **Main categories of fixes:**
   - **WoW Classic `ptBR` client terminology:** Player-to-player Trade UI (`Negociar` / `negociação` / `janela de negociação` / `Negociação concluída.` instead of `Trocar` / `troca`), `Localizador de Grupos` (plural), `Vila Catraca` (*Ratchet*), `Retorno Astral` (*Astral Recall*), `Drenar Alma` (*Drain Soul*), and Warcraft creatures (`Fogo-fátuo`, `Luniscante`, `Arvoroso`, `Pernalta`, `Dragonete`, `Sabre-da-noite`, `Serpe Alada`).
@@ -14,7 +14,7 @@
 
 | Line | Key (English) | Old `ptBR` | New `ptBR` | Reason |
 |---:|---|---|---|---|
-| 31 | `Wuber shows English: %s (%s) is not switched on yet. /wuber language on tries it.` | `O Wuber aparece em inglês: %s (%s) ainda não está ativado. /wuber language on experimenta.` | `O Wuber aparece em inglês: %s (%s) ainda não está ativado. /wuber language on testa isso.` | Transitive "experimenta" without an object sounds clipped in ptBR; "testa isso" renders "tries it" naturally. |
+| 31 | `Wuber shows English: %s (%s) is not switched on yet. /rideshard language on tries it.` | `O Wuber aparece em inglês: %s (%s) ainda não está ativado. /rideshard language on experimenta.` | `O Wuber aparece em inglês: %s (%s) ainda não está ativado. /rideshard language on testa isso.` | Transitive "experimenta" without an object sounds clipped in ptBR; "testa isso" renders "tries it" naturally. |
 | 57 | `Globetrotter` | `Globe-trotter` | `Trota-mundos` | Replaces the unadapted foreignism "Globe-trotter" with the standard Portuguese compound "Trota-mundos". |
 | 61 | `Hour Saver` | `Poupador de Horas` | `Hora Poupada` | "Poupador" in Brazil means a bank savings-account holder; "Hora Poupada" is natural and shorter. |
 | 63 | `Day Saver` | `Poupador de Dias` | `Dia Poupado` | Avoids the bank-depositor sense of "Poupador" in ptBR and keeps the milestone badge concise. |
@@ -126,7 +126,7 @@
 ## Untranslated / Missing Keys Log
 
 - **Missing keys:** 0 (`tools/i18n/i18n.lua check ptBR` reports all 2,348 keys present).
-- **Intentionally untranslated entries (12 keys in `Net/Outreach.lua`, lines 131–142):** `Allgemein`, `Generale`, `Geral`, `Comercio`, `Commerce`, `Commercio`, `Handel`, `Comercio (Servicios)`, `Commerce (Services)`, `Commercio (Servizi)`, `Comércio (Serviços)`, `Handel (Dienstleistungen)`. Per `Wuber/Net/Outreach.lua:81-86`, these are local client channel names matched internally against Blizzard channel names and never drawn in UI, so leaving them commented (`-- L[...]`) is intentional.
+- **Intentionally untranslated entries (12 keys in `Net/Outreach.lua`, lines 131–142):** `Allgemein`, `Generale`, `Geral`, `Comercio`, `Commerce`, `Commercio`, `Handel`, `Comercio (Servicios)`, `Commerce (Services)`, `Commercio (Servizi)`, `Comércio (Serviços)`, `Handel (Dienstleistungen)`. Per `Rideshard/Net/Outreach.lua:81-86`, these are local client channel names matched internally against Blizzard channel names and never drawn in UI, so leaving them commented (`-- L[...]`) is intentional.
 
 ## Strings Unsure About for a Native Speaker
 

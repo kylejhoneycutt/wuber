@@ -5,7 +5,7 @@
 -- with one stack chosen (the Mage list only behind More > "Change Mage"; Stronger / Weaker behind More; the cap line only
 -- at the cap). The Mage: "Start delivering" under the Mage's own line, then the console straight away (no "Deliver as a
 -- Mage" step on the card), an order on top with Accept and Decline side by side, "You can make" and the title behind More.
--- The art: three 32-bit TGAs in Wuber/Media (the card picture, the painted head, the flat head for 16-24 px).
+-- The art: three 32-bit TGAs in Rideshard/Media (the card picture, the painted head, the flat head for 16-24 px).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats v4"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -98,8 +98,8 @@ end
 
 test("eats v4 art: the card picture, the painted head and the flat head are 32-bit uncompressed TGAs, power of two", function()
 	for _, a in ipairs({ { "eats_gnome", 128 }, { "eats_head", 64 }, { "eats_head_flat", 32 } }) do
-		local t = tga(H.root .. "/Wuber/Media/" .. a[1] .. ".tga")
-		ok(t ~= nil, a[1] .. ".tga is in Wuber/Media")
+		local t = tga(H.root .. "/Rideshard/Media/" .. a[1] .. ".tga")
+		ok(t ~= nil, a[1] .. ".tga is in Rideshard/Media")
 		if t then
 			eq(t.kind, 2, a[1] .. ": uncompressed true colour")
 			eq(t.bits, 32, a[1] .. ": 32 bits (8 alpha)")
@@ -109,7 +109,7 @@ test("eats v4 art: the card picture, the painted head and the flat head are 32-b
 	end
 end)
 
-test("eats v4 art: the Wuber Eats mark is the gnome head (flat up to 24 px, painted above)", function()
+test("eats v4 art: the Rideshard Eats mark is the gnome head (flat up to 24 px, painted above)", function()
 	local w = T.newWorld()
 	local b = T.rider(w, BUYER, { class = "PRIEST" })
 	T.settle(w)
@@ -130,11 +130,11 @@ end)
 -- The buyer
 ---------------------------------------------------------------------------
 
-test("eats v4 buyer: the Ride home card shows the gnome, Wuber Eats, the line, the count and Order water / Order food in gold", function()
+test("eats v4 buyer: the Ride home card shows the gnome, Rideshard Eats, the line, the count and Order water / Order food in gold", function()
 	local w, ms, b, card = buyerWorld()
 	ok(card and H.visible(card), "the card shows")
 	ok(texture(card, "media/eats_gnome") ~= nil, "the gnome picture")
-	ok(says(card, "Wuber Eats") ~= nil, "Wuber Eats")
+	ok(says(card, "Rideshard Eats") ~= nil, "Rideshard Eats")
 	ok(says(card, "A Mage can bring you food and water.") ~= nil, "the line")
 	ok(H.visible(card.heroCount) and E.text(card.heroCount):find(MAGE, 1, true), "the one Mage there is, by name (3.0.0)")
 	ok(says(card, "Thirsty? A Mage can bring it.") == nil, "not the old title")
@@ -279,7 +279,7 @@ test("eats v4 mage: the first look is the gnome, the Mage's line and Start deliv
 	ok(card and H.visible(card), "the card shows")
 	ok(texture(card, "media/eats_pic_mage") ~= nil, "the Mage picture")
 	ok(texture(card, "media/eats_gnome") == nil, "not the gnome")
-	ok(says(card, "Deliver it with Wuber Eats: riders order from you, and you set your own fee.") ~= nil, "the Mage's line")
+	ok(says(card, "Deliver it with Rideshard Eats: riders order from you, and you set your own fee.") ~= nil, "the Mage's line")
 	ok(says(card, "Thirsty? A Mage can bring it.") == nil, "not the buyer's line")
 	local start = button(card, "Start delivering")
 	eq(start and start.style, "primary", "Start delivering is gold")
@@ -299,7 +299,7 @@ test("eats v4 mage: delivering, the console shows the stock, the fee and Adverti
 	local adv = button(card, "Advertise deliveries")
 	ok(adv ~= nil, "Advertise deliveries")
 	eq(adv and adv.style, "primary", "Advertise is gold")
-	ok(says(card, "Wuber Eats") ~= nil, "Wuber Eats at the top")
+	ok(says(card, "Rideshard Eats") ~= nil, "Rideshard Eats at the top")
 	ok(button(card, "Delivering: on") ~= nil, "Delivering: on")
 	ok(says(card, "You can make") == nil, "You can make waits behind More")
 	ok(says(card, "Fee per order") ~= nil, "the fee")

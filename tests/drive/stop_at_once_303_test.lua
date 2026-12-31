@@ -9,7 +9,7 @@ local SPOT, FAR = "Ratchet", "Orgrimmar"
 local IVY, QUIN, GUS, CHAD, CORA, NED = "Ivy Invited", "Quin Queued", "Gus Grouped", "Chad Chatty", "Cora Chatty", "Ned Newer"
 local ANA, BEA, DEE = "Ana Smith", "Bea Jones", "Dee Ward"
 
-local function dir(version) return version and { Wuber = assert(release("v" .. version)) } or nil end
+local function dir(version) return version and { Rideshard = assert(release("v" .. version)) } or nil end
 local function k(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[k(name)] end
 local function state(c, name) return row(c, name) and row(c, name).state end
@@ -81,10 +81,10 @@ test("stop 303: Stop closes at the click: who waits goes and hears it, who is in
 		eq(r.W.drivers[k(T.ANITA)], nil, r.player.name .. ": and is not offered")
 	end
 	eq(words(s.w, T.ANITA, IVY, "N", s.said), 1, "said once")
-	eq(s.ivy.player.pendingInvite, nil, "their Wuber turned the open invite down: the next driver's can come")
+	eq(s.ivy.player.pendingInvite, nil, "their Rideshard turned the open invite down: the next driver's can come")
 	s.w:advance(150)
 	eq(#s.w.invites, s.from, "nobody is invited after the Stop")
-	eq(words(s.w, T.ANITA, CORA, nil, s.chat), 0, "no whisper to a rider without Wuber")
+	eq(words(s.w, T.ANITA, CORA, nil, s.chat), 0, "no whisper to a rider without Rideshard")
 	eq(state(s.d, GUS), "joined", "and the one in the group is still there")
 	T.clean(s.w)
 end)
@@ -152,7 +152,7 @@ test("stop 303: an invite older than a minute is no more: whoever joins a closed
 	T.clean(s.w)
 end)
 
-test("stop 303: a rider with Wuber whose yes crossed the Stop keeps the ride on both sides", function()
+test("stop 303: a rider with Rideshard whose yes crossed the Stop keeps the ride on both sides", function()
 	local s = scene()
 	stop(s.d)
 	s.w:join(s.d.player, s.ivy.player) -- (the server had their yes already)
@@ -228,7 +228,7 @@ for _, who in ipairs({ CHAD, CORA }) do
 	end)
 end
 
-test("stop 303: a paid rider's own Wuber hears of no end, and the ride goes on after the Stop", function()
+test("stop 303: a paid rider's own Rideshard hears of no end, and the ride goes on after the Stop", function()
 	local s = scene()
 	s.d.W.db.drive.paidEarly = { [k(QUIN)] = { paid = 16000, at = s.d.env.time() } }
 	s.quin.W.db.autoAccept = true
@@ -254,7 +254,7 @@ end)
 -- The rest of the ride, by the big button alone: summoned, landed, paid, thanked, out of the group
 test("stop 303: a rider in the group gets the whole ride after the Stop: summon, clicks, trade, thank-you, uninvite", function()
 	local w = H.NewWorld({})
-	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [k(ANA)] = {
+	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = { [k(ANA)] = {
 		crew = { { name = BEA, role = "helper" }, { name = DEE, role = "helper" } }, captain = "", wizard = true, price = 16000 } } } } })
 	for _, n in ipairs({ BEA, DEE }) do w:addBot(n, { spot = "Orgrimmar", class = "PRIEST" }) end
 	w:addBot(GUS, { spot = "Thunder Bluff", acceptsInvites = true, money = 900000 })
@@ -268,7 +268,7 @@ test("stop 303: a rider in the group gets the whole ride after the Stop: summon,
 	eq(state(a, GUS), "joined", "control: in the group")
 	stop(a)
 	w:advance(3)
-	local b, thanks = a.env.WuberDriveButton, 0
+	local b, thanks = a.env.RideshardDriveButton, 0
 	local function press() if b and H.visible(b) then a:clickOn(b) end w:advance(2) end
 	for _ = 1, 4 do if not w.ritual then press() end end
 	if not w.ritual then a:setTarget(w:player(GUS)) w:cast(a, w.ritualName) w:advance(2) end
@@ -300,7 +300,7 @@ local function crew(lead, vers)
 		for _, m in ipairs({ ANA, BEA, DEE }) do
 			if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		s.cl[n] = s.w:addClient(n, { spot = SPOT, class = class[n], shards = 10, saved = { Wuber = { chars = { [k(n)] = {
+		s.cl[n] = s.w:addClient(n, { spot = SPOT, class = class[n], shards = 10, saved = { Rideshard = { chars = { [k(n)] = {
 			crew = mates, captain = n == ANA and "" or ANA, wizard = true, price = 16000 } } } }, addonDirs = vers and dir(vers[n]) or nil })
 	end
 	for _, n in ipairs({ CHAD, CORA, GUS }) do s.w:addBot(n, { spot = FAR, class = "ROGUE", money = 900000, acceptsInvites = n == GUS }) end

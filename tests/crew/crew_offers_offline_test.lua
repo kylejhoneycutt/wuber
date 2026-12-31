@@ -77,13 +77,13 @@ test("crew offers: many offline characters give one summary line", function()
 	T.clean(w)
 end)
 
-test("crew offers: the game's line stays for a whisper the player typed, and for a name Wuber did not ask", function()
+test("crew offers: the game's line stays for a whisper the player typed, and for a name Rideshard did not ask", function()
 	local w, ana, DR = setup()
 	ana:chatEvent("CHAT_MSG_SYSTEM", "No player named 'Moss Runner' is currently playing.")
 	eq(shownNotFound(ana), 1, "no offer sent: shown")
 	DR.OfferCrew("Moss Walker")
 	w:advance(1)
-	eq(shownNotFound(ana), 1, "Wuber's own whisper: hidden")
+	eq(shownNotFound(ana), 1, "Rideshard's own whisper: hidden")
 	ana:chatEvent("CHAT_MSG_SYSTEM", "No player named 'Moss Walker' is currently playing.")
 	eq(shownNotFound(ana), 2, "a second line about that name is the player's own /w: shown")
 	DR.OfferCrew("Moss Jumper")
@@ -164,14 +164,14 @@ local function plainWorld(class, before)
 	ok(DR.OfferCrew(T.BEA), "setup: the driver offers")
 	w:advance(21)
 	ok(DR.AddPlainHelper(T.BEA), "setup: Add anyway")
-	eq(DR.CrewEntry(ana.W.Key(T.BEA)).app, false, "setup: a helper without Wuber")
+	eq(DR.CrewEntry(ana.W.Key(T.BEA)).app, false, "setup: a helper without Rideshard")
 	return w, ana, bea, DR, ana.W.Key(T.BEA)
 end
 local function toBea(w) return #offersSent(w, T.ANA) end -- (every offer in these scenes is for her)
 local function lines(c) return #c.chatShown end
 
 for _, class in ipairs({ "MAGE", "WARLOCK" }) do
-	test("crew offers 2.9.5: Add anyway, then their Wuber is heard: one quiet offer, and their Yes makes them a member (" .. class .. ")", function()
+	test("crew offers 2.9.5: Add anyway, then their Rideshard is heard: one quiet offer, and their Yes makes them a member (" .. class .. ")", function()
 		local w, ana, bea, DR, k = plainWorld(class)
 		local before = toBea(w)
 		local shown = lines(ana)
@@ -251,7 +251,7 @@ test("crew offers 2.9.5: no offer by itself in raid summons, from a member, or t
 	T.clean(w)
 end)
 
-test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plain helper whose Wuber is heard", function()
+test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plain helper whose Rideshard is heard", function()
 	local w, ana, bea, DR, k = plainWorld("WARLOCK")
 	T.openDrive(ana)
 	ana.W.Driver.ShowScreen("crew")
@@ -269,7 +269,7 @@ test("crew offers 2.9.5: the Crew page and the setup tell the truth about a plai
 	w:advance(3)
 	eq(row(), "Said no", "her answer")
 	DR.offers[k] = nil
-	ok(not tostring(row()):find("no Wuber", 1, true), "never 'no Wuber' while it is heard: " .. tostring(row()))
+	ok(not tostring(row()):find("no Rideshard", 1, true), "never 'no Rideshard' while it is heard: " .. tostring(row()))
 	DR.apps[k] = nil
 	local says = ana.W.Mod("UI.Driver.Wizard").plainState(k, T.BEA)
 	eq(says, nil, "not heard: the old words stay")

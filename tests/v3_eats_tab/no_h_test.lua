@@ -13,7 +13,7 @@ local function short(w, name, opts)
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	opts = opts or {}
 	opts.spot, opts.class = "Undercity", "WARLOCK"
-	opts.saved = { Wuber = { advanced = true, coach = true, chars = { [key(name)] = { captain = "", wizard = true, crew = crew } } } }
+	opts.saved = { Rideshard = { advanced = true, coach = true, chars = { [key(name)] = { captain = "", wizard = true, crew = crew } } } }
 	return w:addClient(name, opts)
 end
 local function done(w)
@@ -56,8 +56,8 @@ test("v3 eats tab, no H: a driver without clickers who uses every page of the Dr
 end)
 
 test("v3 eats tab, no H: only the network part of Find clickers sends the kind", function()
-	for _, file in ipairs(H.tocFiles("Wuber")) do
-		local f = assert(io.open(H.ADDONS.Wuber .. "/" .. file:gsub("\\", "/"), "rb"))
+	for _, file in ipairs(H.tocFiles("Rideshard")) do
+		local f = assert(io.open(H.ADDONS.Rideshard .. "/" .. file:gsub("\\", "/"), "rb"))
 		local text = f:read("*a")
 		f:close()
 		if file:gsub("\\", "/") ~= "Net/Clickers.lua" then ok(not text:find('Send%w*%([^\n]-"H"%s*,'), file .. " sends no H") end

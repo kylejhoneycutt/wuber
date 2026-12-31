@@ -1,0 +1,14 @@
+<Bindings>
+	<!-- Rideshard's place in the game's own Key Bindings list (Options, Key Bindings, "Rideshard").
+	     The game loads this file from the addon folder by itself: the TOC must not list it (a listed copy registers twice).
+	     category is the section of the list ("Rideshard"); a header there would only draw an empty line.
+	     The heading and the names are the globals BINDING_HEADER_RIDESHARD, BINDING_NAME_RIDESHARD_TOGGLE and
+	     BINDING_NAME_CLICK RideshardDriveButton:LeftButton (UI/Commands.lua). No search words on the entries: they taint the game's Options search.
+	     "Open Rideshard" runs the /rideshard handler (opens or closes the window; nothing secure).
+	     The big button is a CLICK binding on the secure RideshardDriveButton, so the key is a real key press on it, as the
+	     Set row in Settings, Driving does with SetOverrideBindingClick (Drive/Button.lua). -->
+	<Binding name="RIDESHARD_TOGGLE" category="BINDING_HEADER_RIDESHARD">
+		if SlashCmdList and SlashCmdList["RIDESHARD"] then SlashCmdList["RIDESHARD"]("") end
+	</Binding>
+	<Binding name="CLICK RideshardDriveButton:LeftButton" category="BINDING_HEADER_RIDESHARD"/>
+</Bindings>

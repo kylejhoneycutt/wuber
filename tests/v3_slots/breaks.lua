@@ -142,7 +142,7 @@ return {
 	{ name = "on the top layer the big button is as high as the tips", file = "button_layers", tests = { "button layers: with the map open the button's own tip" }, says = "the tip is above",
 		edits = { swap(BUTTON, "local TOP_LEVEL = 0 ", "local TOP_LEVEL = 1 ") } },
 	{ name = "with nobody left to summon Gift ride is about nobody", file = "skip_gift",
-		tests = { "skip and gift: a rider with Wuber, waiting", "skip and gift: a rider who only whispered, summoning", "skip and gift: a rider who only whispered, arrived" },
+		tests = { "skip and gift: a rider with Rideshard, waiting", "skip and gift: a rider who only whispered, summoning", "skip and gift: a rider who only whispered, arrived" },
 		says = "Skip and Gift are about them", edits = { swap(BUTTON, "	if c then return c, c.state, true end\n", "") } },
 	{ name = "Skip drops the ride under way too", file = "skip_gift", tests = { "skip and gift: who waits comes first" }, says = "the second click of the double one",
 		edits = { swap(BUTTON, "	if not c or not who and not DR.CanSkip() then return nil end\n", "	if not c then return nil end\n") } },

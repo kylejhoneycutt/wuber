@@ -93,7 +93,7 @@ local LINE = { "A Mage can bring you food and water." }
 
 return {
 	id = "eats",
-	title = "Wuber Eats",
+	title = "Rideshard Eats",
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",
@@ -136,7 +136,7 @@ return {
 			says = { TrackLine = function(W) return W.L["Your Mage is somewhere without a map. Probably a boat."] end } }, shows = { "Your Mage is somewhere without a map. Probably a boat." } },
 		{ id = "declined", title = "the Mage said no", data = { mages = { 1 }, order = order("declined") }, shows = { "%s declined the order" } },
 		{ id = "delivered", title = "delivered", data = { mages = { 1 }, order = order("delivered") }, shows = { "Delivered" } },
-		{ id = "mage", title = "a Mage who has not signed up", data = { mage = true, first = true }, shows = { "Deliver it with Wuber Eats: riders order from you, and you set your own fee.", "Start delivering" } },
+		{ id = "mage", title = "a Mage who has not signed up", data = { mage = true, first = true }, shows = { "Deliver it with Rideshard Eats: riders order from you, and you set your own fee.", "Start delivering" } },
 		{ id = "mage_nospell", title = "a Mage with no spell to conjure", data = { mage = true, noSpell = true },
 			shows = { "Start delivering", "Learn Conjure Water or Conjure Food to deliver." } },
 		{ id = "ride", title = "a ride is under way: Eats waits", data = { mages = { 1 } }, after = function(g)

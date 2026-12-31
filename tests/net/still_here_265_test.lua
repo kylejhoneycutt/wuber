@@ -59,7 +59,7 @@ test("still here 265: a new rider and a reloaded kicked rider (question budget s
 	end
 	ok(at60 >= 36, "at least 36 of 40 listed by 60 s (" .. at60 .. ")")
 	ok(low == 40, "all 40 from 150 s to 5 min (lowest " .. low .. ")")
-	ok(most <= 2, "at most 2 Wuber channels (" .. most .. ")")
+	ok(most <= 2, "at most 2 Rideshard channels (" .. most .. ")")
 
 	-- Reload the rider in the same 40-driver world, spend her question budget, kick her off her name at +20 s
 	r = w:reload(r)
@@ -78,7 +78,7 @@ test("still here 265: a new rider and a reloaded kicked rider (question budget s
 		w:advance(5)
 		reloadedAt60 = listed(r, drivers)
 	end
-	ok(kicked, "she was kicked off her Wuber name")
+	ok(kicked, "she was kicked off her Rideshard name")
 	ok(reloadedAt60 >= 32, "reloaded: at least 32 of 40 listed by 60 s (" .. reloadedAt60 .. ")")
 	w:advance(90)
 	ok(listed(r, drivers) == 40, "reloaded: all 40 listed by 150 s (" .. listed(r, drivers) .. ")")

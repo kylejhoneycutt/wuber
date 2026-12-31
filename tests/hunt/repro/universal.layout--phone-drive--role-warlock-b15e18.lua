@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 230645208,
 	seen = "Text is cut off: Draw.lua:361(Tokens.lua) label \"Set up my crew\".",
 	situation = { phone = "drive", role = "warlock" },
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Rideshard is off the screen, cut off or on top of something else.",
 }))

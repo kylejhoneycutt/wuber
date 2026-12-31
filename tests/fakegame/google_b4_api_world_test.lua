@@ -22,7 +22,7 @@ test("b4 api world: ledger schema, honest evidence, and fake-game conformance", 
 		seen[row.name] = true
 
 		ok(type(row.calls) == "number" and row.calls >= 1, tag .. " has calls >= 1")
-		ok(type(row.first) == "string" and row.first:find("^Wuber/.+:%d+$") ~= nil, tag .. " has valid first path:line")
+		ok(type(row.first) == "string" and row.first:find("^Rideshard/.+:%d+$") ~= nil, tag .. " has valid first path:line")
 		ok(type(row.fake) == "string" and row.fake ~= "", tag .. " has fake description")
 		ok(VALID_EVIDENCE[row.evidence], tag .. " has valid evidence word (never measured): " .. tostring(row.evidence))
 		ok(type(row.source) == "string" and row.source ~= "", tag .. " has source")
@@ -82,12 +82,12 @@ test("b4 api world: ledger schema, honest evidence, and fake-game conformance", 
 	eq(type(e.C_AddOns.DisableAddOn), "function", "C_AddOns.DisableAddOn exists")
 	eq(type(e.C_AddOns.GetNumAddOns()), "number", "C_AddOns.GetNumAddOns returns a number")
 	eq(select("#", e.C_AddOns.GetAddOnInfo(1)), 6, "C_AddOns.GetAddOnInfo returns 6 values")
-	eq(e.C_AddOns.GetAddOnMetadata("Wuber", "Version"), "1.0.0", "C_AddOns.GetAddOnMetadata reads a toc field")
-	eq(e.C_AddOns.GetAddOnMetadata("Wuber", "X-Wuber-Test-Build"), nil, "C_AddOns.GetAddOnMetadata: no test marker unless marked")
+	eq(e.C_AddOns.GetAddOnMetadata("Rideshard", "Version"), "1.0.0", "C_AddOns.GetAddOnMetadata reads a toc field")
+	eq(e.C_AddOns.GetAddOnMetadata("Rideshard", "X-Rideshard-Test-Build"), nil, "C_AddOns.GetAddOnMetadata: no test marker unless marked")
 	eq(type(e.C_AddOns.IsAddOnLoaded), "function", "C_AddOns.IsAddOnLoaded exists")
-	local loaded, finished = e.C_AddOns.IsAddOnLoaded("Wuber")
-	eq(loaded, true, "C_AddOns.IsAddOnLoaded Wuber loaded")
-	eq(finished, true, "C_AddOns.IsAddOnLoaded Wuber finished")
+	local loaded, finished = e.C_AddOns.IsAddOnLoaded("Rideshard")
+	eq(loaded, true, "C_AddOns.IsAddOnLoaded Rideshard loaded")
+	eq(finished, true, "C_AddOns.IsAddOnLoaded Rideshard finished")
 
 	eq(type(e.C_CVar.GetCVar), "function", "C_CVar.GetCVar exists")
 	eq(e.C_CVar.GetCVar("taintLog"), "1", "C_CVar.GetCVar taintLog returns '1'")

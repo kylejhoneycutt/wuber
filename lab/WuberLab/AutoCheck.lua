@@ -4,7 +4,7 @@
 --                       (job 2880) A screenshot is taken only of a screen with a "look", of a screen new to the
 --                       WuberLabDB.autoSeen list, or of every screen when /lab auto shots asks: the checks run on every screen.
 --   L.AutoStart(opts)   /lab auto, the Lab bar's "Auto check" button. Runs the photo tour's machinery (Photo.lua:
---                       nothing is sent, WuberDB is put back exactly, a fight stops it, clicks and keys don't) over
+--                       nothing is sent, RideshardDB is put back exactly, a fight stops it, clicks and keys don't) over
 --                       every tour screen (PhotoShots.lua: demo data, folded and unfolded, at the window's own
 --                       size) and the Auto check's extra screens (AutoSteps.lua: every Settings section and the
 --                       checks that stand in for a manual step). On each settled screen, before its screenshot:
@@ -87,7 +87,7 @@ local function recordSessionErr(kind, text)
 	local msg = tostring(text or "")
 	if kind == "err" and fn(L, "ErrorAddon") then
 		local from = L.ErrorAddon(msg)
-		if from and from ~= "Wuber" and from ~= "WuberLab" then return end
+		if from and from ~= "Rideshard" and from ~= "WuberLab" then return end
 	end
 	if sessionErrSeen[msg] then return end
 	sessionErrSeen[msg] = true
@@ -365,7 +365,7 @@ local function roots(W)
 			for i = 2, #kids do
 				local c = kids[i]
 				local name = type(c) == "table" and str(m(c, "GetName"))
-				if name and name:find("^Wuber") and not name:find("^WuberLab") and not name:find("^WuberRec") and not name:find("^WuberTest") then add(c) end
+				if name and name:find("^Rideshard") and not name:find("^WuberLab") and not name:find("^WuberRec") and not name:find("^WuberTest") then add(c) end
 			end
 		end
 	end
@@ -555,13 +555,13 @@ local function findUnder(S, F)
 	end
 end
 
--- (job 2904, #255 HUNT-07) the floating big button (WuberDriveButton) lies over none of the phone's clickable controls: a tap on a
+-- (job 2904, #255 HUNT-07) the floating big button (RideshardDriveButton) lies over none of the phone's clickable controls: a tap on a
 -- tab, a back arrow or the Me | Crew switch must never reach the big button. Other windows' roots are compared here, which the
 -- pairs below skip (they only compare controls of one root).
 local function findBigOverPhone(S, F)
 	local big
 	for _, info in ipairs(S.ctrls) do
-		if m(info.f, "GetName") == "WuberDriveButton" and not info.hidden and info.alpha >= A.FADED then big = info break end
+		if m(info.f, "GetName") == "RideshardDriveButton" and not info.hidden and info.alpha >= A.FADED then big = info break end
 	end
 	if not big then return end
 	for _, info in ipairs(S.ctrls) do
@@ -579,7 +579,7 @@ end
 -- judges whatever is there by then, so a button that stays put is still reported.
 L.AUTO_HOLD = 1
 local function bigStillOver(W)
-	local b = rawget(_G, "WuberDriveButton")
+	local b = rawget(_G, "RideshardDriveButton")
 	if m(b, "IsShown") ~= true then return false end
 	local F = { seen = {}, allowed = 0, key = "", buttons = {} }
 	findBigOverPhone(scan(W), F)
@@ -666,7 +666,7 @@ end
 -- Tooltips: the owner's own OnEnter, the game tooltip looked at, its OnLeave
 ---------------------------------------------------------------------------
 
--- a tip's shown lines: { fs, text } (Wuber's own card WuberTip or the game tooltip: L.Tip, Log.lua)
+-- a tip's shown lines: { fs, text } (Wuber's own card RideshardTip or the game tooltip: L.Tip, Log.lua)
 local function tipLines(s, kind)
 	local out = {}
 	for _, l in ipairs(L.Tip.lines(s, kind)) do
@@ -1081,7 +1081,7 @@ local function savedErrors(db)
 		end
 		msg = tostring(msg)
 		local from = fn(L, "ErrorAddon") and L.ErrorAddon(msg) or nil
-		if from and from ~= "Wuber" and from ~= "WuberLab" then return end
+		if from and from ~= "Rideshard" and from ~= "WuberLab" then return end
 		if at and at >= sessionStart and (v == nil or v == ver) then now[#now + 1] = msg else old = old + 1 end
 	end
 	local dbe = type(db) == "table" and db.errors or nil
@@ -1116,7 +1116,7 @@ local function checkLoginClean(db)
 			local kind, text = tail[i]:match("^%d+%.?%d*|[^|]*|([^|]*)|(.*)$")
 			if ERR_KINDS[kind] then
 				local from = (kind == "err" and fn(L, "ErrorAddon")) and L.ErrorAddon(text) or nil
-				if not (from and from ~= "Wuber" and from ~= "WuberLab") then addErr(text) end
+				if not (from and from ~= "Rideshard" and from ~= "WuberLab") then addErr(text) end
 			end
 		end
 	end

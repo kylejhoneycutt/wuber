@@ -143,7 +143,7 @@ local function roots(W)
 	local win = winOf(W)
 	if win then out[#out + 1] = win seen[win] = true end
 	for name, v in pairs(_G) do
-		if type(name) == "string" and name:find("^Wuber") and not name:find("^WuberLab") and type(v) == "table" and not seen[v]
+		if type(name) == "string" and name:find("^Rideshard") and not name:find("^WuberLab") and type(v) == "table" and not seen[v]
 			and fn(v, "GetChildren") and m(v, "IsShown") == true and m(v, "GetParent") == rawget(_G, "UIParent") then
 			out[#out + 1] = v
 			seen[v] = true
@@ -286,16 +286,16 @@ function B.topCheck(W, f, what, rts)
 	local x, y = B.centre(f)
 	if not x then return false, what .. " has no place on the screen" end
 	local top, n = B.topAt(W, x, y, rts)
-	local line = ("%d Wuber frames take the mouse at its centre (only Wuber's own frames are walked)"):format(n)
+	local line = ("%d Rideshard frames take the mouse at its centre (only Rideshard's own frames are walked)"):format(n)
 	local foci = fociAt(f)
 	local ev = ""
 	if foci ~= nil then ev = "; the cursor is over it: GetMouseFoci top = " .. (foci and B.describe(foci) or "nothing") end
-	if top == nil then return false, what .. ": no Wuber frame takes the mouse at its centre (" .. line .. ")" .. ev end
+	if top == nil then return false, what .. ": no Rideshard frame takes the mouse at its centre (" .. line .. ")" .. ev end
 	if top ~= f then
 		-- a child of the arrow (its glyph frame) is the arrow itself to the mouse
 		local ch = chainOf(top)
 		for _, g in ipairs(ch) do if g == f then return true, line .. ev end end
-		return false, what .. " is covered at its centre (" .. ("%.0f, %.0f"):format(x, y) .. ") by the top Wuber frame there, " .. B.describe(top) .. "; " .. line .. ev
+		return false, what .. " is covered at its centre (" .. ("%.0f, %.0f"):format(x, y) .. ") by the top Rideshard frame there, " .. B.describe(top) .. "; " .. line .. ev
 	end
 	return true, line .. ev
 end
@@ -391,7 +391,7 @@ end
 
 for _, p in ipairs(B.BACK_PAGES) do
 	SCREENS[#SCREENS + 1] = { id = p[1], side = "settings", unfold = p[4] or nil, auto = true,
-		title = "Back on every page: " .. p[2] .. ", the back arrow is the top Wuber frame at its centre and its click goes back to the page before",
+		title = "Back on every page: " .. p[2] .. ", the back arrow is the top Rideshard frame at its centre and its click goes back to the page before",
 		run = p[3],
 		verify = function(W, view)
 			local rows = B.flush() -- (the page clicked on the screen before: it has settled by now)
@@ -447,7 +447,7 @@ local function earningsRange(range, plainText, fmt, arg)
 	return function(W, ctx)
 		local d = type(W.UI) == "table" and W.UI.drive
 		local e = type(d) == "table" and type(d.screens) == "table" and d.screens.earnings
-		if type(e) ~= "table" then return "Wuber has no Earnings page to read (W.UI.drive.screens.earnings)" end
+		if type(e) ~= "table" then return "Rideshard has no Earnings page to read (W.UI.drive.screens.earnings)" end
 		if e.range ~= range then return "Earnings shows the range " .. tostring(e.range) .. ", not " .. range end
 		if type(e.seg) == "table" and e.seg.value ~= range then return "the lit tab is " .. tostring(e.seg.value) .. ", not " .. range end
 		if fn(W, "Advanced") and W.Advanced() == true then return drawn(W, ctx) end

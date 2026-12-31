@@ -95,7 +95,7 @@ end)
 
 test("setrows screen: links into the page land on their row, in view", function()
 	local w, c, st = open("eats")
-	ok(H.visible(st.controls.eatsOff), "Wuber Eats")
+	ok(H.visible(st.controls.eatsOff), "Rideshard Eats")
 	T.clean(w)
 end)
 
@@ -109,7 +109,7 @@ test("setrows screen: Check my game shows every line whole under its head, and a
 		c:clickOn(st.controls.check)
 		w:advance(1)
 		local res = st.results
-		eq(res.head:GetText(), "2 passed, 1 not working (Wuber works around them)")
+		eq(res.head:GetText(), "2 passed, 1 not working (Rideshard works around them)")
 		local under = res.head:GetBottom()
 		for i = 1, 3 do
 			local l = res.lines[i]
@@ -123,6 +123,6 @@ test("setrows screen: Check my game shows every line whole under its head, and a
 	-- fewer lines the next time: the old ones are gone
 	c.W.SelfTest = function() return { { name = "Drawing", ok = true } } end
 	c:clickOn(st.controls.check)
-	eq(st.results.lines[2]:IsShown(), false) eq(st.results.head:GetText(), "All 1 checks passed. Your game runs Wuber fully.")
+	eq(st.results.lines[2]:IsShown(), false) eq(st.results.head:GetText(), "All 1 checks passed. Your game runs Rideshard fully.")
 	T.clean(w)
 end)

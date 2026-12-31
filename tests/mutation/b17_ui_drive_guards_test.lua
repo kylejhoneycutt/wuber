@@ -1,5 +1,5 @@
--- Mutation run guards for Wuber/UI/WhatsNew.lua, Wuber/UI/Minimap.lua,
--- Wuber/UI/Bug.lua, Wuber/Drive/Rank.lua, and Wuber/Drive/Log.lua.
+-- Mutation run guards for Rideshard/UI/WhatsNew.lua, Rideshard/UI/Minimap.lua,
+-- Rideshard/UI/Bug.lua, Rideshard/Drive/Rank.lua, and Rideshard/Drive/Log.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -21,7 +21,7 @@ end
 -- UI.Bug
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Bug.lua:51 (cmp <->>=: plain ignores 1-char names and keeps 2+ char names)
+-- guards Rideshard/UI/Bug.lua:51 (cmp <->>=: plain ignores 1-char names and keeps 2+ char names)
 test("mutation b17 bug anonymises known two-char name and ignores one-char name", function()
 	local w, c, W, _, UI = setupClient()
 	W.drivers = W.drivers or {}
@@ -39,7 +39,7 @@ end)
 -- Drive.Rank
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Rank.lua:45 (cmp <->>=: ensureRank floors fractional rank count on increment)
+-- guards Rideshard/Drive/Rank.lua:45 (cmp <->>=: ensureRank floors fractional rank count on increment)
 test("mutation b17 rank floors fractional rank count when recording verified arrival", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -50,7 +50,7 @@ test("mutation b17 rank floors fractional rank count when recording verified arr
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:97 (cmp ==->~=: heard rejects self-report and accepts other riders)
+-- guards Rideshard/Drive/Rank.lua:97 (cmp ==->~=: heard rejects self-report and accepts other riders)
 test("mutation b17 rank heard rejects self-report matching myKey", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -64,7 +64,7 @@ test("mutation b17 rank heard rejects self-report matching myKey", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:100 (cmp >-><=: heard rejects ride id longer than 24 characters)
+-- guards Rideshard/Drive/Rank.lua:100 (cmp >-><=: heard rejects ride id longer than 24 characters)
 test("mutation b17 rank heard rejects ride id longer than 24 chars", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -74,7 +74,7 @@ test("mutation b17 rank heard rejects ride id longer than 24 chars", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:101 (if cond negated: heard rejects duplicate ride id in same session)
+-- guards Rideshard/Drive/Rank.lua:101 (if cond negated: heard rejects duplicate ride id in same session)
 test("mutation b17 rank heard rejects duplicate ride id across riders in same session", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -87,7 +87,7 @@ test("mutation b17 rank heard rejects duplicate ride id across riders in same se
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:106 (cmp ~=->==: heard rejects mismatched wuberRide id)
+-- guards Rideshard/Drive/Rank.lua:106 (cmp ~=->==: heard rejects mismatched wuberRide id)
 test("mutation b17 rank heard rejects mismatched wuberRide id", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -96,7 +96,7 @@ test("mutation b17 rank heard rejects mismatched wuberRide id", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:107 (cmp <->>=: heard rejects customer with zero summon tries)
+-- guards Rideshard/Drive/Rank.lua:107 (cmp <->>=: heard rejects customer with zero summon tries)
 test("mutation b17 rank heard rejects customer with zero summon tries", function()
 	local w, c, W, DR = setupClient()
 	local Mod = W.Mod("Drive.Rank")
@@ -109,7 +109,7 @@ end)
 -- Drive.Log
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Log.lua:140 (cmp <=->>: trim does not drop rides when under cap)
+-- guards Rideshard/Drive/Log.lua:140 (cmp <=->>: trim does not drop rides when under cap)
 test("mutation b17 log LogRide keeps entries when under cap", function()
 	local w, c, W, DR = setupClient()
 	DR.LogRide(10000, "Bob", "t", 10000)
@@ -117,7 +117,7 @@ test("mutation b17 log LogRide keeps entries when under cap", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:211 (cmp >=-><: RaidCount includes only hours at or after since)
+-- guards Rideshard/Drive/Log.lua:211 (cmp >=-><: RaidCount includes only hours at or after since)
 test("mutation b17 log RaidCount counts only hours from since onward", function()
 	local w, c, W, DR = setupClient()
 	local l = DR.Log()
@@ -130,7 +130,7 @@ test("mutation b17 log RaidCount counts only hours from since onward", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:231 (swap and->or: LogNet accepts both wreq and wdec)
+-- guards Rideshard/Drive/Log.lua:231 (swap and->or: LogNet accepts both wreq and wdec)
 test("mutation b17 log LogNet records both wreq and wdec", function()
 	local w, c, W, DR = setupClient()
 	DR.LogNet("wreq")
@@ -141,7 +141,7 @@ test("mutation b17 log LogNet records both wreq and wdec", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:296 (cmp ~=->==: Rivals excludes self and counts other drivers)
+-- guards Rideshard/Drive/Log.lua:296 (cmp ~=->==: Rivals excludes self and counts other drivers)
 test("mutation b17 log Rivals excludes self and counts other drivers", function()
 	local w, c, W, DR = setupClient()
 	local me = W.Key(W.Me())
@@ -154,7 +154,7 @@ test("mutation b17 log Rivals excludes self and counts other drivers", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:423 (cmp ~=->==: RestoreStats rejects non-table and restores table)
+-- guards Rideshard/Drive/Log.lua:423 (cmp ~=->==: RestoreStats rejects non-table and restores table)
 test("mutation b17 log RestoreStats rejects non-table and restores removed stats", function()
 	local w, c, W, DR = setupClient()
 	eq(DR.RestoreStats(nil), false, "nil returns false")
@@ -169,7 +169,7 @@ test("mutation b17 log RestoreStats rejects non-table and restores removed stats
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:600 (cmp <=->>: tipOf returns 0 when price is 0 and copper-price when price > 0)
+-- guards Rideshard/Drive/Log.lua:600 (cmp <=->>: tipOf returns 0 when price is 0 and copper-price when price > 0)
 test("mutation b17 log LogTotals computes tips only when price is positive", function()
 	local w, c, W, DR = setupClient()
 	DR.LogRide(15000, "Bob", "t", 10000)
@@ -179,7 +179,7 @@ test("mutation b17 log LogTotals computes tips only when price is positive", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:953 (cmp <->>=: LogPrune drops hours older than 120 days and keeps current hour)
+-- guards Rideshard/Drive/Log.lua:953 (cmp <->>=: LogPrune drops hours older than 120 days and keeps current hour)
 test("mutation b17 log LogPrune removes expired hour keys and keeps current hour", function()
 	local w, c, W, DR = setupClient()
 	local l = DR.Log()

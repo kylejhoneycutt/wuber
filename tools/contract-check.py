@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Contract checker for Wuber: extracts registered WoW events and game value
-assumptions from repo/Wuber/**/*.lua and cross-checks them against real
+assumptions from repo/Rideshard/**/*.lua and cross-checks them against real
 WuberRec recordings and lab-real-facts fixtures.
 
 Exits non-zero when critical contract violations are found (default / --strict).
@@ -13,7 +13,7 @@ run. Last line: GAUNTLET recordings result=<pass|fail|error> unseen= covered= kn
 Where the recordings come from: the real WuberRec SavedVariables (--wtf, default the game's _forever_/WTF
 Account/*/SavedVariables/WuberRec.lua; --rec adds files) plus the fixtures folder (--fixtures; default
 <target>/../tests/fixtures/rec when the target has its own, else this tool's repo): lab-real-facts.lua and any
-game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only Wuber/) therefore borrows
+game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only Rideshard/) therefore borrows
 the recordings of the repo this tool lives in.
 """
 
@@ -64,7 +64,7 @@ KEY_APIS = [
 
 
 # Known fallbacks (job 206, after the in-game run 1 fixes). A contract the real client breaks is only CRITICAL
-# while some place that relies on it has no fallback. Each entry says, per source file (path under Wuber/), a regex
+# while some place that relies on it has no fallback. Each entry says, per source file (path under Rideshard/), a regex
 # that must match the comment-stripped code of that file; a file that matches is covered, a file that does not
 # (or is not listed) stays CRITICAL. A covered finding is still printed, as [INFO] COVERED_BY_FALLBACK, never hidden.
 # Add an entry only when the code really has the fallback, and say which commit made it.
@@ -74,7 +74,7 @@ FALLBACKS: dict[str, dict[str, str]] = {
     "GetRealmName()": {
         "Core/Base.lua": r"UnitFullName",
         "Core/Runtime.lua": r"IsRealmTail[\s\S]*?%d",
-        # RealmHere is only shown by /wuber status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
+        # RealmHere is only shown by /rideshard status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
         "Net/Beacons.lua": r"W\.RealmHere[\s\S]*?CleanRealm[\s\S]*?return \"\"",
     },
     # in-game run 1: the real client fires TAXIMAP_CLOSED, never TAXIMAP_OPENED; the map frame's OnShow opens it too.
@@ -177,7 +177,7 @@ def line_number_at(src: str, pos: int) -> int:
 
 
 def scan_wuber_source(wuber_dir: Path) -> dict[str, Any]:
-    """Scan repo/Wuber/**/*.lua for registered WoW events and key game value/API uses."""
+    """Scan repo/Rideshard/**/*.lua for registered WoW events and key game value/API uses."""
     events: dict[str, list[dict[str, Any]]] = defaultdict(list)
     api_uses: dict[str, list[dict[str, Any]]] = defaultdict(list)
     lua_files = sorted(wuber_dir.rglob("*.lua"))
@@ -665,7 +665,7 @@ def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result
 def main(argv: list[str] | None = None) -> int:
     repo_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description="Check Wuber event & game-value contracts against real recordings.")
-    parser.add_argument("--wuber", type=Path, default=repo_root / "Wuber", help="Path to Wuber addon source directory.")
+    parser.add_argument("--wuber", type=Path, default=repo_root / "Rideshard", help="Path to Wuber addon source directory.")
     parser.add_argument(
         "--fixtures",
         type=Path,

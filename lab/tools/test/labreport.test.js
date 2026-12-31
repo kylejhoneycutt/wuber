@@ -190,7 +190,7 @@ test('release check: fails on Wuber Lab in a folder or a zip, passes clean ones'
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'relcheck-'));
   const clean = path.join(dir, 'clean', 'Wuber');
   fs.mkdirSync(clean, { recursive: true });
-  fs.writeFileSync(path.join(clean, 'Wuber.toc'), '## Interface: 16001\nCore.lua\n');
+  fs.writeFileSync(path.join(clean, 'Rideshard.toc'), '## Interface: 16001\nCore.lua\n');
   fs.writeFileSync(path.join(clean, 'Core.lua'), 'local _, W = ...\n-- a label for the window\n');
   assert.deepStrictEqual(C.check(path.join(dir, 'clean')), []);
   // the addon folder itself
@@ -201,18 +201,18 @@ test('release check: fails on Wuber Lab in a folder or a zip, passes clean ones'
   // a mention inside a shipped file
   const ref = path.join(dir, 'ref', 'Wuber');
   fs.mkdirSync(ref, { recursive: true });
-  fs.writeFileSync(path.join(ref, 'Wuber.toc'), '## Interface: 16001\n## OptionalDeps: WuberLab\nCore.lua\n');
+  fs.writeFileSync(path.join(ref, 'Rideshard.toc'), '## Interface: 16001\n## OptionalDeps: WuberLab\nCore.lua\n');
   const refProblems = C.check(path.join(dir, 'ref'));
-  assert.ok(refProblems.some((p) => /Wuber.toc: mentions Wuber Lab \(line 2\)/.test(p)), refProblems.join('; '));
+  assert.ok(refProblems.some((p) => /Rideshard.toc: mentions Wuber Lab \(line 2\)/.test(p)), refProblems.join('; '));
   // zips: clean, a lab folder, a deflated mention
   const zClean = path.join(dir, 'clean.zip');
-  fs.writeFileSync(zClean, zip([['Wuber/', ''], ['Wuber/Wuber.toc', '## Interface: 16001\n', true], ['Wuber/Core.lua', 'print(1)', false]]));
+  fs.writeFileSync(zClean, zip([['Wuber/', ''], ['Rideshard/Rideshard.toc', '## Interface: 16001\n', true], ['Rideshard/Core.lua', 'print(1)', false]]));
   assert.deepStrictEqual(C.check(zClean), []);
   const zLab = path.join(dir, 'lab.zip');
-  fs.writeFileSync(zLab, zip([['Wuber/Core.lua', 'x', false], ['WuberLab/WuberLab.toc', '## Title: lab', true]]));
+  fs.writeFileSync(zLab, zip([['Rideshard/Core.lua', 'x', false], ['WuberLab/WuberLab.toc', '## Title: lab', true]]));
   assert.ok(C.check(zLab).length >= 1);
   const zRef = path.join(dir, 'ref.zip');
-  fs.writeFileSync(zRef, zip([['Wuber/Core.lua', 'if WuberLab then end', true]]));
+  fs.writeFileSync(zRef, zip([['Rideshard/Core.lua', 'if WuberLab then end', true]]));
   assert.ok(C.check(zRef).some((p) => /Core.lua: mentions Wuber Lab/.test(p)));
   // the real addons are clean, the lab is not
   assert.deepStrictEqual(C.check('wuber/Wuber').length === 0 || !fs.existsSync('wuber/Wuber'), true);
@@ -418,14 +418,14 @@ test('blocked actions come from the game taint.log, listed by file and line', ()
   fs.writeFileSync(log, [
     '11/19 10:12:03.957  An action was blocked because of taint from Wuber - ',
     '11/19 10:12:03.957      pcall()',
-    '11/19 10:12:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()',
-    '11/19 10:12:03.957      Interface/AddOns/Wuber/Core/Runtime.lua:75',
+    '11/19 10:12:03.957      Interface/AddOns/Rideshard/Drive/Danger.lua:165 listen()',
+    '11/19 10:12:03.957      Interface/AddOns/Rideshard/Core/Runtime.lua:75',
     '11/19 10:13:03.957  An action was blocked because of taint from Wuber - ',
-    '11/19 10:13:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()',
+    '11/19 10:13:03.957      Interface/AddOns/Rideshard/Drive/Danger.lua:165 listen()',
   ].join('\n'));
   const txt = R.blockedText({ taintLog: R.readTaintLog(log) }).join('\n');
   assert.match(txt, /2 blocked actions logged/);
-  assert.match(txt, /Wuber Wuber\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
+  assert.match(txt, /Wuber Rideshard\/Drive\/Danger\.lua:165 listen\(\): 2x, last 11\/19 10:13:03\.957/);
   assert.match(R.blockedText({ taintLog: R.readTaintLog(path.join(dir, 'none.log')) }).join('\n'), /\/console taintLog 1/);
   fs.rmSync(dir, { recursive: true, force: true });
 });

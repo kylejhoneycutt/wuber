@@ -25,7 +25,7 @@ local function world(sides, tradeOrder)
 	local add = w.addClient
 	w.addClient = function(self, name, o)
 		local c = add(self, name, o)
-		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Wuber")
+		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Rideshard")
 		return c
 	end
 	return w

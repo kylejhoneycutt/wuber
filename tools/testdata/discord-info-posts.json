@@ -79,7 +79,7 @@
         {
          "type": 10,
          "id": 5,
-         "content": "## <:wuber_logo:1578578172138758217> Get it\nSearch for **Wuber** in the CurseForge app, or use the button below. In game, type `/wuber` (or `/ride`) or click the minimap button. Guides, the FAQ and the changelog are on the website."
+         "content": "## <:wuber_logo:1578578172138758217> Get it\nSearch for **Wuber** in the CurseForge app, or use the button below. In game, type `/rideshard` (or `/ride`) or click the minimap button. Guides, the FAQ and the changelog are on the website."
         },
         {
          "type": 14,
@@ -172,7 +172,7 @@
         {
          "type": 10,
          "id": 2,
-         "content": "# <:wuber_logo:1578578172138758217> Rules\n-# Short, because you've got summons to catch.\n**1. Be decent.** No harassment, hate speech or slurs. Argue with the idea, not the person.\n**2. Right channel, right topic.** Anything else goes in <#1578573582605226235>.\n**3. Gold only, in game.** Summons are paid in gold between players. No real-money trading, account selling or boosting adverts.\n**4. Price first, pay after.** Agree the price before the summon and pay once you've arrived. Wuber never touches your gold.\n**5. No scams.** Paid and didn't get your summon? Report it to a Moderator with screenshots, and don't name and shame in public channels.\n**6. Bug reports that help.** In <#1578573593816727562>: your Wuber version, what you did, what happened, and a screenshot if you can. `/wuber bug` makes a report you can paste.\n**7. No spam or self-promotion,** and no invites to other servers, without asking a Moderator first.\n**8. Discord's Terms and Blizzard's rules apply** here like everywhere else."
+         "content": "# <:wuber_logo:1578578172138758217> Rules\n-# Short, because you've got summons to catch.\n**1. Be decent.** No harassment, hate speech or slurs. Argue with the idea, not the person.\n**2. Right channel, right topic.** Anything else goes in <#1578573582605226235>.\n**3. Gold only, in game.** Summons are paid in gold between players. No real-money trading, account selling or boosting adverts.\n**4. Price first, pay after.** Agree the price before the summon and pay once you've arrived. Wuber never touches your gold.\n**5. No scams.** Paid and didn't get your summon? Report it to a Moderator with screenshots, and don't name and shame in public channels.\n**6. Bug reports that help.** In <#1578573593816727562>: your Wuber version, what you did, what happened, and a screenshot if you can. `/rideshard bug` makes a report you can paste.\n**7. No spam or self-promotion,** and no invites to other servers, without asking a Moderator first.\n**8. Discord's Terms and Blizzard's rules apply** here like everywhere else."
         },
         {
          "type": 14,
@@ -313,7 +313,7 @@
         {
          "type": 10,
          "id": 2,
-         "content": "# ❓ FAQ\n### <:wuber_taxi:1578578188282634341> I can't see any drivers\nDrivers only show while they're open, and only to players on the same realm and faction. WoW Forever also splits each server into hidden realms that custom chat channels can't cross, so Wuber also asks the drivers it already knows by hidden addon whisper. It also asks your guild and group. Most drivers turn up; now and then one is missing or late.\n**What helps:** keep the Wuber window open (that's when it asks round), switch off **Free only** if it's on, and use **Tell me when one opens**. Settings has **Help: how Wuber finds drivers** and **Check my game** (or type `/wuber test`)."
+         "content": "# ❓ FAQ\n### <:wuber_taxi:1578578188282634341> I can't see any drivers\nDrivers only show while they're open, and only to players on the same realm and faction. WoW Forever also splits each server into hidden realms that custom chat channels can't cross, so Wuber also asks the drivers it already knows by hidden addon whisper. It also asks your guild and group. Most drivers turn up; now and then one is missing or late.\n**What helps:** keep the Wuber window open (that's when it asks round), switch off **Free only** if it's on, and use **Tell me when one opens**. Settings has **Help: how Wuber finds drivers** and **Check my game** (or type `/rideshard test`)."
         },
         {
          "type": 10,
@@ -375,7 +375,7 @@
         {
          "type": 10,
          "id": 2,
-         "content": "# <:wuber_taxi:1578578188282634341> How to ride\n**1. Install** Wuber from CurseForge, start the game and tick it on the AddOns list.\n**2. Open it:** type `/wuber` or `/ride`, or click the minimap button.\n**3. Pick a driver** on the **Ride** tab. Each card shows the driver, where they summon to and their price. Nobody open? Press **Tell me when one opens**.\n**4. Press Request summon** on the confirm page.\n**5. Follow the black pill** at the top: Finding a driver, Accepted, Invited, Summoning (stay put), Portal open (accept it), Arrived.\n**6. Pay** in the trade window. Wuber shows the amount; you type it in and accept."
+         "content": "# <:wuber_taxi:1578578188282634341> How to ride\n**1. Install** Wuber from CurseForge, start the game and tick it on the AddOns list.\n**2. Open it:** type `/rideshard` or `/ride`, or click the minimap button.\n**3. Pick a driver** on the **Ride** tab. Each card shows the driver, where they summon to and their price. Nobody open? Press **Tell me when one opens**.\n**4. Press Request summon** on the confirm page.\n**5. Follow the black pill** at the top: Finding a driver, Accepted, Invited, Summoning (stay put), Portal open (accept it), Arrived.\n**6. Pay** in the trade window. Wuber shows the amount; you type it in and accept."
         },
         {
          "type": 14,
@@ -418,7 +418,7 @@
         {
          "type": 10,
          "id": 2,
-         "content": "# <:wuber_cab:1578578151079149618> How to drive\nYou don't need to be a Warlock: a Warlock summons, and that can be your own in another window or a friend's.\n**1.** Open the **Drive** tab and press **Set up driving**.\n**2. My price:** type `50s`, `1g` or `1g 50s`. (`/wuber price 50s` works too.)\n**3. Summon to:** **Where I stand**, or **Choose** a place that stays the same wherever you are.\n**4. Your crew:** 2 others in your group who can click the portal. Short? Press **I need clickers** on the **Clickers** tab: driving opens, paused until 2 clickers are in your group, and players who pressed **I can click** show under **Clickers available**.\n**5. Press Open.** Riders book in Wuber or whisper you.\n**6. Press the big button.** It always says what the next click does: invite, say hi, summon, say thanks, remove from group.\n**7. Take the fare** in the trade window. Only completed trades count."
+         "content": "# <:wuber_cab:1578578151079149618> How to drive\nYou don't need to be a Warlock: a Warlock summons, and that can be your own in another window or a friend's.\n**1.** Open the **Drive** tab and press **Set up driving**.\n**2. My price:** type `50s`, `1g` or `1g 50s`. (`/rideshard price 50s` works too.)\n**3. Summon to:** **Where I stand**, or **Choose** a place that stays the same wherever you are.\n**4. Your crew:** 2 others in your group who can click the portal. Short? Press **I need clickers** on the **Clickers** tab: driving opens, paused until 2 clickers are in your group, and players who pressed **I can click** show under **Clickers available**.\n**5. Press Open.** Riders book in Wuber or whisper you.\n**6. Press the big button.** It always says what the next click does: invite, say hi, summon, say thanks, remove from group.\n**7. Take the fare** in the trade window. Only completed trades count."
         },
         {
          "type": 14,

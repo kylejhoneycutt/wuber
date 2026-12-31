@@ -1,5 +1,5 @@
--- Wuber Eats E5, the Mage pin on the buyer's tracker map (Wuber/UI/Eats/Tracker.lua over Eats.PinView of
--- Wuber/Eats/Track.lua; the panel from UI.Rider.HomeMap's new Mod.NewPanel): the pin only after the accept and only from
+-- Wuber Eats E5, the Mage pin on the buyer's tracker map (Rideshard/UI/Eats/Tracker.lua over Eats.PinView of
+-- Rideshard/Eats/Track.lua; the panel from UI.Rider.HomeMap's new Mod.NewPanel): the pin only after the accept and only from
 -- the order's Mage; hidden on cancel, delivery and timeout; half alpha after EATS.PIN_FADE (45 s) with "Last seen %s ago",
 -- hidden after EATS.PIN_HIDE (3 min) with "Your Mage's position stopped arriving."; a Mage on a map the panel cannot
 -- place gives "Your Mage is in %s"; the honest estimate line has no joke number; no Scale on a frame that holds text;
@@ -159,7 +159,7 @@ test("eats pin: the estimate line is honest (real yards, a guess in minutes, no 
 end)
 
 test("eats pin: no Scale on any frame that holds text (Tracker.lua and the panel API)", function()
-	local src = T.readFile(T.dir .. "/../Wuber/UI/Eats/Tracker.lua") or ""
+	local src = T.readFile(T.dir .. "/../Rideshard/UI/Eats/Tracker.lua") or ""
 	ok(src ~= "", "Tracker.lua is there")
 	ok(not src:find("SetScale", 1, true), "no SetScale in the tracker")
 	ok(not src:find("Scale(", 1, true) and not src:find("ScaleTo", 1, true), "no Scale animation in the tracker")

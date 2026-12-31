@@ -8,8 +8,8 @@ local function key(name)
 	return (name:lower():gsub("[%s%-]+", " "))
 end
 
--- guards Wuber/UI/Driver/Sheets.lua:635, Wuber/UI/Driver/Sheets.lua:637, Wuber/UI/Driver/Sheets.lua:638, Wuber/UI/Driver/Sheets.lua:639,
--- Wuber/UI/Driver/Customers.lua:204
+-- guards Rideshard/UI/Driver/Sheets.lua:635, Rideshard/UI/Driver/Sheets.lua:637, Rideshard/UI/Driver/Sheets.lua:638, Rideshard/UI/Driver/Sheets.lua:639,
+-- Rideshard/UI/Driver/Customers.lua:204
 -- (3.0.0: the menu lost a row, and in English it fits. Russian words, at the widths they are drawn at, still make it taller than its room)
 local function menuIn(locale)
 	local w = T.newWorld()

@@ -30,14 +30,14 @@ end
 
 local function known(id, list, what)
 	for _, x in ipairs(list) do if x == id then return end end
-	error(("no %s called %s (%s)"):format(what, tostring(id), #list > 0 and table.concat(list, ", ") or "Wuber has none yet"), 0)
+	error(("no %s called %s (%s)"):format(what, tostring(id), #list > 0 and table.concat(list, ", ") or "Rideshard has none yet"), 0)
 end
 
 function Wear.put(W, wear)
 	local T, did = W.Theme, false
 	if wear and wear.look then
 		known(wear.look, Wear.looks(W), "look")
-		if type(T.SetLook) ~= "function" then error("Wuber has looks but no W.Theme.SetLook", 0) end
+		if type(T.SetLook) ~= "function" then error("Rideshard has looks but no W.Theme.SetLook", 0) end
 		T.SetLook(wear.look)
 		did = true
 	end

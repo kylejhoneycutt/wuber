@@ -1,5 +1,5 @@
 -- tests/fakegame/google_b4_api_gate_test.lua: gate ensuring every client API name Wuber calls
--- (scanned from Wuber/Wuber.toc against tests/surface/apisurface.lua) has a row in exactly one
+-- (scanned from Rideshard/Rideshard.toc against tests/surface/apisurface.lua) has a row in exactly one
 -- tests/fixtures/client/api/*.lua file, and no ledger row is stale (no longer called by Wuber).
 local T = ...
 local H = T.H
@@ -112,7 +112,7 @@ local function tocFiles(root, toc)
 end
 
 local function scanCalledApis(root, S)
-	local files = tocFiles(root, "Wuber/Wuber.toc")
+	local files = tocFiles(root, "Rideshard/Rideshard.toc")
 	local wuberMethodDefs, wuberGlobalDefs, parsed = {}, {}, {}
 
 	for _, rel in ipairs(files) do
@@ -198,7 +198,7 @@ local function scanCalledApis(root, S)
 				nsInFile[v] = true
 			end
 		end
-		if F.rel == "Wuber/Net/Community.lua" then nsAlias["CX"] = "C_Club" end
+		if F.rel == "Rideshard/Net/Community.lua" then nsAlias["CX"] = "C_Club" end
 
 		for i = 1, n do
 			local t, v = ty[i], va[i]
@@ -310,7 +310,7 @@ test("b4 api gate: every called client API has a unique ledger row and no row is
 
 	ok(#missing == 0, #missing .. " called API(s) with no row in tests/fixtures/client/api/*.lua:\n  " .. table.concat(missing, "\n  ") .. GF.hint("api-ledger"))
 	ok(#dupes == 0, #dupes .. " API(s) present in two family files (keep one by hand):\n  " .. table.concat(dupes, "\n  "))
-	ok(#stale == 0, #stale .. " ledger row(s) no longer called by Wuber:\n  " .. table.concat(stale, "\n  ") .. GF.hint("api-ledger"))
+	ok(#stale == 0, #stale .. " ledger row(s) no longer called by Rideshard:\n  " .. table.concat(stale, "\n  ") .. GF.hint("api-ledger"))
 end)
 
 test("b4 api gate: failure hint prints exact update-gates command", function()

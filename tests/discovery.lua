@@ -11,7 +11,7 @@ local S = H.state
 
 local ANITA, FARRA, HAYLEY, ROCKS, TESTCHAR = "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks", "Wuber TestCharacter"
 local BOB = "Bob Stone"
-local AD = "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the Wuber addon on CurseForge"
+local AD = "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver, get the Rideshard addon on CurseForge"
 
 local function posts(w, from)
 	local out = {}
@@ -39,8 +39,8 @@ end
 
 local function visible(f) return f ~= nil and H.visible(f) end
 
-local function goButton(d) return d.env.WuberGoButton end
-local function advertButton(d) return d.env.WuberAdvertButton end
+local function goButton(d) return d.env.RideshardGoButton end
+local function advertButton(d) return d.env.RideshardAdvertButton end
 
 ---------------------------------------------------------------------------
 -- The driver's advert
@@ -167,8 +167,8 @@ test("advert: channel choice (Services in a capital, else Trade, LookingForGroup
 	eq(why, "channel", "no channel, no plan")
 	set({ "2. Trade - City" })
 	eq(W.ChannelBase("Trade (Services) - City"), "services", "the Services spelling")
-	eq(W.AdvertText("uc", 15000), "[Wuber] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too.", "place and price")
-	eq(W.AdvertText("Unknown", 100), "[Wuber] Selling summons, 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too.", "no place, the lowest fare")
+	eq(W.AdvertText("uc", 15000), "[Wuber] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Rideshard addon. Warlocks: it sells for you too.", "place and price")
+	eq(W.AdvertText("Unknown", 100), "[Wuber] Selling summons, 50s. Pay after you land. /w me or get the Rideshard addon. Warlocks: it sells for you too.", "no place, the lowest fare")
 	ok(not W.AdvertText("|cffff0000www.gold|r", 5000):find("|", 1, true), "no codes")
 	clean(w)
 end)
@@ -199,13 +199,13 @@ test("tagged line: its sender is asked (Q) and listed once he answers with his o
 	eq(r.W.fallback.unconfirmed["some body"], nil, "nobody taken from untagged lines")
 	eq(r.W.net.advertsHeard, 0, "no adverts counted")
 	-- the tag, any case, from Bob's own click
-	w:chatFrom(BOB, "[WUBER] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom(BOB, "[WUBER] Summons to Ratchet 50s - I'm a Rideshard driver", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(r.W.net.advertsHeard, 1, "a tagged line counted")
 	ok(r.W.fallback.unconfirmed["bob stone"], "Bob is a name to ask")
 	eq(r.W.drivers["bob stone"], nil, "but not shown yet")
 	w:advance(6)
-	ok(#whispered(w, "Q", TESTCHAR, BOB) > q0, "Wuber whispered Bob a Q")
+	ok(#whispered(w, "Q", TESTCHAR, BOB) > q0, "Rideshard whispered Bob a Q")
 	local x = r.W.drivers["bob stone"]
 	ok(x, "listed after his own D")
 	eq(x.via, "WHISPER", "by whisper")
@@ -376,7 +376,7 @@ local function measureOk(c)
 	return bad
 end
 
-test("How Wuber finds drivers: opens from Settings, the empty state and the signal bars; scrolls; nothing cut off", function()
+test("How Rideshard finds drivers: opens from Settings, the empty state and the signal bars; scrolls; nothing cut off", function()
 	local w = newWorld()
 	local r = rider(w)
 	settle(w)
@@ -392,13 +392,13 @@ test("How Wuber finds drivers: opens from Settings, the empty state and the sign
 	r:clickText("Why can't I see anyone?")
 	w:advance(1)
 	ok(UI.HelpShown(), "opened from the empty state")
-	ok(#r:findText("How Wuber finds drivers") > 0, "the title")
+	ok(#r:findText("How Rideshard finds drivers") > 0, "the title")
 	for _, t in ipairs({ "on your realm", "a few seconds late", "OpenMap", "server type", "Ping drivers", "Tell me when a driver opens" }) do
 		ok(#r:findText(t) > 0, "says " .. t)
 	end
 	eq(#measureOk(r), 0, "text cut off: " .. list(measureOk(r)))
 	ok(#helpTexts(r) >= 7, "every card's one text (no titles now), and the footer")
-	ok(not visible(r.env.WuberRequestButton), "no secure button over the page")
+	ok(not visible(r.env.RideshardRequestButton), "no secure button over the page")
 	-- scrolls
 	local h = UI.settings.help
 	ok((h.scrollMax or 0) > 0, "taller than the window")
@@ -417,7 +417,7 @@ test("How Wuber finds drivers: opens from Settings, the empty state and the sign
 	UI.UpdateStatusBar()
 	local sig = UI.state.phone.signal
 	local tip = sig.wuberTip.text
-	ok(tostring(type(tip) == "function" and tip(sig) or tip):find("Few drivers? Click to see how Wuber finds them", 1, true), "the tip line")
+	ok(tostring(type(tip) == "function" and tip(sig) or tip):find("Few drivers? Click to see how Rideshard finds them", 1, true), "the tip line")
 	r:clickOn(sig)
 	w:advance(1)
 	ok(UI.HelpShown(), "opened from the signal bars")
@@ -476,7 +476,7 @@ test("Settings: advert and starter list toggles under Driving change what happen
 	local c = d.W.UI.settings.controls
 	ok(c.advertOnline and c.starter, "both toggles")
 	ok(#d:findText("Post an advert when I go online") > 0, "its label")
-	ok(#d:findText("List me in Wuber's starter list") > 0, "its label")
+	ok(#d:findText("List me in Rideshard's starter list") > 0, "its label")
 	ok(d:scrollIntoView(c.advertOnline), "the player scrolls to the advert toggle")
 	d:click(c.advertOnline)
 	w:advance(1)

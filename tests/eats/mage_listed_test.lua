@@ -11,8 +11,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER, BUYER2 = T.ANA, T.BEA, T.CAL
 
-local OFF = "Wuber isn't on its channel. It keeps trying; whispers still work."
-local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
+local OFF = "Rideshard isn't on its channel. It keeps trying; whispers still work."
+local FULL = "Too many chat channels for Rideshard. Leave one: type /leave and its number."
 local ACCOUNT = "This account can't send addon messages: listening only."
 
 local function until_(w, limit, fn)
@@ -32,7 +32,7 @@ local function scene(o)
 	o = o or {}
 	local w = T.newWorld({ seed = o.seed or 2 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
-	local m = o.oldMage and T.rider(w, MAGE, { class = "MAGE", addonDirs = { Wuber = o.oldMage } })
+	local m = o.oldMage and T.rider(w, MAGE, { class = "MAGE", addonDirs = { Rideshard = o.oldMage } })
 		or E.mage(w, MAGE, { level = 60, channels = o.channels })
 	local b = { T.rider(w, BUYER, { class = "WARRIOR" }), T.rider(w, BUYER2, { class = "ROGUE" }) }
 	T.settle(w, 30)
@@ -81,7 +81,7 @@ local WAYS = {
 	{ "the Mage alone refused on the first name (a ban)", { before = banned } },
 	{ "the Mage in a channel copy of her own", { before = function(w, m) w:splitChannel(m, "x") end } },
 	{ "the Mage with no free channel slot", { channels = 20 } },
-	{ "every Wuber channel name dead", { before = function(w) w.wuberNamesDead = true end } },
+	{ "every Rideshard channel name dead", { before = function(w) w.wuberNamesDead = true end } },
 }
 for _, way in ipairs(WAYS) do
 	for _, by in ipairs({ "known", "guild" }) do
@@ -95,7 +95,7 @@ for _, way in ipairs(WAYS) do
 			open(b)
 			local t = until_(w, 20, bothList(b))
 			ok(t ~= nil, "both buyers list the Mage (" .. m.W.CHANNEL .. " / " .. b[1].W.CHANNEL .. ")")
-			ok(mostNames(w, w.clients, 60) <= 2, "never a third Wuber channel")
+			ok(mostNames(w, w.clients, 60) <= 2, "never a third Rideshard channel")
 			ok(bothList(b)(), "and still list her a minute later")
 			T.clean(w)
 		end)
@@ -161,7 +161,7 @@ test("mage listed: on a healthy channel nothing is whispered and the console say
 		said = said or m.W.Eats.Unheard()
 	end
 	ok(bothList(b)(), "setup: listed over the channel")
-	eq(#w:messages("E", nil, "WHISPER"), 0, "no Wuber Eats ask or beacon by whisper")
+	eq(#w:messages("E", nil, "WHISPER"), 0, "no Rideshard Eats ask or beacon by whisper")
 	eq(said, nil, "no line on the Mage's console")
 	T.clean(w)
 end)
@@ -233,7 +233,7 @@ test("mage listed: a Mage heard only through the community's channel is listed, 
 		start(w, m)
 		W.Eats.OpenOrder(nil)
 		ok(until_(w, 70, function() return lists(b[1]) == 1 end) ~= nil, "listed")
-		eq((W.db.eatsMages or {})[W.Key(MAGE)] ~= nil, not comm, comm and "not remembered" or "control: heard on Wuber's channel she is remembered")
+		eq((W.db.eatsMages or {})[W.Key(MAGE)] ~= nil, not comm, comm and "not remembered" or "control: heard on Rideshard's channel she is remembered")
 		T.clean(w)
 	end
 end)
@@ -284,7 +284,7 @@ end)
 
 -- (3.0.0) The game keeps every name that refused her in its list until she logs out, so no further one is tried. Drivers and riders read what helps
 -- (Net.Slots, tests/net/channel_stuck_300_test.lua); the Mage read that Wuber keeps trying.
-local REFUSED = "The game won't let you into Wuber's channels. Log out to the character screen and back in."
+local REFUSED = "The game won't let you into Rideshard's channels. Log out to the character screen and back in."
 local function refusedBy(names)
 	local w = T.newWorld({ seed = 1, frameStep = 0.5 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
@@ -303,7 +303,7 @@ test("mage listed: a Mage whom every channel name refuses is told to log out, on
 	local w, m = refusedBy(12)
 	ok(says(w, m, REFUSED, 240) ~= nil, "the console says what helps")
 	eq(m.W.OnNetwork(), false, "the scene: in no name")
-	ok(not E.says(E.console(m), OFF), "and not that Wuber keeps trying")
+	ok(not E.says(E.console(m), OFF), "and not that Rideshard keeps trying")
 	local line, why = m.W.Eats.Unheard()
 	eq(line, REFUSED, "the line")
 	eq(why, "refused", "the second value")
@@ -311,7 +311,7 @@ test("mage listed: a Mage whom every channel name refuses is told to log out, on
 	eq((m.W.ChannelNote()), line, "the same words as a driver and a rider read")
 	eq(m.W.Eats.Unheard(), line, "and the Mage still does")
 	local text = m.W.Mod("UI.BugText").text()
-	ok(text:find("this Mage delivers for Wuber Eats, but as far as Wuber can tell no buyer hears it on the channel: the game did not let this player into", 1, true) ~= nil,
+	ok(text:find("this Mage delivers for Rideshard Eats, but as far as Rideshard can tell no buyer hears it on the channel: the game did not let this player into", 1, true) ~= nil,
 		"the bug report's verdict")
 	ok(text:find("eats.riders-hear-me no-the-game-lets-me-into-no-channel", 1, true) ~= nil, "the bug report's log")
 	m.W.Eats.SetDelivering(false)
@@ -344,7 +344,7 @@ local function releaseDir(tag)
 	if not rev then return nil, "no " .. tag .. " in this clone" end
 	local tmp = os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
 	tmp = tmp:gsub("\\", "/"):gsub("/+$", "")
-	local dir = tmp .. "/wuber-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+	local dir = tmp .. "/rideshard-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 	local function exists(f) local h = io.open(f, "rb") if h then h:close() return true end return false end
 	if not exists(dir .. "/complete") then
 		if package.config:sub(1, 1) == "\\" then os.execute('mkdir "' .. dir:gsub("/", "\\") .. '" 2>nul') else os.execute('mkdir -p "' .. dir .. '"') end

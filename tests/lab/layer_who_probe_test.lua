@@ -21,8 +21,8 @@ local function setup()
 	local w = newWorld({})
 	local saved = { WHO_LIST_UPDATE = H.KNOWN_EVENTS.WHO_LIST_UPDATE, UNIT_PHASE = H.KNOWN_EVENTS.UNIT_PHASE }
 	H.KNOWN_EVENTS.WHO_LIST_UPDATE, H.KNOWN_EVENTS.UNIT_PHASE = true, true
-	local a = w:addClient(NAMES[1], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" } })
-	local b = w:addClient(NAMES[2], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber" } })
+	local a = w:addClient(NAMES[1], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" } })
+	local b = w:addClient(NAMES[2], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Rideshard" } })
 	settle(w)
 	return w, a, b, function()
 		H.KNOWN_EVENTS.WHO_LIST_UPDATE, H.KNOWN_EVENTS.UNIT_PHASE = saved.WHO_LIST_UPDATE, saved.UNIT_PHASE

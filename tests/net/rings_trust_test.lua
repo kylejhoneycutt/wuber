@@ -1252,10 +1252,10 @@ test("rings trust: the stats are plain numbers, the module saves nothing and pri
 	end
 	eq(type(s.strikes), "table", "strikes by sender are a table of counts")
 	eq(s.listsOff, false, "lists on")
-	local db = R.digest(c.env.WuberDB)
+	local db = R.digest(c.env.RideshardDB)
 	TR.checked("x y", "a b", false) TR.goneSaid("x y", "z z") TR.malformed("x y") TR.audit("h", "s", 5, 5, 3)
 	for i = 1, 5 do TR.toldRow("t", { name = pname(i), key = c.W.Key(pname(i)) }, 1) end
-	eq(R.digest(c.env.WuberDB), db, "no saved value changed")
+	eq(R.digest(c.env.RideshardDB), db, "no saved value changed")
 	eq(#w.errors, 0, "no error")
 	-- a /reload starts a new session: the module's tables are in memory only
 	local saved = c.W.Mod("Net.RingTrust").stats().strikes["x y"]

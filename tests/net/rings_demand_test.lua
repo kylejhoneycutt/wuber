@@ -176,7 +176,7 @@ test("rings demand: with the switches on a closed window still asks the sender o
 	end
 	w:advance(30)
 	eq(asked(), 0, "nobody asks a name never heard of")
-	w:chatFrom(name, "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom(name, "[Wuber] Summons to Ratchet 50s - I'm a Rideshard driver", "CHANNEL", "Trade")
 	w:advance(10)
 	eq(asked(), 1, "the advertiser is asked with the window closed")
 	w:advance(100)

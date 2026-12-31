@@ -48,7 +48,7 @@ test("dec a2: a rider in line who hears no beacon still waits after 5 minutes; h
 	ok(later == nil or later == beaconAt, "setup: no beacon of Anita reached Bob in those 5 minutes")
 	local cb = d.W.Drive.customers[key(T.BOB)]
 	eq(cb and cb.state, "queued", "Anita's list still has Bob queued")
-	eq(T.rideState(bob), "accepted", "after 5 minutes in line with no beacon heard Bob's own Wuber still waits")
+	eq(T.rideState(bob), "accepted", "after 5 minutes in line with no beacon heard Bob's own Rideshard still waits")
 	local at = placesSent(w, from)
 	ok(#at >= 4 and #at <= 5, "Anita sent Bob his place again 4 or 5 times in 5 minutes (sent " .. #at .. ")")
 	for i = 2, #at do

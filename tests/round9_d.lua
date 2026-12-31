@@ -26,7 +26,7 @@ local function crew(names, o)
 	local w = o.world or newWorld()
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, names[1]) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = crewSaved(name, names, names[1]) } })
 	end
 	if o.group ~= false then w:group(names) end
 	w:advance(15)

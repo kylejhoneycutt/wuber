@@ -149,7 +149,7 @@ local function wuberRoots()
 		end
 	end
 	add(win)
-	for _, name in ipairs({ "WuberFrame", "WuberDriveButton", "WuberDriveFrame", "WuberDriveMini", "WuberBug", "WuberTipCard" }) do add(rawget(_G, name)) end
+	for _, name in ipairs({ "RideshardFrame", "RideshardDriveButton", "RideshardDriveFrame", "RideshardDriveMini", "RideshardBug", "RideshardTipCard" }) do add(rawget(_G, name)) end
 	return out
 end
 
@@ -159,7 +159,7 @@ local function isWuber(f, win)
 		if type(g) ~= "table" then return false end
 		if g == win then return true end
 		local n = str(m(g, "GetName"))
-		if n and n:find("^Wuber") then return true end
+		if n and n:find("^Rideshard") then return true end
 		g = m(g, "GetParent")
 	end
 	return false
@@ -374,7 +374,7 @@ function L.FocusStart()
 			local s = F.session
 			if s and L.PassiveResult then
 				s.ended = L.Epoch()
-				L.PassiveResult("focus", "the session", "pass", ("%d focus rows, %d clicks, over Wuber"):format(s.n, s.downs))
+				L.PassiveResult("focus", "the session", "pass", ("%d focus rows, %d clicks, over Rideshard"):format(s.n, s.downs))
 			end
 		end)
 	end

@@ -18,7 +18,7 @@ local function booked()
 	return w, d, r
 end
 
-test("v300 booking: after a /reload the accepted request names what is still due, a gift and the WUBER HOUR lock", function()
+test("v300 booking: after a /reload the accepted request names what is still due, a gift and the RIDESHARD HOUR lock", function()
 	local w, d = booked()
 	local c = P.row(d, P.RIDER)
 	c.paid, c.wuberHour = 4000, true
@@ -34,7 +34,7 @@ test("v300 booking: after a /reload the accepted request names what is still due
 	T.clean(w)
 end)
 
-test("v300 booking: asked again while my summon runs: the new yes keeps the WUBER HOUR lock", function()
+test("v300 booking: asked again while my summon runs: the new yes keeps the RIDESHARD HOUR lock", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
 	c.wuberHour, c.tries, c.caster, c.castAt = true, 1, d.W.myKey, w.time
@@ -64,7 +64,7 @@ test("v300 booking: landed and the fare is due: a new request changes nothing, w
 	end
 end)
 
-test("v300 booking: the crew is told of another place for a rider with a new Wuber too", function()
+test("v300 booking: the crew is told of another place for a rider with a new Rideshard too", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
 	local said

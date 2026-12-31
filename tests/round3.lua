@@ -13,7 +13,7 @@ local function near(a, b, tol) return math.abs((a or 0) - (b or 0)) <= (tol or 0
 
 -- the window's own scale (its effective scale over UIParent's)
 local function winScale(r)
-	return H.effScale(r.env.WuberFrame) / H.effScale(r.env.UIParent)
+	return H.effScale(r.env.RideshardFrame) / H.effScale(r.env.UIParent)
 end
 
 local function inside(outer, inner)
@@ -30,7 +30,7 @@ test("phone: the handset is built round the window (bezel, island, status bar, h
 	w:advance(2.5)
 	local ph = r.W.UI.state.phone
 	ok(ph, "UI.state.phone")
-	local win = H.rect(r.env.WuberFrame)
+	local win = H.rect(r.env.RideshardFrame)
 	local pr = H.rect(ph)
 	ok(inside(pr, win), "the phone holds the window")
 	local P = r.W.UI.PHONE
@@ -45,13 +45,13 @@ test("phone: the handset is built round the window (bezel, island, status bar, h
 	-- the bezel is over the app (it rounds the content's corners) and never takes the mouse
 	ok(ph.bezel:GetFrameLevel() > r.W.UI.state.top:GetFrameLevel() + 40, "bezel above the screens")
 	ok(not ph.bezel:IsMouseEnabled(), "bezel is click-through")
-	ok(r.env.WuberFrame:IsClampedToScreen(), "clamped to the screen")
+	ok(r.env.RideshardFrame:IsClampedToScreen(), "clamped to the screen")
 	-- every interactive part has a tooltip
 	ok(ph.home.wuberTip and ph.signal.wuberTip, "tooltips on the home indicator and the signal bars")
 	-- the status bar drags the window
-	local before = H.rect(r.env.WuberFrame).l
+	local before = H.rect(r.env.RideshardFrame).l
 	r:drag(ph.status, -40, 0)
-	ok(H.rect(r.env.WuberFrame).l < before - 10, "the status bar drags the phone")
+	ok(H.rect(r.env.RideshardFrame).l < before - 10, "the status bar drags the phone")
 	clean(w)
 end)
 
@@ -82,9 +82,9 @@ end)
 
 test("phone: saved window sizes stay (2.9.0: 1.0 is the Medium a player picked, it is not migrated)", function()
 	local w = newWorld()
-	local a = rider(w, TESTCHAR, { saved = { Wuber = { scale = 1 } } })
-	local b = rider(w, "Bea Moon", { saved = { Wuber = { scale = 0.8 } } })
-	local c = rider(w, "Cal Brown", { saved = { Wuber = { scale = 1, scaleV = 2 } } })
+	local a = rider(w, TESTCHAR, { saved = { Rideshard = { scale = 1 } } })
+	local b = rider(w, "Bea Moon", { saved = { Rideshard = { scale = 0.8 } } })
+	local c = rider(w, "Cal Brown", { saved = { Rideshard = { scale = 1, scaleV = 2 } } })
 	settle(w)
 	needUI(a)
 	eq(a.W.db.scale, 1, "1.0 stays 1.0")
@@ -119,19 +119,19 @@ test("phone: the home indicator closes the app (and the minimap button opens it 
 	local hit = r:clickOn(ph.home.bar)
 	ok(hit == ph.home, "the click lands on the home indicator (" .. tostring(hit) .. ")")
 	w:advance(1)
-	ok(not r.env.WuberFrame:IsShown(), "closed")
+	ok(not r.env.RideshardFrame:IsShown(), "closed")
 	ok(not r.W.UI.IsShown(), "UI.IsShown false")
 	-- open again from the minimap button: it zooms out of it and ends at full size, opaque
-	r:clickOn(r.env.WuberMinimapButton)
+	r:clickOn(r.env.RideshardMinimapButton)
 	w:advance(0.1)
-	ok(r.env.WuberFrame:IsShown(), "open again")
+	ok(r.env.RideshardFrame:IsShown(), "open again")
 	w:advance(1)
-	eq(r.env.WuberFrame:GetAlpha(), 1, "fully shown after the zoom")
+	eq(r.env.RideshardFrame:GetAlpha(), 1, "fully shown after the zoom")
 	ok(near(winScale(r), 1.0, 0.001), "the zoom leaves the scale alone")
 	-- and the close button and Escape still close it
 	r.W.UI.Toggle(false)
 	w:advance(1)
-	ok(not r.env.WuberFrame:IsShown(), "Toggle(false) closes")
+	ok(not r.env.RideshardFrame:IsShown(), "Toggle(false) closes")
 	clean(w)
 end)
 
@@ -190,7 +190,7 @@ test("phone: the secure Request button still matches the Request pill at the new
 	goOnline(d)
 	openConfirm(r, "anita lift")
 	local pill = r.W.UI.state.screens.confirm.request
-	local b = r.env.WuberRequestButton
+	local b = r.env.RideshardRequestButton
 	if size[2] >= 1080 then ok(near(winScale(r), 1.0, 0.001), "window at 1.0")
 	else ok(winScale(r) <= Fit.defaultScale(r) and winScale(r) >= 0.8 - 1e-6, "window under the default, not under 0.8: " .. winScale(r)) end
 	ok(H.visible(b), "secure button shown (" .. list(r:visibleTexts()) .. ")")

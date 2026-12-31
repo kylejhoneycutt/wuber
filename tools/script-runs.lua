@@ -24,7 +24,7 @@ end
 package.path = root .. "/tests/?.lua;" .. package.path
 arg[0] = root .. "/tests/run.lua" -- the harness finds the repository from the running script's path
 local H = require("harness")
-if addonDir then H.ADDONS.Wuber = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
+if addonDir then H.ADDONS.Rideshard = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
 local M = dofile(root .. "/tests/lib/runmeter.lua")(H)
 if not M.ok then io.stderr:write("script-runs: the harness's widget classes were not found\n") os.exit(2) end
 local Runs = dofile(root .. "/tests/speed/runs.lua")

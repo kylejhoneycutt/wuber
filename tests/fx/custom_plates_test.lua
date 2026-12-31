@@ -72,7 +72,7 @@ test("custom plates: Plater's and Threat Plates' plates: the crown sits above th
 	end
 end)
 
-test("custom plates: marked after Wuber heard of the plate: moved on the next frame, and back when it is given up", function()
+test("custom plates: marked after Rideshard heard of the plate: moved on the next frame, and back when it is given up", function()
 	local w, c, plate = world(function(p) p.TPFrame = { Active = false } end)
 	plate.TPFrame.Active = true -- (Threat Plates' own handler of the same event, run after ours)
 	eq(lift(markOn(c, BOB), plate), 2, "placed before the mark was there")

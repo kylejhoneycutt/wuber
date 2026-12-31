@@ -29,7 +29,7 @@ test("test build: a marked founder says a.b.c-dev on the wire, W.VERSION stays 2
 	local D = T.msgs(w, "D", ANITA, "CHANNEL")
 	ok(#D > 0, "the founder's beacon went out")
 	eq(T.fields(D[#D])[13], "2.6.4-dev", "the beacon's version field")
-	eq(r.W.NewerVersion(), nil, "the 2.6.3 client was not told a newer Wuber is out")
+	eq(r.W.NewerVersion(), nil, "the 2.6.3 client was not told a newer Rideshard is out")
 	eq(r.W.Mod("Net.Update").count(), 0, "nobody was counted either")
 	ok(r.W.drivers["anita lift"], "the beacon itself was still heard")
 	T.clean(w)
@@ -71,7 +71,7 @@ test("test build: a ride request from a marked founder says a.b.c-dev too", func
 	local R = T.msgs(w, "R", ANITA)
 	ok(#R > 0, "the request went out")
 	eq(T.fields(R[1])[8], "2.6.4-dev", "R field 6")
-	eq(d.W.NewerVersion(), nil, "the 2.6.3 driver is not told a newer Wuber is out")
+	eq(d.W.NewerVersion(), nil, "the 2.6.3 driver is not told a newer Rideshard is out")
 	T.clean(w)
 end)
 
@@ -96,7 +96,7 @@ test("test build: a marked client does not take the founder's word alone (two di
 end)
 
 test("test build: the source toc (what the published zip is built from) carries no marker", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	ok(type(toc) == "string" and #toc > 0, "Wuber.toc readable")
-	ok(not toc:find("X-Wuber-Test-Build", 1, true), "no test-build marker in the source toc")
+	local toc = T.readFile(T.dir .. "/../Rideshard/Rideshard.toc")
+	ok(type(toc) == "string" and #toc > 0, "Rideshard.toc readable")
+	ok(not toc:find("X-Rideshard-Test-Build", 1, true), "no test-build marker in the source toc")
 end)

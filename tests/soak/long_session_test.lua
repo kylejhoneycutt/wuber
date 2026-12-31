@@ -66,11 +66,11 @@ local function upvalue(fn, name)
 end
 
 -- every table reachable from the addon's namespace by a stable path, with its entries (widgets are not walked; functions
--- written in Wuber/ are walked through their upvalues: each module's local tables). Saved data (W.db, WuberDB) is left
+-- written in Wuber/ are walked through their upvalues: each module's local tables). Saved data (W.db, RideshardDB) is left
 -- out: it grows by design, each list with its own cap.
 local function addonFn(f)
 	local info = debug.getinfo(f, "S")
-	return (info and info.source or ""):find("[/\\@]Wuber[/\\]%u%w*[/\\]") ~= nil
+	return (info and info.source or ""):find("[/\\@]Rideshard[/\\]%u%w*[/\\]") ~= nil
 end
 -- a table's keys in a fixed order: strings, then numbers, each sorted, then the rest. Walked in pairs() order, a table
 -- reached by two paths took whichever the walk met first, and that order changes with the table addresses: after the
@@ -255,7 +255,7 @@ end
 -- o.bea: a second driver; o.bots: riders without Wuber and Trade spam; o.anaBreaks / o.riderBreaks: the breaks
 local ENGINE_FOLDERS = { Core = true, Net = true, Drive = true }
 local function engineRewrite(addon, file, text)
-	if addon ~= "Wuber" then return text end
+	if addon ~= "Rideshard" then return text end
 	local top = file:match("^([^\\/]+)[\\/]")
 	return (top and ENGINE_FOLDERS[top]) and text or ""
 end
@@ -520,8 +520,8 @@ local function session(o)
 			x.timersA, x.kindsA = timersOf(w, ac)
 			x.timersR, x.kindsR = timersOf(w, rc)
 			collectgarbage("collect")
-			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "WuberDB"))
-			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "WuberDB"))
+			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "RideshardDB"))
+			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "RideshardDB"))
 			x.kb = collectgarbage("count")
 			hours[h] = x
 			if PRINT then

@@ -135,7 +135,7 @@ test("slots-raid: the click casts on the raider the button names; the second War
 	local cast = {}
 	for _, c in ipairs({ s.d, s.second }) do
 		if c ~= s.d then T.openDrive(c) c.W.UI.ShowDrive("console") s.w:advance(1) end
-		local big = c.env.WuberDriveButton
+		local big = c.env.RideshardDriveButton
 		local words
 		R.wait(s.w, 40, c.player.name .. ": a summon is due", function() words = P.plain(big.title:GetText() or "") return words:find("^Summon ") end)
 		c:clickOn(c.W.UI.DriveSlot())

@@ -78,7 +78,7 @@ test("ui.driver.crew: contract (registered, deps = Screens + Wizard, header, D.s
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.crew: a member card says what matters (captain, clicks by hand, no Wuber, not heard, not in group, shards); never me", function()
+test("ui.driver.crew: a member card says what matters (captain, clicks by hand, no Rideshard, not heard, not in group, shards); never me", function()
 	local w, a, W = stubbed({
 		{ name = "Dru Oak", key = "dru oak", role = "helper", app = false, captain = true, here = true },
 		{ name = "Fay Moss", key = "fay moss", role = "lock", app = true, here = true, shards = 1 },
@@ -94,7 +94,7 @@ test("ui.driver.crew: a member card says what matters (captain, clicks by hand, 
 	eq(rows[3].sub:GetText(), "Clicks the portal", "no news: the role words stay (Wizard.lua ROLE_TEXT)")
 	-- (3.0.0) two parts that do not fit beside each other stand on two lines, and the dot between them goes
 	eq((rows[4].sub:GetText():gsub("\n", " \194\183 ")), "not heard lately \194\183 not in your group", "a silent Warlock out of the group")
-	eq(rows[5].sub:GetText(), "no Wuber", "a Warlock: no Wuber wins over not heard lately") -- Crew.lua: elseif m.silent
+	eq(rows[5].sub:GetText(), "no Rideshard", "a Warlock: no Rideshard wins over not heard lately") -- Crew.lua: elseif m.silent
 	for i = 1, 5 do
 		ok(rows[i].person and rows[i].person.key ~= W.myKey, "row " .. i .. " is not me")
 	end

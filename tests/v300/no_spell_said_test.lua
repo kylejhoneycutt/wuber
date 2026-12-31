@@ -17,7 +17,7 @@ local function page(o)
 		for _, m in ipairs({ { ANA, "lock" }, { CAL, o.class == "MAGE" and "helper" or "lock" }, { DOT, "helper" } }) do
 			if m[1] ~= me then crew[#crew + 1] = { name = m[1], role = m[2], app = true } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Rideshard = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 9, saved = saved(ANA) })
 	local cal = w:addClient(CAL, { spot = "Ratchet", class = o.class or "WARLOCK", level = o.level, knowsRitual = o.knows == true, shards = 5, saved = saved(CAL) })

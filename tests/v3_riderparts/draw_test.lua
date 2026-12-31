@@ -1,4 +1,4 @@
--- The shared pieces of a rider's pages as they are drawn (Wuber/UI/Rider/Booking.lua, "-- [draw]"), with the real widths of the
+-- The shared pieces of a rider's pages as they are drawn (Rideshard/UI/Rider/Booking.lua, "-- [draw]"), with the real widths of the
 -- fonts: each is as tall as its words, nothing cut, at every width a page may give it, in the longest languages.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

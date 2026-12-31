@@ -9,7 +9,7 @@ for _, s in ipairs(Made.handover) do if not GONE[s.id] then states[#states + 1] 
 
 return {
 	id = "slots_eats_handover",
-	title = "Wuber Eats: the handover, both sides",
+	title = "Rideshard Eats: the handover, both sides",
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",

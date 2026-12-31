@@ -187,7 +187,7 @@ test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a de
 	T.clean(w)
 end)
 
-test("298 close fares: a WUBER HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
+test("298 close fares: a RIDESHARD HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
 	for i, o in ipairs({ { vig = true }, { f = HOUR } }) do
 		local w, r = rider(55 + i)
 		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WUBER HOUR runs)

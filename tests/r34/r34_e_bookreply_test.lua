@@ -8,8 +8,8 @@ local function saved(me, other, captain)
 end
 local function build()
   local w = H.NewWorld({})
-  local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved(ANA, BEA, ANA) } })
-  local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved(BEA, ANA, ANA) } })
+  local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = saved(ANA, BEA, ANA) } })
+  local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = saved(BEA, ANA, ANA) } })
   w:group({ ANA, BEA })
   w:advance(15)
   return w, ana, bea

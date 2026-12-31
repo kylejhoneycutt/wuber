@@ -12,7 +12,7 @@ local function setup()
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	H.state[DR.button].shown = true
 	DR.IsOpen = function() return true end
 	D.UpdateMini()

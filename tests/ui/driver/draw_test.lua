@@ -245,7 +245,7 @@ test("ui.driver.draw: r18 unfolded layout - riders right under the buttons, crew
 	local D = W.Driver
 	ok(D.Wide("console"), "unfolded")
 	local v = D.ui.console
-	local frame = a.env.WuberFrame
+	local frame = a.env.RideshardFrame
 	-- no gap: the first rider's top is within 60 px of where the scroll (right under the buttons) starts
 	local first = v.rows[1]
 	ok(first and first:IsShown(), "the first rider is listed on the left")

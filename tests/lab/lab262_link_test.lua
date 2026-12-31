@@ -14,7 +14,7 @@ H.ADDONS.WuberLab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Rideshard", "WuberLab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
@@ -141,12 +141,12 @@ test("lab 262 link: real button click prints local link(s), hooks click, filters
 	c.player.combat = false
 	local block1, out1 = fn(nil, "CHAT_MSG_CHANNEL", "Looking for tank")
 	eq(block1, false)
-	eq(out1, "Looking for tank", "non-Wuber line untouched")
+	eq(out1, "Looking for tank", "non-Rideshard line untouched")
 	eq(facts(c, "LINK")[#facts(c, "LINK")].a.firedTotal, 0)
 
 	local block2, out2 = fn(nil, "CHAT_MSG_CHANNEL", "[Wuber] Summoning at Orgrimmar")
 	eq(block2, false)
-	ok(out2:find("[Book]", 1, true), "Wuber line gets [Book]")
+	ok(out2:find("[Book]", 1, true), "Rideshard line gets [Book]")
 	last = facts(c, "LINK")[#facts(c, "LINK")]
 	eq(last.a.firedTotal, 1)
 	eq(last.a.firedCombat, 0)
@@ -157,7 +157,7 @@ test("lab 262 link: real button click prints local link(s), hooks click, filters
 	c.player.combat = true
 	local block3, out3 = fn(nil, "CHAT_MSG_CHANNEL", "[Wuber] Summoning at Crossroads")
 	eq(block3, false)
-	ok(out3:find("[Book]", 1, true), "Wuber line gets [Book] in combat")
+	ok(out3:find("[Book]", 1, true), "Rideshard line gets [Book] in combat")
 	last = facts(c, "LINK")[#facts(c, "LINK")]
 	eq(last.a.firedTotal, 2)
 	eq(last.a.firedCombat, 1)

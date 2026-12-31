@@ -347,7 +347,7 @@ local COURSES = {
 		s.w:advance(40)
 		s.a.player.online = true
 		-- (what the game had in memory was never saved)
-		saved.Wuber.chars[key(ANA)].queue = nil
+		saved.Rideshard.chars[key(ANA)].queue = nil
 		s.a = s.w:addClient(ANA, { saved = saved, class = "WARLOCK", spot = SPOT, shards = 20 })
 		s.w:rosterChanged(s.r[1].player.group)
 		s.w:advance(120)

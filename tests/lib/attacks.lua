@@ -64,7 +64,7 @@ return function(T)
 	local live = {} -- file -> its source while A.with runs a changed copy
 	function A.source(file)
 		if live[file] then return live[file] end
-		local f = assert(io.open(H.ADDONS.Wuber .. "/" .. file, "r"), "no addon file " .. file)
+		local f = assert(io.open(H.ADDONS.Rideshard .. "/" .. file, "r"), "no addon file " .. file)
 		local text = f:read("*a")
 		f:close()
 		return text
@@ -76,14 +76,14 @@ return function(T)
 		for _, e in ipairs(entry.edits) do
 			if not made[e.file] then
 				local text = assert(A.changed(entry, e.file, A.source(e.file)))
-				local chunk, err = loadstring(text, "@" .. H.ADDONS.Wuber .. "/" .. e.file)
+				local chunk, err = loadstring(text, "@" .. H.ADDONS.Rideshard .. "/" .. e.file)
 				if not chunk then error(entry.name .. ": the changed source does not parse: " .. tostring(err), 0) end
 				made[e.file], before[e.file] = text, live[e.file] or false
 			end
 		end
 		for file, text in pairs(made) do live[file] = text end
 		H.compiled = function(path, ...)
-			local file = tostring(path):gsub("\\", "/"):match("/Wuber/([^/].*%.lua)$")
+			local file = tostring(path):gsub("\\", "/"):match("/Rideshard/([^/].*%.lua)$")
 			if file and made[file] then return loadstring(made[file], "@" .. path) end
 			return real(path, ...)
 		end

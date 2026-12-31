@@ -141,7 +141,7 @@ function S.report(files, read, added)
 	local per = {}
 	for _, dir in ipairs(order) do per[#per + 1] = dir .. " " .. folders[dir] end
 	local out = {
-		("stub report (warning only, never fails a check): test stubs of Wuber's own functions: %d without a '-- stub:' comment, %d with one; game API assignments: %d"):format(bare, said, env),
+		("stub report (warning only, never fails a check): test stubs of Rideshard's own functions: %d without a '-- stub:' comment, %d with one; game API assignments: %d"):format(bare, said, env),
 		"stub report: without a comment, per folder: " .. (per[1] and table.concat(per, ", ") or "none"),
 	}
 	if added then

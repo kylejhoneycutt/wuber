@@ -31,7 +31,7 @@ local SCENES = {
 	{ "reach_fight", "Driver console: the Can riders see you? row, joins after the fight", { combat = true, joinedLive = false, echoLive = false }, false },
 	{ "reach_pending", "Driver console: the Can riders see you? row, rejoining", { pending = true, joinedLive = false, echoLive = false, age = 20 }, false },
 	{ "reach_type", "Driver console: the Can riders see you? row, others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, false },
-	{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, false },
+	{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Rideshard heard", { othersLive = NONE, others = NONE }, false },
 	{ "reach_joining", "Driver console: the Can riders see you? row, just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, false },
 	{ "reach_echo", "Driver console: the Can riders see you? row, my messages do not come back", { echoLive = false, doubt = true, echoOn = NONE, othersLive = NONE }, false },
 	{ "reach_mark_ok", "Driver console, three riders: the Can riders see you? mark in the header, all green", { }, false, true },
@@ -43,7 +43,7 @@ local SCENES = {
 	{ "reach_sheet_crew", "Driver console, the Can riders see you? sheet over it: not listed: crew not complete", { listed = false, crew = true, seats = NONE }, true },
 	{ "reach_sheet_rest", "Driver console, the Can riders see you? sheet over it: the channel is resting", { resting = true, restLeft = 40, joinedLive = false, echoLive = false }, true },
 	{ "reach_sheet_type", "Driver console, the Can riders see you? sheet over it: others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, true },
-	{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, true },
+	{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Rideshard heard", { othersLive = NONE, others = NONE }, true },
 	{ "reach_sheet_joining", "Driver console, the Can riders see you? sheet over it: just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, true },
 }
 

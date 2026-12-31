@@ -85,7 +85,7 @@ local function released(c)
 end
 
 -- a full life of a player of that release: what they set, wrote, earned and rode
-local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "Wuber to {dest}, {price}, whisper me" }
+local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "Rideshard to {dest}, {price}, whisper me" }
 local OPTS = { adEvery = 25, inviteCap = 10, inviteTimeout = 60, target = 250000, autoTrade = false, remindPay = false, lowShards = 5, shareNotes = false,
 	mailWhisper = "wuber", watchChannels = "trade, world", autoReply = false, scrollHopFee = 12000, skipLowOffers = false }
 local function fillDriver(w, d, DR, W)
@@ -160,7 +160,7 @@ end
 local function played(rel)
 	local w = T.newWorld()
 	local function add(name, o)
-		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { Wuber = rel.dir }, { Wuber = rel.known }, true, true, true
+		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { Rideshard = rel.dir }, { Rideshard = rel.known }, true, true, true
 		return w:addClient(name, o)
 	end
 	local d = add(DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 20 })
@@ -196,11 +196,11 @@ end
 local function update(w, c, how)
 	local name = c.player.name
 	if how == "reload" then
-		return w:reload(c, { addonDirs = { Wuber = H.ADDONS.Wuber }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
+		return w:reload(c, { addonDirs = { Rideshard = H.ADDONS.Rideshard }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
 	end
 	local p = c.player
 	local o = { spot = p.zone == "Orgrimmar" and "Orgrimmar" or P.SPOT, class = p.class, shards = 20, savedAfterFiles = true, simple = true }
-	o.saved = { Wuber = Old.throughDisk(w:logout(c).Wuber) }
+	o.saved = { Rideshard = Old.throughDisk(w:logout(c).Rideshard) }
 	w:advance(5)
 	return w:addClient(name, o)
 end
@@ -215,11 +215,11 @@ for _, from in ipairs(FROM) do
 			for _, c in ipairs({ d, r }) do
 				local name = c.player.name
 				local tag = from[1] .. ", " .. how .. ", " .. name
-				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old Wuber")
+				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old Rideshard")
 				local before = reads(c)
 				ok(before.trips >= 3 and (name ~= DRIVER or before.customers >= 5 and before.blocked >= 1), tag .. ": setup: something to lose: " .. before.trips .. ", " .. before.customers .. ", " .. before.blocked)
 				c:fire("PLAYER_LOGOUT")
-				local file = Old.throughDisk(c.env.WuberDB)
+				local file = Old.throughDisk(c.env.RideshardDB)
 				c = update(w, c, how)
 				w:advance(20)
 				same(before, reads(c), tag)

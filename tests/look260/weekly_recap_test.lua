@@ -31,7 +31,7 @@ local function saved(extra)
 		tierSeen = 1,
 	}
 	for k, v in pairs(extra or {}) do db[k] = v end
-	return { Wuber = db }
+	return { Rideshard = db }
 end
 
 local function world(extra, opts)
@@ -96,7 +96,7 @@ test("weekly recap 9: the first login of a new week: no card comes by itself, wh
 	eq(sent[1], sent[2], "the same number of addon messages")
 end)
 
-test("weekly recap 12: no free room beside Wuber's windows: Show my week still opens the card", function()
+test("weekly recap 12: no free room beside Rideshard's windows: Show my week still opens the card", function()
 	local w, r = world({ weeklyRecap = false })
 	r.W.UI.Toggle(true)
 	w:advance(3)

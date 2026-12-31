@@ -1,11 +1,11 @@
 -- Wuber Lab (developer only, never ship): more of the Auto check's own screens (job 242 Lab: the hand steps the game can do itself).
 -- The tester's in-game session must be as short as possible. Each check below was a hand step; the game now does it by itself inside the
--- Auto check (local only: nothing is sent to a player or the network, only a button's or box's own insecure handler is called, WuberDB is
+-- Auto check (local only: nothing is sent to a player or the network, only a button's or box's own insecure handler is called, RideshardDB is
 -- put back by the tour's snapshot, no secure frame is pressed or changed, nothing runs in combat). Each result carries the hidden step id
 -- (the PR number of the pull request that fixed it) so tools/steps2lua.py --auto leaves the step out of his note when every result passed:
 --   a_settings_asks  settings  PR-79  a question in the Settings search box ("how do I turn off sounds?"): the matching row shows, its section is named
 --                              PR-78  Report a bug: the text has the class and level, the changed settings and the other-addons line
---                              PR-50  /wuber emblem off (SlashCmdList) with Settings open: "Badges over heads" shows OFF (then put back)
+--                              PR-50  /rideshard emblem off (SlashCmdList) with Settings open: "Badges over heads" shows OFF (then put back)
 --                              PR-62  the back arrow of the pushed Settings page is the topmost mouse-enabled Wuber frame at its centre
 --   a_driver_hits    driver    PR-97  Enter in the block-reason box (the box's own OnEnterPressed) blocks the rider; the block is put back
 --                              PR-62  the Drive switch (Sell / Raid) is the topmost mouse-enabled Wuber frame at the centre of each half
@@ -14,7 +14,7 @@
 --   a_rider_checks   rider     PR-116 the Trips count counts paid rides only (demo trips, some paid, some not; put back)
 --                              PR-115 the celebration card's own OnClick opens Wuber on Trips
 --                              PR-48  a world-map price tag is clear of its pin's aura frame (a scratch pin, measured in this game's units)
---   (passive)        PLAYER_LOGOUT / next login   PR-76  a checksum of WuberDB is kept at logout and compared at the next load:
+--   (passive)        PLAYER_LOGOUT / next login   PR-76  a checksum of RideshardDB is kept at logout and compared at the next load:
 --                              "saved data survived a restart" (pass or look), in WuberLabDB.autoCheck and as a Game facts entry
 -- Not done: PR-61 (the blocked-call line): see the hand-back note; it cannot be raised without a real blocked call.
 -- What none of them can do (each says so in its words): click with a real mouse. The hit-order checks compute what the game's
@@ -98,7 +98,7 @@ local function modOf(W, name)
 end
 -- every check of a screen runs by itself: one that breaks says so and does not stop the others.
 -- (12 Dec 2026) A check that breaks half-way never reaches its own put-back lines, so what it had changed by then is put back
--- here: Wuber's own functions it replaced (on W, W.Drive, W.Driver), Simple or Advanced, and the plain saved values of WuberDB
+-- here: Wuber's own functions it replaced (on W, W.Drive, W.Driver), Simple or Advanced, and the plain saved values of RideshardDB
 -- and of this character. In the 2.6.5 round check 11b broke ("script ran too long") after it had switched to Simple mode and
 -- replaced the crew functions: every screen after it ran in Simple mode with no crew, and Earnings' "30 days" was failed for
 -- drawing no heat map. Only a broken check is put back; one that ends puts its own changes back as before.
@@ -202,7 +202,7 @@ local function gather(W)
 			if p == win then yes = true break end
 			local name = str(callm(p, "GetName"))
 			if name and name:find("^WuberLab") then break end -- the Lab's own frames (the photo catcher) are not Wuber's
-			if name and name:find("^Wuber") then yes = true break end
+			if name and name:find("^Rideshard") then yes = true break end
 			p, n = par[p], n + 1
 		end
 		own[f] = yes
@@ -304,13 +304,13 @@ local function topAtCentre(w, ctl, what)
 	if not r then return nil, what .. " has no place yet" end
 	local x, y = (r.l + r.r) / 2, (r.b + r.t) / 2
 	local hits = framesAt(w, x, y)
-	if #hits == 0 then return false, "no mouse-enabled Wuber frame is at the centre of " .. what end
+	if #hits == 0 then return false, "no mouse-enabled Rideshard frame is at the centre of " .. what end
 	if within(w, hits[1], ctl) then return true end
-	return false, ("the top Wuber frame at the centre of %s is %s, not %s"):format(what, nameOfFrame(hits[1]), nameOfFrame(ctl))
+	return false, ("the top Rideshard frame at the centre of %s is %s, not %s"):format(what, nameOfFrame(hits[1]), nameOfFrame(ctl))
 end
 
 ---------------------------------------------------------------------------
--- a_settings_asks: Settings' search, Report a bug, /wuber emblem off, the back arrow
+-- a_settings_asks: Settings' search, Report a bug, /rideshard emblem off, the back arrow
 ---------------------------------------------------------------------------
 
 local QUESTION = "how do I turn off sounds?"
@@ -333,7 +333,7 @@ local function sectionName(W, key)
 end
 
 screen({ id = "a_settings_asks", side = "settings",
-	title = "Settings: a question in the search box, the bug report's words, /wuber emblem off, the back arrow takes the mouse",
+	title = "Settings: a question in the search box, the bug report's words, /rideshard emblem off, the back arrow takes the mouse",
 	covers = { any = { verify = { "PR-79", "PR-78", "PR-50", "PR-62" } } },
 	run = function(W)
 		return P.settings(W, function(UI) return true end)
@@ -378,7 +378,7 @@ screen({ id = "a_settings_asks", side = "settings",
 			if key then W.db[key] = old end
 			sa.bug = { text = ok and str(text) or nil, key = key, flipped = key and tostring(not old) or nil }
 		end)
-		-- PR-50: /wuber emblem off with Settings open
+		-- PR-50: /rideshard emblem off with Settings open
 		guarded(sa, "emblem", function()
 			local st = settingsOf(W)
 			local sw = st and type(st.controls) == "table" and st.controls.plates
@@ -410,7 +410,7 @@ screen({ id = "a_settings_asks", side = "settings",
 		local function broke(key, name, step)
 			local x = sa[key]
 			if type(x) == "table" and x.broke then out[#out + 1] = result(name, "look", "the check itself broke: " .. x.broke, step) return true end
-			if type(x) == "table" and x.none then out[#out + 1] = result(name, "skip", "this Wuber has no such widget the check knows", step) return true end
+			if type(x) == "table" and x.none then out[#out + 1] = result(name, "skip", "this Rideshard has no such widget the check knows", step) return true end
 			return false
 		end
 		if not broke("ask", "question in the search box", "PR-79") then
@@ -446,16 +446,16 @@ screen({ id = "a_settings_asks", side = "settings",
 			if e.notOn then
 				out[#out + 1] = result("emblem off with Settings open", "skip", "Badges over heads is already off, so the switch cannot show the change", "PR-50")
 			elseif e.after == false and e.back == true then
-				out[#out + 1] = result("emblem off with Settings open", "pass", 'after /wuber emblem off the "Badges over heads" row shows OFF; after emblem on it shows ON again', "PR-50")
+				out[#out + 1] = result("emblem off with Settings open", "pass", 'after /rideshard emblem off the "Badges over heads" row shows OFF; after emblem on it shows ON again', "PR-50")
 			else
-				out[#out + 1] = result("emblem off with Settings open", "look", ('after /wuber emblem off the "Badges over heads" row shows %s (it should show OFF); after emblem on it shows %s'):format(
+				out[#out + 1] = result("emblem off with Settings open", "look", ('after /rideshard emblem off the "Badges over heads" row shows %s (it should show OFF); after emblem on it shows %s'):format(
 					e.after == true and "ON" or "something else", e.back == true and "ON" or "OFF"), "PR-50")
 			end
 		end
 		if not broke("back", "back arrow takes the mouse", "PR-62") then
 			local b = sa.back
 			if b.ok == true then
-				out[#out + 1] = result("back arrow takes the mouse", "pass", "at the centre of the back arrow it is the top mouse-enabled Wuber frame (computed from strata, level, hit rectangle and clipping; a real click is not made)", "PR-62")
+				out[#out + 1] = result("back arrow takes the mouse", "pass", "at the centre of the back arrow it is the top mouse-enabled Rideshard frame (computed from strata, level, hit rectangle and clipping; a real click is not made)", "PR-62")
 			elseif b.ok == nil then
 				out[#out + 1] = result("back arrow takes the mouse", "skip", tostring(b.why), "PR-62")
 			else
@@ -503,7 +503,7 @@ local function backRealClick(W, label, closed)
 			if not r then p.fail = "the back arrow has no place yet" return end
 			local hits = framesAt(w, (r.l + r.r) / 2, (r.b + r.t) / 2)
 			local top = hits[1]
-			if not top then p.fail = "no mouse-enabled Wuber frame is at the centre of the back arrow" return end
+			if not top then p.fail = "no mouse-enabled Rideshard frame is at the centre of the back arrow" return end
 			if not within(w, top, a) then
 				p.fail = ("a click at the centre of the back arrow lands on %s, not on the arrow"):format(nameOfFrame(top))
 				return
@@ -568,7 +568,7 @@ local REASON = "lab check"
 
 -- the blocklist table that holds key inside the saved data, or nil
 local function blocklistHolding(key)
-	local db = rawget(_G, "WuberDB")
+	local db = rawget(_G, "RideshardDB")
 	local seen = {}
 	local function walk(t, depth)
 		if type(t) ~= "table" or seen[t] or depth > 5 then return nil end
@@ -657,10 +657,10 @@ screen({ id = "a_driver_hits", side = "driver",
 		elseif bl.noEnter then out[#out + 1] = result("Enter blocks the rider", "look", "the block-reason box has no OnEnterPressed handler", "PR-97")
 		elseif bl.ok == false then out[#out + 1] = result("Enter blocks the rider", "look", "Enter in the box broke: " .. tostring(bl.err), "PR-97")
 		elseif not bl.blocked then out[#out + 1] = result("Enter blocks the rider", "look", "Enter in the block-reason box did not block the rider", "PR-97")
-		elseif not bl.saved then out[#out + 1] = result("Enter blocks the rider", "look", "Enter blocked the rider but the block is not in WuberDB", "PR-97")
+		elseif not bl.saved then out[#out + 1] = result("Enter blocks the rider", "look", "Enter blocked the rider but the block is not in RideshardDB", "PR-97")
 		elseif bl.reason ~= REASON then out[#out + 1] = result("Enter blocks the rider", "look", ('the block has the reason "%s", not the typed "%s"'):format(tostring(bl.reason), REASON), "PR-97")
 		elseif not bl.closed then out[#out + 1] = result("Enter blocks the rider", "look", "Enter blocked the rider but the sheet stayed open", "PR-97")
-		else out[#out + 1] = result("Enter blocks the rider", "pass", "Enter in the block-reason box blocked the rider with the typed reason, in WuberDB, and shut the sheet (put back after)", "PR-97") end
+		else out[#out + 1] = result("Enter blocks the rider", "pass", "Enter in the block-reason box blocked the rider with the typed reason, in RideshardDB, and shut the sheet (put back after)", "PR-97") end
 		local sw = dh.switch
 		if type(sw) ~= "table" then sw = { none = true } end
 		if sw.broke then out[#out + 1] = result("Drive switch takes the mouse", "look", "the check itself broke: " .. sw.broke, "PR-62")
@@ -673,7 +673,7 @@ screen({ id = "a_driver_hits", side = "driver",
 			end
 			if #bad > 0 then out[#out + 1] = result("Drive switch takes the mouse", "look", table.concat(bad, "; "), "PR-62")
 			elseif nil_ then out[#out + 1] = result("Drive switch takes the mouse", "skip", nil_, "PR-62")
-			else out[#out + 1] = result("Drive switch takes the mouse", "pass", "at the centre of each half of the Drive switch it is the top mouse-enabled Wuber frame (computed; a real click is not made)", "PR-62") end
+			else out[#out + 1] = result("Drive switch takes the mouse", "pass", "at the centre of each half of the Drive switch it is the top mouse-enabled Rideshard frame (computed; a real click is not made)", "PR-62") end
 		end
 		return out
 	end })
@@ -756,7 +756,7 @@ screen({ id = "a_pill_hit", side = "rider", maxWait = 6,
 		if not d then return "skip", "the ride screen did not set up" end
 		local o, a = d.own, d.other
 		if d.noTab or type(o) ~= "table" or type(a) ~= "table" or o.none or a.none then
-			return "skip", "this Wuber has no ride pill (UI.state.phone.island) or no tab to leave the ride for"
+			return "skip", "this Rideshard has no ride pill (UI.state.phone.island) or no tab to leave the ride for"
 		end
 		if o.broke or a.broke then return "look", "the check itself broke: " .. tostring(o.broke or a.broke) end
 		if not (o.shown and a.shown) then return "skip", "no ride pill showed (no ride under way in this screen)" end
@@ -769,7 +769,7 @@ screen({ id = "a_pill_hit", side = "rider", maxWait = 6,
 		if not a.mouse then
 			out[#out + 1] = result("pill on another tab", "look", "on another tab the pill does not take the mouse, so a click cannot bring back the ride", "PR-45")
 		elseif not a.topIsPill then
-			out[#out + 1] = result("pill on another tab", "look", "the top Wuber frame at the centre of the pill is " .. tostring(a.topName), "PR-45")
+			out[#out + 1] = result("pill on another tab", "look", "the top Rideshard frame at the centre of the pill is " .. tostring(a.topName), "PR-45")
 		elseif a.off == nil then
 			out[#out + 1] = result("pill on another tab", "skip", "the pill's drawn parts have no place to compare with", "PR-45")
 		elseif a.off > 1 then
@@ -917,7 +917,7 @@ screen({ id = "a_rider_checks", side = "rider",
 		local function bad(key, name, step)
 			local x = rc[key]
 			if type(x) == "table" and x.broke then out[#out + 1] = result(name, "look", "the check itself broke: " .. x.broke, step) return true end
-			if type(x) ~= "table" or x.none then out[#out + 1] = result(name, "skip", "this Wuber has no such widget the check knows", step) return true end
+			if type(x) ~= "table" or x.none then out[#out + 1] = result(name, "skip", "this Rideshard has no such widget the check knows", step) return true end
 			return false
 		end
 		if not bad("trips", "Trips count is paid rides only", "PR-116") then
@@ -936,8 +936,8 @@ screen({ id = "a_rider_checks", side = "rider",
 			elseif not p.shown then out[#out + 1] = result("celebration card opens Trips", "skip", "the card did not show (held: " .. tostring(p.held or "a ride or combat") .. ")", "PR-115")
 			elseif p.noClick then out[#out + 1] = result("celebration card opens Trips", "look", "the card has no click handler", "PR-115")
 			elseif p.clicked == false then out[#out + 1] = result("celebration card opens Trips", "look", "the card's click broke: " .. tostring(p.errK), "PR-115")
-			elseif p.tab == "Trips" and p.open then out[#out + 1] = result("celebration card opens Trips", "pass", "the card's own click opened Wuber on Trips (the click is made on its handler, not with a real mouse)", "PR-115")
-			else out[#out + 1] = result("celebration card opens Trips", "look", ("after the card's click Wuber is on the %s tab, %s"):format(tostring(p.tab), p.open and "open" or "not open"), "PR-115") end
+			elseif p.tab == "Trips" and p.open then out[#out + 1] = result("celebration card opens Trips", "pass", "the card's own click opened Rideshard on Trips (the click is made on its handler, not with a real mouse)", "PR-115")
+			else out[#out + 1] = result("celebration card opens Trips", "look", ("after the card's click Rideshard is on the %s tab, %s"):format(tostring(p.tab), p.open and "open" or "not open"), "PR-115") end
 		end
 		if not bad("pin", "price tag clear of its glow", "PR-48") then
 			local worst, n, errs = {}, 0, {}
@@ -959,7 +959,7 @@ screen({ id = "a_rider_checks", side = "rider",
 ---------------------------------------------------------------------------
 -- PR-76: saved data survived a restart (passive)
 ---------------------------------------------------------------------------
--- At PLAYER_LOGOUT: a canonical text of WuberDB (keys sorted, numbers as %.14g) is hashed twice (two moduli) and kept in
+-- At PLAYER_LOGOUT: a canonical text of RideshardDB (keys sorted, numbers as %.14g) is hashed twice (two moduli) and kept in
 -- WuberLabDB.savedSum, per top-level key as well. At the next load of the Lab (ADDON_LOADED, after Wuber has filled its defaults
 -- and before any login code has run) the same is worked out again and compared: the same -> pass, any difference -> look, naming the
 -- top-level keys that differ. The kept sum is used once (a crash then gives "no sum", not a false look). A different Wuber version
@@ -1031,15 +1031,15 @@ end
 -- compare a kept sum with the saved data now -> status, detail
 function L.SavedCompare(kept, db, version)
 	if type(kept) ~= "table" or type(kept.sum) ~= "table" then return nil, "no checksum was kept at the last logout" end
-	if kept.wuber and version and kept.wuber ~= version then return nil, ("Wuber changed from %s to %s since the last logout"):format(tostring(kept.wuber), tostring(version)) end
+	if kept.wuber and version and kept.wuber ~= version then return nil, ("Rideshard changed from %s to %s since the last logout"):format(tostring(kept.wuber), tostring(version)) end
 	local now = L.SavedSum(db)
-	if not now then return "look", "WuberDB is not a table now" end
-	if now.all == kept.sum.all then return "pass", "WuberDB read back as it was at the last logout (checksum " .. now.all .. ")" end
+	if not now then return "look", "RideshardDB is not a table now" end
+	if now.all == kept.sum.all then return "pass", "RideshardDB read back as it was at the last logout (checksum " .. now.all .. ")" end
 	local diff = {}
 	for k, h in pairs(now.keys) do if kept.sum.keys[k] ~= h then diff[#diff + 1] = k end end
 	for k in pairs(kept.sum.keys) do if now.keys[k] == nil then diff[#diff + 1] = k end end
 	table.sort(diff)
-	return "look", "WuberDB differs from the last logout in: " .. (#diff > 0 and table.concat(diff, ", ") or "its shape") .. " (checksum " .. now.all .. ", was " .. kept.sum.all .. ")"
+	return "look", "RideshardDB differs from the last logout in: " .. (#diff > 0 and table.concat(diff, ", ") or "its shape") .. " (checksum " .. now.all .. ", was " .. kept.sum.all .. ")"
 end
 
 local PR76 = "saved data survived a restart"
@@ -1064,7 +1064,7 @@ function L.SavedPut(status, detail) putResult(status, detail) end
 function L.SavedAtLogout()
 	local db = L.db
 	if type(db) ~= "table" then return false end
-	local sum = L.SavedSum(rawget(_G, "WuberDB"))
+	local sum = L.SavedSum(rawget(_G, "RideshardDB"))
 	if not sum then db.savedSum = nil return false end
 	db.savedSum = { sum = sum, wuber = wuberVersion(), at = L.Epoch and L.Epoch() or 0 }
 	return true
@@ -1075,7 +1075,7 @@ function L.SavedAtLoad()
 	if type(db) ~= "table" then return nil end
 	local kept = db.savedSum
 	db.savedSum = nil -- used once
-	local status, detail = L.SavedCompare(kept, rawget(_G, "WuberDB"), wuberVersion())
+	local status, detail = L.SavedCompare(kept, rawget(_G, "RideshardDB"), wuberVersion())
 	if not status then
 		L.Log("auto", "saved data check not judged: " .. tostring(detail))
 		return nil, detail
@@ -1123,8 +1123,8 @@ local function inBox(r, box, slack)
 end
 function L.PausedRead()
 	local W = L.W and L.W()
-	local b = rawget(_G, "WuberDriveButton")
-	if type(W) ~= "table" or type(b) ~= "table" then return "skip", "this Wuber has no big Drive button" end
+	local b = rawget(_G, "RideshardDriveButton")
+	if type(W) ~= "table" or type(b) ~= "table" then return "skip", "this Rideshard has no big Drive button" end
 	if not shown(b) then return "skip", "the big button is not shown" end
 	local upf = rawget(_G, "UIParent")
 	local up = num(callm(upf, "GetEffectiveScale")) or 1
@@ -1151,7 +1151,7 @@ function L.PausedRead()
 	end
 	local st = uiState(W)
 	local win = st and st.win
-	if not (win and shown(win)) then return "pass", "the look is off and Wuber's window is shut: nothing of Wuber lies under the button" end
+	if not (win and shown(win)) then return "pass", "the look is off and Rideshard's window is shut: nothing of Rideshard lies under the button" end
 	local w = gather(W)
 	local n, bad = 0, nil
 	for _, f in ipairs(w.list) do
@@ -1163,13 +1163,13 @@ function L.PausedRead()
 				if cx >= br.l and cx <= br.r and cy >= br.b and cy <= br.t then
 					n = n + 1
 					local top = framesAt(w, cx, cy)[1]
-					if top and within(w, top, b) then bad = ("the top Wuber frame at the centre of %s is the big button"):format(nameOfFrame(f)) end
+					if top and within(w, top, b) then bad = ("the top Rideshard frame at the centre of %s is the big button"):format(nameOfFrame(f)) end
 				end
 			end
 		end
 	end
-	if bad then return "look", "the big button, left behind in the fight, takes the click meant for a Wuber control: " .. bad end
-	return "pass", ("the look is off and %d Wuber control(s) lie under the button's place, none with the button on top"):format(n)
+	if bad then return "look", "the big button, left behind in the fight, takes the click meant for a Rideshard control: " .. bad end
+	return "pass", ("the look is off and %d Rideshard control(s) lie under the button's place, none with the button on top"):format(n)
 end
 
 local function pausedKeep(status, detail)
@@ -1195,7 +1195,7 @@ L.On("PLAYER_REGEN_DISABLED", function()
 end)
 
 screen({ id = "a_paused_clicks", side = "driver", noWin = true, maxWait = 3,
-	title = "Big button in a fight: the paused label stays on its button and no click on a Wuber control is lost to it (read, never made)",
+	title = "Big button in a fight: the paused label stays on its button and no click on a Rideshard control is lost to it (read, never made)",
 	covers = { any = { verify = { PAUSED_STEP } } },
 	run = function(W)
 		local db = L.db
@@ -1219,7 +1219,7 @@ local function gatedShot(id)
 	return nil
 end
 screen({ id = "a_bird_card", side = "rider", noWin = true, maxWait = 6,
-	title = "Skip the bird: Wuber's own card (the Book pill alone, the x and its tooltip, the card is whole)",
+	title = "Skip the bird: Rideshard's own card (the Book pill alone, the x and its tooltip, the card is whole)",
 	run = function(W, view)
 		local g = gatedShot("bird_card_text")
 		if not g then return "the tour has no bird_card_text shot" end
@@ -1291,7 +1291,7 @@ screen({ id = "a_coach_2", side = "rider", maxWait = 6,
 	title = "First-open tip 2 of 5: Pick a driver",
 	run = function(W)
 		local UI = W.UI
-		if not (type(UI) == "table" and fn(UI, "CoachStep") and fn(UI, "ReplayCoach")) then return "no coach in this Wuber" end
+		if not (type(UI) == "table" and fn(UI, "CoachStep") and fn(UI, "ReplayCoach")) then return "no coach in this Rideshard" end
 		P.homeBase(W, P.demoDrivers())
 		if type(W.Drive) == "table" then P.shotStub(W.Drive, "Busy", function() return false end) end -- (as a_replay_tips)
 		if type(W.db) == "table" then W.db.coach = false end
@@ -1492,8 +1492,8 @@ watch("w264", "#264 Earnings: the target value", { "/ hour" }, { "earnings" }, "
 watch("w266", "#266 Settings: Always narrow", { "Always narrow" }, { "a_set_window", "a_wide_reset" }, "text")
 watch("w268", "#268 Bounty card: the Custom pick", { "Custom" }, { "home_bounty" }, "text")
 watch("w265", "#265 Help: the whispers lines", { "Whispers are the backup" }, { "help" }, "text")
-watch("w265b", "#265 Help: Wuber adds the [Wuber] tag", { "Wuber adds the [Wuber] tag" }, { "help" }, "text")
-watch("w267", "#267 Wuber answers riders by itself, said at once", { "Wuber answers riders" }, { "help" }, "text")
+watch("w265b", "#265 Help: Rideshard adds the [Wuber] tag", { "Rideshard adds the [Wuber] tag" }, { "help" }, "text")
+watch("w267", "#267 Rideshard answers riders by itself, said at once", { "Rideshard answers riders" }, { "help" }, "text")
 watch("w270", "#270 Group card sub line", nil, { "home_gf", "home_gf_busy", "gf_console_none" })
 watch("w272", "#272 queue owes words", nil, { "float_summon_held", "console_summon_long" })
 watch("w249", "#249 Group Finder note sheet", nil, { "sheet_gf_list" })
@@ -1507,14 +1507,14 @@ watch("whidden", "Settings: Blocked drivers row tooltip", { "right-click a drive
 watch("wwhisper", "Settings: whisper Button tooltip", { "if your whispers do not go through" }, { "a_set_driving" }, "tip")
 watch("wscale", "Settings: big button size and Fit tooltips", { "small screens" }, { "a_set_driving", "settings_merged_big" }, "tip")
 watch("wkeep", "Settings: keep the big button tooltip", { "whether or not anyone is in your list" }, { "a_set_driving", "settings_merged_big" }, "tip")
-watch("whelpfoot", "Help footer: what Wuber says by itself", { "Settings can turn both off" }, { "help" }, "text")
+watch("whelpfoot", "Help footer: what Rideshard says by itself", { "Settings can turn both off" }, { "help" }, "text")
 watch("wtipbird", "Tip skip_the_bird: the card that says Summon ... Fly", { "the card that says" }, { "a_tip_skip_the_bird" }, "text")
 watch("wtipdrive", "Tip drive_setup: Set up driving", { "Set up driving" }, { "a_tip_drive_setup" }, "text")
 
 ---------------------------------------------------------------------------
 -- 2.6.3 automated checks (moved from manual StepsData.lua into /lab auto)
 ---------------------------------------------------------------------------
--- Each check is strictly local (no network, no combat, no protected calls), puts WuberDB back
+-- Each check is strictly local (no network, no combat, no protected calls), puts RideshardDB back
 -- cleanly, and states clearly in its report what it proved.
 
 do
@@ -1655,17 +1655,17 @@ do
 				local parts = hs and hs.parts or {} -- (3.0.0: the page's own blocks by name; before it, fields of hs.empty)
 				local sb = parts.seen or hs and hs.empty and hs.empty.seenBlock
 				local hasBell = sb and shown(sb) or false
-				local hasNotWuber = hasText(texts, "Not Wuber drivers") or hasText(texts, "Bob Seller")
+				local hasNotWuber = hasText(texts, "Not Rideshard drivers") or hasText(texts, "Bob Seller")
 				-- 10a minimap hover check
 				local mmTip = false
-				local mmBtn = rawget(_G, "WuberMinimapButton")
+				local mmBtn = rawget(_G, "RideshardMinimapButton")
 				if type(mmBtn) == "table" then
 					local oe = script(mmBtn, "OnEnter")
 					local ol = script(mmBtn, "OnLeave")
 					if oe then
 						pcall(oe, mmBtn)
 						local gt = rawget(_G, "GameTooltip")
-						local wt = rawget(_G, "WuberTip")
+						local wt = rawget(_G, "RideshardTip")
 						if gt and shown(gt) and hasText(visibleTexts(gt), "Orgrimmar") then mmTip = true end
 						if wt and shown(wt) and hasText(visibleTexts(wt), "Orgrimmar") then mmTip = true end
 						if ol then pcall(ol, mmBtn) end
@@ -1678,7 +1678,7 @@ do
 				if em and em.more then
 					c10.present = true
 					c10.mainBtn = hasText(texts, "Tell me when a driver opens")
-					c10.warlock = em.wanted and shown(em.wanted) and (hasText(visibleTexts(em.wanted), "Warlock") or hasText(visibleTexts(em.wanted), W.L["Wuber is looking for drivers. Got a Warlock, or a friend with one?"])) or false
+					c10.warlock = em.wanted and shown(em.wanted) and (hasText(visibleTexts(em.wanted), "Warlock") or hasText(visibleTexts(em.wanted), W.L["Rideshard is looking for drivers. Got a Warlock, or a friend with one?"])) or false
 					local oc = script(em.more, "OnClick")
 					if oc then
 						pcall(oc, em.more, "LeftButton")
@@ -1805,9 +1805,9 @@ do
 					out[#out + 1] = result("10a Empty Ride seen-earlier & minimap", "look", ("hasSeen=%s hasBell=%s mmTip=%s"):format(tostring(e.hasSeen), tostring(e.hasBell), tostring(e.mmTip)), "263-10a")
 				end
 				if e.hasNotWuber then
-					out[#out + 1] = result("10b Empty Ride Not Wuber drivers", "pass", "proved empty Ride lists a public-chat summon seller under Not Wuber drivers", "263-10b")
+					out[#out + 1] = result("10b Empty Ride Not Rideshard drivers", "pass", "proved empty Ride lists a public-chat summon seller under Not Rideshard drivers", "263-10b")
 				else
-					out[#out + 1] = result("10b Empty Ride Not Wuber drivers", "look", "public-chat summon seller was not shown under Not Wuber drivers on empty Ride", "263-10b")
+					out[#out + 1] = result("10b Empty Ride Not Rideshard drivers", "look", "public-chat summon seller was not shown under Not Rideshard drivers on empty Ride", "263-10b")
 				end
 				if e.c10 and e.c10.present then
 					if e.c10.mainBtn and e.c10.bounty and e.c10.ping and e.c10.why and e.c10.warlock then
@@ -1915,7 +1915,7 @@ do
 				local Wk = modOf(W, "UI.Weekly")
 				if Wk and fn(Wk, "Show") and fn(Wk, "Hide") then
 					local shownW = Wk.Show("this", { week = { rides = 0, saved = 0, medals = {}, summons = 2, riders = 2, gold = 25000 } })
-					local wf = rawget(_G, "WuberWeeklyCard")
+					local wf = rawget(_G, "RideshardWeeklyCard")
 					if shownW and wf and shown(wf) then
 						weeklyGold = hasText(visibleTexts(wf), "2g") or hasText(visibleTexts(wf), "50s")
 					end
@@ -2213,7 +2213,7 @@ do
 				r.riding11c = {
 					simpleHideShare = not hasText(simpleTexts, "Share drivers with my guild and group"),
 					simpleHideHeard = not hasText(simpleTexts, "Show sellers heard in chat"),
-					simpleKeepEats = hasText(simpleTexts, "Wuber Eats"),
+					simpleKeepEats = hasText(simpleTexts, "Rideshard Eats"),
 					advShowShare = hasText(advTexts, "Share drivers with my guild and group"),
 					keptValues = gsKept,
 				}
@@ -2303,7 +2303,7 @@ do
 			elseif rd.broke then
 				out[#out + 1] = result("11c Riding Simple vs Advanced", "look", "check broke: " .. rd.broke, "263-11c")
 			elseif rd.simpleHideShare and rd.simpleHideHeard and rd.simpleKeepEats and rd.advShowShare and rd.keptValues then
-				out[#out + 1] = result("11c Riding Simple vs Advanced", "pass", "proved Simple mode hides Share drivers and Show sellers while keeping Wuber Eats, and Advanced restores them with saved values", "263-11c")
+				out[#out + 1] = result("11c Riding Simple vs Advanced", "pass", "proved Simple mode hides Share drivers and Show sellers while keeping Rideshard Eats, and Advanced restores them with saved values", "263-11c")
 			else
 				out[#out + 1] = result("11c Riding Simple vs Advanced", "look", ("hideShare=%s hideHeard=%s keepEats=%s advShare=%s kept=%s"):format(
 					tostring(rd.simpleHideShare), tostring(rd.simpleHideHeard), tostring(rd.simpleKeepEats),
@@ -2402,7 +2402,7 @@ do
 				local row, why = table.concat(names, " "), nil
 				local on = type(W.Eats) == "table" and fn(W.Eats, "IsOn") and W.Eats.IsOn() == true
 				if type(W.Clickers) == "table" and W.Clickers.Asking() then
-					why = "Wuber asks for clickers though nobody pressed the button"
+					why = "Rideshard asks for clickers though nobody pressed the button"
 				elseif row ~= (on and "Ride Trips Drive Eats" or "Ride Trips Drive") then
 					why = "the bottom row is " .. row
 				elseif on and opened ~= true then
@@ -2440,11 +2440,11 @@ do
 				if not open then
 					why = "the Trophy shelf did not open over the Trips tab"
 				elseif medals == 0 then
-					why = "Wuber has no driving medals (W.MILESTONES, group driving)"
+					why = "Rideshard has no driving medals (W.MILESTONES, group driving)"
 				elseif not head then
 					why = "the open shelf has no Driving heading"
 				elseif n ~= medals then
-					why = ("the shelf's Driving group shows %d medals, Wuber has %d"):format(n, medals)
+					why = ("the shelf's Driving group shows %d medals, Rideshard has %d"):format(n, medals)
 				end
 				r.shelf06a = { ok = why == nil, why = why, note = ("the Trophy shelf opened over Trips with its Driving group, %d medals"):format(n) }
 			end)
@@ -2474,7 +2474,7 @@ do
 		end })
 
 	-- a_265_checks: local-only, self-restoring 2.6.5 checks (02 Tonight's goal, 05a Closed-crew wishes,
-	-- 05b Riders looking, 09a Customers Block/Unblock, 09b /wuber improve, 09e Blocked list search & order,
+	-- 05b Riders looking, 09a Customers Block/Unblock, 09b /rideshard improve, 09e Blocked list search & order,
 	-- #762 Early leaver surname rendering, 09h Tall window)
 	screen({ id = "a_265_checks", side = "settings",
 		title = "2.6.5 local checks: Goal, Wishes, Riders looking, Block/Unblock, Improve, Blocked search, Surname, Tall window",
@@ -2563,7 +2563,7 @@ do
 				if DR.refusals then DR.refusals[fakeKey] = prevRef end
 				r.block09a = { ok = okRun and blocked and unblocked }
 			end)
-			-- 09b: /wuber improve opens & closes cleanly (empty/list path)
+			-- 09b: /rideshard improve opens & closes cleanly (empty/list path)
 			guarded(r, "improve09b", function()
 				local Bug = (UI and UI.Bug) or modOf(W, "UI.Bug")
 				if not (Bug and fn(Bug, "OpenImprove") and fn(Bug, "CloseImprove") and fn(Bug, "ImproveShown")) then
@@ -2678,7 +2678,7 @@ do
 			checkRow("wish05a", "2.6.5 Closed-crew wishes", "265-05a")
 			checkRow("looking05b", "2.6.5 Riders looking", "265-05b")
 			checkRow("block09a", "2.6.5 Customers Block/Unblock", "265-09a")
-			checkRow("improve09b", "2.6.5 /wuber improve", "265-09b")
+			checkRow("improve09b", "2.6.5 /rideshard improve", "265-09b")
 			checkRow("blocked09e", "2.6.5 Blocked list search & order", "265-09e")
 			checkRow("surname762", "2.6.5 Early leaver surname", "265-762")
 			checkRow("tall09h", "2.6.5 Tall window", "265-09h")
@@ -2687,7 +2687,7 @@ do
 
 	-- a_eats_inn_fast: Wuber Eats faster delivery at an Inn (buyer card + Mage accepted offer console, local stubs restored)
 	screen({ id = "a_eats_inn_fast", side = "rider",
-		title = "Wuber Eats Inn fast: buyer and Mage accepted cards show resting hints, Scroll line and Ask button",
+		title = "Rideshard Eats Inn fast: buyer and Mage accepted cards show resting hints, Scroll line and Ask button",
 		run = function(W)
 			return runOf("home")(W)
 		end,

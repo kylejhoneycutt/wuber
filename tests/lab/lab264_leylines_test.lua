@@ -16,7 +16,7 @@ local function makeClient()
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", {
 		spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI,
+		addons = { "Rideshard", "WuberLab" }, allowMissing = not T.HAVE_UI,
 	})
 	settle(w)
 	return w, c, c.ns.WuberLab
@@ -45,7 +45,7 @@ test("lab leylines: on a build below the first Leylines version, on lets rings f
 	clean(w)
 end)
 
-test("lab leylines: nochannel leaves the Wuber channel and Wuber does not join it again", function()
+test("lab leylines: nochannel leaves the Rideshard channel and Rideshard does not join it again", function()
 	local w, c, L = makeClient()
 	local W = c.W
 	c.env.WuberLabChanGuard.setSwitch(true) -- (17 Dec 2026, ChanGuard.lua) the leave is a channel test: on the live game only after /lab chantests on

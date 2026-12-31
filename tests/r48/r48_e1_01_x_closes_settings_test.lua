@@ -35,19 +35,19 @@ local function openFromOptions(w, r, UI, st)
 	r.settingsCats[1].frame:Show()
 	r.settingsCats[1].frame.openBtn:Click()
 	w:advance(2)
-	ok(UI.IsShown() and UI.SettingsShown(), "Wuber is open on Settings")
+	ok(UI.IsShown() and UI.SettingsShown(), "Rideshard is open on Settings")
 	eq(ui.win:GetFrameStrata(), "FULLSCREEN_DIALOG", "above the game's Options")
 	ok(gameOptions:IsShown(), "the game's Options is open")
 end
 
-test("e1 merged 01: the X over Options closes Settings back to the page, Wuber and the game's Options stay", function()
+test("e1 merged 01: the X over Options closes Settings back to the page, Rideshard and the game's Options stay", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	openFromOptions(w, r, UI, st)
 	-- what the player pointed at: the frame that takes the mouse at the X's centre
-	eq(r:clickOn(ui.close), ui.close, "Wuber's own X takes the press (not the game's Options, not the back arrow)")
+	eq(r:clickOn(ui.close), ui.close, "Rideshard's own X takes the press (not the game's Options, not the back arrow)")
 	w:advance(2)
-	ok(UI.IsShown(), "the Wuber window stays open")
+	ok(UI.IsShown(), "the Rideshard window stays open")
 	ok(not UI.SettingsShown(), "Settings is closed")
 	eq(ui.settingsOpen, false, "settingsOpen matches")
 	eq(ui.tab, "Trips", "back on the page Settings came from")
@@ -57,19 +57,19 @@ test("e1 merged 01: the X over Options closes Settings back to the page, Wuber a
 	-- the X with no Settings up hides Wuber, and still leaves the game's Options alone
 	r:clickOn(ui.close)
 	w:advance(2)
-	ok(not UI.IsShown(), "the X on a page hides Wuber")
+	ok(not UI.IsShown(), "the X on a page hides Rideshard")
 	ok(gameOptions:IsShown(), "the game's Options is still open")
 	T.clean(w)
 end)
 
 -- guard: the unchanged neighbouring path: the back arrow over Options closed Settings back to the page before the E1-01 fix and still does
-test("e1 merged 01: the back arrow over Options still closes Settings back to the page, Wuber and the Options stay", function()
+test("e1 merged 01: the back arrow over Options still closes Settings back to the page, Rideshard and the Options stay", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	openFromOptions(w, r, UI, st)
 	eq(r:clickOn(st.back), st.back, "the back arrow takes the press")
 	w:advance(2)
-	ok(UI.IsShown(), "the Wuber window stays open")
+	ok(UI.IsShown(), "the Rideshard window stays open")
 	ok(not UI.SettingsShown(), "Settings is closed")
 	eq(ui.tab, "Trips", "back on the page it came from")
 	ok(gameOptions:IsShown(), "the game's Options is still open")
@@ -77,7 +77,7 @@ test("e1 merged 01: the back arrow over Options still closes Settings back to th
 end)
 
 -- guard: the unchanged neighbouring path: the X over Settings opened by the cog hid Wuber before the E1-01 fix and still does
-test("e1 merged 01: the X with Settings opened by the cog (not from Options) still hides Wuber", function()
+test("e1 merged 01: the X with Settings opened by the cog (not from Options) still hides Rideshard", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	UI.Toggle(true)
@@ -87,6 +87,6 @@ test("e1 merged 01: the X with Settings opened by the cog (not from Options) sti
 	ok(UI.SettingsShown(), "Settings is up")
 	r:clickOn(ui.close)
 	w:advance(2)
-	ok(not UI.IsShown(), "the X hides Wuber")
+	ok(not UI.IsShown(), "the X hides Rideshard")
 	T.clean(w)
 end)

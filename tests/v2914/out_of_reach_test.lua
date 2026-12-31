@@ -161,7 +161,7 @@ test("out of reach 2914: after a /reload whoever was out of reach stays out unti
 end)
 
 -- (My Wuber goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
-test("out of reach 2914: a driver who was offline while my Wuber whispered them again and again is listed at once when they are back, also after a /reload", function()
+test("out of reach 2914: a driver who was offline while my Rideshard whispered them again and again is listed at once when they are back, also after a /reload", function()
 	for _, c in ipairs({ { nil, false }, { nil, true }, { "EU-RPPvP", true }, { "EU-RPPvP", false, 65 } }) do
 		local w, r = rider("EU-RPPvP")
 		local n, key = NEAR[1], r.W.Key(NEAR[1])
@@ -400,7 +400,7 @@ end)
 
 test("out of reach 2914: the new words are in all nine languages", function()
 	for _, code in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(T.dir .. "/../Wuber/Locales/" .. code .. ".lua", "rb"))
+		local f = assert(io.open(T.dir .. "/../Rideshard/Locales/" .. code .. ".lua", "rb"))
 		local s = f:read("*a")
 		f:close()
 		local at = s:find("\nL[\"They can't be reached from here right now.\"] = \"", 1, true)

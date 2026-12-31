@@ -10,7 +10,7 @@ end
 test("r34 g2: AUD-140 a 100-customer book reaches a crew window once, not twice, when two windows ask together", function()
   local w = H.NewWorld({})
   local cs = {}
-  for i, n in ipairs(N) do cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved(n) } }) end
+  for i, n in ipairs(N) do cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Rideshard = saved(n) } }) end
   local ana, bea, cal = cs[1], cs[2], cs[3]
   w:advance(2)
   for i = 1, 100 do ok(ana.W.Drive.SetNote("Customer" .. string.char(64 + i % 26 + 1) .. string.char(97 + i % 7) .. i, "note " .. i), "note " .. i) end

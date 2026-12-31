@@ -17,7 +17,7 @@ local function screen()
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Rideshard"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -160,7 +160,7 @@ test("layout engine: a text just under the portal art's see-through rim is not u
 		pic:SetFrameLevel(win:GetFrameLevel() + 5)
 		local t = pic:CreateTexture(nil, "ARTWORK")
 		t:SetAllPoints(pic)
-		if art then t:SetTexture("Interface\\AddOns\\Wuber\\Media\\fx\\portal_loop") else t:SetColorTexture(0.2, 0.1, 0.3, 1) end
+		if art then t:SetTexture("Interface\\AddOns\\Rideshard\\Media\\fx\\portal_loop") else t:SetColorTexture(0.2, 0.1, 0.3, 1) end
 		local k = kinds(E.check(c))
 		eq((k.under or 0) > 0, not art, art and "the portal's rim: not under" or "a solid card: under")
 	end
@@ -178,7 +178,7 @@ test("layout engine: a page hidden whole under another page drawn above it is no
 	eq(#out, 0, "problems:\n  " .. list(out))
 end)
 
-test("layout engine: two of Wuber's windows on each other count once (windows), and a tooltip off the screen is found", function()
+test("layout engine: two of Rideshard's windows on each other count once (windows), and a tooltip off the screen is found", function()
 	local w, c, frame, text = screen()
 	local a = frame(nil, 100, 100, 300, 400, true)
 	text(a, 10, 300, "Phone")
@@ -243,14 +243,14 @@ end)
 test("layout engine: taking a tagger off keeps the one under it as the active one, so it is never added twice", function()
 	local maker, active = H.newWidget, H.tagActive
 	local ran, err = pcall(function()
-		E.tag({ Wuber = "outer/Wuber" })
+		E.tag({ Rideshard = "outer/Rideshard" })
 		local outer = H.newWidget
-		local untag = E.tag({ Wuber = "inner/Wuber" })
+		local untag = E.tag({ Rideshard = "inner/Rideshard" })
 		ok(H.newWidget ~= outer, "control: other folders add their own tagger")
 		untag()
 		ok(H.newWidget == outer, "the inner tagger is off again")
-		eq(H.tagActive and H.tagActive.Wuber, "outer/Wuber", "the outer one is the active one")
-		E.tag({ Wuber = "outer/Wuber" })
+		eq(H.tagActive and H.tagActive.Rideshard, "outer/Rideshard", "the outer one is the active one")
+		E.tag({ Rideshard = "outer/Rideshard" })
 		ok(H.newWidget == outer, "asking for the outer one again adds nothing")
 	end)
 	H.newWidget, H.tagActive = maker, active
@@ -262,13 +262,13 @@ test("layout engine: a widget has the same name under one tagger and under sever
 	local ran, err = pcall(function()
 		local c = T.newWorld():addClient("Two Tags", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true })
 		-- made by Wuber's Theme for a file of Wuber's: named by both, "Page.lua:1(Kit.lua)"
-		local kit = assert(loadstring("local make, up = ... local f = make('Frame', nil, up) return f", "@some/Wuber/Theme/Kit.lua"))
-		local page = assert(loadstring("local kit, make, up = ... local f = kit(make, up) return f", "@some/Wuber/UI/Page.lua"))
+		local kit = assert(loadstring("local make, up = ... local f = make('Frame', nil, up) return f", "@some/Rideshard/Theme/Kit.lua"))
+		local page = assert(loadstring("local kit, make, up = ... local f = kit(make, up) return f", "@some/Rideshard/UI/Page.lua"))
 		local function name() return S[page(kit, c.env.CreateFrame, c.env.UIParent)].lcSrc end
 		H.newWidget, H.tagActive = maker, nil
-		E.tag({ Wuber = "some/Wuber" })
+		E.tag({ Rideshard = "some/Rideshard" })
 		local one = name()
-		E.tag({ Wuber = "some/Wuber", WuberLab = "some/WuberLab" })
+		E.tag({ Rideshard = "some/Rideshard", WuberLab = "some/WuberLab" })
 		ok(one:find("Page.lua:1(Kit.lua)", 1, true), "control: " .. tostring(one))
 		eq(name(), one, "a second tagger over the first")
 	end)
@@ -282,7 +282,7 @@ end)
 test("layout routes: the route walks find no problem on this tree", function()
 	local lua = (arg and arg[-1]) or "lua5.1"
 	local script = root .. "/tools/layout-check.lua"
-	local cmd = ('"%s" "%s" --routes-only --wuber "%s/Wuber" 2>&1'):format(lua, script, root):gsub("\\", "/")
+	local cmd = ('"%s" "%s" --routes-only --wuber "%s/Rideshard" 2>&1'):format(lua, script, root):gsub("\\", "/")
 	if package.config:sub(1, 1) == "\\" then cmd = '"' .. cmd .. '"' end
 	local p = io.popen(cmd, "r")
 	local text = p:read("*a") or ""

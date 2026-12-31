@@ -257,7 +257,7 @@ test("channel cycle 265 B8 v2: echoes 8 s late for 3 minutes kill nothing; a 3-m
 	end
 end)
 
-test("channel cycle 265 B14 v2: three outages in an hour pause nothing: every Wuber name silent for her, again and again", function()
+test("channel cycle 265 B14 v2: three outages in an hour pause nothing: every Rideshard name silent for her, again and again", function()
 	local w = cycWorld(2)
 	local d = openDriver(w, ANITA)
 	local first = d.W.CHANNEL
@@ -513,7 +513,7 @@ test("channel cycle 265 B8 v4: names 1 to 8 refuse the join and nobody is online
 	eq(next(chan(d).state().dead), nil, "nothing saved dead")
 	eq(chan(d).status().kills24, 0, "no strike")
 	eq(d.W.CHANNEL, chan(d).Name(9), "still speaking on name 9")
-	ok(ourJoined(d) <= 2, "two Wuber names at most")
+	ok(ourJoined(d) <= 2, "two Rideshard names at most")
 	ok(w.time - firstUse > 0, "time passed")
 	T.clean(w)
 end)
@@ -821,7 +821,7 @@ test("channel cycle 265 B14: three strikes in 24 h pause channels in that world 
 	local st = chan(d).status()
 	eq(st.kills24, 3, "three strikes counted")
 	ok(st.pausedUntil and math.abs(st.pausedUntil - (d.env.time() + 86400)) <= 30, "for 24 h from the third strike")
-	eq(d.W.OnNetwork(), false, "off every Wuber channel")
+	eq(d.W.OnNetwork(), false, "off every Rideshard channel")
 	local at = w.time
 	w:advance(2 * 3600)
 	local n = 0
@@ -846,7 +846,7 @@ test("channel cycle 265 B14: strikes older than 24 h do not count; an old 'until
 	local world = chan(d).world()
 	local saved = w:logout(d)
 	local old = T.H.EPOCH - 90000
-	saved.Wuber.chanCycle = { worlds = { [world] = { dead = { wubernet = old, [chan(d).Name(1):lower()] = old, [chan(d).Name(2):lower()] = old },
+	saved.Rideshard.chanCycle = { worlds = { [world] = { dead = { wubernet = old, [chan(d).Name(1):lower()] = old, [chan(d).Name(2):lower()] = old },
 		kills = { old, old }, breaker = "2.6.5" } } }
 	local d2 = deadOn(openDriver(w, ANITA, { saved = saved }))
 	eq(d2.W.CHANNEL, chan(d2).Name(3), "the old dead names are skipped")
@@ -979,7 +979,7 @@ test("channel cycle 265 B8 v3 B9 v3: a password on names 2 and 3: on name 4 this
 	eq(st.paused, false, "no pause")
 	local world = chan(d).world()
 	local saved = w:logout(d)
-	local kept = saved.Wuber.chanCycle.worlds[world]
+	local kept = saved.Rideshard.chanCycle.worlds[world]
 	local deadNames = {}
 	for k in pairs(kept.dead) do deadNames[#deadNames + 1] = k end
 	eq(table.concat(deadNames, ","), names[1]:lower(), "saved: the one dead name, nothing about the passwords")
@@ -997,7 +997,7 @@ test("channel cycle 265 B8 v3: 30 locked names: no channel for 30 minutes, then 
 	for i = 1, 31 do chan(d).lock(chan(d).Name(i), "password") end
 	w:advance(20)
 	ok(chan(d).status().none, "no channel")
-	eq(ourJoined(d), 0, "in no Wuber name")
+	eq(ourJoined(d), 0, "in no Rideshard name")
 	eq(chan(d).status().kills24 + deadCount(d), 0, "nothing dead, no strike")
 	eq(chan(d).status().paused, false, "not the 24 h pause")
 	w:advance(1700)
@@ -1044,7 +1044,7 @@ test("channel cycle 265 B8 v3 B2: one free slot: the same verdicts, one name at 
 		most = math.max(most, ourJoined(d))
 		return on(d, 2) and deadCount(d) == 1
 	end) ~= nil, "LIVE dead, she speaks on the second name")
-	eq(most, 1, "never two Wuber names at once")
+	eq(most, 1, "never two Rideshard names at once")
 	eq(chan(d).status().kills24, 1, "a strike: it was alive for her")
 	T.clean(w)
 	-- dead on arrival
@@ -1059,7 +1059,7 @@ test("channel cycle 265 B8 v3 B2: one free slot: the same verdicts, one name at 
 		most2 = math.max(most2, ourJoined(d2))
 		return on(d2, 2) and deadCount(d2) == 1
 	end) ~= nil, "her first name dead on arrival: dead, she speaks on the second name" .. why(d2))
-	eq(most2, 1, "never two Wuber names at once")
+	eq(most2, 1, "never two Rideshard names at once")
 	eq(chan(d2).status().kills24, 0, "no strike: never alive for her")
 	T.clean(w2)
 end)
@@ -1076,7 +1076,7 @@ test("channel cycle 265 one free slot, put out of her name: her tests take the s
 		most = math.max(most, ourJoined(d))
 		return chan(d).status().signs >= 1 and chan(d).status().inDoubt == 0 and on(d, 1)
 	end) ~= nil, "the test in place joins it, hears her echo and ends the doubt" .. why(d))
-	eq(most, 1, "never two Wuber names at once")
+	eq(most, 1, "never two Rideshard names at once")
 	eq(chan(d).skipped(first), false, "not skipped")
 	eq(deadCount(d), 0, "nothing dead")
 	T.clean(w)
@@ -1155,7 +1155,7 @@ test("channel cycle 265 control in a fight: the next name is joined only after t
 	until_(w, 20, function() most = math.max(most, ourJoined(d)) return false end)
 	d.player.combat = false
 	ok(until_(w, 30, function() return on(d, 3) end) ~= nil, "speaking on name 3 soon after the fight" .. why(d))
-	eq(most, 2, "never a third Wuber name")
+	eq(most, 2, "never a third Rideshard name")
 	T.clean(w)
 end)
 
@@ -1465,7 +1465,7 @@ test("channel cycle 265 B9 v4: after a session of locks and silence, a /reload: 
 	ok(until_(w, DIES, function() return chan(d).skipped(names[2]) end) ~= nil, "a silent name skipped")
 	w:muteChannel(names[2], d, false)
 	local saved = w:logout(d)
-	local kept = saved.Wuber.chanCycle.worlds[world]
+	local kept = saved.Rideshard.chanCycle.worlds[world]
 	eq(next(kept.dead), nil, "nothing dead saved")
 	eq(#kept.kills, 0, "no strike saved")
 	ok(kept.live ~= nil, "the note of the last echoed name is written (" .. tostring(kept.live) .. ")")
@@ -1474,7 +1474,7 @@ test("channel cycle 265 B9 v4: after a session of locks and silence, a /reload: 
 	eq(d2.W.CHANNEL, names[1], "after the reload: the lowest usable name again")
 	-- dead names and CHK.DEAD_LIFE (the maintainer's question 1: a test-only value here)
 	local saved2 = w:logout(d2)
-	local s = saved2.Wuber.chanCycle.worlds[world]
+	local s = saved2.Rideshard.chanCycle.worlds[world]
 	s.dead[names[1]:lower()] = d2.env.GetServerTime() - 8 * 86400
 	local d3 = openDriver(w, ANITA, { saved = saved2 })
 	eq(d3.W.CHANNEL, names[2], "a name dead 8 days ago stays dead with DEAD_LIFE unset")
@@ -1486,7 +1486,7 @@ test("channel cycle 265 B9 v4: after a session of locks and silence, a /reload: 
 	eq(chan(d3).state().dead[names[1]:lower()], nil, "alive again: no longer written dead")
 	CHK.DEAD_LIFE = nil
 	local saved3 = w:logout(d3)
-	saved3.Wuber.chanCycle.worlds[world].dead[names[1]:lower()] = d2.env.GetServerTime() - 8 * 86400
+	saved3.Rideshard.chanCycle.worlds[world].dead[names[1]:lower()] = d2.env.GetServerTime() - 8 * 86400
 	local d4 = openDriver(w, ANITA, { saved = saved3 })
 	w:advance(2400)
 	eq(d4.W.CHANNEL, names[2], "DEAD_LIFE unset: never tried, not even by a look down")

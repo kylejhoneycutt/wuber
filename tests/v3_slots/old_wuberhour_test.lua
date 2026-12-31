@@ -53,7 +53,7 @@ test("wuberhour: ride lock across 5:20pm, 2.5g BALLER paid + 3-stack GLOW UP, an
 	-- Clock crosses 17:20 (WUBER HOUR ends!) BEFORE trade/pay
 	setRealmClock(d, 17, 21, srv + 120, srv + 120)
 	setRealmClock(r, 17, 21, srv + 120, srv + 120)
-	eq(d.W.Drive.WuberHourActive(), false, "WUBER HOUR is now over")
+	eq(d.W.Drive.WuberHourActive(), false, "RIDESHARD HOUR is now over")
 	eq(d.W.Drive.EffectivePrice(), 10000, "new rides would be 1g")
 
 	-- Existing ride stays locked at 67s and 2.5g BALLER!
@@ -140,7 +140,7 @@ test("wuberhour: strikethrough 5g -> 2g 50s, Reduce motion stops flash, and flas
 	setRealmClock(r, 17, 20, srv + 3000, srv + 3000)
 	W.UI.Refresh(true)
 	w:advance(0.2)
-	eq(bBtn.whFlash:IsShown(), false, "flash stops at 17:20 when WUBER HOUR ends")
+	eq(bBtn.whFlash:IsShown(), false, "flash stops at 17:20 when RIDESHARD HOUR ends")
 	ok(bBtn.whOld:IsShown() and bBtn.whStrike:IsShown() and bBtn.whNew:IsShown(), "locked ride keeps 5g -> 2g 50s strikethrough after 17:20")
 
 	T.clean(w)
@@ -190,7 +190,7 @@ test("wuberhour: 4:20 Advertise gold flash, Reduce motion static highlight, stop
 	-- Advert posted during the hour -> flash stops
 	W.AdvertPosted({ channel = "Trade - City", text = DR.AdvertText() })
 	D.RefreshNow()
-	eq(v.advert.whFlash:IsShown(), false, "flash stops after advert posted during WUBER HOUR")
+	eq(v.advert.whFlash:IsShown(), false, "flash stops after advert posted during RIDESHARD HOUR")
 	eq(v.advert.whFlashAg:IsPlaying() == true, false, "flash animation stopped after advert")
 
 	-- Reset advert day and cross 17:20 -> flash stops when hour ends

@@ -26,17 +26,17 @@
 --   lua tools/layout-check.lua --quick            2 runs: 2662x2089 at 1 and 1920x1080 at 2.2
 --   lua tools/layout-check.lua --screen trips     only shots whose id starts with "trips" (an id, a prefix,
 --                                                 or several: --screen trips,earnings; side:driver = a side)
---   lua tools/layout-check.lua --files Wuber/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
+--   lua tools/layout-check.lua --files Rideshard/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
 --   lua tools/layout-check.lua --stretch 15       the same sweep with every text 15% wider (30: German runs about 30% longer):
 --                                                 the problems listed by screen, a count per screen, a total (tools only; the
 --                                                 normal run is unchanged without the flag)
---   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its Wuber/Locales file)
+--   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its Rideshard/Locales file)
 --   lua tools/layout-check.lua --locales all|ruRU,deDE   (language simulation) one run per language (1920x1080@1, every shot, folded and unfolded),
 --                                                 the fake game's font model of that language (tests/lib/locale_fonts.lua); with --screen only those shots
 --   lua tools/layout-check.lua --no-languages     a full run without its "languages" pass (see below)
 --   lua tools/layout-check.lua --languages-only   (text fit gate) only the "languages" pass of a full run: no English runs, no Daylight, no routes;
 --                                                 with --locales <list>, runs only those languages with the same screen scope (FULL_LOCALES vs LANG_SCREENS)
---                                                 (tools/pr-checks.sh runs it when Wuber/Theme, Wuber/UI or Wuber/Locales changed)
+--                                                 (tools/pr-checks.sh runs it when Rideshard/Theme, Rideshard/UI or Rideshard/Locales changed)
 --   --no-margin                                   the languages pass without its margin (below); --fit-known <file>|none another known list, or none
 --   lua tools/layout-check.lua --text-rule flat   the first draft's flat "+6% at 12 px and under" instead of the measured ratios (a proof only: it over-flags)
 --   lua tools/layout-check.lua --probe tests/fixtures/probe/<fixture>.lua   strings the probe measured in their box are cut or not as the game answered
@@ -63,7 +63,7 @@
 --   lua tools/layout-check.lua --selftest         the checker's own rules on small made-up screens (seconds)
 --   lua tools/layout-check.lua --regress          the regression cases (tests/layout/regress.lua): old code from
 --                                                 git must fail with its known problem, today's must pass.
---                                                 The old trees stay cached in %TEMP%/wuber-layout-old (one per
+--                                                 The old trees stay cached in %TEMP%/rideshard-layout-old (one per
 --                                                 commit); --regress --clean deletes that folder (and runs nothing)
 --   Group C (job 211): two more checks, ON by default in the full run:
 --   covered   (tests/layout/topmost.lua) a drawn, mouse-enabled Wuber button with, at its centre or near an edge, another mouse-taking visible frame drawn
@@ -353,7 +353,7 @@ local function declaredScreens()
 		arg = { [0] = root .. "/tests/run.lua" }
 		local H = require("harness")
 		arg = was
-		if opt.wuber then H.ADDONS.Wuber = opt.wuber:gsub("\\", "/") end
+		if opt.wuber then H.ADDONS.Rideshard = opt.wuber:gsub("\\", "/") end
 		declared = assert(loadfile(root .. "/tests/gallery/declared.lua"))(H, root)
 		if opt.declared then declared.use(opt.declared) end
 		if #declared.list() == 0 and #declared.problems > 0 then die("declared screen " .. table.concat(declared.problems, "; ")) end
@@ -366,7 +366,7 @@ local function screensForFiles(files)
 	local sel, any, all = {}, false, false
 	for _, f in ipairs(files) do
 		local p = f:gsub("\\", "/")
-		local rel = p:match("Wuber/(.*)$")
+		local rel = p:match("Rideshard/(.*)$")
 		if rel and p:match("%.lua$") or (rel and (p:match("%.toc$") or p:match("%.xml$"))) then
 			any = true
 			local hit = false
@@ -404,9 +404,9 @@ local function runChild(cfgText)
 	if opt.winH then cfg.winH = opt.winH end
 	arg = { [0] = root .. "/tests/run.lua" }
 	local H = require("harness")
-	if opt.wuber then H.ADDONS.Wuber = opt.wuber:gsub("\\", "/") end
+	if opt.wuber then H.ADDONS.Rideshard = opt.wuber:gsub("\\", "/") end
 	H.lowFares = true -- (3.0.1: the tour's made-up drivers ask less than 1g, as in tests/lib/low_fares.lua: their pages are what is looked at)
-	if not H.exists(opt.lab .. "/Photo.lua") then die("Wuber Lab's Photo.lua not found at " .. opt.lab .. " (WUBER_LAB_DIR)") end
+	if not H.exists(opt.lab .. "/Photo.lua") then die("Rideshard Lab's Photo.lua not found at " .. opt.lab .. " (WUBER_LAB_DIR)") end
 	H.ADDONS.WuberLab = opt.lab
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	-- (group C) the covered kind: E.check also lists the buttons covered at their centre
@@ -513,7 +513,7 @@ end
 if opt.files then
 	local sel = screensForFiles(opt.files)
 	if sel == false then
-		print("layout-check: no Wuber files among those given: nothing to check")
+		print("layout-check: no Rideshard files among those given: nothing to check")
 		os.exit(0)
 	end
 	if sel then opt.screens = opt.screens or {} for _, s in ipairs(sel) do opt.screens[#opt.screens + 1] = s end end
@@ -571,7 +571,7 @@ do
 			if kind == "THEME" then themes[#themes + 1] = id elseif kind == "LOOK" then looks[#looks + 1] = id end
 		end
 		if has(opt.themes) then
-			if #themes == 0 then die("--themes all: Wuber named no theme: " .. text:sub(-300)) end
+			if #themes == 0 then die("--themes all: Rideshard named no theme: " .. text:sub(-300)) end
 			opt.themes = themes
 		end
 		if has(opt.looks) then opt.looks = #looks > 0 and looks or nil end -- (no look table yet: the one look Wuber has)

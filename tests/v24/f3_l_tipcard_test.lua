@@ -19,7 +19,7 @@ local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTo
 
 local function open(text)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	W.Mod("UI.TipTexts").list = { { id = "long_one", text = text, driver = false, screen = "home" } }
@@ -48,7 +48,7 @@ test("v24 f3l: the tip card with twice the longest tip shows it whole, at full s
 	ok(show.b >= cr.b - 0.5 and cr.t >= t.t, "the buttons and text are inside the card")
 	heightOfLong = host:GetHeight()
 	ok(heightOfLong > 190, "the card grew: " .. heightOfLong)
-	local win = rectOf(c.env.WuberFrame)
+	local win = rectOf(c.env.RideshardFrame)
 	ok(cr.l >= win.r - 0.5 or cr.r <= win.l + 0.5, "beside the phone")
 	T.clean(w)
 end)

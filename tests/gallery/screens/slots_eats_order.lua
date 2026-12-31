@@ -4,7 +4,7 @@ local Made = assert(loadfile("tests/v3_slots_eats/states.lua"))()
 
 return {
 	id = "slots_eats_order",
-	title = "Wuber Eats: ordering food and water",
+	title = "Rideshard Eats: ordering food and water",
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",

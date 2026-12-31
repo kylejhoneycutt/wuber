@@ -35,7 +35,7 @@ local function try(o, k, ...)
 	return plain(a)
 end
 
-local ART = "Interface\\AddOns\\Wuber\\Media\\fx\\glow_up\\star_gold_shimmer"
+local ART = "Interface\\AddOns\\Rideshard\\Media\\fx\\glow_up\\star_gold_shimmer"
 local MAX_SECS = 4
 
 local function plateAnchor()

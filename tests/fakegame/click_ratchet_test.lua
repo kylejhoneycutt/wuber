@@ -59,7 +59,7 @@ end)
 local OLD = "tests/fixtures/old/Window_pre36.lua"
 local function withoutRepair()
 	ok(not slurp(OLD):find("HeadHit", 1, true), "control: the old file had no such repair")
-	local text, n = slurp("Wuber/UI/Window.lua"):gsub("(local function headHit%([^\n]-%))", "%1 do return 0 end", 1)
+	local text, n = slurp("Rideshard/UI/Window.lua"):gsub("(local function headHit%([^\n]-%))", "%1 do return 0 end", 1)
 	eq(n, 1, "control: the repair stands in today's file")
 	return text
 end
@@ -67,7 +67,7 @@ local function openConfirm(old)
 	local w = T.newWorld()
 	local prepare = old and function(_, c)
 		local text = withoutRepair()
-		c.rewrite = function(addon, file) if addon == "Wuber" and file:gsub("\\", "/") == "UI/Window.lua" then return text end end
+		c.rewrite = function(addon, file) if addon == "Rideshard" and file:gsub("\\", "/") == "UI/Window.lua" then return text end end
 	end or nil
 	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, prepare = prepare })
 	w:advance(15)

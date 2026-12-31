@@ -357,7 +357,7 @@ test("v3 queue rows: the buttons keep clear of the words above them, of each oth
 end) end)
 
 -- (3.0.0) "Get Wuber" is asked for in Options. The row has a button for it only while it waits for the next click, to take it back
-test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
+test("v3 queue rows: no Invite to Rideshard on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "koKR", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		local beside, under = 0, 0
@@ -389,7 +389,7 @@ test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside
 	end
 end) end)
 
-test("v3 queue rows: the click that takes Get Wuber back does nothing else, a double click neither", function()
+test("v3 queue rows: the click that takes Get Rideshard back does nothing else, a double click neither", function()
 	local w, a, W, DR, parent = world()
 	local asked = true
 	DR.GetAppState = function() return asked and "queued" or "ok" end
@@ -408,7 +408,7 @@ test("v3 queue rows: the click that takes Get Wuber back does nothing else, a do
 	T.clean(w)
 end)
 
-test("v3 queue rows: a rider seen before who has no Wuber: Options is clear of every word and button, on the page and in the small console", function() measured(function()
+test("v3 queue rows: a rider seen before who has no Rideshard: Options is clear of every word and button, on the page and in the small console", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		DR.GetAppState = function() return "queued" end

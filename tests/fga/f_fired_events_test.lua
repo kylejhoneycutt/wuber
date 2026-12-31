@@ -12,7 +12,7 @@ local H = T.H
 local BUILT = {}
 
 local function wuberEvents()
-	local files, dir = H.tocFiles("Wuber")
+	local files, dir = H.tocFiles("Rideshard")
 	local seen, out = {}, {}
 	local function add(name)
 		if not seen[name] then seen[name] = true out[#out + 1] = name end
@@ -76,7 +76,7 @@ local function firedNames(wanted)
 end
 
 -- gate: every event Wuber listens to is sent by at least one test or helper (failed before: TRADE_PLAYER_ITEM_CHANGED was listened to, known, and never sent)
-test("fga f fired: every event Wuber listens to is sent by some test or fake-game helper", function()
+test("fga f fired: every event Rideshard listens to is sent by some test or fake-game helper", function()
 	local names = wuberEvents()
 	ok(#names > 40, "control: the scan found " .. #names .. " W.On events")
 	local found = firedNames(names)
@@ -84,7 +84,7 @@ test("fga f fired: every event Wuber listens to is sent by some test or fake-gam
 	for _, name in ipairs(names) do
 		if not found[name] and not BUILT[name] then never[#never + 1] = name end
 	end
-	ok(#never == 0, "listened to by Wuber, known to the fake, sent by nothing (add a helper step and a test that proves the handler ran): " .. table.concat(never, ", "))
+	ok(#never == 0, "listened to by Rideshard, known to the fake, sent by nothing (add a helper step and a test that proves the handler ran): " .. table.concat(never, ", "))
 end)
 
 -- control: the scan really does tell a fired event from a registered one

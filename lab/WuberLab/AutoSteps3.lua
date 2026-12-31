@@ -12,7 +12,7 @@
 --                             opens and closes Wuber                                   (step: "give it a key, press it")
 -- What none of them can do (they say so, and the step stays the tester's when a result is skipped or needs a look): press a real
 -- key, click with a real mouse, open the game's Options window from addon code (it would risk a blocked action), drag.
--- Same rules as AutoSteps.lua: local only, nothing is sent, WuberDB is put back by the tour's snapshot.
+-- Same rules as AutoSteps.lua: local only, nothing is sent, RideshardDB is put back by the tour's snapshot.
 -- tools/steps2lua.py --auto reads the quoted step ids in every Auto*.lua of this folder.
 
 local _, L = ...
@@ -243,7 +243,7 @@ screen({ id = "a_back_settings", side = "rider", maxWait = 6,
 	verify = function(W)
 		local d = data().back
 		if not d then return "skip", "the back screen did not set up" end
-		if d.noApi then return one("back arrow", "skip", "this Wuber has no Settings back arrow or no UI.SettingsShown the check knows", "GL-02") end
+		if d.noApi then return one("back arrow", "skip", "this Rideshard has no Settings back arrow or no UI.SettingsShown the check knows", "GL-02") end
 		if d.openErr then return one("back arrow", "look", "fail: opening Settings broke: " .. d.openErr, "GL-02") end
 		local out = {}
 		local o, a = d.open or {}, d.after or {}
@@ -280,13 +280,13 @@ screen({ id = "a_back_settings", side = "rider", maxWait = 6,
 local STRATA = { BACKGROUND = 1, LOW = 2, MEDIUM = 3, HIGH = 4, DIALOG = 5, FULLSCREEN = 6, FULLSCREEN_DIALOG = 7, TOOLTIP = 8 }
 
 screen({ id = "a_options_page", side = "rider", maxWait = 4,
-	title = 'The game\'s Options > AddOns page "Wuber": its button opens Wuber\'s Settings, above the game\'s Options window',
+	title = 'The game\'s Options > AddOns page "Rideshard": its button opens Rideshard\'s Settings, above the game\'s Options window',
 	run = runOf("home"),
 	post = function(W)
 		local d = data()
 		d.opt = {}
 		local o = d.opt
-		local page = rawget(_G, "WuberOptionsPage")
+		local page = rawget(_G, "RideshardOptionsPage")
 		if type(page) ~= "table" then o.none = true return true end
 		o.name = page.name
 		local btn = page.openBtn
@@ -311,25 +311,25 @@ screen({ id = "a_options_page", side = "rider", maxWait = 4,
 	verify = function(W)
 		local o = data().opt
 		if not o then return "skip", "the options screen did not set up" end
-		if o.none then return one("options page", "skip", "this game has no Options page of Wuber's (no Settings API at login), so there is nothing to press", "GL-01") end
-		if o.noBtn then return one("options page", "look", "fail: Wuber's Options page has no open button", "GL-01") end
+		if o.none then return one("options page", "skip", "this game has no Options page of Rideshard's (no Settings API at login), so there is nothing to press", "GL-01") end
+		if o.noBtn then return one("options page", "look", "fail: Rideshard's Options page has no open button", "GL-01") end
 		local out = {}
 		if not o.pressed then
 			return one("options page", "look", "fail: the button's click broke: " .. tostring(o.err), "GL-01")
 		end
 		if o.settings and o.win then
-			out[#out + 1] = result("options button opens settings", "pass", ('the page "%s" button opened Wuber\'s window on Settings'):format(tostring(o.name)))
+			out[#out + 1] = result("options button opens settings", "pass", ('the page "%s" button opened Rideshard\'s window on Settings'):format(tostring(o.name)))
 		else
-			return one("options button opens settings", "look", ("fail: after the button Settings shown %s, Wuber's window shown %s"):format(tostring(o.settings), tostring(o.win)), "GL-01")
+			return one("options button opens settings", "look", ("fail: after the button Settings shown %s, Rideshard's window shown %s"):format(tostring(o.settings), tostring(o.win)), "GL-01")
 		end
 		local rs, rw = STRATA[o.spStrata or ""], STRATA[o.winStrata or ""]
 		if not (rs and rw) then
 			out[#out + 1] = result("above the game's Options", "skip", "no game Options window to compare with (SettingsPanel): the step stays yours", "GL-01")
 		elseif rw > rs or (rw == rs and (o.winLevel or 0) > (o.spLevel or 0)) then
-			out[#out + 1] = result("above the game's Options", "pass", ("Wuber's window is on %s level %s, the game's Options on %s level %s%s"):format(
+			out[#out + 1] = result("above the game's Options", "pass", ("Rideshard's window is on %s level %s, the game's Options on %s level %s%s"):format(
 				o.winStrata, tostring(o.winLevel), o.spStrata, tostring(o.spLevel), o.spShown and "" or " (the Options window was not open: the order is read from the frames)"), "GL-01")
 		else
-			out[#out + 1] = result("above the game's Options", "look", ("fail: Wuber's window (%s, level %s) is not above the game's Options (%s, level %s)"):format(
+			out[#out + 1] = result("above the game's Options", "look", ("fail: Rideshard's window (%s, level %s) is not above the game's Options (%s, level %s)"):format(
 				o.winStrata, tostring(o.winLevel), o.spStrata, tostring(o.spLevel)), "GL-01")
 		end
 		return out
@@ -342,7 +342,7 @@ screen({ id = "a_options_page", side = "rider", maxWait = 4,
 -- how long the key's action may take to show, at most (s)
 local KEY_SHOWS = 3
 screen({ id = "a_keybinding", side = "rider", maxWait = 8,
-	title = 'Key Bindings: "Open or close Wuber" is in the game\'s list and what its key runs opens and closes Wuber',
+	title = 'Key Bindings: "Open or close Rideshard" is in the game\'s list and what its key runs opens and closes Rideshard',
 	run = runOf("home"),
 	ready = function(W)
 		local d = data().keys
@@ -357,7 +357,7 @@ screen({ id = "a_keybinding", side = "rider", maxWait = 8,
 		if d.phase == 0 then
 			if type(slash) ~= "function" or type(win) ~= "table" then d.noSlash, d.phase = true, 3 return true end
 			d.before = shown(win)
-			d.err1 = select(2, pcall(slash, "")) -- what the binding runs: the /wuber handler with no words
+			d.err1 = select(2, pcall(slash, "")) -- what the binding runs: the /rideshard handler with no words
 			d.at, d.phase = t, 1
 			return false
 		elseif d.phase == 1 then
@@ -401,14 +401,14 @@ screen({ id = "a_keybinding", side = "rider", maxWait = 8,
 				out[#out + 1] = result("binding listed", "look", "fail: the game's Key Bindings list has no WUBER_TOGGLE (Bindings.xml not loaded: a new file needs a full game restart)", "GL-04")
 			end
 		end
-		local nm, hd = rawget(_G, "BINDING_NAME_WUBER_TOGGLE"), rawget(_G, "BINDING_HEADER_WUBER")
-		if nm == "Open or close Wuber" and hd == "Wuber" then
-			out[#out + 1] = result("binding words", "pass", 'the list says "Wuber" > "Open or close Wuber"', "GL-04")
+		local nm, hd = rawget(_G, "BINDING_NAME_RIDESHARD_TOGGLE"), rawget(_G, "BINDING_HEADER_RIDESHARD")
+		if nm == "Open or close Rideshard" and hd == "Rideshard" then
+			out[#out + 1] = result("binding words", "pass", 'the list says "Rideshard" > "Open or close Rideshard"', "GL-04")
 		else
 			out[#out + 1] = result("binding words", "look", ("fail: the list says %q > %q"):format(tostring(hd), tostring(nm)), "GL-04")
 		end
 		if d.noSlash then
-			out[#out + 1] = result("binding runs", "skip", "no /wuber handler or no window to run the key's action on", "GL-04")
+			out[#out + 1] = result("binding runs", "skip", "no /rideshard handler or no window to run the key's action on", "GL-04")
 		elseif d.err1 or d.err2 then
 			out[#out + 1] = result("binding runs", "look", "fail: what the key runs broke: " .. tostring(d.err1 or d.err2), "GL-04")
 		elseif d.phase ~= 3 then

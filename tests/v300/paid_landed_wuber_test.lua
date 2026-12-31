@@ -56,7 +56,7 @@ local function crew()
 end
 
 for _, stay in ipairs({ true, false }) do
-	test("v300 paid by a rider with Wuber who landed out of the captain's sight: the ride is over in both windows, " .. (stay and "they stay" or "they leave"), function()
+	test("v300 paid by a rider with Rideshard who landed out of the captain's sight: the ride is over in both windows, " .. (stay and "they stay" or "they leave"), function()
 		local w, cap, lock, r = crew()
 		pays(w, r, lock)
 		if not stay then w:leave(EVE) w:advance(3) end

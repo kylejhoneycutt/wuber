@@ -60,7 +60,7 @@ test("r6 flights: A reads prices at a flight master; B (no flight paths) gets th
 	local w = H.NewWorld({})
 	-- A flew Ratchet > Gadgetzan in 2.2 (Enhanced Flight Map measured it; 2.3 keeps it as own)
 	local a = driver(w, ANITA, { spot = "Gadgetzan", prepare = function(env) taxiMap(env) end,
-		saved = { Wuber = { flights = { ["H|ratchet|gadgetzan"] = { t = 312, tat = H.EPOCH + 1015, tsrc = "efm" } } } } })
+		saved = { Rideshard = { flights = { ["H|ratchet|gadgetzan"] = { t = 312, tat = H.EPOCH + 1015, tsrc = "efm" } } } } })
 	local b = rider(w, TESTCHAR, { spot = "Ratchet" })
 	settle(w)
 	noTable(a)
@@ -339,7 +339,7 @@ end)
 
 test("r6 flights: a 1.x client drops F; W.PROTO stays 1", function()
 	local w = H.NewWorld({})
-	local old = rider(w, BOB, { addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = rider(w, BOB, { addonDirs = { Rideshard = H.ADDONS.Wuber1 }, roundOne = true })
 	local r = rider(w, TESTCHAR, { spot = "Ratchet" })
 	settle(w)
 	eq(r.W.PROTO, 1)
@@ -361,7 +361,7 @@ test("r6 flights: own measured times (2.2's EFM times migrated) are shown as tim
 	local r = rider(w, TESTCHAR, { spot = "Ratchet", prepare = function(env)
 		taxiMap(env)
 		env.EnhancedFlightMapDB = { flightTimes = { ["n80>n40"] = 100, ["n80>n23"] = 50 } } -- never read
-	end, saved = { Wuber = { flightNodes = { H = { [80] = "ratchet", [40] = "gadgetzan", [23] = "orgrimmar", [25] = "crossroads" } },
+	end, saved = { Rideshard = { flightNodes = { H = { [80] = "ratchet", [40] = "gadgetzan", [23] = "orgrimmar", [25] = "crossroads" } },
 		flights = {
 			["H|ratchet|gadgetzan"] = { t = 300, tat = at, tsrc = "own" },
 			["H|orgrimmar|ratchet"] = { t = 260, tat = at, tsrc = "efm" }, -- 2.2's EFM time: kept, as own

@@ -36,8 +36,8 @@ local METRICS = dofile(here .. "/../../tools/preview/fontmetrics.lua")
 
 local LF = {}
 LF.LOCALES = { "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
-LF.INTER = { regular = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Medium.ttf",
-	bold = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Bold.ttf" }
+LF.INTER = { regular = "Interface\\AddOns\\Rideshard\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\Rideshard\\Media\\fonts\\Inter-Medium.ttf",
+	bold = "Interface\\AddOns\\Rideshard\\Media\\fonts\\Inter-Bold.ttf" }
 
 -- code point ranges ("20-7e,a0") -> a sorted list; lookup by bisection
 local function parse(s)
@@ -209,13 +209,13 @@ function LF.removeCaseModel()
 	if LF.caseInstalled then string.upper, string.lower = LF.caseInstalled.upper, LF.caseInstalled.lower LF.caseInstalled = nil end
 end
 
--- every string a Wuber/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
+-- every string a Rideshard/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
 -- writes; the value is what that client shows). root = the repository (or worktree) folder. Reads the file, no list of strings.
 function LF.pack(root, loc)
-	local chunk, err = loadfile(root .. "/Wuber/Locales/" .. loc .. ".lua")
+	local chunk, err = loadfile(root .. "/Rideshard/Locales/" .. loc .. ".lua")
 	if not chunk then error(err, 0) end
 	local W = { LocalePacks = {}, Module = function(_, t) return t end }
-	chunk("Wuber", W)
+	chunk("Rideshard", W)
 	local out = {}
 	local L = setmetatable({}, { __newindex = function(_, k, v) out[#out + 1] = { k, v } end })
 	W.LocalePacks[loc](L)

@@ -64,7 +64,7 @@ return {
 			s:ScrollTo(s.max, true)
 			g.wait(1)
 		end, shows = { "Messages", "Ask a summoner", "Raid: summon coming", "Raid: click the portal" } },
-		{ id = "greet", title = "Wuber's own words, and the switch that is off", after = editor("greet"),
+		{ id = "greet", title = "Rideshard's own words, and the switch that is off", after = editor("greet"),
 			shows = any("Greeting", "As the rider reads it", "Your message", "Click to add", "Reset to default", "Save") },
 		{ id = "own", title = "the driver's own words", data = { own = { thanks = "Cheers {name}, safe travels! Whisper {keyword} next time." } }, after = editor("thanks"),
 			shows = any("Thanks", "As the rider reads it", "{name}", "Reset to default", "Save") },
@@ -72,19 +72,19 @@ return {
 			shows = any("You're next", "Send You're next by itself", "Save") },
 		{ id = "payee", title = "a crew mate gets the gold", data = { payee = "bea jones" },
 			after = editor("pay", function(g, v) typed(g.W.Drive.TEMPLATES.pay)(g, v) end), -- (untouched, the box has the words that go out: nothing to explain)
-			shows = any("Welcome, please pay", "As the rider reads it", "%s takes the gold, so Wuber uses its own words.", "Save") },
+			shows = any("Welcome, please pay", "As the rider reads it", "%s takes the gold, so Rideshard uses its own words.", "Save") },
 		{ id = "spam", title = "words the spam check refuses", after = editor("offer", typed("Summons and gold at www.example.com, 123456789")),
 			shows = any("Offer", "The spam check would refuse this (%s). Change the words.", "Reset to default") },
 		{ id = "refused", title = "too long: Save said no", after = editor("greet", function(g, v)
 			typed(("Your summon is on its way, stay where you are. "):rep(5))(g, v)
 			g.click(v.editor.save)
 		end), shows = any("Greeting", "Not saved: %s", "Save") },
-		{ id = "advert", title = "the advert, Wuber's line", after = editor("advert"),
-			shows = any("My advert line", "Sent %s. Wuber adds %s in front.", "As the rider reads it", "Reset to default", "Save") },
-		{ id = "hour", title = "the driver's own advert while WUBER HOUR runs", data = { own = { advert = "Summons to {dest}, {price}. Quick and friendly!" }, hour = true },
-			after = editor("advert"), shows = any("My advert line", "During WUBER HOUR Wuber posts its own line instead of yours.", "Save") },
+		{ id = "advert", title = "the advert, Rideshard's line", after = editor("advert"),
+			shows = any("My advert line", "Sent %s. Rideshard adds %s in front.", "As the rider reads it", "Reset to default", "Save") },
+		{ id = "hour", title = "the driver's own advert while RIDESHARD HOUR runs", data = { own = { advert = "Summons to {dest}, {price}. Quick and friendly!" }, hour = true },
+			after = editor("advert"), shows = any("My advert line", "During RIDESHARD HOUR Rideshard posts its own line instead of yours.", "Save") },
 		{ id = "tip", title = "the advert's note", after = editor("advert", reveal("tip")),
-			shows = any("Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you, so riders find you.") },
+			shows = any("Typing your own adverts in Trade? Put Rideshard in them: other Rideshard players' addons hear it and add you, so riders find you.") },
 		{ id = "simple", title = "Simple: the four lines a driver changes", data = { simple = true }, views = FOLDED,
 			shows = { "Messages", "Greeting", "Welcome, please pay", "Thanks", "My advert line" } },
 		{ id = "simple_more", title = "Simple: and the others", data = { simple = true }, views = FOLDED, after = function(g)
@@ -96,7 +96,7 @@ return {
 			v.column:Reveal(v.easy.rows[#v.easy.rows])
 			g.wait(1)
 		end, shows = { "Messages", "Raid: click the portal" } },
-		{ id = "simple_thanks", title = "Simple: Wuber's words, one click later", data = { simple = true }, views = FOLDED, after = pick("thanks"),
+		{ id = "simple_thanks", title = "Simple: Rideshard's words, one click later", data = { simple = true }, views = FOLDED, after = pick("thanks"),
 			shows = { "Thanks", "The coloured words fill themselves in.", "+ Name", "+ Price", "+ Place", "Done" } },
 		{ id = "simple_own", title = "Simple: the driver's own words", data = { simple = true, own = { thanks = "Cheers {name}, enjoy {dest}! See you next time." } }, views = FOLDED,
 			after = pick("thanks"), shows = { "Thanks", "Back to the usual words", "Done" } },
@@ -107,8 +107,8 @@ return {
 			shows = { "Greeting", "The spam check would refuse this (%s). Change the words.", "Back to the usual words", "Done" } },
 		{ id = "simple_advert", title = "Simple: the advert", data = { simple = true }, views = FOLDED, after = pick("advert"),
 			shows = { "My advert line", "+ Price", "+ Place", "Done" } },
-		{ id = "simple_hour", title = "Simple: the driver's own advert while WUBER HOUR runs", views = FOLDED,
+		{ id = "simple_hour", title = "Simple: the driver's own advert while RIDESHARD HOUR runs", views = FOLDED,
 			data = { simple = true, own = { advert = "Summons to {dest}, {price}. Quick and friendly!" }, hour = true }, after = pick("advert"),
-			shows = { "My advert line", "During WUBER HOUR Wuber posts its own line instead of yours.", "Done" } },
+			shows = { "My advert line", "During RIDESHARD HOUR Rideshard posts its own line instead of yours.", "Done" } },
 	},
 }

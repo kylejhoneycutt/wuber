@@ -27,11 +27,11 @@ local function openDriver(w, name, adv)
 	d.W.UI.ShowDrive("console")
 	w:advance(0.5)
 	d.W.Driver.RefreshNow()
-	local mini = d.env.WuberDriveMini
+	local mini = d.env.RideshardDriveMini
 	if d.W.Drive.Button then
 		d.W.Drive.Button.docked = nil
 		d.W.Drive.Button.Floating = function() return true end
-		local b = d.W.Drive.button or d.env.WuberDriveButton
+		local b = d.W.Drive.button or d.env.RideshardDriveButton
 		if b then
 			b:ClearAllPoints()
 			b:SetPoint("TOPLEFT", d.env.UIParent, "TOPLEFT", 20, -20)
@@ -89,7 +89,7 @@ test("reply chip: Drive tab and small window toggle autoReply and whisper-back",
 	w:chatFrom(n2, "lf summon to Orgrimmar please", "CHANNEL", "Trade", d.player.faction)
 	w:advance(2)
 	if DR.Button and DR.Button.Refresh then DR.Button.Refresh() end
-	d:clickOn(d.env.WuberDriveButton)
+	d:clickOn(d.env.RideshardDriveButton)
 	w:advance(1)
 	-- Note: if channel Trade wasn't joined in this harness world, CanReply(n2) already proves the gate opened;
 	-- if a lead was created, verify whisper or lead
@@ -252,7 +252,7 @@ test("reply chip: moving the big button into tighter room re-lays out mini immed
 	local w = T.newWorld()
 	local d, _, mini = openDriver(w, T.ANA, true)
 	local D, DR = d.W.Driver, d.W.Drive
-	local b = d.env.WuberDriveButton
+	local b = d.env.RideshardDriveButton
 	local fakeList = {
 		{ name = "Rider1" }, { name = "Rider2" }, { name = "Rider3" }, { name = "Rider4" },
 	}
@@ -334,7 +334,7 @@ test("reply chip: Drive tab wraps chip below Riders/count when wide in ptBR and 
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANA, {
 			spot = "Orgrimmar", screenW = 1365, screenH = 768, locale = tc.loc, languageOn = true,
-			saved = { Wuber = { coach = false, advanced = true } },
+			saved = { Rideshard = { coach = false, advanced = true } },
 		})
 		w:advance(5)
 		d.W.SetAdvanced(true)

@@ -16,5 +16,5 @@ os.exit(Hunt.repro({
 	seed = 1073489413,
 	seen = "You point at \"Leave group\" on the confirm screen and no tooltip shows (every control needs one).",
 	situation = { net = "oldpeer", ride = "requested" },
-	text = "Every control Wuber shows has a tooltip.",
+	text = "Every control Rideshard shows has a tooltip.",
 }))

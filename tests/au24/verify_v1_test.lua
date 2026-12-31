@@ -31,5 +31,5 @@ proof("AU24-29", "a rider who logged off in the group does not pause the present
 	T.eq(DR.customers["dan miller"].state, "joined", "Dan is in the group")
 	w:player("Dan Miller").online = false -- Dan's game closes; he stays in the group, shown offline
 	for _ = 1, 50 do w:advance(5) end -- 250 s: the driver is at the keyboard, there is nothing to summon
-	T.ok(not DR.IsPaused(), "Dan is offline, nobody can summon him, yet Wuber paused the driver as away: " .. tostring(DR.Plan and DR.Plan().title))
+	T.ok(not DR.IsPaused(), "Dan is offline, nobody can summon him, yet Rideshard paused the driver as away: " .. tostring(DR.Plan and DR.Plan().title))
 end)

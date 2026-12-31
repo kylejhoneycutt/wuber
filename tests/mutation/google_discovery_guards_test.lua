@@ -1,14 +1,14 @@
--- Guard tests for Wuber/Net/Discovery.lua lines that no other test protected.
+-- Guard tests for Rideshard/Net/Discovery.lua lines that no other test protected.
 -- Each passes on main and fails when its guarded line is mutated.
 -- Skipped:
---   Wuber/Net/Discovery.lua:319 (return nil): unreachable/dead; qGap is only called at
+--   Rideshard/Net/Discovery.lua:319 (return nil): unreachable/dead; qGap is only called at
 --   line 329 when fb.qAt[key] is non-nil, so line 317 (300) or line 318 (100) always returns.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
 local TESTCHAR, ANITA, BOB, CAL = T.TESTCHAR, T.ANITA, T.BOB, T.CAL
 
--- guards Wuber/Net/Discovery.lua:98 (< to >=)
+-- guards Rideshard/Net/Discovery.lua:98 (< to >=)
 test("mutation discovery: CommunitySeeds caches for 60s and refreshes after 60s", function()
 	local w = H.NewWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [CAL] = 4, [TESTCHAR] = 4 } })
@@ -47,7 +47,7 @@ test("mutation discovery: CommunitySeeds caches for 60s and refreshes after 60s"
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:101 (and to or)
+-- guards Rideshard/Net/Discovery.lua:101 (and to or)
 test("mutation discovery: CommunitySeeds returns empty when GetClubMembers returns non-table", function()
 	local w = H.NewWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [TESTCHAR] = 4 } })
@@ -65,7 +65,7 @@ test("mutation discovery: CommunitySeeds returns empty when GetClubMembers retur
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:109 (negate the if)
+-- guards Rideshard/Net/Discovery.lua:109 (negate the if)
 test("mutation discovery: CommunitySeeds keeps valid members and skips nil GetMemberInfo", function()
 	local w = H.NewWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [CAL] = 4, [TESTCHAR] = 4 } })
@@ -89,7 +89,7 @@ test("mutation discovery: CommunitySeeds keeps valid members and skips nil GetMe
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:112 (and to or)
+-- guards Rideshard/Net/Discovery.lua:112 (and to or)
 test("mutation discovery: CommunitySeeds normalizes seed key and respects hidden players", function()
 	local w = H.NewWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [CAL] = 4, [TESTCHAR] = 4 } })
@@ -108,7 +108,7 @@ test("mutation discovery: CommunitySeeds normalizes seed key and respects hidden
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:159 (and to or)
+-- guards Rideshard/Net/Discovery.lua:159 (and to or)
 test("mutation discovery: Contacts prunes the oldest peer past PEERS_MAX, not a newer smaller key", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -132,7 +132,7 @@ test("mutation discovery: Contacts prunes the oldest peer past PEERS_MAX, not a 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:219 (negate the if)
+-- guards Rideshard/Net/Discovery.lua:219 (negate the if)
 test("mutation discovery: KnownDrivers ranks community seeds above plain seen drivers", function()
 	local w = H.NewWorld({ clubs = true })
 	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4 } })
@@ -160,7 +160,7 @@ test("mutation discovery: KnownDrivers ranks community seeds above plain seen dr
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:269 (~= to ==)
+-- guards Rideshard/Net/Discovery.lua:269 (~= to ==)
 test("mutation discovery: KnownDrivers orders unconfirmed entries oldest first regardless of key", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -182,7 +182,7 @@ test("mutation discovery: KnownDrivers orders unconfirmed entries oldest first r
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:422 (~= to ==)
+-- guards Rideshard/Net/Discovery.lua:422 (~= to ==)
 test("mutation discovery: K gossip sends the latest-heard drivers, not older ones with smaller keys", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -215,7 +215,7 @@ test("mutation discovery: K gossip sends the latest-heard drivers, not older one
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:493 (== to ~=)
+-- guards Rideshard/Net/Discovery.lua:493 (== to ~=)
 test("mutation discovery: PruneDirectory evicts the oldest lastSeen entry past DIRECTORY_MAX", function()
 	local w = H.NewWorld({ realm = H.FOUNDER_REALM })
 	local hay = w:addClient(ANITA, { spot = "Orgrimmar", class = "MAGE", allowMissing = true })
@@ -237,7 +237,7 @@ test("mutation discovery: PruneDirectory evicts the oldest lastSeen entry past D
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:576 (return nil)
+-- guards Rideshard/Net/Discovery.lua:576 (return nil)
 test("mutation discovery: IsKeptKnown returns boolean false when seen driver is trimmed past KNOWN_MAX", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -264,7 +264,7 @@ local function refuseChannel(client)
 	end
 end
 
--- guards Wuber/Net/Discovery.lua:932 (or to and)
+-- guards Rideshard/Net/Discovery.lua:932 (or to and)
 test("mutation discovery: maybeRejoin does not leave channel while in combat", function()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM })
 	local r = T.rider(w, TESTCHAR)

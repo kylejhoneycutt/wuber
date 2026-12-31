@@ -1,4 +1,4 @@
--- Wuber Eats E3, the buyer's screens on the Ride home card (Wuber/UI/Eats/Card.lua working state, Wuber/UI/Eats/Shop.lua):
+-- Wuber Eats E3, the buyer's screens on the Ride home card (Rideshard/UI/Eats/Card.lua working state, Rideshard/UI/Eats/Shop.lua):
 -- the card ("Thirsty? A Mage can bring it."), the Mage list, the order sheet (6 stacks at most, one trade; the cap is
 -- shown) and the order status, in English and the nine other languages, through the layout check's text model (as
 -- tests/eats/card_states_test.lua): every shown line wraps inside the card, none is cut, none runs out of the card.
@@ -27,10 +27,10 @@ local function sweepText(loc)
 end
 
 local function opts(loc)
-	local o = { class = "WARRIOR", saved = { Wuber = {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+	local o = { class = "WARRIOR", saved = { Rideshard = {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		o.locale = loc
-		o.saved.Wuber.languageTest = true
+		o.saved.Rideshard.languageTest = true
 		o.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	return o

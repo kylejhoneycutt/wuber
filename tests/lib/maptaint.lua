@@ -46,7 +46,7 @@ return function(H, isUnder)
 	-- or another addon is the first code found.
 	local lines = {}
 	function MT.caller()
-		local dir = H.ADDONS and H.ADDONS.Wuber
+		local dir = H.ADDONS and H.ADDONS.Rideshard
 		if not dir then return nil end
 		dir = dir:gsub("\\", "/")
 		for level = 3, 60 do
@@ -54,7 +54,7 @@ return function(H, isUnder)
 			if not info then return nil end
 			if info.what ~= "C" and info.what ~= "tail" then
 				local src = (info.source or ""):gsub("\\", "/")
-				if src:find("/wuber-full-", 1, true) then return nil end -- (tests/lib/release_dir.lua: a released copy is as it was; the list is about this checkout)
+				if src:find("/rideshard-full-", 1, true) then return nil end -- (tests/lib/release_dir.lua: a released copy is as it was; the list is about this checkout)
 				local at = src:find(dir, 1, true)
 				local before = at and src:sub(at - 1, at - 1) or ""
 				if at and (at <= 2 or before == "/" or before == "@") then
@@ -79,8 +79,8 @@ return function(H, isUnder)
 
 	local function judged(client)
 		-- (a released version or a changed copy played from memory, tests/lib/oldwuber.lua, is not this tree's code)
-		local dir = client and client.addonDirs and client.addonDirs.Wuber
-		return client and client.world and not client.rewrite and not (dir and H.memFiles[dir .. "/Wuber.toc"])
+		local dir = client and client.addonDirs and client.addonDirs.Rideshard
+		return client and client.world and not client.rewrite and not (dir and (H.memFiles[dir .. "/Rideshard.toc"] or H.memFiles[dir .. "/Wuber.toc"]))
 	end
 	local function note(client, kind)
 		if not judged(client) then return end
@@ -138,7 +138,7 @@ return function(H, isUnder)
 		if client.player.combat and judged(client) and MT.caller() then
 			local w = client.world
 			w.violations[#w.violations + 1] = client.player.name .. ": C_Map.OpenWorldMap() in combat" .. MT.MARK
-			client:fire("ADDON_ACTION_BLOCKED", "Wuber", "C_Map.OpenWorldMap()")
+			client:fire("ADDON_ACTION_BLOCKED", "Rideshard", "C_Map.OpenWorldMap()")
 			return
 		end
 		MT.safe = MT.safe + 1
@@ -149,7 +149,7 @@ return function(H, isUnder)
 	-- every case of this run's known list whose source line is gone (the list is stale): for the test
 	function MT.stale(known)
 		local out = {}
-		local dir = H.ADDONS.Wuber
+		local dir = H.ADDONS.Rideshard
 		for key in pairs(known or MT.known) do
 			local kind, file, text = key:match("^(%S+) | (%S+) | (.*)$")
 			local found = false

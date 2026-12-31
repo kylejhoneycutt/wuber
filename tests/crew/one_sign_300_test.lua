@@ -23,7 +23,7 @@ local function crew(o)
 			if m ~= n then mates[#mates + 1] = { name = m, role = class[m] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
 		local own = o.own and o.own[n]
-		s.cl[n] = s.w:addClient(n, { spot = SPOT, class = class[n], shards = 10, saved = { Wuber = { chars = { [key(n)] = {
+		s.cl[n] = s.w:addClient(n, { spot = SPOT, class = class[n], shards = 10, saved = { Rideshard = { chars = { [key(n)] = {
 			crew = mates, captain = (n == ANA or o.two and n == BEA) and "" or ANA, wizard = true, price = PRICE,
 			runner = n == ANA and o.runner or nil, summoners = n == ANA and o.runner and { BEA, CAL } or nil,
 			bookOwn = own and { [key(own)] = true } or nil } } } } })
@@ -145,11 +145,11 @@ test("one sign 300: a captain who was away hears what was clicked meanwhile", fu
 	for _, on in ipairs({ true, false }) do
 		local s = crew({ lead = BEA })
 		s.D[ANA].SetOpen(not on) s.wait(6)
-		local saved, p = s.cl[ANA].env.WuberDB, s.cl[ANA]
+		local saved, p = s.cl[ANA].env.RideshardDB, s.cl[ANA]
 		s.w:closeClient(p, false)
 		s.wait(2)
 		s.D[BEA].SetOpen(on) s.wait(6)
-		s.cl[ANA] = s.w:addClient(ANA, { saved = { Wuber = saved }, class = "WARLOCK", keepChannels = true, realm = p.realm })
+		s.cl[ANA] = s.w:addClient(ANA, { saved = { Rideshard = saved }, class = "WARLOCK", keepChannels = true, realm = p.realm })
 		s.D[ANA] = s.cl[ANA].W.Drive
 		s.wait(25)
 		s.all(on, on and "opened meanwhile" or "closed meanwhile")
@@ -221,7 +221,7 @@ test("one sign 300: another addon takes over in a member's window: the crew stay
 	T.clean(s.w)
 end)
 
-test("one sign 300: beside an older Wuber the older rules hold", function()
+test("one sign 300: beside an older Rideshard the older rules hold", function()
 	-- an older captain's settings have no such fields: a member follows them
 	local s = crew({ lead = BEA })
 	s.D[BEA].SetOpen(true) s.wait(6)

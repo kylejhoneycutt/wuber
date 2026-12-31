@@ -25,7 +25,7 @@ return function(Hunt)
 	local function isRider(sit) return sit.role == nil or sit.role == "rider" end
 	local function asRider(sit) return isRider(sit) and sit.net ~= "none" and sit.net ~= "oldpeer" end
 	local function asDriver(sit) return sit.role ~= nil and sit.role ~= "rider" end
-	-- phone values that do not toggle the phone: with an arrived or paid ride the phone opens by itself, so a /wuber
+	-- phone values that do not toggle the phone: with an arrived or paid ride the phone opens by itself, so a /rideshard
 	-- to open it (the phone dial's way for the other values) would shut it again (cannot-build, not a bug)
 	local OPENS = { closed = true, trips_direct = true, drive_direct = true }
 	local function phoneOk(sit) return sit.phone == nil or OPENS[sit.phone] == true end
@@ -112,7 +112,7 @@ return function(Hunt)
 	end
 
 	local function strip(ctx)
-		for _, t in ipairs(ctx:texts()) do if t:find("^Wuber: ") then return t end end
+		for _, t in ipairs(ctx:texts()) do if t:find("^Rideshard: ") then return t end end
 		return nil
 	end
 
@@ -189,8 +189,8 @@ return function(Hunt)
 	promise{
 		id = "pay.tip_remembered",
 		area = "Payment",
-		text = "Wuber remembers your tip choice: after a /reload the amount to type still includes it.",
-		source = "Tip buttons' tooltips (Wuber remembers your choice)",
+		text = "Rideshard remembers your tip choice: after a /reload the amount to type still includes it.",
+		source = "Tip buttons' tooltips (Rideshard remembers your choice)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
 		when = function(sit) return asRider(sit) and phoneOk(sit) end,
@@ -202,7 +202,7 @@ return function(Hunt)
 			ctx:advance(3)
 			local pct = ctx.W.UI.TipPct and ctx.W.UI.TipPct()
 			if pct ~= 20 then
-				ctx:fail("You choose a 20% tip, /reload, and Wuber has forgotten it (it now offers " .. tostring(pct) .. "%).", seen(ctx))
+				ctx:fail("You choose a 20% tip, /reload, and Rideshard has forgotten it (it now offers " .. tostring(pct) .. "%).", seen(ctx))
 			end
 		end,
 		gap = "a /reload puts the fake player back in Orgrimmar, so an arrived ride ends on login; only the saved choice can be checked, not the pay card after the reload",
@@ -271,7 +271,7 @@ return function(Hunt)
 	promise{
 		id = "pay.never_puts_gold",
 		area = "Payment",
-		text = "Wuber never puts gold in the trade for you: you type it yourself, even after you click the pay card's button.",
+		text = "Rideshard never puts gold in the trade for you: you type it yourself, even after you click the pay card's button.",
 		source = "Driver found screen tooltips (The game only lets you put gold in a trade yourself); CLAUDE.md hard rule",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -283,7 +283,7 @@ return function(Hunt)
 			showRide(ctx)
 			for _, label in ipairs({ "Type", "Trade", "Put" }) do
 				for _, t in ipairs(ctx:texts()) do
-					if t:find("^" .. label) and t:find("click Trade", 1, true) and not t:find("^Wuber: ") then
+					if t:find("^" .. label) and t:find("click Trade", 1, true) and not t:find("^Rideshard: ") then
 						pcall(ctx.me.clickText, ctx.me, t)
 						ctx:note("click " .. t)
 						break
@@ -293,7 +293,7 @@ return function(Hunt)
 			ctx:advance(2)
 			local tr = ctx.me.player.trade
 			if tr and (tr.money[ctx.name] or 0) ~= 0 then
-				ctx:fail("You have not typed anything in the trade window and Wuber has put gold in your side of it.", "gold in my side: " .. tostring(tr.money[ctx.name]))
+				ctx:fail("You have not typed anything in the trade window and Rideshard has put gold in your side of it.", "gold in my side: " .. tostring(tr.money[ctx.name]))
 			end
 		end,
 	}
@@ -301,7 +301,7 @@ return function(Hunt)
 	promise{
 		id = "pay.stranger_trade",
 		area = "Payment",
-		text = "If someone who is not your driver opens a trade with you during your ride, Wuber does not tell you what to type for them and warns you not to pay them.",
+		text = "If someone who is not your driver opens a trade with you during your ride, Rideshard does not tell you what to type for them and warns you not to pay them.",
 		source = "Pay.lua (Don't pay this trade: pay your driver); Net.Rides (only the driver, payee or crew count)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -319,10 +319,10 @@ return function(Hunt)
 			tradeFrame(ctx, true)
 			ctx:advance(1.5)
 			if strip(ctx) and strip(ctx):find("Type", 1, true) then
-				ctx:fail("A stranger opens a trade with you mid-ride and Wuber tells you what to type for him.", strip(ctx))
+				ctx:fail("A stranger opens a trade with you mid-ride and Rideshard tells you what to type for him.", strip(ctx))
 			end
 			if not has(ctx, "Don't pay this trade", true) then
-				ctx:fail("A stranger opens a trade with you mid-ride and Wuber does not warn you not to pay him.", seen(ctx))
+				ctx:fail("A stranger opens a trade with you mid-ride and Rideshard does not warn you not to pay him.", seen(ctx))
 			end
 		end,
 	}
@@ -381,7 +381,7 @@ return function(Hunt)
 			if half <= 0 or half >= fare then ctx:na("fare too small to split") end
 			payBy(ctx, half)
 			if riderState(ctx) == "done" then
-				ctx:fail("You pay half the fare and Wuber already says the ride is paid.", seen(ctx))
+				ctx:fail("You pay half the fare and Rideshard already says the ride is paid.", seen(ctx))
 			end
 			ctx:advance(5)
 			showRide(ctx)
@@ -412,7 +412,7 @@ return function(Hunt)
 			ctx:advance(3)
 			payBy(ctx, fare - half)
 			if riderState(ctx) ~= "done" then
-				ctx:fail("You pay the fare in two trades that add up to the whole fare and Wuber does not finish the ride as paid (it says " .. tostring(riderState(ctx)) .. ").", seen(ctx))
+				ctx:fail("You pay the fare in two trades that add up to the whole fare and Rideshard does not finish the ride as paid (it says " .. tostring(riderState(ctx)) .. ").", seen(ctx))
 			end
 		end,
 	}
@@ -445,7 +445,7 @@ return function(Hunt)
 	promise{
 		id = "pay.stops_asking",
 		area = "Payment",
-		text = "Once you have paid, Wuber stops asking you to pay: no pay card, no Trade prompt.",
+		text = "Once you have paid, Rideshard stops asking you to pay: no pay card, no Trade prompt.",
 		source = "inferred (the ride is paid)",
 		kind = "scenario",
 		needs = { ride = "paid" },
@@ -456,7 +456,7 @@ return function(Hunt)
 			showRide(ctx)
 			for _, pat in ipairs({ "to pay now", "^Trade ", "Time to pay", "Waiting for .* to trade", "^Pay .* %d+[gsc]", "Go to .* to pay", "Put .* in the trade window" }) do
 				local t = has(ctx, pat)
-				if t then ctx:fail("You paid the fare in full and Wuber still says: " .. t, seen(ctx)) end
+				if t then ctx:fail("You paid the fare in full and Rideshard still says: " .. t, seen(ctx)) end
 			end
 		end,
 	}
@@ -482,7 +482,7 @@ return function(Hunt)
 			ctx:note("tap star 4")
 			ctx:advance(1)
 			if not has(ctx, "You gave 4 stars", true) then
-				ctx:fail("You tap the fourth star and Wuber does not say you gave 4 stars.", seen(ctx))
+				ctx:fail("You tap the fourth star and Rideshard does not say you gave 4 stars.", seen(ctx))
 			end
 			ctx.me:clickOn(stars[2])
 			ctx:note("tap star 2")
@@ -496,7 +496,7 @@ return function(Hunt)
 	promise{
 		id = "pay.unpaid_end",
 		area = "Payment",
-		text = "If you end the ride without paying through Wuber, the Done screen says Ride ended, offers no stars, and says Not paid, so no level progress.",
+		text = "If you end the ride without paying through Rideshard, the Done screen says Ride ended, offers no stars, and says Not paid, so no level progress.",
 		source = "Done screen (Ride ended; Not paid, so no level progress.)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -514,7 +514,7 @@ return function(Hunt)
 				ctx:fail("You ended the ride without paying and the screen still asks you to rate it.", seen(ctx))
 			end
 			if not has(ctx, "Not paid, so no level progress", true) then
-				ctx:fail("You ended the ride without paying and Wuber does not say Not paid, so no level progress.", seen(ctx))
+				ctx:fail("You ended the ride without paying and Rideshard does not say Not paid, so no level progress.", seen(ctx))
 			end
 		end,
 	}

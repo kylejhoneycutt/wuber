@@ -124,7 +124,7 @@ test("r8 driver: fuel - the floating mini console has a small gauge (words, 12 h
 	local w, a, W, DR = console({ shards = 5 })
 	local D = W.Driver
 	DR.opts().lowShards = 3
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.RideshardDriveButton
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
@@ -345,7 +345,7 @@ test("r8 driver: fold - the unfolded console: no rows left (round 13, I4); the f
 	local D, UI = W.Driver, W.UI
 	eq(UI.Fold.Page(), "console", "the console page")
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(a.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(a.env.RideshardFrame:GetWidth(), 720, "720 wide")
 	ok(D.Wide("console"), "drawn wide")
 	local v = D.ui.console
 	-- (r18, the author 00:33) the riders are on the left under the buttons, once; the right has crew, takings, best hours
@@ -417,7 +417,7 @@ test("r8 driver e2e: a rider's bounty reaches the console: the line folded, Want
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Wuber pins a bounty for Gadgetzan")
+	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Rideshard pins a bounty for Gadgetzan")
 	w:advance(2)
 	openConsole(d)
 	local D = d.W.Driver

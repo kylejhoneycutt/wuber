@@ -12,7 +12,7 @@ local function ridden(w)
 	T.requestVia(r, "anita lift")
 	w:advance(8)
 	local c = d.W.Drive.customers[key(T.TESTCHAR)]
-	ok(c and c.state == "joined", "setup: Wuber is in Anita's group (" .. tostring(c and c.state) .. ")")
+	ok(c and c.state == "joined", "setup: Rideshard is in Anita's group (" .. tostring(c and c.state) .. ")")
 	return d, r, c
 end
 

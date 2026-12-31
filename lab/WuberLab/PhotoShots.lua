@@ -1,5 +1,5 @@
 -- Wuber Lab (developer only, never ship): the photo tour's shot list and its demo data. Photo.lua
--- runs the tour (stubs, the WuberDB snapshot, the window's place, the Fold, waiting until a screen has
+-- runs the tour (stubs, the RideshardDB snapshot, the window's place, the Fold, waiting until a screen has
 -- settled, the shots and their log); this file only says what each shot shows.
 --
 -- L.PHOTO_SCREENS: { id, side, title, run(W, view), post(W, view), unfold, only, wait, maxWait, ready }
@@ -18,7 +18,7 @@
 -- L.PhotoReset(W): before every screen and at the end: no tooltip, no Wrapped
 -- story, the World view back to Here.
 -- Only Wuber's public names (W.*, W.UI.*, W.Driver.*, W.Drive.*, W.Mod) and table fields tests
--- replace too; every demo value goes through K.stub (put back at the end) or into WuberDB (put back
+-- replace too; every demo value goes through K.stub (put back at the end) or into RideshardDB (put back
 -- exactly from the snapshot).
 -- (round 13) The demo adds up: the driver's numbers (Earnings, Customers, the queue's ride counts, today's
 -- takings, the shift card and its fair split) come from one demo driving log (PhotoDemo.lua) through
@@ -118,7 +118,7 @@ local function tipOff()
 		local onLeave = fn(f, "GetScript") and f:GetScript("OnLeave")
 		if type(onLeave) == "function" then pcall(onLeave, f) end
 	end
-	if f then L.Tip.hide() end -- Wuber's own card (WuberTip), or the game's tooltip for an older Wuber
+	if f then L.Tip.hide() end -- Wuber's own card (RideshardTip), or the game's tooltip for an older Wuber
 end
 
 local function refresh(W)
@@ -406,7 +406,7 @@ local function bounty(W, mine, demand)
 end
 
 -- A rider who rides in the evenings: six rides last week, five last month (for Wrapped). Replaces
--- W.db.rides for the tour (WuberDB is put back exactly afterwards).
+-- W.db.rides for the tour (RideshardDB is put back exactly afterwards).
 local function riderHistory(W)
 	if type(W.db) ~= "table" or not once("history") then return end
 	local t = epoch()
@@ -496,7 +496,7 @@ end
 
 local function keyOf(n) return (tostring(n or ""):lower():gsub("[%s%-]+", " ")) end
 
--- (round 13, I33) the tour's one driving log (PhotoDemo.lua), in place of the real one (WuberDB is put
+-- (round 13, I33) the tour's one driving log (PhotoDemo.lua), in place of the real one (RideshardDB is put
 -- back after the tour): Earnings, Customers, the queue's "11th ride with you", today's takings and the
 -- shift card all come from it through Wuber's own functions, so they agree. -> log, info
 local function demoLog(W)
@@ -851,7 +851,7 @@ end
 
 
 ---------------------------------------------------------------------------
--- (job 041) The launch video's shots: the passphrase, a non-Warlock's summoner, /wuber test,
+-- (job 041) The launch video's shots: the passphrase, a non-Warlock's summoner, /rideshard test,
 -- OpenMap's world map, "Skip the bird"
 ---------------------------------------------------------------------------
 
@@ -991,7 +991,7 @@ local function mapBase(W, withRide)
 	local api = omAPI()
 	if not api then return "OpenMap isn't loaded" end
 	local spots, me = mapSpots(W, api)
-	if #spots == 0 then return "no Wuber place on OpenMap's map on this continent" end
+	if #spots == 0 then return "no Rideshard place on OpenMap's map on this continent" end
 	if withRide and not (me and me.u) then return "your position can't be read here (an instance?): no route to draw" end
 	local ds, mia = mapDrivers(spots)
 	homeBase(W, ds)
@@ -1238,7 +1238,7 @@ end
 
 local function needBird(W)
 	local Bd = mod(W, "UI.Bird")
-	if not (Bd and fn(Bd, "Show") and fn(Bd, "Pick") and fn(Bd, "Card") and fn(Bd, "Hide")) then return "UI.Bird is missing (Wuber before 2.3.0)" end
+	if not (Bd and fn(Bd, "Show") and fn(Bd, "Pick") and fn(Bd, "Card") and fn(Bd, "Hide")) then return "UI.Bird is missing (Rideshard before 2.3.0)" end
 	local f, states = flightMap()
 	if f then return true end
 	if taxiSeen.open then
@@ -1436,7 +1436,7 @@ L.PHOTO_SCREENS = {
 	{ id = "console_closed", side = "driver", unfold = true, title = "Driver console: closed", run = function(W)
 		return console(W, { open = false, queue = {}, plan = function(W) return { color = "off", title = say(W, "Closed"), sub = say(W, "Click here to start taking riders") } end })
 	end },
-	{ id = "menu_chat", side = "driver", title = "Row menu for a rider from chat: Send \"Get Wuber\"", run = function(W)
+	{ id = "menu_chat", side = "driver", title = "Row menu for a rider from chat: Send \"Get Rideshard\"", run = function(W)
 		local D = W.Driver
 		if not fn(D, "OpenMenu") then return "W.Driver.OpenMenu is missing" end
 		local r = openConsole(W)
@@ -1493,7 +1493,7 @@ L.PHOTO_SCREENS = {
 		return driveScreen(W, "customers")
 	end },
 	-- wide Customers with a rider who is in the queue picked: the right pane offers "Invite to Wuber"
-	{ id = "customers_queued", side = "driver", only = "unfolded", title = "Customers, wide: a queued rider picked, the Invite to Wuber pill", run = function(W)
+	{ id = "customers_queued", side = "driver", only = "unfolded", title = "Customers, wide: a queued rider picked, the Invite to Rideshard pill", run = function(W)
 		local r = openConsole(W)
 		if r ~= true then return r end
 		local ok = driveScreen(W, "customers")
@@ -1674,7 +1674,7 @@ L.PHOTO_SCREENS = {
 			return true
 		end)
 	end },
-	{ id = "help", side = "settings", unfold = true, title = "Help: how Wuber finds drivers", run = function(W)
+	{ id = "help", side = "settings", unfold = true, title = "Help: how Rideshard finds drivers", run = function(W)
 		local r = settings(W)
 		if r ~= true then return r end
 		if not fn(W.UI, "OpenHelp") then return "W.UI.OpenHelp is missing" end
@@ -1692,9 +1692,9 @@ L.PHOTO_SCREENS = {
 		return true
 	end,
 		post = function(W) if fn(W.UI, "ScrollHelp") then W.UI.ScrollHelp(-60) end return true end },
-	-- (job 041) /wuber test: Settings' "Check my game" pressed (the same checks) and the line /wuber test says in chat
+	-- (job 041) /rideshard test: Settings' "Check my game" pressed (the same checks) and the line /rideshard test says in chat
 	{ id = "wuber_test", side = "settings", video = true, ready = settingsScrolled,
-		title = "/wuber test: Check my game's results, and the /wuber test line in chat", run = function(W)
+		title = "/rideshard test: Check my game's results, and the /rideshard test line in chat", run = function(W)
 			return settings(W, function(UI, P)
 				local r = L.PhotoOpenSetting(UI, P, "Check my game")
 				if r ~= true then return r end
@@ -1710,8 +1710,8 @@ L.PHOTO_SCREENS = {
 				return true
 			end)
 		end },
-	-- the /wuber bug window
-	{ id = "bug_window", side = "settings", video = true, title = "/wuber bug: the report to copy", run = function(W)
+	-- the /rideshard bug window
+	{ id = "bug_window", side = "settings", video = true, title = "/rideshard bug: the report to copy", run = function(W)
 		local B = W.UI.Bug
 		if type(B) ~= "table" or not fn(B, "Open") then return "W.UI.Bug.Open is missing" end
 		local r = settings(W)
@@ -1732,10 +1732,10 @@ L.PHOTO_GATED = {
 	-- demo driver, summons to the place with the longest flight from here that a summon beats (Wuber's own
 	-- FlightCost / FlightTime: the author's 20 Nov shots were skipped, Undercity being a zeppelin from Orgrimmar)
 	{ first = true, id = "bird", side = "rider", video = true, noWin = true, need = needBird,
-		title = "Skip the bird: Wuber's card beside the flight map", run = function(W)
+		title = "Skip the bird: Rideshard's card beside the flight map", run = function(W)
 			local Bd = mod(W, "UI.Bird")
 			local f, states = flightMap()
-			if not f then return "the flight map isn't in a frame Wuber's card can stand beside (" .. states .. ")" end
+			if not f then return "the flight map isn't in a frame Rideshard's card can stand beside (" .. states .. ")" end
 			local spots, seen = birdSpots(W)
 			local here = fn(W, "DestHere") and str((call(W.DestHere))) or "?"
 			L.Log("photo", ("bird: the flight map is %s; from %s: %s"):format(states, here, seen))
@@ -1778,7 +1778,7 @@ L.PHOTO_GATED = {
 			if #spots == 0 then return "no flight known from here is long enough for a summon to beat it: " .. seen end
 			return true
 		end,
-		title = "Skip the bird: Wuber's own card (its words)", run = function(W)
+		title = "Skip the bird: Rideshard's own card (its words)", run = function(W)
 			local Bd = mod(W, "UI.Bird")
 			local spots = birdSpots(W)
 			if #spots == 0 then return "no flight from here is long enough for a summon to beat it" end
@@ -1814,12 +1814,12 @@ L.PHOTO_GATED = {
 	-- (ready), the chat frames out of the shot (noChat), the pins checked at the shot (check)
 	{ after = "worldmap", id = "openmap_pins", side = "rider", video = true, noWin = true, need = needOpenMap, noChat = true,
 		wait = 0.6, maxWait = 8, ready = function() return omReady(false) end, check = function() return omCheck(false) end,
-		title = "OpenMap: the world map with Wuber's driver pins", run = function(W) return mapBase(W, false) end,
+		title = "OpenMap: the world map with Rideshard's driver pins", run = function(W) return mapBase(W, false) end,
 		post = function(W) return mapPost(W, false) end },
 	-- a driver picked (a ride under way): Wuber's route line from the player to the driver on OpenMap's map
 	{ after = "worldmap", id = "openmap_route", side = "rider", video = true, noWin = true, need = needOpenMap, noChat = true,
 		wait = 0.6, maxWait = 8, ready = function() return omReady(true) end, check = function() return omCheck(true) end,
-		title = "OpenMap: a driver picked, Wuber's route from you to the driver", run = function(W) return mapBase(W, true) end,
+		title = "OpenMap: a driver picked, Rideshard's route from you to the driver", run = function(W) return mapBase(W, true) end,
 		post = function(W) return mapPost(W, true) end },
 }
 
@@ -1919,13 +1919,13 @@ end
 
 -- (round 19, R6) The whole game window as it is (narrow, square or wide): Wuber's frames at their
 -- DEFAULT places keep off the chat frame (20 Nov: on a squarer window the chat ended up
--- underneath). The saved places are put aside for the shot (WuberDB is put back after the tour).
+-- underneath). The saved places are put aside for the shot (RideshardDB is put back after the tour).
 -- chat_home: the phone at its default place (W.UI.PlaceWindow; the wide phone only where it clears
 -- the chat, so on a square window the unfolded shot is skipped as "doesn't unfold here");
 -- chat_float: the floating big button and its console at their default place, the window shut.
 L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "chat_home", side = "rider", unfold = true,
 	title = "This game window: the phone at its default place, clear of the chat frame", run = function(W)
-		if not fn(W.UI, "PlaceWindow") then return "W.UI.PlaceWindow is missing (Wuber before 2.3.2)" end
+		if not fn(W.UI, "PlaceWindow") then return "W.UI.PlaceWindow is missing (Rideshard before 2.3.2)" end
 		homeBase(W, demoDrivers())
 		local r = rider(W, "home")
 		if r ~= true then return r end
@@ -1961,8 +1961,8 @@ L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "minimap_hover", side = "rider", 
 		return true
 	end,
 	post = function(W)
-		local b = rawget(_G, "WuberMinimapButton")
-		if type(b) ~= "table" then return "no WuberMinimapButton" end
+		local b = rawget(_G, "RideshardMinimapButton")
+		if type(b) ~= "table" then return "no RideshardMinimapButton" end
 		local onEnter = fn(b, "GetScript") and b:GetScript("OnEnter")
 		if type(onEnter) ~= "function" then return "no OnEnter on minimap button" end
 		pcall(onEnter, b)

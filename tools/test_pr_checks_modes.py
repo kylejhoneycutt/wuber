@@ -33,7 +33,7 @@ class Modes(unittest.TestCase):
             shutil.copy(os.path.join(HERE, n), _mk(r, n))
         put(r, "tests/run.lua", "local NOT_AUTO = {\n}\n")
         put(r, "tests/ui/old_test.lua")
-        put(r, "Wuber/Core/Base.lua")
+        put(r, "Rideshard/Core/Base.lua")
         put(r, "README.md")
         git(r, "init", "-q", "-b", "main")
         git(r, "add", "-A")
@@ -60,7 +60,7 @@ class Modes(unittest.TestCase):
         git(self.tmp, "commit", "-qm", "c")
 
     def test_the_default_is_the_light_gate_no_layout_no_languages_no_whole_suite(self):
-        for rel in ("Wuber/Core/Base.lua", "tests/ui/old_test.lua", "tools/quick-check.sh", "AGENTS.md"):
+        for rel in ("Rideshard/Core/Base.lua", "tests/ui/old_test.lua", "tools/quick-check.sh", "AGENTS.md"):
             self.reset()
             self.commit(rel)
             code, out = self.plan()
@@ -72,7 +72,7 @@ class Modes(unittest.TestCase):
 
     def test_layout_none_stays_light_and_asking_for_more_leaves_it(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         self.assertIn("plan mode=light", self.plan("--layout", "none")[1])
         for extra in (("--layout", "auto"), ("--layout", "full"), ("--layout", "quick"), ("--mode", "fast"), ("--mode", "full"),
                       ("--suite",), ("--wide",)):
@@ -80,26 +80,26 @@ class Modes(unittest.TestCase):
 
     def test_mode_fast_is_the_old_fast_gate_with_changed_file_tests_and_changed_screens(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         code, out = self.plan("--mode", "fast")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=fast suite=changed-files layout=changed", out)
 
     def test_mode_full_keeps_the_light_full_gate_with_the_whole_layout_check(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         self.assertIn("plan mode=full suite=changed-files layout=full", self.plan("--mode", "full")[1])
 
     def test_mode_fast_on_changed_code_is_the_fast_gate_not_refused(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         code, out = self.plan("--mode", "fast")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=fast suite=changed-files", out)
 
     def test_suite_flag_restores_the_whole_suite(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         for flag in ("--suite", "--full-suite"):
             code, out = self.plan(flag)
             self.assertEqual(code, 0, out)
@@ -107,7 +107,7 @@ class Modes(unittest.TestCase):
 
     def test_transcript_run_means_whole_suite(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         code, out = self.plan("--baseline", "x.txt")
         self.assertIn("suite=whole", out)
 
@@ -141,7 +141,7 @@ class Modes(unittest.TestCase):
             self.assertEqual("ratchet=FAIL" in r.stdout, want == 1, r.stdout)
 
     def test_gate_machinery_is_never_small(self):
-        for rel in ("tools/quick-check.sh", "tools/check.lua", "AGENTS.md", "Wuber/Core/Base.lua"):
+        for rel in ("tools/quick-check.sh", "tools/check.lua", "AGENTS.md", "Rideshard/Core/Base.lua"):
             self.reset()
             self.commit(rel)
             self.assertNotIn("mode=small", self.plan()[1], rel)
@@ -156,7 +156,7 @@ class Modes(unittest.TestCase):
 
     def test_layout_runs_when_wuber_changed_and_is_asked_for(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         self.assertIn("layout=changed", self.plan("--layout", "auto")[1])
         self.assertIn("layout=full", self.plan("--suite")[1])
 
@@ -167,7 +167,7 @@ class Modes(unittest.TestCase):
 
     def test_wide_flag_means_whole_suite_at_16(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         code, out = self.plan("--wide")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=full suite=whole layout=full wide=16", out)
@@ -175,12 +175,12 @@ class Modes(unittest.TestCase):
 
     def test_wide_shard_count_is_kept_between_1_and_16(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         self.assertIn("wide=16", self.plan("--wide", "--shards", "40")[1])
 
     def test_only_the_wide_flag_means_wide(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         for extra in ((), ("--shards", "8"), ("--suite",), ("--suite", "--shards", "4"), ("--suite", "--shards", "16"),
                       ("--full-suite", "--shards", "12")):
             code, out = self.plan(*extra)
@@ -221,7 +221,7 @@ class Modes(unittest.TestCase):
 
     def test_wide_needs_the_suite_lock(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Rideshard/Core/Base.lua")
         env = dict(os.environ, LUA=LUA)
         env.pop("WUBER_SUITE_LOCK", None)
         r = subprocess.run(["bash", "tools/pr-checks.sh", ".", "--base", "main", "--wide"], cwd=self.tmp, capture_output=True, text=True, env=env)
@@ -270,11 +270,11 @@ class NoPlain(unittest.TestCase):
         return ran, r.stdout
 
     def test_light_gate_runs_the_changed_file_tests_by_the_shard_rules_and_its_pass_line_is_accepted(self):
-        ran, out = self.gate("Wuber/Core/Base.lua")
+        ran, out = self.gate("Rideshard/Core/Base.lua")
         self.assertIn("--no-map", ran, out)
         self.assertIn("QC_JOBS=8", ran, out)
-        self.assertIn("QC_JOBS=4", self.gate("Wuber/Core/Base.lua", WUBER_SUITE_BUSY="1")[0])
-        self.assertIn("QC_JOBS=2", self.gate("Wuber/Core/Base.lua", WUBER_WOW_RUNNING="1")[0])
+        self.assertIn("QC_JOBS=4", self.gate("Rideshard/Core/Base.lua", WUBER_SUITE_BUSY="1")[0])
+        self.assertIn("QC_JOBS=2", self.gate("Rideshard/Core/Base.lua", WUBER_WOW_RUNNING="1")[0])
         self.assertIn("pr-checks: PASS (light gate)", out)
         last = out.strip().splitlines()[-1]
         self.assertTrue(last.startswith("pr-checks: mode=light "), out)
@@ -284,20 +284,20 @@ class NoPlain(unittest.TestCase):
         self.assertTrue(g.LIGHT_LINE.search(last), last)
 
     def test_mode_fast_still_uses_the_coverage_map(self):
-        ran, out = self.gate("Wuber/Core/Base.lua", "--mode", "fast")
+        ran, out = self.gate("Rideshard/Core/Base.lua", "--mode", "fast")
         self.assertIn("--since", ran, out)
         self.assertNotIn("--no-map", ran, out)
         self.assertNotIn("QC_JOBS=2", ran, out)
 
     def test_changed_code_passes_no_plain_and_says_so(self):
-        ran, out = self.gate("Wuber/Core/Base.lua")
+        ran, out = self.gate("Rideshard/Core/Base.lua")
         self.assertIn("--since", ran, out)
         self.assertIn("--no-plain", ran, out)
         self.assertEqual(out.count("quick-check --no-plain: each picked test runs once"), 1, out)
 
     def test_suite_and_wide_never_pass_no_plain(self):
         for flag in ("--suite", "--full-suite", "--wide"):
-            ran, out = self.gate("Wuber/Core/Base.lua", flag)
+            ran, out = self.gate("Rideshard/Core/Base.lua", flag)
             self.assertNotIn("--no-plain", ran, flag + out)
             self.assertNotIn("--no-plain", out, flag)
 
@@ -330,9 +330,9 @@ class Printed(unittest.TestCase):
         g = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(g)
         meaning = "pr-checks: the full gate here means the cheap local checks plus the changed-file tests passed"
-        self.assertTrue(g.check("pr-checks: PASS (full gate)\n" + meaning, [], "a", ["Wuber/a.lua"])[0])
+        self.assertTrue(g.check("pr-checks: PASS (full gate)\n" + meaning, [], "a", ["Rideshard/a.lua"])[0])
         self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["tests/ui/a_test.lua"])[0])
-        self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["Wuber/a.lua"])[0])
+        self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["Rideshard/a.lua"])[0])
         self.assertIsNone(g.LINE.search(meaning), "the meaning text is not read as a gate line")
 
 

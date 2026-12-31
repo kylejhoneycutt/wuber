@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function open(adv, section)
 	local w = T.newWorld()
-	local d = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local d = T.rider(w, T.TESTCHAR, { saved = { Rideshard = { coach = false } } })
 	w:advance(2)
 	d.W.SetAdvanced(adv)
 	d.W.UI.Toggle(true)

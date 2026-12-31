@@ -5,11 +5,11 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local EXCLUDED = {
-	["Wuber/Core/Words.lua"] = true,
-	["Wuber/UI/Driver/Messages.lua"] = true,
-	["Wuber/UI/Driver/Sheets.lua"] = true,
-	["Wuber/Net/GroupFinder.lua"] = true,
-	["Wuber/UI/Rider/Ride.lua"] = true,
+	["Rideshard/Core/Words.lua"] = true,
+	["Rideshard/UI/Driver/Messages.lua"] = true,
+	["Rideshard/UI/Driver/Sheets.lua"] = true,
+	["Rideshard/Net/GroupFinder.lua"] = true,
+	["Rideshard/UI/Rider/Ride.lua"] = true,
 }
 
 -- Quotes in docs/PLAYER-GUIDE.md that are example player inputs or WoW client messages, not Wuber UI names.
@@ -70,13 +70,13 @@ local function stripLuaComments(src)
 end
 
 local function loadShippedTexts(root)
-	local toc = readAll(root .. "/Wuber/Wuber.toc")
+	local toc = readAll(root .. "/Rideshard/Rideshard.toc")
 	if not toc then return nil, nil end
 	local otherParts, exclParts = {}, {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local trimmed = line:match("^%s*(.-)%s*$")
 		if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
-			local rel = "Wuber/" .. trimmed:gsub("\\", "/")
+			local rel = "Rideshard/" .. trimmed:gsub("\\", "/")
 			local body = readAll(root .. "/" .. rel)
 			if body and rel:match("%.lua$") then
 				local code = stripLuaComments(body)
@@ -96,7 +96,7 @@ test("docs/PLAYER-GUIDE.md: every quoted UI name exists in shipped text", functi
 	local doc = readAll(root .. "/docs/PLAYER-GUIDE.md")
 	ok(doc, "docs/PLAYER-GUIDE.md exists")
 	local otherText, exclText = loadShippedTexts(root)
-	ok(otherText and #otherText > 0, "loaded shipped Wuber Lua files")
+	ok(otherText and #otherText > 0, "loaded shipped Rideshard Lua files")
 	if not doc or not otherText then return end
 
 	local skipped, skippedSeen = {}, {}

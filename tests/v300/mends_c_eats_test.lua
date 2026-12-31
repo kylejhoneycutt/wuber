@@ -15,7 +15,7 @@ end
 for _, open in ipairs({ true, false }) do
 	test("v300 a Warlock on their own orders food, " .. (open and "open as a driver: no group, and a rider is still invited" or "closed: the Mage's invite is taken as before"), function()
 		local w = H.NewWorld({ tradeOrder = "real" })
-		local d = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", shards = 25, money = 5000000, saved = { Wuber = { chars = {
+		local d = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", shards = 25, money = 5000000, saved = { Rideshard = { chars = {
 			["ana smith"] = { crew = {}, captain = "", wizard = true, price = 20000 } } } } })
 		local m = E.mage(w, "Mia Baker")
 		T.settle(w)

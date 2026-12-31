@@ -112,7 +112,7 @@ test("fga e Enum.SendAddonMessageResult has the 13 documented names 0 to 12, and
 end)
 
 -- ChatInfoDocumentation.lua#L479-L482 ("Returns: result RegisterAddonMessagePrefixResult"; the call "cannot be an empty string", L472).
--- Wuber ignores the answer (Wuber/Net/Inbox.lua:214-216), so nothing changes for it; the number follows the enum's names.
+-- Wuber ignores the answer (Rideshard/Net/Inbox.lua:214-216), so nothing changes for it; the number follows the enum's names.
 test("fga e RegisterAddonMessagePrefix answers with a number: 0, then 1 for the same prefix again, 2 for an empty one", function()
 	local w = T.newWorld()
 	local a = twoWindows(w)

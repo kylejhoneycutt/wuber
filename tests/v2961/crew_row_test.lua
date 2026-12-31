@@ -15,10 +15,10 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- Ana is the captain and drives, Bea is in her crew, Dan rides with them. o.own: Bea's window is marked as Ana's own.
 local function crew(o)
 	local w = H.NewWorld({})
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = o.class == "WARLOCK" and "lock" or "helper", app = true } }, captain = "", wizard = true,
 		bookOwn = o.own and { [key(BEA)] = true } or nil } } } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = o.class, shards = 10, saved = { Wuber = { chars = { [key(BEA)] = {
+	local b = w:addClient(BEA, { spot = SPOT, class = o.class, shards = 10, saved = { Rideshard = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	w:addBot(DAN, { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = false })
 	w:group(o.lead or { ANA, BEA, DAN })

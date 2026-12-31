@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Wuber earnings heatmap: reads the driver's earnings log (WuberDB.drive.log) from every
+// Wuber earnings heatmap: reads the driver's earnings log (RideshardDB.drive.log) from every
 // account's saved variables - and the old summon log (RitualRidesDB.log) if it is still
 // there - and writes report\wuber-report.html (and report\rides.csv), then opens the report.
 //
@@ -216,7 +216,7 @@ function readLicences(wtf) {
 		const dir = path.join(accounts, name, 'SavedVariables');
 		const wFile = path.join(dir, 'Wuber.lua');
 		const rFile = path.join(dir, 'RitualRides.lua');
-		const wdb = readFile(wFile, 'WuberDB', name);
+		const wdb = readFile(wFile, 'RideshardDB', name);
 		const rdb = readFile(rFile, 'RitualRidesDB', name);
 		if (wdb === undefined && rdb === undefined) continue;
 		const wlog = wdb && wdb.drive && isHourMap(wdb.drive.log) ? wdb.drive.log : null;

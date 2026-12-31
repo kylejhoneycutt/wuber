@@ -10,7 +10,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local function where(slots, opts)
 	opts = opts or {}
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false, stowOff = opts.off or nil } },
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Rideshard = { coach = false, stowOff = opts.off or nil } },
 		locale = opts.locale, languageOn = opts.locale ~= nil })
 	w:advance(15)
 	local W = r.W
@@ -72,7 +72,7 @@ local function under(s, f, why)
 	ok(f:GetTop() <= s.where.allBtn:GetBottom(), why .. "under See all drivers")
 	ok(f:GetBottom() >= s.where:GetBottom() and f:GetLeft() >= s.where:GetLeft() and f:GetRight() <= s.where:GetRight(), why .. "inside the page")
 	local shelf = s.shelf
-	if shelf and shelf:IsShown() then ok(f:GetBottom() >= shelf:GetTop(), why .. "clear of Wuber Eats") end
+	if shelf and shelf:IsShown() then ok(f:GetBottom() >= shelf:GetTop(), why .. "clear of Rideshard Eats") end
 end
 
 test("stow chip: a Horde rider in Orgrimmar with one driver listed sees A Stowaway is here! at the bottom of Where to?", function()

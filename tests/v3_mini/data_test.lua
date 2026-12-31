@@ -77,7 +77,7 @@ test("mini data: that word in every language, and its tooltip starts with it", f
 		local w, a, W, Mod, D, DR = driver({ locale = loc })
 		DR.IsOpen = function() return true end
 		local word = Mod.Data({ view = "mini" }).toggle.label
-		local tip = W.L["Stop driving: take no more riders. Open: take riders again. The full console is in Wuber's Drive tab."]
+		local tip = W.L["Stop driving: take no more riders. Open: take riders again. The full console is in Rideshard's Drive tab."]
 		eq(tip:sub(1, #word), word, loc .. ": the tooltip names the button as it is")
 		eq(word == "Stop driving", loc == "enUS", loc .. ": translated")
 		T.clean(w)

@@ -97,7 +97,7 @@ test("multibox mention: an own window that is no crew member (a second account) 
 	-- each window has heard the other's beacon, so they are known to each other as Wuber users
 	say(w, ANA)
 	w:advance(40)
-	eq(qTo(w, ANA), 0, "a known Wuber window of the author gets no Q")
+	eq(qTo(w, ANA), 0, "a known Rideshard window of the author gets no Q")
 	T.clean(w)
 end)
 

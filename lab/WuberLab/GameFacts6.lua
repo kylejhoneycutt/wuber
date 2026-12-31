@@ -627,7 +627,7 @@ do
 	local LADDER_SOUND_IDS = { 856, 841, 850, 851, 3175, 5274, 8960, 8959 }
 
 	local function wuberPlaceSet()
-		local W = rawget(_G, "Wuber")
+		local W = rawget(_G, "Rideshard")
 		local set = {}
 		local loaded = type(W) == "table" and type(W.PLACES) == "table"
 		if loaded then
@@ -771,10 +771,10 @@ do
 		if type(tip) ~= "table" then return end
 		local itemId = extractTooltipItemId(tip, data)
 		if type(tip.AddLine) == "function" then
-			pcall(tip.AddLine, tip, "Wuber Lab: tooltip line")
+			pcall(tip.AddLine, tip, "Rideshard Lab: tooltip line")
 		end
 		local lastLine = readLastTooltipLine(tip)
-		local added = (lastLine == "Wuber Lab: tooltip line")
+		local added = (lastLine == "Rideshard Lab: tooltip line")
 		if type(S.hearthLast) == "table" then
 			S.hearthLast.tooltipLineAdded = added
 			S.hearthLast.tooltipLastLine = lastLine
@@ -1219,11 +1219,11 @@ do
 		local dcf = gfn("DEFAULT_CHAT_FRAME")
 		local addMsg = type(dcf) == "table" and dcf.AddMessage or nil
 		if type(addMsg) == "function" then
-			local r1, why1 = call(addMsg, dcf, "Wuber Lab link test: click |Hwuberlab:book|h[Book]|h")
+			local r1, why1 = call(addMsg, dcf, "Rideshard Lab link test: click |Hwuberlab:book|h[Book]|h")
 			if r1 then
 				rec.printed = true
 				if type(gfn("EventRegistry")) == "table" then
-					local r2 = call(addMsg, dcf, "Wuber Lab addon link test: click |Haddon:wuberlab:book|h[Book]|h")
+					local r2 = call(addMsg, dcf, "Rideshard Lab addon link test: click |Haddon:wuberlab:book|h[Book]|h")
 					if r2 then rec.addonLinkPrinted = true end
 				end
 			else
@@ -1568,7 +1568,7 @@ do
 			local fX = finiteNum(tgt.x, 0, 1)
 			local fY = finiteNum(tgt.y, 0, 1)
 			if fMap and fX and fY then
-				local W = rawget(_G, "Wuber")
+				local W = rawget(_G, "Rideshard")
 				local pObj = type(W) == "table" and type(W.PlaceAt) == "function" and W.PlaceAt(fMap, fX, fY) or nil
 				if type(pObj) == "table" and type(pObj.name) == "string" then
 					placeName = pObj.name
@@ -1804,7 +1804,7 @@ do
 		local placed, unplaced = 0, 0
 
 		if codexLoadedBefore and type(codex) == "table" and type(codex.Quest) == "function" then
-			local W = rawget(_G, "Wuber")
+			local W = rawget(_G, "Rideshard")
 			local hereMap = type(W) == "table" and type(W.MyPosition) == "function" and select(1, W.MyPosition()) or nil
 			local side = playerSide()
 			for i = 1, math.min(#readyIds, MAX_READY_QUESTS) do
@@ -1968,7 +1968,7 @@ do
 	end
 
 	local function blockedLeaveFlag(build)
-		local db = gfn("WuberDB")
+		local db = gfn("RideshardDB")
 		if type(db) ~= "table" then return false end
 		local bb = db.blockedBuild
 		if type(bb) ~= "table" then return false end
@@ -2472,7 +2472,7 @@ if type(G.PANEL) == "table" then
 		{ "Lead sound", "Any character. Plays sound 278769 on the Master channel and records whether the client will play it and its handle. Sends nothing.", function() G.LeadSoundPress() end },
 		{ "Link test", "Needs a [Wuber] advert in chat. Prints a local [Book] link, checks click hooks, and for 5 min adds [Book] to [Wuber] channel lines while watching for blocks. Sends nothing.", function() G.LinkTestPress() end },
 		{ "Polestar check", "Out of combat (and once in combat). Checks Polestar presence, API.version, quest turn-in agreement, and Codex hand-in places only when already loaded. Never loads Polestar data.", function() G.PolestarPress() end },
-		{ "Leave test", "In a group with a second account or friend (ask them to invite you once more before pressing). Checks WuberDB.blockedBuild, calls DeclineGroup from code, then leaves after 5 s from a timer.", function() G.LeaveTestPress() end },
+		{ "Leave test", "In a group with a second account or friend (ask them to invite you once more before pressing). Checks RideshardDB.blockedBuild, calls DeclineGroup from code, then leaves after 5 s from a timer.", function() G.LeaveTestPress() end },
 		{ "Crew invite test", "Second account online and NOT in your group: type its name in the Lab bar box, press once to send ONE invite from the click, then answer Yes or No.", function() G.CrewInvitePress() end },
 		{ "Group summon facts", "In a party of 3+ with a Warlock, 2 clickers, and someone outside: for 10 min records party '123' lines and spell 698 casts (open world and dungeon). Never casts or sends.", function() G.GroupSummonPress() end },
 		{ "Helper file test", "Needs the Wuber Helper installed. Reads WuberHelperData.v, .made, and name counts per realm type and faction (counts only). Press once, let the Helper fetch a newer list, /reload, and press again. Sends nothing.", function() return G.HelperFilePress() end },

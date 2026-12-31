@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local OLD = "Nothing about them is saved or sent."
-local NEW = "Nothing about them is sent. On this PC Wuber only remembers who you already thanked."
+local NEW = "Nothing about them is sent. On this PC Rideshard only remembers who you already thanked."
 local LANGS = { "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 
 local function readAll(path)
@@ -27,16 +27,16 @@ local function count(s, plain)
 end
 
 test("heard tooltip: the English tooltip says what is kept, the old claim is gone", function()
-	local rows = readAll("Wuber/UI/Settings/Rows.lua")
+	local rows = readAll("Rideshard/UI/Settings/Rows.lua")
 	ok(rows, "Rows.lua is readable")
 	eq(count(rows, NEW), 1, "the new sentence is in the heardSellers tooltip once")
 	eq(count(rows, OLD), 0, "the old sentence is gone from Rows.lua")
 end)
 
 test("heard tooltip: every language has the new key and not the old one", function()
-	local key = "Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. " .. NEW
+	local key = "Lists players who offer a summon in public chat you can already see, even if they don't use Rideshard. They are not Rideshard drivers and Rideshard can't check them. " .. NEW
 	for _, lang in ipairs(LANGS) do
-		local s = readAll("Wuber/Locales/" .. lang .. ".lua")
+		local s = readAll("Rideshard/Locales/" .. lang .. ".lua")
 		ok(s, lang .. " is readable")
 		eq(count(s, 'L["' .. key), 1, lang .. ": one real line with the new key")
 		eq(count(s, OLD), 0, lang .. ": the old key is gone")

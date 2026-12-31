@@ -76,7 +76,7 @@ real("v3 polish: the picture of the trade gives the goods the room their names n
 	end
 end)
 
-test("v3 polish: the main button of every page of Wuber Eats is bold, as T.MainButton is, and the one under it is not", function()
+test("v3 polish: the main button of every page of Rideshard Eats is bold, as T.MainButton is, and the one under it is not", function()
 	local S = X.scene()
 	X.sheet(S)
 	local page = S.b.W.Mod("UI.Eats.Card").page.frame
@@ -142,7 +142,7 @@ real("v3 polish: words in the middle under the trade and over the button take ev
 	local w, r = booking()
 	local l = r.W.Mod("UI.Rider.Pay").wordsOf(r.env.UIParent, "body", "fare", "CENTER", "bold")
 	l:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)
-	l:Say("Wuber: a guild ride of 50s \194\183 nothing to pay")
+	l:Say("Rideshard: a guild ride of 50s \194\183 nothing to pay")
 	local need = r.W.Theme.FitWidth(l.text, l.text.wuberText)
 	local wide = need - 40 -- (the last word alone would not fit)
 	l:Fit(wide)

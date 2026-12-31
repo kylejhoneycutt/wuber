@@ -8,8 +8,8 @@ local H = require("harness")
 local S = H.state
 
 local O = {}
-O.NAMES = { "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberHeardButton", "WuberShareButton",
-	"WuberScrollKickButton", "WuberScrollHopButton", "WuberEatsAdvertButton", "WuberEatsTargetButton" }
+O.NAMES = { "RideshardRequestButton", "RideshardCancelButton", "RideshardGoButton", "RideshardAdvertButton", "RideshardHeardButton", "RideshardShareButton",
+	"RideshardScrollKickButton", "RideshardScrollHopButton", "RideshardEatsAdvertButton", "RideshardEatsTargetButton" }
 
 function O.name(f)
 	local out, p = {}, f
@@ -67,7 +67,7 @@ function O.faults(c)
 	-- a secure button these tests have never heard of is a fault too: add it to O.NAMES, so it is attacked like the others
 	for _, f in ipairs(S[c.env.UIParent].children) do
 		local s = S[f]
-		if s.secure and s.otype == "Button" and f ~= c.env.WuberDriveButton and H.visible(f) then
+		if s.secure and s.otype == "Button" and f ~= c.env.RideshardDriveButton and H.visible(f) then
 			local known = false
 			for _, nm in ipairs(O.NAMES) do known = known or c.env[nm] == f end
 			if not known then out[#out + 1] = "a secure button not in O.NAMES (tests/lib/overlays.lua): " .. O.name(f) end
@@ -75,7 +75,7 @@ function O.faults(c)
 	end
 	-- the big button is drawn, unless a fight left it behind: then it is clear (alpha 0) and must not be hit. Seen or clear, over the window it belongs on its slot
 	-- only: anywhere else there (another page, a sheet over the slot) it takes a click that was meant for what lies under it.
-	local big, UI = c.env.WuberDriveButton, c.W.UI
+	local big, UI = c.env.RideshardDriveButton, c.W.UI
 	if big and H.visible(big) then
 		local console = c.W.Driver and c.W.Driver.ui and c.W.Driver.ui.console
 		local slot, win = console and console.slot, UI and UI.state and UI.state.win

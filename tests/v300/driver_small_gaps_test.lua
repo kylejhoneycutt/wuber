@@ -14,7 +14,7 @@ end
 
 test("v300 driver gaps: a clicker who takes the gold gets no first fare of a driver", function()
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = {
+	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "MAGE", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true } }, captain = BEA, wizard = true } } } } })
 	T.settle(w)
 	eq(a.W.Drive.Role(), "helper", "control")
@@ -70,7 +70,7 @@ test("v300 driver gaps: a big crew's hello to the alert window keeps its leader 
 	local w = T.newWorld()
 	local crew = {}
 	for i, n in ipairs({ "а", "б", "в", "г", "д" }) do crew[i] = { name = "Имяпользователя" .. n .. " Фамилиядлинная", role = "helper", app = false } end
-	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = { crew = crew, captain = "", wizard = true } } } } })
+	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = { crew = crew, captain = "", wizard = true } } } } })
 	w:addBot(BEA)
 	T.settle(w)
 	a.W.Drive.BellSet(BEA)
@@ -173,7 +173,7 @@ test("v300 driver gaps: what was learnt about the game stays when the game does 
 	T.settle(w)
 	r.W.db.provenBuild = { ["99999"] = { x = true } }
 	r.env.GetBuildInfo = function() end
-	r:fire("ADDON_LOADED", "Wuber")
+	r:fire("ADDON_LOADED", "Rideshard")
 	ok(r.W.db.provenBuild["99999"], "kept")
 	T.clean(w)
 end)

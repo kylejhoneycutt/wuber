@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local ROOT = T.dir .. "/../"
-local FONT_DIR = ROOT .. "Wuber/Media/fonts/"
+local FONT_DIR = ROOT .. "Rideshard/Media/fonts/"
 local WEIGHTS = { regular = "Inter-Regular.ttf", medium = "Inter-Medium.ttf", bold = "Inter-Bold.ttf" }
 
 local function rider()
@@ -112,8 +112,8 @@ end
 test("d3 a: T.FONTS names three Inter files; they are the only fonts shipped, and the licence is Inter's", function()
 	local w, _, Th = rider()
 	for weight, name in pairs(WEIGHTS) do
-		eq(Th.FONTS[weight], "Interface\\AddOns\\Wuber\\Media\\fonts\\" .. name, weight)
-		ok(slurp(FONT_DIR .. name), name .. " is in Wuber/Media/fonts")
+		eq(Th.FONTS[weight], "Interface\\AddOns\\Rideshard\\Media\\fonts\\" .. name, weight)
+		ok(slurp(FONT_DIR .. name), name .. " is in Rideshard/Media/fonts")
 	end
 	local n = 0
 	for _ in pairs(Th.FONTS) do n = n + 1 end
@@ -185,8 +185,8 @@ test("d3 a: each shipped file is Latin only, holds every ASCII and Latin-1 chara
 	end
 end)
 
-test("d3 a: every character that isn't plain ASCII in Wuber's code is in all three files", function()
-	local toc = slurp(ROOT .. "Wuber/Wuber.toc")
+test("d3 a: every character that isn't plain ASCII in Rideshard's code is in all three files", function()
+	local toc = slurp(ROOT .. "Rideshard/Rideshard.toc")
 	ok(toc, "the TOC")
 	local files, found, marked = 0, {}, {}
 	for line in (toc or ""):gmatch("[^\r\n]+") do
@@ -197,7 +197,7 @@ test("d3 a: every character that isn't plain ASCII in Wuber's code is in all thr
 			local loc = rel:gsub("\\", "/"):match("^Locales/(%a%a%u%u)%.lua$")
 			if loc == "ruRU" or loc == "koKR" or loc == "zhCN" or loc == "zhTW" then rel = nil end
 		end
-		local src = rel and slurp(ROOT .. "Wuber/" .. rel:gsub("\\", "/"))
+		local src = rel and slurp(ROOT .. "Rideshard/" .. rel:gsub("\\", "/"))
 		if src then
 			files = files + 1
 			for code in src:gmatch("[^\r\n]+") do

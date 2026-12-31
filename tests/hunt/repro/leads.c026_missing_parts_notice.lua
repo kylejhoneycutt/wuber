@@ -15,5 +15,5 @@ os.exit(Hunt.repro({
 	seed = 365023414,
 	seen = "A /reload after an update leaves UI.Bug, UI.Fold unloaded and the login check finds nothing missing, so no restart notice shows.",
 	situation = {},
-	text = "After a /reload that leaves a newer part of Wuber unloaded, login says to restart the game.",
+	text = "After a /reload that leaves a newer part of Rideshard unloaded, login says to restart the game.",
 }))

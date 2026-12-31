@@ -15,7 +15,7 @@ H.ADDONS.WuberLabBar = BAR_DIR
 local function makeClient(withBar)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	if withBar then
 		c.env.Screenshot = function() end
@@ -100,7 +100,7 @@ test("lab bar: watch OnUpdate only runs while a test or the steps note is active
 end)
 
 test("lab bar: More menu is not shown or hidden in combat", function()
-	local _, c = makeClient({ "Wuber", "WuberLab", "WuberLabBar" })
+	local _, c = makeClient({ "Rideshard", "WuberLab", "WuberLabBar" })
 	local bar = c.env.WuberLabBarFrame
 	local moreBtn = findButton(bar, "More")
 	local reloadBtn = c.env.WuberLabBarReload

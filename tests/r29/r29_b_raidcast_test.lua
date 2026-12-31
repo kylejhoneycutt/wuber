@@ -9,9 +9,9 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- clickers in range, four raiders waiting in Orgrimmar. Ana summons Ra; the two clickers hold the portal.
 local function run(helpSeenOn)
 	local w = T.newWorld()
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Rideshard = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	local names = { "Rex Lead", DRU, ANA, "Cid Click" }
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
@@ -33,7 +33,7 @@ local function run(helpSeenOn)
 	w:groupSay("Ra Raider", "123")
 	w:advance(3)
 	eq(#D.RaidQueue(), 1, "Ra is queued")
-	local b = ana.env.WuberDriveButton
+	local b = ana.env.RideshardDriveButton
 	ok(b and H.visible(b), "Ana's big button is shown")
 	ana:click(b)
 	w:advance(3)                          -- the cast is done, the channel has run a while
@@ -74,10 +74,10 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- One raider (Ra) waits. bea is online or not.
 local function run(beaOnline)
 	local w = T.newWorld()
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Rideshard = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = BEA, role = "lock", app = false } },
 		captain = "", wizard = true, runner = true, summoners = { BEA, ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Rideshard = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	local names = { "Rex Lead", DRU, ANA, BEA, "Cid Click" }
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })

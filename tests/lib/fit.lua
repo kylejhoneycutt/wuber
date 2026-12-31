@@ -32,7 +32,7 @@ local Fit = {}
 local cachedDefaultScale = nil
 local function readDefaultScale()
 	if cachedDefaultScale then return cachedDefaultScale end
-	local path = H.ADDONS.Wuber .. "/UI/Kit.lua"
+	local path = H.ADDONS.Rideshard .. "/UI/Kit.lua"
 	local f = assert(io.open(path, "rb"), "Fit.defaultScale: cannot open " .. path)
 	local src = f:read("*a")
 	f:close()
@@ -219,7 +219,7 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 	local function tempTag(f)
 		if f and S[f] and E.tagOf(f) == nil then
 			restored[#restored + 1] = { f = f, prev = S[f].lcTag }
-			S[f].lcTag = "Wuber"
+			S[f].lcTag = "Rideshard"
 		end
 	end
 	if root then
@@ -229,10 +229,10 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 		local ui = c and c.W and c.W.UI and c.W.UI.state
 		if ui and ui.phone then tempTag(ui.phone) end
 		if env then
-			tempTag(env.WuberFrame)
-			tempTag(env.WuberDriveButton)
-			tempTag(env.WuberDriveMini)
-			tempTag(env.WuberTip)
+			tempTag(env.RideshardFrame)
+			tempTag(env.RideshardDriveButton)
+			tempTag(env.RideshardDriveMini)
+			tempTag(env.RideshardTip)
 		end
 	end
 

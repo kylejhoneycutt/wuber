@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "reply.one_driver_answers--role-warlock",
 	promise = "reply.one_driver_answers",
 	seed = 1064237622,
-	seen = "Two open Wuber drivers stand in the same place and a buyer's request gets 0 whispers instead of one.",
+	seen = "Two open Rideshard drivers stand in the same place and a buyer's request gets 0 whispers instead of one.",
 	situation = { role = "warlock" },
-	text = "With another open Wuber driver at your place, a buyer's public line gets exactly one whisper between you, never two and never none.",
+	text = "With another open Rideshard driver at your place, a buyer's public line gets exactly one whisper between you, never two and never none.",
 }))

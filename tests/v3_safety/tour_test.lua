@@ -44,7 +44,7 @@ test("tour: on a real client every entry runs, and no shot comes twice", functio
 	H.ADDONS.WuberLab = lab
 	local w = T.newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	T.settle(w)
 	local X, L = tour(), c.ns.WuberLab

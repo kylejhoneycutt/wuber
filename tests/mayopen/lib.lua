@@ -8,7 +8,7 @@ local L = {}
 -- a rider who has logged in, finished the guide and settled (past the two-second login delay)
 function L.settled(saved)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Rideshard = { coach = true } } })
 	w:advance(15)
 	return w, c
 end
@@ -16,7 +16,7 @@ end
 -- a rider just logged in (inside the login delay)
 function L.fresh(saved)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Rideshard = { coach = true } } })
 	return w, c
 end
 

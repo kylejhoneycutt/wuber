@@ -35,7 +35,7 @@ end)
 test("tofu kind: a letter cut in two, and a Chinese character in the Korean font, are hits; whole text is not", function()
 	local inter, ariaLn, kr = LF.INTER.medium, "Fonts\\ARIALN.TTF", "Fonts\\2002.TTF"
 	local cut = ("\208\191\209\128"):sub(1, 1) .. "x"
-	local hits = Tofu.judge({ { text = cut .. "ривет", path = ariaLn, size = 14 }, { text = "Wuber", path = inter, size = 14 },
+	local hits = Tofu.judge({ { text = cut .. "ривет", path = ariaLn, size = 14 }, { text = "Rideshard", path = inter, size = 14 },
 		{ text = "|cff33e0ccWuber|r " .. LF.chr(0xD55C), path = kr, size = 14 }, { text = "ok " .. LF.chr(0x56FD), path = kr, size = 14 },
 		{ text = "plain", path = nil, size = 14 } }, root)
 	eq(#hits, 2, "two hits")
@@ -47,7 +47,7 @@ end)
 
 -- the known findings: { locales, screens, a text of the report line }
 local KNOWN = {
-	{ "ruRU", "settings_driving", "words: ", "budget 70", "the two quiet lines of what Wuber won't do stand on the driving page" },
+	{ "ruRU", "settings_driving", "words: ", "budget 70", "the two quiet lines of what Rideshard won't do stand on the driving page" },
 }
 
 local function runCheck(locales, screens)

@@ -30,7 +30,7 @@ test("296 accept again: a ride without a fare stays without one", function()
 	T.clean(w)
 end)
 
-test("296 accept again: the WUBER HOUR lock stays, and the total the rider was shown with it", function()
+test("296 accept again: the RIDESHARD HOUR lock stays, and the total the rider was shown with it", function()
 	local w, r, accept = waiting(6700)
 	accept(6700, 5, "", "1")
 	eq(r.W.ride.wuberHour, true, "locked")

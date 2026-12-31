@@ -32,11 +32,11 @@ local function ride(r, w, st)
 	w:advance(2)
 end
 
--- the alpha of the window art (Wuber/Media/winbg.tga, 32-bit, uncompressed or RLE) at texel (x, y) counted from the top left
+-- the alpha of the window art (Rideshard/Media/winbg.tga, 32-bit, uncompressed or RLE) at texel (x, y) counted from the top left
 local winbgPx, winbgW, winbgH, winbgTop
 local function loadWinbg()
 	if winbgPx then return winbgPx, winbgW, winbgH, winbgTop end
-	local fh = assert(io.open("Wuber/Media/winbg.tga", "rb"))
+	local fh = assert(io.open("Rideshard/Media/winbg.tga", "rb"))
 	local d = fh:read("*a")
 	fh:close()
 	local idl, kind = d:byte(1), d:byte(3)

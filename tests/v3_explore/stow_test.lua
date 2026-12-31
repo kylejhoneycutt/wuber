@@ -246,7 +246,7 @@ local function light(row)
 	end
 	return most
 end
-test("v3 stowaways: Wuber opens on this page: no solid light over a row or the album strip, a soft one under the mouse, none on one picked up", function()
+test("v3 stowaways: Rideshard opens on this page: no solid light over a row or the album strip, a soft one under the mouse, none on one picked up", function()
 	local w, r, W = rider(M.day(), { drivers = M.PRICES, album = M.ALBUM })
 	shelf(w, W)
 	W.UI.Toggle(false)

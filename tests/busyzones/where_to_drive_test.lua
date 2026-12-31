@@ -14,7 +14,7 @@ local function idle(o)
 	-- (the Simple page shows the console to a Warlock with a crew; else "Sell summons with Wuber")
 	local crew = { { name = T.BEA, role = "helper", app = false }, { name = "Cal Brown", role = "helper", app = false } }
 	local d = T.driver(w, ANITA, { spot = "Undercity", simple = o.simple,
-		saved = { Wuber = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = o.simple and crew or {} } } } } })
+		saved = { Rideshard = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = o.simple and crew or {} } } } } })
 	for _, r in ipairs({ R1, R2, R3 }) do w:addBot(r, { spot = "Orgrimmar", class = "WARRIOR" }) end
 	w:addBot(DRV, { spot = "Orgrimmar", class = "WARLOCK" })
 	T.settle(w)
@@ -66,7 +66,7 @@ for _, simple in ipairs({ true, false }) do
 	end)
 end
 
-test("where to drive now: asks count without a bounty; the tip says what Wuber knows; it goes when the asks are old", function()
+test("where to drive now: asks count without a bounty; the tip says what Rideshard knows; it goes when the asks are old", function()
 	local w, d = idle()
 	ask(w, d, R1, "Everlook")
 	ask(w, d, R2, "Everlook")

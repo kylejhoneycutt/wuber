@@ -11,7 +11,7 @@ local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
 -- A client on server id `server` whose game names no realm. helper: the Helper's file (true: one list, EU-PvP).
 local function add(w, name, server, helper, db)
-	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wuber = db } or nil, allowMissing = true })
+	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Rideshard = db } or nil, allowMissing = true })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end

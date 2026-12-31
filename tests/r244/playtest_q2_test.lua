@@ -8,7 +8,7 @@ test("playtest Q2: the default advert line is the agreed text", function()
 	T.settle(w)
 	local W = d.W
 	eq(W.AdvertText("Orgrimmar", 5000),
-		"[Wuber] Selling summons to Orgrimmar, 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too.",
+		"[Wuber] Selling summons to Orgrimmar, 50s. Pay after you land. /w me or get the Rideshard addon. Warlocks: it sells for you too.",
 		"the agreed words")
 	T.clean(w)
 end)
@@ -24,7 +24,7 @@ test("playtest Q2: the default line stays under the 200-letter limit for every p
 		n = n + 1
 		longest = math.max(longest, #line)
 		ok(#line <= 200, dest .. ": " .. #line .. " letters")
-		ok(line:find("or get the Wuber addon. Warlocks: it sells for you too.", 1, true), dest .. ": the line is not cut off")
+		ok(line:find("or get the Rideshard addon. Warlocks: it sells for you too.", 1, true), dest .. ": the line is not cut off")
 	end
 	ok(n > 0 and longest > 100, "control: lines were measured (" .. longest .. ")")
 	T.clean(w)

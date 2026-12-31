@@ -94,7 +94,7 @@ end)
 -- 'CheckChannel(true) -> false index=6 channels=7'". The game's channels came 2 to 4 s after
 -- PLAYER_ENTERING_WORLD, Wuber's join at +6.0 to +7.8 s; Wuber's channel took /6 (one character with more
 -- channels of its own: /7). The 6 are five channels at /1 to /5 and a community channel (not in the fake).
-test("rec: real: a fresh login starts with no channel, the game's come about 3 s later, Wuber's takes /6 (login.channels.fresh)", function()
+test("rec: real: a fresh login starts with no channel, the game's come about 3 s later, Rideshard's takes /6 (login.channels.fresh)", function()
 	local w = T.newWorld()
 	local t0 = w.time
 	local r = T.rider(w, T.TESTCHAR)
@@ -105,15 +105,15 @@ test("rec: real: a fresh login starts with no channel, the game's come about 3 s
 		return join(name, ...)
 	end
 	eq(channelCount(r), 0, "no channel at login")
-	eq(r.W.ChannelIndex(), nil, "not on Wuber's channel")
+	eq(r.W.ChannelIndex(), nil, "not on Rideshard's channel")
 	w:advance(2)
 	eq(channelCount(r), 0, "none 2 s after")
 	w:advance(1.5)
 	eq(channelCount(r), 5, "the game's own five, 3.5 s after")
 	T.settle(w)
-	eq(r.W.ChannelIndex(), 6, "Wuber's channel at /6")
+	eq(r.W.ChannelIndex(), 6, "Rideshard's channel at /6")
 	eq(channelCount(r), 6, "six in all")
-	ok(joins[1] and joins[1].name == "WuberNet", "Wuber joined its channel")
+	ok(joins[1] and joins[1].name == "WuberNet", "Rideshard joined its channel")
 	ok(joins[1] and joins[1].at - t0 >= 5.5 and joins[1].at - t0 <= 8, "about 6 s after the login: " .. tostring(joins[1] and joins[1].at - t0))
 	T.clean(w)
 end)
@@ -121,17 +121,17 @@ end)
 -- login.channels.reload: "After /reload the channel list is kept: 19 reloads show channels=7 (Wuber at 6) and 7
 -- show channels=9 (Wuber at 7) at login time" ("Farra Way 23:55:57 'channels=7 wuberIndex=6 (login)'"), and
 -- Wuber is on its network at once ("fire NETWORK true" and its Q on /6 in the second of the login).
-test("rec: real: a /reload keeps the channel list and Wuber's channel, on the network at once (login.channels.reload)", function()
+test("rec: real: a /reload keeps the channel list and Rideshard's channel, on the network at once (login.channels.reload)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
-	eq(r.W.ChannelIndex(), 6, "on Wuber's channel before")
+	eq(r.W.ChannelIndex(), 6, "on Rideshard's channel before")
 	local before = channelCount(r)
 	local r2 = w:reload(r)
 	eq(channelCount(r2), before, "the same channels at PLAYER_LOGIN")
-	eq(r2.W.ChannelIndex(), 6, "Wuber's channel kept, at /6")
+	eq(r2.W.ChannelIndex(), 6, "Rideshard's channel kept, at /6")
 	eq(r2.W.OnNetwork(), true, "on the network at once")
-	eq(r2.W.net.joined, true, "Wuber saw it at login (no join needed)")
+	eq(r2.W.net.joined, true, "Rideshard saw it at login (no join needed)")
 	w:advance(1)
 	local sent = false
 	for _, e in ipairs(w.addonLog) do

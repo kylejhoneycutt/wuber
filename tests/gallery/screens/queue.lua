@@ -28,7 +28,7 @@ local function setup(g)
 	DR.ManualReplyState = function(c) return c.replyIs, c.replyIs == "grey" and "You wrote to them already." or nil end
 	DR.ReplyStatus = function(c) return c.told and "sent" or nil end
 	DR.RideCount = function(name) return of(name).rides or 0 end
-	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Wuber"] or nil end
+	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Rideshard"] or nil end
 	DR.SummonSeen = function(c) return c.seen, c.seen and t - 8 or nil end
 	DR.BookEntry = function(name) return of(name).book end
 	DR.GiftDue = function(c) if c.glows and not c.gifted then return c.glows, false end end
@@ -113,7 +113,7 @@ return {
 			{ state = "lead", msg = "LF summon to Winterspring, can pay", source = "public", heardVia = "mia runner", replyIs = "live" },
 			{ heardVia = "nia walker" },
 		}, { to = 1 }) },
-		{ id = "again", title = "seen before and no Wuber: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
+		{ id = "again", title = "seen before and no Rideshard: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
 			{ rides = 1, wuberAsk = "ok", price = 125000 },
 			{ rides = 11, wuberAsk = "ok", station = "Light's Hope Chapel" },
 			{ state = "lead", msg = "any summons to loch modan?", askedFor = "Loch Modan", rides = 2, wuberAsk = "ok", replyIs = "live" },

@@ -119,7 +119,7 @@ test("v3 eats places: an item says what it is for on a line of its own; the bags
 	X.done(S)
 end)
 
-test("v3 eats places: Ride home: the row of Wuber Eats has its picture and its words where a row's are, not deeper in", function()
+test("v3 eats places: Ride home: the row of Rideshard Eats has its picture and its words where a row's are, not deeper in", function()
 	local S = X.scene()
 	X.accepted(S)
 	X.open(S, S.b, true)

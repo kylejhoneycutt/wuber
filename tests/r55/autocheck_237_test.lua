@@ -13,11 +13,11 @@ H.ADDONS.WuberLab = LAB_DIR
 local function world()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Rideshard", "WuberLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber", "WuberLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Rideshard", "WuberLab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.env.GetCurrentKeyBoardFocus = function()
@@ -172,7 +172,7 @@ end)
 
 -- each probe, run through the Auto check on the current Wuber: it must pass (these fail on the Lab before the fix)
 local function passes(id, step, why)
-	test("autocheck 237: " .. step .. " passes on the current Wuber (" .. why .. ")", function()
+	test("autocheck 237: " .. step .. " passes on the current Rideshard (" .. why .. ")", function()
 		local last, c, w = autoRun({ id })
 		local r = stepRows(last, step)
 		ok(#r >= 1, "a row for " .. step)

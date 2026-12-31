@@ -23,7 +23,7 @@ local function story(w, add)
 	local r = add(ROCKS, { spot = "Thunder Bluff", class = "MAGE", money = 100000, screenW = 1365, screenH = 768 })
 	r:slash("/rec on")
 	w:advance(15)
-	r:slash("/wuber")
+	r:slash("/rideshard")
 	w:advance(3)
 	ok(r.W.UI.SelectTab("Trips"), "the Trips tab")
 	w:advance(2)
@@ -191,11 +191,11 @@ test("rec: replay of the conformance scenes (login, reload, group, summon, trade
 		end
 		ok(rep.channels.game == 5, "the game's five channels from the channels snapshot (" .. tostring(rep.channels.game) .. ")")
 		ok(rep.settings and #rep.settings.set == 0 and rep.settings.same > 0,
-			"the recorded settings are Wuber's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
+			"the recorded settings are Rideshard's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
 		local recorded = {}
 		for _, e in ipairs(fx.events) do recorded[e.e] = (recorded[e.e] or 0) + 1 end
 		for _, e in ipairs(ONCE) do
-			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached Wuber once per recorded row")
+			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached Rideshard once per recorded row")
 		end
 		if rep.boot then
 			boots = boots + 1

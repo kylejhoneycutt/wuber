@@ -17,7 +17,7 @@ local WEEK = 7 * 86400
 -- what an older Wuber may have saved: everything that came by itself switched on, or a player who never saw any of it
 local function saved(kind)
 	if kind == "new" then return nil end
-	return { Wuber = { coach = true, sizeAsked = true, tipsOn = true, newsSeen = "2.9.9", newsCard = true, weeklyRecap = true, midFlight = true,
+	return { Rideshard = { coach = true, sizeAsked = true, tipsOn = true, newsSeen = "2.9.9", newsCard = true, weeklyRecap = true, midFlight = true,
 		flightOffers = true, eatsOffers = true, mageTip = true, ridersWaiting = true, helperNudge = true, nextStop = true, onlyWhenOpened = false,
 		rides = { { at = H.EPOCH - 6 * 86400, dest = "Ratchet", driver = "Bea Jones", driverKey = "bea jones", price = 5000 },
 			{ at = H.EPOCH - 5 * 86400, dest = "Undercity", driver = "Bea Jones", driverKey = "bea jones", price = 5000 } } } }
@@ -68,13 +68,13 @@ local function session(w, c, seen, how)
 	c.env.GetGameTime = function() return 16, 25 end
 	c.env.GetServerTime = function() return HOUR + 600 end
 	seen.advance(w, 30)
-	eq(seen.new(), "", how .. ": WUBER HOUR")
+	eq(seen.new(), "", how .. ": RIDESHARD HOUR")
 end
 
 for _, kind in ipairs({ "new", "old" }) do
 	for _, class in ipairs({ "WARRIOR", "MAGE", "WARLOCK" }) do
 		local how = (kind == "new" and "a new " or "an old ") .. (class:sub(1, 1) .. class:sub(2):lower())
-		test("no pop-ups: " .. how .. ", window shut: login, drivers, things earned, a fight, a zone, WUBER HOUR, a flight, a reload, a new week: nothing opens", function()
+		test("no pop-ups: " .. how .. ", window shut: login, drivers, things earned, a fight, a zone, RIDESHARD HOUR, a flight, a reload, a new week: nothing opens", function()
 			local done = up.begin()
 			local w = T.newWorld()
 			local c = T.rider(w, T.TESTCHAR, { class = class, spot = "Orgrimmar", saved = saved(kind), frontDoor = false })

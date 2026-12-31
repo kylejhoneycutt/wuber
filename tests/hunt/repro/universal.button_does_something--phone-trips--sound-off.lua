@@ -13,7 +13,7 @@ os.exit(Hunt.repro({
 	id = "universal.button_does_something--phone-trips--sound-off",
 	promise = "universal.button_does_something",
 	seed = 733197548,
-	seen = "You click the button \"Close Wuber\" on trips and nothing happens.",
+	seen = "You click the button \"Close Rideshard\" on trips and nothing happens.",
 	situation = { phone = "trips", sound = "off" },
 	text = "Every button you can click does something you can see.",
 }))

@@ -32,7 +32,7 @@ for _, name in ipairs(O.NAMES) do
 	end
 end
 
-local function card() return C.BUTTONS.WuberRequestButton[1][2]({}) end
+local function card() return C.BUTTONS.RideshardRequestButton[1][2]({}) end
 local function lockedFirst()
 	local S = card()
 	local w, c, b, pill = S.w, S.c, S.b, S.pill

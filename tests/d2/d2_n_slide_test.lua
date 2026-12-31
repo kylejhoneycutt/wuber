@@ -83,7 +83,7 @@ end)
 
 test("d2 n: the Request overlay tracks Confirm while it travels and lies over its pill when the move ends", function()
 	local w, r, ui, UI, key = open()
-	local b = r.env.WuberRequestButton
+	local b = r.env.RideshardRequestButton
 	UI.Show("confirm", key)
 	local pill = ui.screens.confirm.request
 	-- (2.9.1) out of combat, the Request overlay docks on the moving pill during Confirm's travel so a quick first click books
@@ -262,7 +262,7 @@ end)
 test("d2 n: combat starting in the middle of a move ends it at once, and nothing secure changes in the fight", function()
 	local w, r, ui, UI, key = open()
 	local home, confirm = ui.screens.home.frame, ui.screens.confirm.frame
-	local b = r.env.WuberRequestButton
+	local b = r.env.RideshardRequestButton
 	UI.Show("confirm", key)
 	w:advance(0.1)
 	ok(dx(confirm) > 20, "on its way")

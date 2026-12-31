@@ -1,5 +1,5 @@
 -- Review of 2.8.1, note 2: a BALLER rider who pays the fare in one trade and the +5g tip (W.BALLER_TIP) in a second
--- trade with the driver, shortly after, gets the award exactly as one trade of fare + tip does (Wuber/Net/Rides.lua,
+-- trade with the driver, shortly after, gets the award exactly as one trade of fare + tip does (Rideshard/Net/Rides.lua,
 -- countPaid). Fare only: BALLER is cleared once the tip window ends, never before, and nothing is awarded.
 -- A stranger's trade in the window never counts.
 local T = ...

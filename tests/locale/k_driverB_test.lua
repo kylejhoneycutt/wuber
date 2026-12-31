@@ -17,7 +17,7 @@ local KEYS = {
 	-- Messages
 	"Sent %s.", "sent %s.", "%d player", "%d players", "%s can ride with you again",
 	-- Sheets
-	"Wuber's lowest fare is %s", "Wuber's lowest fare is %s: it'll be %s",
+	"Rideshard's lowest fare is %s", "Rideshard's lowest fare is %s: it'll be %s",
 	-- Wizard, Crew
 	"%d clicker", "%d clickers", "%d shard", "%d shards",
 }
@@ -35,7 +35,7 @@ local function client(w, german)
 		local extra = packSource()
 		opts.locale, opts.languageOn = "deDE", true
 		opts.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Rideshard" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end
@@ -183,14 +183,14 @@ test("locale k driverB: the price sheet names the lowest fare in the client's la
 	local w = T.newWorld()
 	local d = client(w, true)
 	local why = lowFare(w, d)
-	ok(why:find("[de] Wuber's lowest fare is ", 1, true), "why - rests (" .. why .. ")")
-	ok(shows(d, "[de] Wuber's lowest fare is "), "the line (" .. seen(d) .. ")")
+	ok(why:find("[de] Rideshard's lowest fare is ", 1, true), "why - rests (" .. why .. ")")
+	ok(shows(d, "[de] Rideshard's lowest fare is "), "the line (" .. seen(d) .. ")")
 	T.clean(w)
 	local w2 = T.newWorld()
 	local e = client(w2, false)
 	why = lowFare(w2, e)
-	ok(why:find("^Wuber's lowest fare is "), "why - rests, English (" .. why .. ")")
-	ok(shows(e, "Wuber's lowest fare is "), "English line (" .. seen(e) .. ")")
+	ok(why:find("^Rideshard's lowest fare is "), "why - rests, English (" .. why .. ")")
+	ok(shows(e, "Rideshard's lowest fare is "), "English line (" .. seen(e) .. ")")
 	eq(#e:findText("[de]", false, true), 0, "no made-up German in English")
 	T.clean(w2)
 end)

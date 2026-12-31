@@ -1,7 +1,7 @@
 -- Decisions round, group R: "More lines sent by themselves" (the author's yes of 21 Nov 2026 22:28). With its
 -- switch on (Messages, off by default) the greeting (when the rider's summon cast starts), the pay reminder or
 -- "You're next" (to a rider without the app who is first in the line) goes out by itself as a whisper to the
--- driver's own rider (Wuber/Drive/AutoLines.lua). These tests hold the guards: the fake game's rule (H.linesRule,
+-- driver's own rider (Rideshard/Drive/AutoLines.lua). These tests hold the guards: the fake game's rule (H.linesRule,
 -- which raises on a self-sent line to anyone who is not a rider on the sender's list), tools/check.lua (check 8),
 -- each limit of the module, the switches in Messages, and the chat gauntlet replayed with the switches on (no line
 -- to a stranger) and off (no self-sent line at all). Loaded by tests/run.lua with its helper table T.
@@ -10,7 +10,7 @@ local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANITA = T.ANITA or "Anita Lift"
 local SPOT = "Undercity"
-local SITE = "/x/Wuber/Drive/AutoLines.lua"
+local SITE = "/x/Rideshard/Drive/AutoLines.lua"
 
 -- the whispers that went by themselves (how = "auto"), to one player or to anyone
 local function autos(w, name)
@@ -45,7 +45,7 @@ local function asks(w, a, DR, name, text)
 end
 
 local function press(a)
-	local b = a.env.WuberDriveButton
+	local b = a.env.RideshardDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	return a:click(b)
 end
@@ -70,7 +70,7 @@ end
 -- calls the fake game's chat function as if from the lines call site (a chunk named as that file)
 local function fromSite(a, text, kind, target)
 	local chunk = assert(loadstring("local send, a, b, c, d = ... local r = send(a, b, c, d) return r",
-		"@" .. H.ADDONS.Wuber .. "/Drive/AutoLines.lua"))
+		"@" .. H.ADDONS.Rideshard .. "/Drive/AutoLines.lua"))
 	return pcall(chunk, a.env.C_ChatInfo.SendChatMessage, text, kind, nil, target)
 end
 
@@ -91,7 +91,7 @@ test("dec r: the fake game lets a self-sent whisper go only to a rider on the se
 	ok(rule(w, a, "SAY", "Dan-Moss", SITE, "hi"), "never a say line")
 	ok(rule(w, a, "PARTY", nil, SITE, "hi"), "never a party line")
 	ok(rule(w, a, "CHANNEL", "2", SITE, "hi"), "never a channel line")
-	ok(rule(w, a, "WHISPER", "Dan-Moss", "/x/Wuber/Drive/Queue.lua", "hi"), "never from another file")
+	ok(rule(w, a, "WHISPER", "Dan-Moss", "/x/Rideshard/Drive/Queue.lua", "hi"), "never from another file")
 	eq(rule(w, a, "WHISPER", "Sam-Stranger", SITE, "hi"), "to a player who is not on the sender's list", "never to a stranger")
 	ok(tostring(rule(w, a, "WHISPER", "Bob-Helper", SITE, "hi")):find("did not ask this driver", 1, true), "never to a group member who is no rider")
 	local lead = DR.Find("Lea Lead")
@@ -122,7 +122,7 @@ test("dec r: the fake game lets a self-sent whisper go only to a rider on the se
 	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to a blocked player", "never to a blocked player")
 	DR.db.blocklist[c.key] = nil
 	a.W.drivers[c.key] = { state = "open" }
-	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to another Wuber driver", "never to a [Wuber] driver")
+	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to another Rideshard driver", "never to a [Wuber] driver")
 	a.W.drivers[c.key] = nil
 	-- pacing
 	w.autoLines = { [ANITA] = { { to = "Dan Moss", text = "hi", at = w.time } } }
@@ -904,7 +904,7 @@ local function replay(spot, how, on, line)
 			local c = DR.customers[H.key(sender)]
 			if c and c.state == "joined" and st.invited % 8 == 1 then
 				-- a whole ride: the click casts, the helpers click, the rider lands and does not pay
-				local b = a.env.WuberDriveButton
+				local b = a.env.RideshardDriveButton
 				if b and H.visible(b) then
 					a:click(b)
 					w:advance(1)

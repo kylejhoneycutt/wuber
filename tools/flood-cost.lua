@@ -81,7 +81,7 @@ for _, e in ipairs(RL.KNOBS.mix) do
 	if dir then
 		oldDirs[ver] = dir
 	elseif ver == RL.KNOBS.mix[1][1] then
-		io.stderr:write("flood-cost: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wuber folder>\n")
+		io.stderr:write("flood-cost: " .. tostring(why) .. "; give --old " .. ver .. "=<its Rideshard folder>\n")
 		os.exit(1)
 	else
 		io.stderr:write("flood-cost: " .. tostring(why) .. ": the clients of " .. ver .. " run the code of " .. RL.KNOBS.mix[1][1] .. "\n")
@@ -157,7 +157,7 @@ if F.fns then
 		print(string.format("| %s | %s | %.1f%% | %.1f%% | %.0f |", f.where, tostring(f.name or "?"), 100 * f.self / total, 100 * f.incl / total, f.ms))
 	end
 	local incl = {}
-	for _, f in ipairs(F.fns) do if f.where:sub(1, 6) == "Wuber/" then incl[#incl + 1] = f end end
+	for _, f in ipairs(F.fns) do if f.where:sub(1, 10) == "Rideshard/" then incl[#incl + 1] = f end end
 	table.sort(incl, function(a, b) if a.incl ~= b.incl then return a.incl > b.incl end return a.where < b.where end)
 	print("")
 	print("| addon function, by what it and its callees cost | name | with what it calls | own share |")

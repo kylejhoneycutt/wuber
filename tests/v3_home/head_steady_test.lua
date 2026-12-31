@@ -14,7 +14,7 @@ local function page(locale, count, fn)
 	local plain = H.textMetrics
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= "enUS" or nil,
-		saved = { Wuber = { coach = true, sizeAsked = true, suggestions = false, tipsOn = false } } })
+		saved = { Rideshard = { coach = true, sizeAsked = true, suggestions = false, tipsOn = false } } })
 	T.settle(w)
 	w:advance(20)
 	H.textMetrics = TL

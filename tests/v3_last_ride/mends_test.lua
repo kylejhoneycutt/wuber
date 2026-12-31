@@ -93,7 +93,7 @@ test("v3 last ride: a place nobody goes to says so and offers the alert; a dear 
 	done(w)
 end)
 
-test("v3 last ride: while Wuber is still listening it claims no place is without a driver", function()
+test("v3 last ride: while Rideshard is still listening it claims no place is without a driver", function()
 	local w, _, W = rider(12)
 	W.Booking.ON = true
 	local Mod = W.Mod("UI.Rider.Confirm")
@@ -103,7 +103,7 @@ test("v3 last ride: while Wuber is still listening it claims no place is without
 	eq(d.ask.act, "watch", "the alert is there already")
 	w:advance(25)
 	eq(Mod.Data(page).line, "Nobody summons there right now", "after that it has asked around")
-	local note = "Wuber isn't on its channel. It keeps trying; whispers still work."
+	local note = "Rideshard isn't on its channel. It keeps trying; whispers still work."
 	W.ChannelNote = function() return note end
 	d = Mod.Data(page)
 	eq(d.line, "Searching...", "off its channel it does not know")
@@ -111,7 +111,7 @@ test("v3 last ride: while Wuber is still listening it claims no place is without
 	done(w)
 end)
 
-test("v3 last ride: the place's page, open since the login, is drawn again when Wuber has asked around", function()
+test("v3 last ride: the place's page, open since the login, is drawn again when Rideshard has asked around", function()
 	local w, _, W, UI = rider(12)
 	W.Booking.ON = true
 	UI.Toggle(true)
